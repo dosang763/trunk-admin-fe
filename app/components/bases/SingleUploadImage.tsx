@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { FileService, TUploadOptions } from "../../API/FileService";
 import CloseIcon from "../icons/CloseIcon";
 import { TFilePitch } from "../QuestionAndAnswerDetail";
-import { FileService, TUploadOptions } from "../../API/FileService";
 
 type IProps = {
   listFile: TFilePitch[];
@@ -16,7 +16,6 @@ type IProps = {
 function SingleUploadImage({
   listFile,
   onUpload,
-  url,
   onDelete,
   isLoading,
   defaultListFile,
@@ -38,7 +37,7 @@ function SingleUploadImage({
           };
 
           return await FileService.uploadImage(params);
-        }),
+        })
       );
       if (response && response.length > 0) {
         const cloneArr: string[] = response.map((ele) => ele.data?.path);
@@ -55,7 +54,7 @@ function SingleUploadImage({
         setCurrentLengthOfFile(listFile.length - 1);
       }
     },
-    [onDelete, listFile],
+    [onDelete, listFile]
   );
 
   useEffect(() => {
@@ -80,10 +79,9 @@ function SingleUploadImage({
                 style={{
                   backgroundImage: `url(${
                     typeof file !== "string" && file.url
-                      ? `${process.env.NEXT_PUBLIC_IMAGE_SERVER?.replace(
-                          "/common",
-                          "",
-                        )}/${file.url}`
+                      ? `${process.env.NEXT_PUBLIC_IMAGE_SERVER?.replace("/common", "")}/${
+                          file.url
+                        }`
                       : (file as string)
                   })`,
                 }}

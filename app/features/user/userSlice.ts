@@ -618,28 +618,28 @@ const initialState: UserState = {
 
 const _setUserFilter: CaseReducer<UserState, PayloadAction<IUserFilterParams>> = (
   state,
-  action,
+  action
 ) => {
   state.userFilter = action.payload;
 };
 
 const _setStatisticFilter: CaseReducer<UserState, PayloadAction<IStatisticFilterParams>> = (
   state,
-  action,
+  action
 ) => {
   state.statisticFilter = action.payload;
 };
 
 const _setMemberListFilter: CaseReducer<UserState, PayloadAction<IMemberListFilterParams>> = (
   state,
-  action,
+  action
 ) => {
   state.memberListFilter = action.payload;
 };
 
 const _setNftHistoryFilter: CaseReducer<UserState, PayloadAction<INftHistoryFilter>> = (
   state,
-  action,
+  action
 ) => {
   state.nftHistoryFilter = action.payload;
 };
@@ -650,14 +650,14 @@ const _resetNftHistoryFilter: CaseReducer<UserState> = (state) => {
 
 const _setNftTransFilter: CaseReducer<UserState, PayloadAction<INftTransHisDetailFilter>> = (
   state,
-  action,
+  action
 ) => {
   state.nftTransHisDetailFilter = action.payload;
 };
 
 const _setSaleInfoFilter: CaseReducer<UserState, PayloadAction<TNftOfSaleHistory>> = (
   state,
-  action,
+  action
 ) => {
   state.saleInformation = action.payload;
 };
@@ -668,7 +668,7 @@ const _setTokenList: CaseReducer<UserState, PayloadAction<TTokenList>> = (state,
 
 const _setTokenListFilter: CaseReducer<UserState, PayloadAction<TTokenListFilters>> = (
   state,
-  action,
+  action
 ) => {
   state.tokenListFilters = action.payload;
 };
@@ -683,28 +683,28 @@ const _setTokenSwapFilter: CaseReducer<UserState, PayloadAction<TTokenSwap>> = (
 
 const _setWalletTransFilter: CaseReducer<UserState, PayloadAction<TWalletTransactionHistory>> = (
   state,
-  action,
+  action
 ) => {
   state.walletTransactionHistory = action.payload;
 };
 
 const _setInquiryHistoryFilter: CaseReducer<UserState, PayloadAction<TInquiryHistory>> = (
   state,
-  action,
+  action
 ) => {
   state.inquiryHistory = action.payload;
 };
 
 const _setListResponseQAFilter: CaseReducer<UserState, PayloadAction<TListResponseQA>> = (
   state,
-  action,
+  action
 ) => {
   state.listResponseQA = action.payload;
 };
 
 const _setStaminaHpHistoryFilter: CaseReducer<UserState, PayloadAction<TStaminaHpFiltersAction>> = (
   state,
-  action,
+  action
 ) => {
   state.staminaHpHistoryFilters = {
     ...state.staminaHpHistoryFilters,
@@ -762,14 +762,14 @@ export const getTopPlayers = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getStatistic = createAsyncThunk("user/getStatistic", async (params: TParams) => {
   try {
     const res: TStatisticResponse = await userAPI.getStatistic(params);
     return res.data;
-  } catch (err) {
+  } catch {
     return {};
   }
 });
@@ -789,7 +789,7 @@ export const getBasicInfoMemberDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getNFTTransactionHistory = createAsyncThunk(
@@ -807,7 +807,7 @@ export const getNFTTransactionHistory = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getStaminaHpHistory = createAsyncThunk(
@@ -825,7 +825,7 @@ export const getStaminaHpHistory = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getSaleInformation = createAsyncThunk(
@@ -843,7 +843,7 @@ export const getSaleInformation = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const getWalletTransactionHistory = createAsyncThunk(
@@ -861,7 +861,7 @@ const getWalletTransactionHistory = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const getQAByUserId = createAsyncThunk(
@@ -877,7 +877,7 @@ const getQAByUserId = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const getListResponseQA = createAsyncThunk(
@@ -893,7 +893,7 @@ const getListResponseQA = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const getNFTHistory = createAsyncThunk(
@@ -909,7 +909,7 @@ const getNFTHistory = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const userSlice = createSlice({
@@ -1107,11 +1107,11 @@ const userSlice = createSlice({
 
           if (Number(item.GTEarning) > 0 && Number(item.RTEarning) > 0)
             reward = `${formatIntBalance(item.GTEarning)} FLKZ, ${formatIntBalance(
-              item.RTEarning,
+              item.RTEarning
             )} EP`;
           else if (Number(item.GTSpending) > 0 && Number(item.RTSpending) > 0)
             reward = `${formatIntBalance(item.GTSpending)} FLKZ, ${formatIntBalance(
-              item.RTSpending,
+              item.RTSpending
             )} EP`;
           else if (Number(item.GTEarning) > 0) reward = `${formatIntBalance(item.GTEarning)} FLKZ`;
           else if (Number(item.RTEarning) > 0) reward = `${formatIntBalance(item.RTEarning)} EP`;
@@ -1170,7 +1170,7 @@ const userSlice = createSlice({
           total: action.payload.totalRow,
           data: tokenList,
         };
-      },
+      }
     );
     builder
       .addCase(swapRequestAsyncActions.fetchSwapRequestList.fulfilled, (state, action) => {

@@ -80,7 +80,7 @@ export default function ModalSearchComics({
         },
         webtoonComicsDisplay: {},
         dataStatistic: v.dataStatistic,
-      })),
+      }))
     );
     dispatch(modalSliceActions.shiftFromQueue());
   }, [comicsSelected, dispatch, onSave]);
@@ -102,7 +102,7 @@ export default function ModalSearchComics({
                 modalSliceActions.addToQueue({
                   type: "popup/preview-image-modal",
                   propsState: item.imagePc,
-                }),
+                })
               );
           }}
         ></div>
@@ -206,13 +206,13 @@ export default function ModalSearchComics({
         setComics(response.data.data);
         setComicTotal(response.data.total);
       })
-      .catch((err) => {
+      .catch(() => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "System error!",
             description: "",
             type: "danger",
-          }),
+          })
         );
       })
       .finally(() => {
@@ -276,12 +276,10 @@ export default function ModalSearchComics({
           displayCheckbox={true}
           hideCheckboxAll={true}
           handleChecked={(listChecked) => {
-            console.log("key, list >>> ", listChecked);
-
             setComicsSelected(
               comics.filter((item, index) => {
                 return listChecked[index];
-              }),
+              })
             );
           }}
           // Footer

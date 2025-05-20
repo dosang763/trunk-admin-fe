@@ -78,31 +78,19 @@ export const GenreDisplay = () => {
 
   useEffect(() => {
     setLoading(true);
-    // Get all box genres by ids
-    // Promise.all(idsGenre.map((v) => WebtoonComicsService.getDisplay({ type: "genre" })))
-    //     .then((d) => {
-    //         const data = d.reduce((r, item, index) => {
-    //             r[idsGenre[index]] = autoFill(item.data);
-    //             return r;
-    //         }, {} as TDataGenreById);
-    //         setComicsById((preV) => ({ ...preV, ...data }));
-    //     })
-    //     .finally(() => {
-    //         setLoading(false);
-    //     });
 
     WebtoonComicsService.getDisplayWithGenres()
       .then((d) => {
         const ids: number[] = [];
 
-        const data = d.data.reduce((r, item, index) => {
+        const data = d.data.reduce((r, item) => {
           ids.push(item.webtoonGenre.id);
           //
           r[item.webtoonGenre.id] = autoFill(
             item.arrangeWebtoonComics.map((i) => ({
               ...i,
               webtoonGenre: item.webtoonGenre,
-            })),
+            }))
           );
           return r;
         }, {} as TComicsById);
@@ -179,11 +167,11 @@ export const GenreDisplay = () => {
               title: "Changes saved",
               description: "All your changes have been saved",
               type: "success",
-            }),
+            })
           );
         else throw new Error();
       })
-      .catch((e) => {
+      .catch(() => {
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
@@ -236,7 +224,7 @@ export const GenreDisplay = () => {
             return { ...preV };
           });
         },
-      }),
+      })
     );
   };
 
@@ -386,7 +374,7 @@ interface BoxOrderProps {
 const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
 
-  function handleDragStart(event: DragStartEvent) {
+  function handleDragStart(_event: DragStartEvent) {
     // setActiveId(Number(event.active.id));
   }
 
@@ -416,18 +404,16 @@ const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) 
     >
       <SortableContext items={items} strategy={rectSortingStrategy}>
         <Grid columns={5}>
-          {items
-            ?.slice(0, 5)
-            ?.map((item, index) => (
-              <DnDGridSortable
-                key={item.id}
-                item={item}
-                index={index}
-                onRemove={onRemove}
-                onAdd={onAdd}
-                genreId={genreId}
-              />
-            ))}
+          {items?.slice(0, 5)?.map((item, index) => (
+            <DnDGridSortable
+              key={item.id}
+              item={item}
+              index={index}
+              onRemove={onRemove}
+              onAdd={onAdd}
+              genreId={genreId}
+            />
+          ))}
         </Grid>
       </SortableContext>
     </DndContext>

@@ -14,7 +14,7 @@ export class UploadAdapter {
           this._initRequest();
           this._initListeners(resolve, reject, file);
           this._sendRequest(file);
-        }),
+        })
     );
   }
 
@@ -32,7 +32,7 @@ export class UploadAdapter {
     xhr.setRequestHeader("Authorization", token);
   }
 
-  _initListeners(resolve: any, reject: any, file: any) {
+  _initListeners(resolve: any, reject: any, _file: any) {
     const xhr = this.xhr;
     const loader = this.loader;
     const errorText =

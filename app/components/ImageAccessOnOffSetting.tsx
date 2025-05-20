@@ -14,7 +14,7 @@ interface Props {
   file?: File | null;
 }
 
-const ImageAccessOnOffSetting = ({ id, src, alt, file }: Props) => {
+const ImageAccessOnOffSetting = ({ id, src, file }: Props) => {
   const dispatch = useAppDispatch();
 
   const handleChangeImage = useCallback(
@@ -33,12 +33,12 @@ const ImageAccessOnOffSetting = ({ id, src, alt, file }: Props) => {
             title: "Upload error",
             content:
               "Your image could not be uploaded. Images should be less than or equal to 7 MB and saved as PNG, JPG files",
-          }),
+          })
         );
       }
       dispatch(accessOnOffSettingActions.setFileImageLocal(file));
     },
-    [dispatch],
+    [dispatch]
   );
 
   return (

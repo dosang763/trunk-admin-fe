@@ -97,21 +97,21 @@ const UnverifiedMembersComponent = () => {
     (page: number) => {
       dispatch(unverifiedMembersActions.setFilters({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       dispatch(unverifiedMembersActions.setFilters({ ...filters, size, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IUnverifiedMembersFilter) => {
       dispatch(unverifiedMembersActions.setFilters({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -126,7 +126,7 @@ const UnverifiedMembersComponent = () => {
           unverifiedMembersActions.setFilters({
             ...filters,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -140,10 +140,10 @@ const UnverifiedMembersComponent = () => {
             ...filters,
             fromDate: String(datePicked),
             toDate: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const fetchUnverifiedMemebers = useCallback(async () => {
@@ -174,7 +174,7 @@ const UnverifiedMembersComponent = () => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);
@@ -193,7 +193,7 @@ const UnverifiedMembersComponent = () => {
       });
       await dispatch(unverifiedMembersAsyncActions.getUnverifiedMembers({ ...params }));
       setLoading(false);
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);

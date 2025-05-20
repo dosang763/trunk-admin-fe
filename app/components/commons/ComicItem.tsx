@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { DraggableAttributes } from "@dnd-kit/core";
 import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
 import { IComicsDisplay } from "../../shared/types/comics";
@@ -28,13 +27,13 @@ export interface ComicsItemProps extends IComicsDisplay {
 
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
-  const { id, imagePcThumbnail, title, dataStatistic, webtoonGenre, itemNew } = item;
+  const { imagePcThumbnail, title, dataStatistic, webtoonGenre, itemNew } = item;
   if (itemNew)
     return (
       <div className="relative bg-white rounded-[10px] overflow-hidden w-[228px] h-[415px] flex items-center justify-center shadow-md">
         <div
-          className={`h-icon-sm w-icon-sm`}
-          onClick={(e) => {
+          className={"h-icon-sm w-icon-sm"}
+          onClick={() => {
             onAdd?.(item);
           }}
         >
@@ -53,7 +52,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
-      <img src={imagePcThumbnail} alt={title} className={`w-[228px] h-[324px]`} {...listeners} />
+      <img src={imagePcThumbnail} alt={title} className={"w-[228px] h-[324px]"} {...listeners} />
       {/* Icon close */}
       {onRemove && (
         <div
@@ -95,7 +94,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
 
 export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
-  const { id, imagePcThumbnail, title, dataStatistic, webtoonGenre } = item;
+  const { imagePcThumbnail, title, dataStatistic, webtoonGenre } = item;
   const size = sizesCard["l"];
   return (
     <div
@@ -103,7 +102,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       {...attributes}
     >
       {/* Cover */}
-      <img src={imagePcThumbnail} alt={title} className={`w-[228px] h-[324px]`} {...listeners} />
+      <img src={imagePcThumbnail} alt={title} className={"w-[228px] h-[324px]"} {...listeners} />
       {/* Overlay */}
       <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}

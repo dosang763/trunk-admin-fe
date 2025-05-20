@@ -23,7 +23,7 @@ const EpisodeListComponent = () => {
   const { comicId } = router.query;
   const dispatch = useAppDispatch();
   const { episodes, episodeFilter, firstEpisodeId, episodeTotal, comic } = useAppSelector(
-    (state) => state.comic,
+    (state) => state.comic
   );
 
   const handleChangePage = useCallback(
@@ -32,10 +32,10 @@ const EpisodeListComponent = () => {
         comicActions.setEpisodeFilter({
           ...episodeFilter,
           page,
-        }),
+        })
       );
     },
-    [dispatch, episodeFilter],
+    [dispatch, episodeFilter]
   );
 
   const handleChangeSize = useCallback(
@@ -44,10 +44,10 @@ const EpisodeListComponent = () => {
         comicActions.setEpisodeFilter({
           ...episodeFilter,
           take: size,
-        }),
+        })
       );
     },
-    [dispatch, episodeFilter],
+    [dispatch, episodeFilter]
   );
 
   const renderUserPaymentType = (item?: EpisodeInfo) => {
@@ -101,25 +101,25 @@ const EpisodeListComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Change Status Episode Successfully!",
               type: "success",
-            }),
+            })
           );
           dispatch(
             comicAsyncActions.getEpisodes({
               webtoonComicsId: Number(comicId),
               ...episodeFilter,
-            }),
+            })
           );
         }
-      } catch (err) {
+      } catch {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Change Status Episode Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [comicId, dispatch, episodeFilter],
+    [comicId, dispatch, episodeFilter]
   );
 
   const handleOpenConfirmChangeStatusEpisodeModal = useCallback(
@@ -132,10 +132,10 @@ const EpisodeListComponent = () => {
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
     },
-    [dispatch, handleChangeEpisodeStatus],
+    [dispatch, handleChangeEpisodeStatus]
   );
 
   const handleOpenPreviewEpisodeModal = useCallback(
@@ -144,10 +144,10 @@ const EpisodeListComponent = () => {
         modalSliceActions.addToQueue({
           type: "popup/preview-episode",
           propsState: preview,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleNavigateToUploadEpisode = useCallback(() => {
@@ -158,7 +158,7 @@ const EpisodeListComponent = () => {
     (episodeId: number) => {
       router.push(`/contents/comics-management/${comicId}/episode-list/${episodeId}`);
     },
-    [comicId, router],
+    [comicId, router]
   );
 
   useEffect(() => {
@@ -166,7 +166,7 @@ const EpisodeListComponent = () => {
       comicAsyncActions.getEpisodes({
         webtoonComicsId: Number(comicId),
         ...episodeFilter,
-      }),
+      })
     );
 
     return () => {

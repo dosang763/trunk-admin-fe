@@ -2,9 +2,6 @@ import classNames from "classnames";
 import moment from "moment";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MAX_DATE } from "../constants/constant";
-import { TOverallStatistics } from "../features/overallStatistics/overallStatisticsAPI";
-import { adminOverallStatisticsActions } from "../features/overallStatistics/overallStatisticSlice";
 import { TRefOverall } from "../features/refOverall/refOverallAPI";
 import { refOverallActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
@@ -16,9 +13,9 @@ import DatePicker from "./commons/DatePicker";
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
   const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall,
+    (state) => state.refOverall
   );
-  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [errorMsg] = useState<string>("");
 
   const [listBody, setListBody] = useState<TTrTable[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
@@ -44,13 +41,13 @@ const RefOverallDaily = () => {
       dispatch(
         refOverallActions.handleChangeFilterDaily({
           [key]: value,
-        }),
+        })
       );
       if (isArrow) {
         handleSearch();
       }
     },
-    [dispatch, handleSearch],
+    [dispatch, handleSearch]
   );
 
   const listHeader = useMemo(() => {
@@ -202,7 +199,7 @@ const RefOverallDaily = () => {
           className={classNames(
             "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
             ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
           )}
           style={{
             backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -215,13 +212,13 @@ const RefOverallDaily = () => {
             ele.Date === "Total" && text === "-"
               ? text
               : addFloatNumber
-                ? shortenString((+text).toFixed(2).toString(), 10, true)
-                : shortenString(formatIntBalance(text as string), 10, true)
+              ? shortenString((+text).toFixed(2).toString(), 10, true)
+              : shortenString(formatIntBalance(text as string), 10, true)
           }`}
         </td>
       );
     },
-    [indexHovered],
+    [indexHovered]
   );
 
   const handleRenderBodyTable = useCallback(() => {
@@ -243,7 +240,7 @@ const RefOverallDaily = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-3 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                 >
                   <div className="flex justify-between">
@@ -262,7 +259,7 @@ const RefOverallDaily = () => {
                           className={classNames(
                             "text-[#000]",
                             moment(ele.Date).format("ddd") === "Sat" && "!text-[#006dff]",
-                            moment(ele.Date).format("ddd") === "Sun" && "!text-[#DC413A]",
+                            moment(ele.Date).format("ddd") === "Sun" && "!text-[#DC413A]"
                           )}
                           target="_blank"
                         >
@@ -317,7 +314,7 @@ const RefOverallDaily = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -348,7 +345,7 @@ const RefOverallDaily = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -379,7 +376,7 @@ const RefOverallDaily = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",

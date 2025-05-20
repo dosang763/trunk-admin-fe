@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Controller, useForm } from "react-hook-form";
 import Resizer from "react-image-file-resizer";
 import { uuid } from "uuidv4";
+import { FileService } from "../API/FileService";
 import { EpisodeManagementTypeError, REG_EXP } from "../constants/constant";
 import comicApi from "../features/content/comic/comicApi";
 import { comicAsyncActions } from "../features/content/comic/comicSlice";
@@ -25,7 +26,6 @@ import { UploadInput } from "./bases/UploadInput";
 import FormGrid from "./commons/FormGrid";
 import LoadingIcon from "./icons/LoadingIcon";
 import OpenFolderIcon from "./icons/OpenFolderIcon";
-import { FileService } from "../API/FileService";
 
 interface Props {
   isEdit: boolean;
@@ -58,7 +58,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
       isDarkMode: "0",
       isNonUserViewing: false,
     }),
-    [],
+    []
   );
   const currentEpisodeRef = useRef<number | undefined>(nextEpisode);
   currentEpisodeRef.current = nextEpisode;
@@ -88,14 +88,14 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
 
   const isExpiredRelease = useMemo(
     () => Boolean(episode && moment(episode.expectedReleaseDate).diff(now) < 0),
-    [episode, now],
+    [episode, now]
   );
 
   const handleChangeEnableEpisodeString = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       setIsEnableEpisodeString(e.target.checked);
     },
-    [setValue],
+    [setValue]
   );
 
   const handleClickPaymentType = (value: EWebtoonEpisodePaymentType) => {
@@ -116,13 +116,13 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         });
 
         setAvatar(`${IMAGE_PATH}/${res.data.path}`);
-      } catch (e) {
+      } catch {
         return null;
       } finally {
         setUploadingImage(false);
       }
     },
-    [clearErrors],
+    [clearErrors]
   );
 
   const mapImagesAndThumbnails = useCallback((images: string[], thumbnails: string[]) => {
@@ -147,7 +147,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         (uri) => {
           resolve(uri);
         },
-        "file",
+        "file"
       );
     });
 
@@ -160,7 +160,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         const files = e.target.files;
 
         const thumbnailFiles = await Promise.all(
-          Array.from(e.target.files).map((file: any) => resizeFile(file)),
+          Array.from(e.target.files).map((file: any) => resizeFile(file))
         );
         const keys = Array.from(files).map((e) => uuid() + "-" + e.name.replace(/\s+/g, ""));
         clearErrors("images");
@@ -178,14 +178,14 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
               headers: {
                 "Content-Type": "image/jpeg",
               },
-            }),
+            })
           ),
           ...thumbnailUrls.map((url, index) =>
             axios.put(url, thumbnailFiles[index], {
               headers: {
                 "Content-Type": "image/jpeg",
               },
-            }),
+            })
           ),
         ]);
 
@@ -196,7 +196,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
           ...prev,
           ...mapImagesAndThumbnails(urlsSave, thumbnailUrlsSave),
         ]);
-      } catch (e) {
+      } catch {
         return null;
       } finally {
         setUploadingEpisodeImage(false);
@@ -210,7 +210,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         e.target.files = null;
       }
     },
-    [clearErrors, mapImagesAndThumbnails],
+    [clearErrors, mapImagesAndThumbnails]
   );
 
   const handleDeleteAvatar = useCallback(() => {
@@ -226,7 +226,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         setSelectedEpisodeThumbnailImage((prev) => [...prev, value]);
       }
     },
-    [selectedEpisodeThumbnailImages],
+    [selectedEpisodeThumbnailImages]
   );
 
   const handleSelectAllEpisodeImage = useCallback(
@@ -237,7 +237,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         setSelectedEpisodeThumbnailImage([]);
       }
     },
-    [episodeImages],
+    [episodeImages]
   );
 
   const handleDeleteEpisodeImages = useCallback(() => {
@@ -269,7 +269,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
         confirmText: "Confirm",
         cancelText: "Cancel",
         customClassnameContent: "font-bold text-[#171717]",
-      }),
+      })
     );
   }, [dispatch, episode, getValues, nextEpisode, setValue]);
 
@@ -312,7 +312,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
               toastMessageActions.addToastMessage({
                 title: "Edit Episode Successfully!",
                 type: "success",
-              }),
+              })
             );
             router.back();
           }
@@ -326,7 +326,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
               toastMessageActions.addToastMessage({
                 title: "Upload Episode Successfully!",
                 type: "success",
-              }),
+              })
             );
             router.back();
           }
@@ -358,11 +358,11 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
           toastMessageActions.addToastMessage({
             title: "Upload Episode Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [avatar, episodeImages, isEnableEpisodeString, episode, dispatch, router, comicId, setError],
+    [avatar, episodeImages, isEnableEpisodeString, episode, dispatch, router, comicId, setError]
   );
 
   useEffect(() => {
@@ -379,7 +379,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
       setValue("title", episode.title);
       setValue(
         "expectedReleaseDate",
-        moment(episode.expectedReleaseDate).format("YYYY-MM-DD HH:mm"),
+        moment(episode.expectedReleaseDate).format("YYYY-MM-DD HH:mm")
       );
       setValue("paymentType", episode.paymentType);
       setValue("amount", String(Number(episode.amount) || ""));
@@ -423,7 +423,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
                   {...field}
                   className={cn(
                     "input-border input-sm w-[100px]",
-                    errors.episodeNumber && "!border-red-400",
+                    errors.episodeNumber && "!border-red-400"
                   )}
                   disabled={isEnableEpisodeString || isExpiredRelease}
                   onBlur={handleOpenConfirmEditEpisode}
@@ -450,7 +450,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
                     {...field}
                     className={cn(
                       "input-border input-sm w-full",
-                      errors.episodeString && "!border-red-400",
+                      errors.episodeString && "!border-red-400"
                     )}
                     disabled={!isEnableEpisodeString || isExpiredRelease}
                   />
@@ -505,7 +505,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
                     type="datetime-local"
                     className={cn(
                       "input-border input-sm w-full",
-                      errors.expectedReleaseDate && "!border-red-400",
+                      errors.expectedReleaseDate && "!border-red-400"
                     )}
                     min={moment().format("YYYY-MM-DD HH:mm")}
                     disabled={isExpiredRelease && !isEditExpiredRelease}
@@ -523,7 +523,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
                         if (isExpiredRelease && isEditExpiredRelease) {
                           setValue(
                             "expectedReleaseDate",
-                            moment(episode?.expectedReleaseDate).format("YYYY-MM-DD HH:mm"),
+                            moment(episode?.expectedReleaseDate).format("YYYY-MM-DD HH:mm")
                           );
                         }
 
@@ -723,7 +723,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode }) => {
               },
             },
           }}
-          render={({ field }) => (
+          render={() => (
             <>
               <div className="flex items-center gap-2">
                 {episodeImages.length > 0 && (

@@ -96,7 +96,7 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
 
   useEffect(() => {
     (editorRef.current as any) = {
-      CKEditor: require("@ckeditor/ckeditor5-react").CKEditor, //eslint-disable-line
+      CKEditor: require("@ckeditor/ckeditor5-react").CKEditor,
       Editor: require("../../../ckeditor5/build/ckeditor"),
     };
     setEditorLoaded(true);
@@ -117,7 +117,7 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
               return (editor.plugins.get("FileRepository").createUploadAdapter = (loader: any) => {
                 return new UploadAdapter(
                   loader,
-                  `${process.env.NEXT_PUBLIC_API_URL}/file/images/common`,
+                  `${process.env.NEXT_PUBLIC_API_URL}/file/images/common`
                 );
               });
             }}

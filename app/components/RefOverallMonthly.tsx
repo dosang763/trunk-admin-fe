@@ -13,11 +13,11 @@ import DatePicker from "./commons/DatePicker";
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
   const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall,
+    (state) => state.refOverall
   );
   const [indexHovered, setIndexHovered] = useState<number>(-1);
 
-  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [errorMsg] = useState<string>("");
 
   const [listBody, setListBody] = useState<TTrTable[]>([]);
 
@@ -30,7 +30,7 @@ const RefOverallMonthly = () => {
     while (date !== cloneDateObj.from) {
       const [yearTo, monthTo] = date.split("-");
       date = `${+monthTo === 1 ? +yearTo - 1 : yearTo}-${convertDateNumber(
-        +monthTo === 1 ? 12 : +monthTo - 1,
+        +monthTo === 1 ? 12 : +monthTo - 1
       )}`;
       arrDate.push(date);
     }
@@ -46,13 +46,13 @@ const RefOverallMonthly = () => {
       dispatch(
         refOverallActions.handleChangeFilterMonthly({
           [key]: value,
-        }),
+        })
       );
       if (isArrow) {
         handleSearch();
       }
     },
-    [dispatch, handleSearch],
+    [dispatch, handleSearch]
   );
 
   const listHeader = useMemo(() => {
@@ -177,7 +177,7 @@ const RefOverallMonthly = () => {
           className={classNames(
             "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
             ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
           )}
           style={{
             backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -189,13 +189,13 @@ const RefOverallMonthly = () => {
             ele.Date === "Total" && text === "-"
               ? text
               : addFloatNumber
-                ? shortenString((+text).toFixed(2).toString(), 10, true)
-                : shortenString(formatIntBalance(text as string), 10, true)
+              ? shortenString((+text).toFixed(2).toString(), 10, true)
+              : shortenString(formatIntBalance(text as string), 10, true)
           }`}
         </td>
       );
     },
-    [indexHovered],
+    [indexHovered]
   );
 
   const generateArrayDate = useCallback(() => {
@@ -232,7 +232,7 @@ const RefOverallMonthly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                 >
                   {ele.Date === "Total" && (text as string) + " "}
@@ -297,7 +297,7 @@ const RefOverallMonthly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -328,7 +328,7 @@ const RefOverallMonthly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -359,7 +359,7 @@ const RefOverallMonthly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",

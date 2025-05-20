@@ -2,11 +2,7 @@ import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
 import { DAILY, HOURLY, MONTHLY } from "../constants/constant";
-import {
-  adminOverallStatisticsActions,
-  adminOverallStatisticsAsyncActions,
-  TTypeAdminStatisticsHeader,
-} from "../features/overallStatistics/overallStatisticSlice";
+import { TTypeAdminStatisticsHeader } from "../features/overallStatistics/overallStatisticSlice";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import SystemHeader from "./commons/PageHeader";
@@ -42,11 +38,11 @@ const AdminReferralOverallComponent = () => {
       dispatch(
         refOverallActions.changeHeaderTab({
           tab: tab as TTypeAdminStatisticsHeader,
-        }),
+        })
       );
       dispatch(refOverallActions.handleChangeStateSearch(true));
     },
-    [dispatch, headerTab],
+    [dispatch, headerTab]
   );
 
   const handleGenerateDateObj = useCallback(
@@ -70,13 +66,7 @@ const AdminReferralOverallComponent = () => {
           };
       }
     },
-    [
-      filtersDaily.from,
-      filtersDaily.to,
-      filtersHourly.from,
-      filtersMonthly.from,
-      filtersMonthly.to,
-    ],
+    [filtersDaily.from, filtersDaily.to, filtersHourly.from, filtersMonthly.from, filtersMonthly.to]
   );
 
   const handleGetData = useCallback(
@@ -89,7 +79,7 @@ const AdminReferralOverallComponent = () => {
       };
       dispatch(refOverallAsyncActions.fetchRefOverallDetail(body));
     },
-    [dispatch, handleGenerateDateObj, headerTab, currentRef],
+    [dispatch, handleGenerateDateObj, headerTab, currentRef]
   );
 
   useEffect(() => {
@@ -104,7 +94,7 @@ const AdminReferralOverallComponent = () => {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
           from: date.toString(),
-        }),
+        })
       );
       handleClickChangeHeaderTab(HOURLY);
       return;

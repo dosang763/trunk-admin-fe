@@ -1,6 +1,6 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
-import { requestCreator, TRequest } from "../../classes/API";
+import { requestCreator } from "../../classes/API";
 
 const _getUserMenu = requestCreator<{}, {}>(() => {
   return new Promise((resolve) => {

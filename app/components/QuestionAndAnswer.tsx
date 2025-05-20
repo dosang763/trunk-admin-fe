@@ -16,15 +16,15 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 
+import { listLoginSNS } from "../constants/social";
+import { otherStatAsyncActions } from "../features/configuration/otherStatSlice";
+import { shortenString } from "../utils/format";
+import { deFormatCommaNumber } from "../utils/number";
 import { TDatePicker } from "./UserActivityTrackingComponent";
 import { Input } from "./bases/Input";
+import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
-import { otherStatAsyncActions } from "../features/configuration/otherStatSlice";
-import { deFormatCommaNumber } from "../utils/number";
-import { listLoginSNS } from "../constants/social";
-import Tooltip from "./bases/Tooltip";
-import { shortenString } from "../utils/format";
 
 const typeOfSubmittedDateOptions = [
   {
@@ -113,24 +113,11 @@ const priorityOrder: TStatusQA[] = [
 
 const QuestionAndAnswer = () => {
   const { filters, listQuestion, loading, currentPage, currentSize } = useAppSelector(
-    (state) => state.adminQuestionAndAnswer,
+    (state) => state.adminQuestionAndAnswer
   );
   const { otherStat } = useAppSelector((state) => state.otherStat);
   const dispatch = useAppDispatch();
   const router = useRouter();
-
-  const handleClickQA = useCallback(
-    (qaId: number, id: number, isHandler = false) => {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: isHandler ? "popup/list-admin-qa" : "popup/list-response-qa",
-          qaId,
-          userId: Number(id),
-        }),
-      );
-    },
-    [dispatch],
-  );
 
   const renderStatus = useCallback((res: TResQuestion[] | undefined): TStatusQA => {
     if (!res || !res.length) return "unanswered";
@@ -164,11 +151,11 @@ const QuestionAndAnswer = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<TDataListQuestion>[] = [
@@ -221,7 +208,7 @@ const QuestionAndAnswer = () => {
           <div
             className={classNames(
               "cursor-auto font-input w-[92px] px-3 h-fit py-[10px] rounded-lg capitalize mx-auto",
-              item?.isRead ? "text-[#81BD00]" : "text-[#E36761]",
+              item?.isRead ? "text-[#81BD00]" : "text-[#E36761]"
             )}
           >
             {item?.isRead ? "Read" : "Unread"}
@@ -244,8 +231,8 @@ const QuestionAndAnswer = () => {
             {renderStatus(item?.res) === "complete_add"
               ? "Complete (Add)"
               : renderStatus(item?.res) === "automated_reply"
-                ? "Automated Reply"
-                : renderStatus(item?.res)}
+              ? "Automated Reply"
+              : renderStatus(item?.res)}
           </div>
         );
       },
@@ -272,7 +259,7 @@ const QuestionAndAnswer = () => {
             title={item?.title}
             onClick={() => {
               router.push(
-                `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.take}`,
+                `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.take}`
               );
             }}
           >
@@ -335,7 +322,7 @@ const QuestionAndAnswer = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -352,7 +339,7 @@ const QuestionAndAnswer = () => {
               className="btn btn-primary btn-md"
               onClick={() =>
                 router.push(
-                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`,
+                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`
                 )
               }
             >
@@ -394,7 +381,7 @@ const QuestionAndAnswer = () => {
       await dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswer(params));
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
     },
-    [dispatch, filters, currentSize],
+    [dispatch, filters, currentSize]
   );
 
   const handleChangeFilters = useCallback(
@@ -402,10 +389,10 @@ const QuestionAndAnswer = () => {
       dispatch(
         adminQuestionAndAnswerActions.handleChangeFilter({
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleBlurInput = useCallback(
@@ -419,7 +406,7 @@ const QuestionAndAnswer = () => {
         dispatch(
           adminQuestionAndAnswerActions.handleChangeFilter({
             [key]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -431,10 +418,10 @@ const QuestionAndAnswer = () => {
           adminQuestionAndAnswerActions.handleChangeFilter({
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeType = useCallback(
@@ -442,7 +429,7 @@ const QuestionAndAnswer = () => {
       handleChangeFilters(value, "isRead");
       handleChangeFilters(1, "page");
     },
-    [handleChangeFilters],
+    [handleChangeFilters]
   );
 
   const handleSearch = useCallback(() => {
@@ -455,7 +442,7 @@ const QuestionAndAnswer = () => {
       handleChangeFilters(value, "page");
       dispatch(adminQuestionAndAnswerActions.setCurrentPage(+value));
     },
-    [dispatch, handleChangeFilters],
+    [dispatch, handleChangeFilters]
   );
 
   const handleChangeSize = useCallback(
@@ -463,7 +450,7 @@ const QuestionAndAnswer = () => {
       handleChangeFilters(value, "take");
       dispatch(adminQuestionAndAnswerActions.setCurrentSize(+value));
     },
-    [dispatch, handleChangeFilters],
+    [dispatch, handleChangeFilters]
   );
 
   const fetchSuggestList = useCallback(async () => {
@@ -489,7 +476,7 @@ const QuestionAndAnswer = () => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);
@@ -515,7 +502,7 @@ const QuestionAndAnswer = () => {
           pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
           qaAutoReplyContent: otherStat.qaAutoReplyContent,
           qaAutoReplyStatus: "inactive",
-        }),
+        })
       );
       await dispatch(otherStatAsyncActions.fetchOtherStat());
     } else {
@@ -527,7 +514,7 @@ const QuestionAndAnswer = () => {
       adminQuestionAndAnswerActions.resetState({
         currentPage: currentPage || 1,
         currentSize: currentSize || 20,
-      }),
+      })
     );
   }, [dispatch, currentPage, currentSize]);
 

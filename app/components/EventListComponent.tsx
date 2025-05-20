@@ -1,31 +1,25 @@
+import BigNumber from "bignumber.js";
 import moment from "moment";
-import { useRouter } from "next/router";
-import React, { useCallback, useEffect, useMemo } from "react";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { formatIntBalance, shortenString } from "../utils/format";
-import {
-  capitalizeFirstLetter,
-  checkOnlyNullOrUndefined,
-  convertRarity,
-  removeEmptyElementFromObj,
-} from "../utils/utils";
-import { Button } from "./bases/Button";
-import { Input } from "./bases/Input";
-import SelectBox from "./bases/SelectBox";
-import SearchTerm from "./commons/SearchTerm";
-import Table, { IColumn } from "./commons/Table";
 import Image from "next/image";
+import { useRouter } from "next/router";
+import { useCallback, useEffect } from "react";
 import PlusIcon from "../../public/svg/plus-icon.svg";
 import eventAPI from "../features/event/eventAPI";
 import {
-  IFiltersEventList,
   IEventData,
+  IFiltersEventList,
   eventListActions,
   eventListAsyncActions,
 } from "../features/event/eventListSlice";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import BigNumber from "bignumber.js";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { formatIntBalance, shortenString } from "../utils/format";
+import { capitalizeFirstLetter, removeEmptyElementFromObj } from "../utils/utils";
+import { Button } from "./bases/Button";
+import SelectBox from "./bases/SelectBox";
+import SearchTerm from "./commons/SearchTerm";
+import Table, { IColumn } from "./commons/Table";
 
 const eventType = [
   { value: "", label: "Event Type" },
@@ -218,7 +212,7 @@ const EventListComponent = () => {
             modalSliceActions.addToQueue({
               type: "popup/preview-image-modal",
               propsState: item.imageUrl,
-            }),
+            })
           );
         };
 
@@ -249,7 +243,7 @@ const EventListComponent = () => {
     dispatch(
       eventListAsyncActions.fetchEventList({
         ...params,
-      }),
+      })
     );
   }, [dispatch, filters.page, filters.take]);
 
@@ -257,7 +251,7 @@ const EventListComponent = () => {
     (value: string | number, keyToChange: keyof IFiltersEventList) => {
       dispatch(eventListActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -267,9 +261,9 @@ const EventListComponent = () => {
         eventListAsyncActions.fetchEventList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -278,14 +272,14 @@ const EventListComponent = () => {
     (page: number) => {
       dispatch(eventListActions.setFilter({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(eventListActions.setFilter({ ...filters, take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleOnDeleteBtnClicked = useCallback(
@@ -296,19 +290,19 @@ const EventListComponent = () => {
           toastMessageActions.addToastMessage({
             title: "Delete successfully",
             type: "success",
-          }),
+          })
         );
         handleClickSearch();
-      } catch (error) {
+      } catch {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Delete failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleOnOpenModalDeleteEvent = useCallback(
@@ -319,10 +313,10 @@ const EventListComponent = () => {
           title: "Are you sure you want to delete this record?",
           onActionHandler: () => handleOnDeleteBtnClicked(event),
           confirmText: "Delete",
-        }),
+        })
       );
     },
-    [dispatch, handleOnDeleteBtnClicked],
+    [dispatch, handleOnDeleteBtnClicked]
   );
 
   const fetchSuggestList = useCallback(async () => {
@@ -338,7 +332,7 @@ const EventListComponent = () => {
           return item.name.toString();
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

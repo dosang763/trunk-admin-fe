@@ -60,35 +60,35 @@ const initialState: BoxState = {
 
 const _setBoxConfigurations: CaseReducer<BoxState, PayloadAction<Array<IBoxConfiguration>>> = (
   state,
-  action,
+  action
 ) => {
   state.boxList = action.payload;
 };
 
 const _setErrorIndex: CaseReducer<BoxState, PayloadAction<Array<number | undefined>>> = (
   state,
-  action,
+  action
 ) => {
   state.errorIndex = action.payload;
 };
 
 const _setErrorFields: CaseReducer<BoxState, PayloadAction<Array<TErrorField | undefined>>> = (
   state,
-  action,
+  action
 ) => {
   state.errorFields = action.payload;
 };
 
 const _addBoxConfiguration: CaseReducer<BoxState, PayloadAction<IBoxConfiguration>> = (
   state,
-  action,
+  action
 ) => {
   state.boxList = [...state.boxList, action.payload];
 };
 
 const _handleChangeConfiguration: CaseReducer<BoxState, PayloadAction<Configuration>> = (
   state,
-  action,
+  action
 ) => {
   const { boxList, rowIndex } = action.payload;
   state.errorFields = [];
@@ -119,7 +119,7 @@ const _handleChangeConfiguration: CaseReducer<BoxState, PayloadAction<Configurat
 
   state.errorIndex.forEach((item) => {
     const isDuplicate = convertArr.find(
-      (arr, index) => Number(item) >= 0 && item !== index && arr === convertArr[item || 0],
+      (arr, index) => Number(item) >= 0 && item !== index && arr === convertArr[item || 0]
     );
     if (!isDuplicate) {
       state.errorIndex = state.errorIndex.filter((i) => i !== item);
@@ -130,7 +130,7 @@ const _handleChangeConfiguration: CaseReducer<BoxState, PayloadAction<Configurat
         [item?.toString() as string]: convertArr
           .map((_, index) => index)
           .filter(
-            (arr) => Number(item) >= 0 && item !== arr && convertArr[arr] === convertArr[item || 0],
+            (arr) => Number(item) >= 0 && item !== arr && convertArr[arr] === convertArr[item || 0]
           ),
       };
     }
@@ -141,7 +141,7 @@ const getBoxConfigurations = createAsyncThunk("box/getConfigurations", async () 
   try {
     const res: TBoxConfigurationReturn = await boxConfigurationAPI.getBoxConfigurations({});
     return res.data;
-  } catch (err) {
+  } catch {
     return [];
   }
 });
@@ -206,7 +206,7 @@ const updateBoxConfigurations = createAsyncThunk(
       await thunkAPI.dispatch(boxAsyncActions.getBoxConfigurations());
     }
     return res;
-  },
+  }
 );
 
 const deleteBoxConfigurations = createAsyncThunk(
@@ -214,7 +214,7 @@ const deleteBoxConfigurations = createAsyncThunk(
   async (params: TBoxConfigurationsDelete) => {
     const res = await boxConfigurationAPI.deleteBoxConfigurations(params);
     return res;
-  },
+  }
 );
 
 const boxConfigurationSlice = createSlice({

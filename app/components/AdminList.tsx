@@ -96,7 +96,7 @@ const AdminList = () => {
               "w-20 rounded-lg text-sm py-1 text-center",
               (text as boolean)
                 ? "text-[#27AE60]/90 bg-[#27AE60]/10"
-                : "text-[rgba(23,23,23,0.3)] bg-[rgba(23,23,23,0.03)]",
+                : "text-[rgba(23,23,23,0.3)] bg-[rgba(23,23,23,0.03)]"
             )}
           >
             {(text as boolean) ? "Active" : "Inactive"}
@@ -140,7 +140,7 @@ const AdminList = () => {
               title: "Admin deleted",
               description: `Admin ${user.username} is successfully deleted.`,
               type: "success",
-            }),
+            })
           );
         }
         setTimeout(() => {
@@ -168,12 +168,12 @@ const AdminList = () => {
               title: "Delete unsuccessfully",
               description: "This account does not exist.",
               type: "danger",
-            }),
+            })
           );
         }
       }
     },
-    [dispatch, filters.page, filters.size, filters.total],
+    [dispatch, filters.page, filters.size, filters.total]
   );
 
   const handleOnOpenModalCreateAdminAccount = useCallback(() => {
@@ -181,7 +181,7 @@ const AdminList = () => {
       modalSliceActions.addToQueue({
         type: "popup/create-admin-account",
         onActionHandler: () => setTimeStampFetch(Date.now()),
-      }),
+      })
     );
   }, [dispatch]);
 
@@ -193,10 +193,10 @@ const AdminList = () => {
           title: "Delete this admin",
           content: `Email address: ${shortenString(user.email as string, 30)}`,
           onActionHandler: () => handleOnDeleteBtnClicked(user),
-        }),
+        })
       );
     },
-    [dispatch, handleOnDeleteBtnClicked],
+    [dispatch, handleOnDeleteBtnClicked]
   );
 
   const handleChangePage = useCallback(
@@ -208,7 +208,7 @@ const AdminList = () => {
         };
       });
     },
-    [setFilters],
+    [setFilters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -221,7 +221,7 @@ const AdminList = () => {
         };
       });
     },
-    [setFilters],
+    [setFilters]
   );
 
   const handleSubmitQuery = useCallback((keyword: string) => {
@@ -248,7 +248,7 @@ const AdminList = () => {
         total: res.data.totalRow,
         data: res.data.data,
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   };
@@ -258,7 +258,7 @@ const AdminList = () => {
       if (!adminId || !role) return;
       router.push(`/admin-management/admin-list/menu-management?adminId=${adminId}&role=${role}`);
     },
-    [router],
+    [router]
   );
 
   useEffect(() => {
@@ -275,7 +275,7 @@ const AdminList = () => {
             total,
           };
         });
-      } catch (error) {
+      } catch {
         return;
       }
     })();

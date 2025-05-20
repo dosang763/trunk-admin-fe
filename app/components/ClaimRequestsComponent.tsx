@@ -2,11 +2,9 @@ import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
-import TMG_TOKEN_ABI from "../abi/TMGToken";
 import { DECENTRALIZE_ID } from "../config/decentralize";
-import { ChainId } from "../constants/chains";
-import { TMG_ADDRESS, TOOMICS_ADDRESS } from "../constants/contractAddress";
 import { NETWORK_DETAILS } from "../constants/networks";
+import { listLoginSNS } from "../constants/social";
 import { IMenu } from "../features/admin/menuManagementSlice";
 import claimAPI from "../features/claim/claimAPI";
 import {
@@ -17,25 +15,17 @@ import {
   claimRequestsAsyncActions,
 } from "../features/claim/claimSlice";
 import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { getInternalContract } from "../functions/contract";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
-import {
-  convertWithdrawStatus,
-  formatBalance,
-  formatIntBalance,
-  shortenString,
-} from "../utils/format";
+import { convertWithdrawStatus, shortenString } from "../utils/format";
 import { removeEmptyElementFromObj } from "../utils/utils";
 import { findFirstTab } from "../utils/validate";
-import NotAllowAccess from "./NotAllowAccess";
 import { Button } from "./bases/Button";
 import Tooltip from "./bases/Tooltip";
 import SystemHeader from "./commons/PageHeader";
 import SearchBar from "./commons/SearchBar";
 import Table, { IColumn } from "./commons/Table";
 import LoadingFullScreen from "./LoadingFullScreen";
-import { listLoginSNS } from "../constants/social";
+import NotAllowAccess from "./NotAllowAccess";
 
 export const tabClaimOptions = [
   {
@@ -55,28 +45,12 @@ const searchField = [
   },
 ];
 
-const networkOptions =
-  process.env.NEXT_PUBLIC_NETWORK === "TESTNET"
-    ? [
-        NETWORK_DETAILS[ChainId.GÖRLI],
-        NETWORK_DETAILS[ChainId.BSC_TESTNET],
-        NETWORK_DETAILS[ChainId.MATIC_TESTNET],
-      ]
-    : [
-        NETWORK_DETAILS[ChainId.MAINNET],
-        NETWORK_DETAILS[ChainId.BSC],
-        NETWORK_DETAILS[ChainId.MATIC],
-      ];
-
 const ClaimRequestsComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { filters, headerTab, historyList, requestsList } = useAppSelector((state) => state.claim);
   const { menuAllowAdminAccess } = useAppSelector((state) => state.menuManagement);
 
-  const [network, setNetwork] = useState(ChainId.GÖRLI);
-  const [balanceOf, setBalanceOf] = useState<string>("0");
-  const [isLoading, setIsLoading] = useState(false);
   const [bAllowAdminAccess, setAllowAdminAccess] = useState<boolean>(true);
 
   const handleClickChangeHeaderTab = useCallback(
@@ -84,7 +58,7 @@ const ClaimRequestsComponent = () => {
       if (tab === headerTab) return;
       dispatch(claimRequestsActions.changeHeaderTab({ tab: tab as TClaimHeaderTabs }));
     },
-    [dispatch, headerTab],
+    [dispatch, headerTab]
   );
 
   const handleClickApproveRequestBtn = useCallback(
@@ -96,10 +70,10 @@ const ClaimRequestsComponent = () => {
           propsState: {
             ...request,
           },
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickRejectRequestBtn = useCallback(
@@ -111,10 +85,10 @@ const ClaimRequestsComponent = () => {
           propsState: {
             ...request,
           },
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickEmail = useCallback(
@@ -122,11 +96,11 @@ const ClaimRequestsComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const renderLastColumnTable = useCallback((): IColumn<TClaimRequestData> => {
@@ -166,7 +140,7 @@ const ClaimRequestsComponent = () => {
                   "w-20 rounded-lg text-sm py-1 text-center",
                   text === "1" || text === "3"
                     ? "text-[#27AE60]/90 bg-[#27AE60]/10"
-                    : "text-[#DC413A]/90 bg-[#DC413A]/10",
+                    : "text-[#DC413A]/90 bg-[#DC413A]/10"
                 )}
               >
                 {convertWithdrawStatus(String(text))}
@@ -220,7 +194,7 @@ const ClaimRequestsComponent = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -263,10 +237,10 @@ const ClaimRequestsComponent = () => {
         claimRequestsActions.handleChangeFilter({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -276,10 +250,10 @@ const ClaimRequestsComponent = () => {
           ...filters,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleSubmitQuery = useCallback(
@@ -289,14 +263,13 @@ const ClaimRequestsComponent = () => {
           ...filters,
           email: keyword,
           page: 1,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const fetchSuggestList = useCallback(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     async (email: string, _page = 1, _take?: number) => {
       try {
         if (!headerTab) return null;
@@ -313,36 +286,12 @@ const ClaimRequestsComponent = () => {
           }),
         };
         // const { data } = res.data;
-      } catch (error) {
+      } catch {
         return null;
       }
     },
-    [headerTab],
+    [headerTab]
   );
-
-  const handleChangeNetwork = useCallback((value: string | number) => {
-    setNetwork(+value);
-  }, []);
-
-  // const getBalance = useCallback(async () => {
-  //     setIsLoading(true);
-  //     const contract = getInternalContract(TMG_ADDRESS[network], TMG_TOKEN_ABI, network);
-  //     if (contract) {
-  //         try {
-  //             const balanceSGT = await contract.balanceOf(TOOMICS_ADDRESS[network]);
-  //             setBalanceOf(formatIntBalance(formatBalance(balanceSGT)));
-  //         } catch (error) {
-  // dispatch(
-  //     toastMessageActions.addToastMessage({
-  //         title: "Error!",
-  //         description: "Something went wrong.",
-  //         type: "danger",
-  //     })
-  // );
-  //         }
-  //         setIsLoading(false);
-  //     }
-  // }, [network, dispatch]);
 
   useEffect(() => {
     const args = removeEmptyElementFromObj({
@@ -366,7 +315,7 @@ const ClaimRequestsComponent = () => {
     switch (headerTab) {
       case "0":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.CLAIM_PENDING_REQUEST,
+          (item) => item.id === DECENTRALIZE_ID.CLAIM_PENDING_REQUEST
         );
         break;
       case "1":
@@ -385,7 +334,7 @@ const ClaimRequestsComponent = () => {
     dispatch(
       claimRequestsActions.changeHeaderTab({
         tab: findFirstTab("claim", menuAllowAdminAccess),
-      }),
+      })
     );
   }, [dispatch, menuAllowAdminAccess]);
 
@@ -400,23 +349,6 @@ const ClaimRequestsComponent = () => {
             pageTitle="Claim Requests"
             additionalHeaderComponent={
               <div className="flex gap-[10px] items-center">
-                {/* <div className="flex gap-[10px] whitespace-nowrap">
-                            Current Withdraw Pool:
-                            <div>
-                                {isLoading ? (
-                                    <LoadingIcon className="!w-[20px] !h-[20px] fill-icon-dark animate-spin" />
-                                ) : (
-                                    <div className="font-bold">{balanceOf}</div>
-                                )}
-                            </div>{" "}
-                            FLKZ
-                        </div>
-                        <SelectBox
-                            options={networkOptions}
-                            defaultValue={network}
-                            customClassName="lg:min-w-[180px] min-w-[130px] border-[2px] border-[#0000001A] dark:bg-[#393939] dark:border-[#393939]"
-                            onChange={handleChangeNetwork}
-                        /> */}
                 <SearchBar
                   handleSubmitQuery={handleSubmitQuery}
                   callbackApi={fetchSuggestList}

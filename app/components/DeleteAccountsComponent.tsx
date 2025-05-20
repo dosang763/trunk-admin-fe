@@ -94,7 +94,7 @@ const DeleteAccountsComponent = () => {
               className="btn btn-primary btn-md"
               onClick={() =>
                 router.push(
-                  `/user-management/member-list/member-details?email=${item?.email}&id=${item?.id}`,
+                  `/user-management/member-list/member-details?email=${item?.email}&id=${item?.id}`
                 )
               }
             >
@@ -130,14 +130,14 @@ const DeleteAccountsComponent = () => {
     (page: number) => {
       dispatch(deleteAccountActions.handleChangeFilter({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       dispatch(deleteAccountActions.handleChangeFilter({ ...filters, take: size, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleGetData = useCallback(async () => {
@@ -167,13 +167,13 @@ const DeleteAccountsComponent = () => {
             ...filters,
             fromDate: String(value),
             toDate: String(value),
-          }),
+          })
         );
       } else {
         dispatch(deleteAccountActions.handleChangeFilter({ ...filters, [keyToChange]: value }));
       }
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleSearch = useCallback(() => {
@@ -202,7 +202,7 @@ const DeleteAccountsComponent = () => {
         }),
         social: filters.searchBy === "id" && res.data.users.map((item) => item.social),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

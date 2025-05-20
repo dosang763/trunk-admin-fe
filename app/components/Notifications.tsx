@@ -30,7 +30,7 @@ const NotificationsComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { filters, listNotifications, bDeleting, loading, currentType } = useAppSelector(
-    (state) => state.adminNotifications,
+    (state) => state.adminNotifications
   );
 
   const typeOptions = useMemo(
@@ -48,7 +48,7 @@ const NotificationsComponent = () => {
         value: "inactive",
       },
     ],
-    [],
+    []
   );
 
   const handleChangeFilters = useCallback(
@@ -56,10 +56,10 @@ const NotificationsComponent = () => {
       dispatch(
         adminNotificationsActions.handleChangeFilter({
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleDeleteNotification = useCallback(
@@ -69,7 +69,7 @@ const NotificationsComponent = () => {
       };
       dispatch(adminNotificationsAsyncActions.deleteNotification(body));
     },
-    [dispatch, listNotifications],
+    [dispatch, listNotifications]
   );
 
   const handleBtnNotifications = useCallback(
@@ -79,7 +79,7 @@ const NotificationsComponent = () => {
           router.push(
             `/customer-service/notifications/${
               filters.type === NOTIFICATION_TYPE.ALL ? "" : "individual-"
-            }registration`,
+            }registration`
           );
           break;
 
@@ -92,13 +92,13 @@ const NotificationsComponent = () => {
                 onActionHandler: () => handleDeleteNotification(listCheckbox),
                 content: "Are you sure you want to delete this record?",
                 customClassnameContent: "font-bold text-[#171717]",
-              }),
+              })
             );
           }
           break;
       }
     },
-    [router, dispatch, handleDeleteNotification, filters.type],
+    [router, dispatch, handleDeleteNotification, filters.type]
   );
 
   const handleChangeType = useCallback(
@@ -106,7 +106,7 @@ const NotificationsComponent = () => {
       handleChangeFilters(value, "status");
       handleChangeFilters(1, "page");
     },
-    [handleChangeFilters],
+    [handleChangeFilters]
   );
 
   const handleShowPopupIndividual = useCallback(
@@ -118,11 +118,11 @@ const NotificationsComponent = () => {
             propsState: {
               notificationId: id,
             },
-          }),
+          })
         );
       }
     },
-    [dispatch],
+    [dispatch]
   );
 
   const columns: IColumn<TDataListNotifications>[] = useMemo(
@@ -175,7 +175,7 @@ const NotificationsComponent = () => {
               dataIndex: "views",
               sortable: false,
               customClassTd: "text-center",
-              render: (text, item) => {
+              render: (text, _item) => {
                 return <>{text}</>;
               },
             },
@@ -200,7 +200,7 @@ const NotificationsComponent = () => {
                   <div
                     className={classNames(
                       "btn btn-primary cursor-auto font-input w-[92px] px-3 h-fit py-[10px] rounded-lg capitalize mx-auto",
-                      item?.status === "inactive" ? "bg-sky-600 hover:bg-[#57a0f2]" : "",
+                      item?.status === "inactive" ? "bg-sky-600 hover:bg-[#57a0f2]" : ""
                     )}
                   >
                     {item?.status}
@@ -225,7 +225,7 @@ const NotificationsComponent = () => {
                     title={item?.title}
                     onClick={() => {
                       router.push(
-                        `/customer-service/notifications/details?id=${item?.id}&type=${filters.type}`,
+                        `/customer-service/notifications/details?id=${item?.id}&type=${filters.type}`
                       );
                     }}
                   >
@@ -282,7 +282,7 @@ const NotificationsComponent = () => {
               dataIndex: "views",
               sortable: false,
               customClassTd: "text-center",
-              render: (text, item) => {
+              render: (text, _item) => {
                 return <>{text}</>;
               },
             },
@@ -307,7 +307,7 @@ const NotificationsComponent = () => {
                   <div
                     className={classNames(
                       "btn btn-primary cursor-auto font-input w-[92px] px-3 h-fit py-[10px] rounded-lg capitalize mx-auto",
-                      item?.status === "inactive" ? "bg-sky-600 hover:bg-[#57a0f2]" : "",
+                      item?.status === "inactive" ? "bg-sky-600 hover:bg-[#57a0f2]" : ""
                     )}
                   >
                     {item?.status}
@@ -316,7 +316,7 @@ const NotificationsComponent = () => {
               },
             },
           ],
-    [filters, handleChangeType, router, typeOptions, handleShowPopupIndividual],
+    [filters, handleChangeType, router, typeOptions, handleShowPopupIndividual]
   );
 
   const handleGetData = useCallback(async () => {
@@ -331,7 +331,7 @@ const NotificationsComponent = () => {
         toastMessageActions.addToastMessage({
           title: "Delete successfully",
           type: "success",
-        }),
+        })
       );
     } else if (bDeleting === "rejected") {
       dispatch(
@@ -339,13 +339,13 @@ const NotificationsComponent = () => {
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(
       adminNotificationsActions.handleChangeFilter({
         page: 1,
-      }),
+      })
     );
     dispatch(adminNotificationsActions.resetDeleting());
   }, [bDeleting, dispatch]);
@@ -356,7 +356,7 @@ const NotificationsComponent = () => {
       dispatch(adminNotificationsActions.resetFilter());
       dispatch(adminNotificationsActions.handleChangeFilter({ type: tab }));
     },
-    [dispatch, filters.type],
+    [dispatch, filters.type]
   );
 
   const handleClearData = useCallback(() => {

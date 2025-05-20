@@ -18,7 +18,7 @@ import { IComicsDisplay } from "../../shared/types/comics";
 import ButtonAddNew from "../commons/ButtonAddNew";
 import { ComicsItemProps } from "../commons/ComicItem";
 import ConfigurationSection from "../commons/ConfigurationSection";
-import { DnDGridSortable, DnDGridSortableBanner } from "./DnD";
+import { DnDGridSortableBanner } from "./DnD";
 import { NoData } from "./NoData";
 
 export const BannerDisplay = () => {
@@ -52,11 +52,11 @@ export const BannerDisplay = () => {
               title: "Changes saved",
               description: "All your changes have been saved",
               type: "success",
-            }),
+            })
           );
         else throw new Error();
       })
-      .catch((e) => {
+      .catch(() => {
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
@@ -93,7 +93,7 @@ export const BannerDisplay = () => {
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
-                  }),
+                  })
                 );
               }}
             >
@@ -120,7 +120,7 @@ interface BoxOrderProps {
 const BoxOrder = ({ items, swapItem, onRemove }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
 
-  function handleDragStart(event: DragStartEvent) {
+  function handleDragStart(_event: DragStartEvent) {
     // setActiveId(Number(event.active.id));
   }
 

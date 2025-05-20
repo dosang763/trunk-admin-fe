@@ -17,7 +17,7 @@ const OverallStatisticsMonthly = () => {
   );
   const [indexHovered, setIndexHovered] = useState<number>(-1);
 
-  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [errorMsg] = useState<string>("");
 
   const [listBody, setListBody] = useState<TTrTable[]>([]);
 
@@ -369,14 +369,6 @@ const OverallStatisticsMonthly = () => {
     [indexHovered]
   );
 
-  // const generateDateString = useCallback((previousDate: string) => {
-  //     const maxDate = moment(previousDate.toString()).endOf("month").format("DD");
-  //     const [year, month, date] = previousDate.split("-");
-  //     return `${+month === 12 && +date === +maxDate ? +year + 1 : year}-${convertDateNumber(
-  //         +month === 12 ? 1 : +month + 1
-  //     )}-01`;
-  // }, []);
-
   const generateArrayDate = useCallback(() => {
     const arrDate = [...getDataBaseOnDate()];
     arrDate.unshift(filtersMonthlyAfterSearch.to);
@@ -392,36 +384,7 @@ const OverallStatisticsMonthly = () => {
   }, [filtersMonthlyAfterSearch, getDataBaseOnDate, generateDefaultBodyRow]);
 
   const handleRenderBodyTable = useCallback(() => {
-    // if (monthlyList.length === 0) {
-    //     const listBody = [
-    //         {
-    //             listTd: [
-    //                 {
-    //                     value: "No data found",
-    //                     render: (text: string, index: number) => {
-    //                         return (
-    //                             <td
-    //                                 colSpan={
-    //                                     listHeader[0].listTd.length +
-    //                                     listHeader[1].listTd.length -
-    //                                     2
-    //                                 }
-    //                                 key={index}
-    //                                 className="font-primary min-w-[100px] px-3 py-5 border border-solid border-[#1717171a] text-center"
-    //                             >
-    //                                 {(text as string) + " "}
-    //                             </td>
-    //                         );
-    //                     },
-    //                 },
-    //             ],
-    //         },
-    //     ];
-    //     setListBody(listBody as TTrTable[]);
-    //     return;
-    // }
     const total = calculateTotal();
-    const cloneMonthlyList = [...monthlyList, total];
     const newArrDate = generateArrayDate();
 
     const listBody = [...newArrDate, total].map((ele) => {

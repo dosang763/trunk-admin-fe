@@ -1,6 +1,7 @@
 import moment from "moment";
 import { useRouter } from "next/router";
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect } from "react";
+import eventAPI from "../features/event/eventAPI";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { shortenString } from "../utils/format";
 import { removeEmptyElementFromObj } from "../utils/utils";
@@ -9,7 +10,6 @@ import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
-import eventAPI from "../features/event/eventAPI";
 
 import { listLoginSNS } from "../constants/social";
 
@@ -84,10 +84,10 @@ const EventDetailListComponent = () => {
               onClick={() =>
                 user.email
                   ? router.push(
-                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`,
+                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
                     )
                   : router.push(
-                      `/user-management/member-list/member-details?id=${user?.social?.userId}`,
+                      `/user-management/member-list/member-details?id=${user?.social?.userId}`
                     )
               }
             >
@@ -103,7 +103,7 @@ const EventDetailListComponent = () => {
               <div>
                 {shortenString(
                   user.email || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </div>
@@ -128,7 +128,7 @@ const EventDetailListComponent = () => {
       eventDetailListAsyncActions.fetchEventDetailList({
         ...params,
         id: Number(id),
-      }),
+      })
     );
   }, [dispatch, filters.page, filters.take]);
 
@@ -139,10 +139,10 @@ const EventDetailListComponent = () => {
           ...filters,
           id: Number(id),
           [keyToChange]: value,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -153,9 +153,9 @@ const EventDetailListComponent = () => {
           ...params,
           id: Number(id),
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -164,14 +164,14 @@ const EventDetailListComponent = () => {
     (page: number) => {
       dispatch(eventDetailListActions.setFilter({ ...filters, id: Number(id), page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(eventDetailListActions.setFilter({ ...filters, id: Number(id), take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const fetchSuggestList = useCallback(async () => {
@@ -188,7 +188,7 @@ const EventDetailListComponent = () => {
           return item.user.email.toString();
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

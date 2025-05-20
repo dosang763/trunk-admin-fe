@@ -49,7 +49,7 @@ const UI: NextPage = () => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/permission-setting",
-      }),
+      })
     );
   }, [dispatch]);
 
@@ -59,7 +59,7 @@ const UI: NextPage = () => {
         type: "popup/confirm",
         title: "Delete this user",
         content: "Email address: user35@gmail.com",
-      }),
+      })
     );
   }, [dispatch]);
 
@@ -67,7 +67,7 @@ const UI: NextPage = () => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/create-admin-account",
-      }),
+      })
     );
   }, [dispatch]);
 
@@ -86,9 +86,8 @@ const UI: NextPage = () => {
         title: count.toString(),
         description: "update fail",
         type: "danger",
-      }),
+      })
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     count += 1;
   }, [dispatch]);
 

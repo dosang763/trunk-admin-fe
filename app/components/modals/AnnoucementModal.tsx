@@ -15,7 +15,6 @@ export default function AnnoucementModal({
   title,
   content = "",
   onCloseHandler,
-  kind = "normal",
 }: IAnnoucementModalProps): React.ReactElement {
   return (
     <Modal onCloseHandler={onCloseHandler} container={container}>

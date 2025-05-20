@@ -1,6 +1,7 @@
 import moment from "moment";
 import { useRouter } from "next/router";
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useState } from "react";
+import eventAPI from "../features/event/eventAPI";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { capitalizeFirstLetter, removeEmptyElementFromObj } from "../utils/utils";
@@ -9,7 +10,6 @@ import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
-import eventAPI from "../features/event/eventAPI";
 
 import { listLoginSNS } from "../constants/social";
 
@@ -22,12 +22,12 @@ const paymentMethod = [
   { value: "manual", label: "Manual" },
 ];
 
+import { EEventPartnerSite } from "../features/event/eventListSlice";
 import {
   IFiltersEventUserList,
   eventUserListActions,
   eventUserListAsyncActions,
 } from "../features/event/eventUserListSlice";
-import { EEventPartnerSite } from "../features/event/eventListSlice";
 
 const initialEventData = {
   name: "",
@@ -105,7 +105,7 @@ const EventUserListComponent = () => {
     {
       title: "Limit",
       dataIndex: "event",
-      render: (event, item, index) => {
+      render: (event, item) => {
         return (
           <div className="whitespace-nowrap">
             {event.limitType === "user" ? "User" : event.limitType === "rt" ? "EP" : "FLKZ"}(
@@ -134,10 +134,10 @@ const EventUserListComponent = () => {
               onClick={() =>
                 user.email
                   ? router.push(
-                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`,
+                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
                     )
                   : router.push(
-                      `/user-management/member-list/member-details?id=${user?.social?.userId}`,
+                      `/user-management/member-list/member-details?id=${user?.social?.userId}`
                     )
               }
             >
@@ -153,7 +153,7 @@ const EventUserListComponent = () => {
               <div>
                 {shortenString(
                   user.email || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </div>
@@ -189,17 +189,17 @@ const EventUserListComponent = () => {
       eventUserListAsyncActions.fetchEventUserList({
         ...params,
         id: Number(id),
-      }),
+      })
     );
   }, [dispatch, filters.page, filters.take]);
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersEventUserList) => {
       dispatch(
-        eventUserListActions.setFilter({ ...filters, id: Number(id), [keyToChange]: value }),
+        eventUserListActions.setFilter({ ...filters, id: Number(id), [keyToChange]: value })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -210,9 +210,9 @@ const EventUserListComponent = () => {
           ...params,
           id: Number(id),
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -221,14 +221,14 @@ const EventUserListComponent = () => {
     (page: number) => {
       dispatch(eventUserListActions.setFilter({ ...filters, id: Number(id), page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(eventUserListActions.setFilter({ ...filters, id: Number(id), take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const fetchSuggestList = useCallback(async () => {
@@ -245,7 +245,7 @@ const EventUserListComponent = () => {
           return item.user.email.toString();
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

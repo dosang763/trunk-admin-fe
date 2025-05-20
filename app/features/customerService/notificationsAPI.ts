@@ -1,7 +1,7 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TUserListOption, TUserListResponse } from "../user/userAPI";
+import { TUserListOption } from "../user/userAPI";
 import { TDataListNotifications, TNotifications, TUserIndividual } from "./notificationsSlice";
 
 export type TNotificationsReturn = {
@@ -70,7 +70,7 @@ const _fetchNotifications: TRequest<TNotificationsReturn, TNotificationsParams> 
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/announce`, {
         params,
-      }),
+      })
     );
   });
 });
@@ -81,7 +81,7 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
       return new Promise((resolve) => {
         resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/announce/${id}`));
       });
-    },
+    }
   );
 
 const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> = requestCreator<
@@ -103,7 +103,7 @@ const _addNotification: TRequest<boolean, TNotificationsBody | TNotificationIndi
       return new Promise((resolve) => {
         resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/announce`, body));
       });
-    },
+    }
   );
 
 const _deleteNotification: TRequest<boolean, TDeleteNotificationBody> = requestCreator<
@@ -121,7 +121,7 @@ const _fetchUserListId: TRequest<TUserListIdNotificationIndividual, TUserListOpt
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/users-ids`, {
           params,
-        }),
+        })
       );
     });
   });
@@ -134,17 +134,17 @@ const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> 
     resolve(
       axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/announce/individual-delete-user-ids`, {
         data,
-      }),
+      })
     );
   });
 });
 
 const fetchNotifications = attachAbortController<TNotificationsReturn, TNotificationsParams>(
-  _fetchNotifications,
+  _fetchNotifications
 );
 
 const fetchUserListId = attachAbortController<TUserListIdNotificationIndividual, TUserListOption>(
-  _fetchUserListId,
+  _fetchUserListId
 );
 
 const fetchNotificationsDetail = attachAbortController<
@@ -153,7 +153,7 @@ const fetchNotificationsDetail = attachAbortController<
 >(_fetchNotificationsDetail);
 
 const updateNotificationsDetail = attachAbortController<boolean, TNotificationsOptionsDetail>(
-  _updateNotificationDetail,
+  _updateNotificationDetail
 );
 
 const addNotification = attachAbortController<
@@ -162,11 +162,11 @@ const addNotification = attachAbortController<
 >(_addNotification);
 
 const deleteNotification = attachAbortController<boolean, TDeleteNotificationBody>(
-  _deleteNotification,
+  _deleteNotification
 );
 
 const deleteUserIdNotification = attachAbortController<unknown, TBodyDeleteUserIdIndividual>(
-  _deleteUserIdNotification,
+  _deleteUserIdNotification
 );
 
 const notificationsAPI = {

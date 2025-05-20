@@ -39,7 +39,7 @@ export const ToomicsPartnerDisplay = () => {
       .then((d) => {
         setComics(d.data);
       })
-      .catch((e) => {
+      .catch(() => {
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
@@ -62,7 +62,7 @@ export const ToomicsPartnerDisplay = () => {
     dispatch(
       otherStatAsyncActions.updateOtherStat({
         isShowToomicsComics: !!isShowToomicsComics,
-      }),
+      })
     );
   };
 
@@ -124,7 +124,7 @@ interface BoxOrderProps {
 const BoxOrder = ({ items, swapItem }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
 
-  function handleDragStart(event: DragStartEvent) {
+  function handleDragStart(_event: DragStartEvent) {
     // setActiveId(Number(event.active.id));
   }
 

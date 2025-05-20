@@ -1,21 +1,21 @@
-import React, { useCallback, useEffect, useState } from "react";
-import FormWithEditor from "./commons/FormWithEditor";
-import { Input } from "./bases/Input";
-import { Controller, useForm } from "react-hook-form";
+import moment from "moment";
 import { useRouter } from "next/router";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { modalSliceActions } from "../features/modal/modal";
+import { useCallback, useEffect, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { TNotificationsOptionsDetail } from "../features/customerService/notificationsAPI";
 import {
   adminNotificationsActions,
   adminNotificationsAsyncActions,
 } from "../features/customerService/notificationsSlice";
+import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { TNotificationsOptionsDetail } from "../features/customerService/notificationsAPI";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { useProfileUser } from "../hooks/useProfileUser";
-import DatePicker from "./commons/DatePicker";
-import LoadingIcon from "./icons/LoadingIcon";
-import moment from "moment";
 import { removeEmptyElementFromObj } from "../utils/utils";
+import { Input } from "./bases/Input";
+import DatePicker from "./commons/DatePicker";
+import FormWithEditor from "./commons/FormWithEditor";
+import LoadingIcon from "./icons/LoadingIcon";
 
 const NotificationIndividualRegistration = () => {
   const router = useRouter();
@@ -48,10 +48,10 @@ const NotificationIndividualRegistration = () => {
       dispatch(
         adminNotificationsActions.handleChangeOptionsDetail({
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleShowPopupIndividual = useCallback(
@@ -67,11 +67,11 @@ const NotificationIndividualRegistration = () => {
         modalSliceActions.addToQueue({
           type: "popup/user-id-individual",
           propsState,
-        }),
+        })
       );
       return;
     },
-    [dispatch, listUserIdRegistrationIndividual],
+    [dispatch, listUserIdRegistrationIndividual]
   );
 
   const cols = [
@@ -119,7 +119,7 @@ const NotificationIndividualRegistration = () => {
         <Controller
           name="date"
           control={control}
-          render={({ field }) => (
+          render={() => (
             <div className="flex justify-center">
               <DatePicker
                 hasFromTo={true}
@@ -197,12 +197,12 @@ const NotificationIndividualRegistration = () => {
         await dispatch(
           bodyDetail.id !== -1
             ? adminNotificationsAsyncActions.updateNotificationsDetail(body)
-            : adminNotificationsAsyncActions.addNotifications(body),
+            : adminNotificationsAsyncActions.addNotifications(body)
         );
         handleResetFormData();
       }
     },
-    [getValues, dispatch, bodyDetail, handleResetFormData, userListId],
+    [getValues, dispatch, bodyDetail, handleResetFormData, userListId]
   );
 
   const handlePreview = useCallback(
@@ -216,10 +216,10 @@ const NotificationIndividualRegistration = () => {
             title,
             createdAt: notificationsDetail.createdAt,
           },
-        }),
+        })
       );
     },
-    [dispatch, getValues, notificationsDetail.createdAt],
+    [dispatch, getValues, notificationsDetail.createdAt]
   );
 
   const setFormValues = useCallback(() => {
@@ -274,7 +274,7 @@ const NotificationIndividualRegistration = () => {
         toastMessageActions.addToastMessage({
           title: `${message} successfully`,
           type: "success",
-        }),
+        })
       );
       dispatch(adminNotificationsActions.setCurrentType("individual"));
       dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
@@ -285,13 +285,13 @@ const NotificationIndividualRegistration = () => {
           title: `${message} unsuccessfully`,
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(
       message === "Edit"
         ? adminNotificationsActions.resetUpdating()
-        : adminNotificationsActions.resetAdding(),
+        : adminNotificationsActions.resetAdding()
     );
   }, [bUpdating, bAdding, dispatch]);
 

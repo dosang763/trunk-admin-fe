@@ -1,6 +1,6 @@
 import React, { BaseHTMLAttributes } from "react";
 
-export function Branding({ className }: BaseHTMLAttributes<HTMLAnchorElement>): React.ReactElement {
+export function Branding({}: BaseHTMLAttributes<HTMLAnchorElement>): React.ReactElement {
   return (
     <svg
       width="226"

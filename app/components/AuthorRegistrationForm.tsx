@@ -36,7 +36,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
   const rSearchRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [suggestList, setSuggestList] = useState<Array<{ label: string | null; value: string }>>(
-    [],
+    []
   );
   const [socialList, setSocialList] = useState<Array<ISocial | null>>([]);
   const defaultValues = useMemo(
@@ -47,7 +47,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
       memo: "",
       toothreeLinkedId: "",
     }),
-    [],
+    []
   );
   const {
     control,
@@ -145,7 +145,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
         }),
         social: memberListFilter.searchBy === "id" && res.data.users.map((item) => item.social),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [memberListFilter, toothreeLinkedId]);
@@ -157,7 +157,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
         setValue("userId", String(author.userId));
         setValue(
           "toothreeLinkedId",
-          author?.user.email || (author?.user?.social?.socialId as string),
+          author?.user.email || (author?.user?.social?.socialId as string)
         );
       }
 
@@ -189,7 +189,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
       setValue("toothreeLinkedId", title as string);
       setIsVisible(false);
     },
-    [setValue],
+    [setValue]
   );
 
   useEffect(() => {
@@ -266,7 +266,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
                                     className={cn(
                                       "mt-1 px-4 py-[10px] text-[14px] leading-5 text-[#171717]/90",
                                       "hover:bg-[rgba(23,23,23,0.07)] cursor-pointer",
-                                      "flex flex-row items-center justify-start gap-2",
+                                      "flex flex-row items-center justify-start gap-2"
                                     )}
                                     onClick={() =>
                                       handleSelectToothreeLinkedId(item.value, item.label)
@@ -277,13 +277,13 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
                                         <div
                                           className={
                                             listLoginSNS.find(
-                                              (ele) => ele.type === socialList[index]?.type,
+                                              (ele) => ele.type === socialList[index]?.type
                                             )?.class
                                           }
                                         >
                                           {
                                             listLoginSNS.find(
-                                              (ele) => ele.type === socialList[index]?.type,
+                                              (ele) => ele.type === socialList[index]?.type
                                             )?.icon
                                           }
                                         </div>
@@ -363,7 +363,7 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
       e.preventDefault();
       router.back();
     },
-    [router],
+    [router]
   );
 
   const handleCheckExistName = useCallback(
@@ -381,16 +381,16 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
             toastMessageActions.addToastMessage({
               title: "The name is available",
               type: "success",
-            }),
+            })
           );
         }
-      } catch (err) {
+      } catch {
         setError("name", {
           message: "Failed to check",
         });
       }
     },
-    [clearErrors, dispatch, setError, setValue],
+    [clearErrors, dispatch, setError, setValue]
   );
 
   useEffect(() => {

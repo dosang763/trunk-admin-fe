@@ -9,7 +9,6 @@ export const copyToClipboard = async (text: string) => {
   }
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const removeEmptyElementFromObj = (obj: any) => {
   const entries = Object.entries(obj);
   const arrEmptyElement = entries.filter((item) => !item[1]);
@@ -55,7 +54,7 @@ export const convertRarity = (rarity: RARITY) => {
 export const convertClassification = (
   subType: ACTIVITY_SUBTYPE,
   type: string,
-  adminName?: string,
+  adminName?: string
 ) => {
   if (!adminName) return "-";
   switch (subType) {

@@ -1,8 +1,6 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { TError } from "../../classes/API";
-import { DEFAULT_PAGE_LIMIT } from "../../constants/constant";
-import { convertRarity } from "../../utils/utils";
-import eventAPI, { TEventDetailListRequest } from "./eventAPI";
+import eventAPI from "./eventAPI";
 
 export interface IFiltersEventDetailList {
   total?: number;
@@ -43,12 +41,12 @@ const fetchEventDetailList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TEventDetailListState, PayloadAction<IFiltersEventDetailList>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };

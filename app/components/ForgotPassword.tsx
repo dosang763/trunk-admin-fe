@@ -45,7 +45,7 @@ const ForgotPassword = () => {
 
   const [email, setEmail] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});
-  const [sentRequest, setSentRequest] = useState(false);
+  const [, setSentRequest] = useState(false);
 
   const handleOnRetrievePasswordBtnClicked = () => {
     validator.validate({

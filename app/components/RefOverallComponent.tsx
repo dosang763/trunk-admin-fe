@@ -1,20 +1,20 @@
+import classNames from "classnames";
+import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "../constants/constant";
+import refOverallAPI, { TRefOverall } from "../features/refOverall/refOverallAPI";
 import {
   refOverallActions,
   refOverallAsyncActions,
   TRefList,
 } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { formatIntBalance, shortenString } from "../utils/format";
+import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
 import { Button } from "./bases/Button";
+import CustomTable, { TTrTable } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
-import refOverallAPI, { TRefOverall } from "../features/refOverall/refOverallAPI";
-import classNames from "classnames";
-import { formatIntBalance, shortenString } from "../utils/format";
-import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "../constants/constant";
-import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
-import { useRouter } from "next/router";
 
 const RefOverallComponent = () => {
   const dispatch = useAppDispatch();
@@ -122,9 +122,9 @@ const RefOverallComponent = () => {
       dispatch(
         refOverallAsyncActions.fetchRefOverall({
           ...params,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [filters, dispatch]);
@@ -146,14 +146,14 @@ const RefOverallComponent = () => {
       dispatch(
         refOverallActions.setFilter({
           [key]: value,
-        }),
+        })
       );
       if (isArrow && key === END_DATE) {
         // handleClickSearch();
         setIsSearching(true);
       }
     },
-    [dispatch, convertKeyToChange],
+    [dispatch, convertKeyToChange]
   );
 
   const generateDefaultBodyRow = useCallback((ref?: string) => {
@@ -187,7 +187,7 @@ const RefOverallComponent = () => {
           className={classNames(
             "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
             ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
           )}
           style={{
             backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -200,20 +200,20 @@ const RefOverallComponent = () => {
             ele.ref === "Total" && text === "-"
               ? text
               : addFloatNumber
-                ? shortenString((+text).toFixed(2).toString(), 10, true)
-                : shortenString(formatIntBalance(text as string), 10, true)
+              ? shortenString((+text).toFixed(2).toString(), 10, true)
+              : shortenString(formatIntBalance(text as string), 10, true)
           }`}
         </td>
       );
     },
-    [indexHovered],
+    [indexHovered]
   );
 
   const handleClickOnRef = useCallback(
     (ref: TRefList) => {
       dispatch(refOverallActions.setRef(ref.ref));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleRenderBodyTable = useCallback(() => {
@@ -232,7 +232,7 @@ const RefOverallComponent = () => {
                     "font-primary min-w-[80px] px-3 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]",
-                    ele.ref !== "Total" && "cursor-pointer",
+                    ele.ref !== "Total" && "cursor-pointer"
                   )}
                 >
                   {text as string}
@@ -282,7 +282,7 @@ const RefOverallComponent = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -313,7 +313,7 @@ const RefOverallComponent = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -344,7 +344,7 @@ const RefOverallComponent = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -366,11 +366,11 @@ const RefOverallComponent = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] border-t-0 border-l-0 cursor-pointer text-center",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   onClick={() =>
                     router.push(
-                      `/user-management/member-list/member-details?email=${ele.ref}&id=${ele?.ownerId}`,
+                      `/user-management/member-list/member-details?email=${ele.ref}&id=${ele?.ownerId}`
                     )
                   }
                   style={{
@@ -400,7 +400,7 @@ const RefOverallComponent = () => {
           return item.ref;
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

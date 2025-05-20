@@ -24,7 +24,7 @@ const uploadBadgeImage = createAsyncThunk(
   async (options: UploadImage) => {
     const res = await FileService.uploadImage({ ...options });
     return { ...res.data, id: options.id };
-  },
+  }
 );
 
 const fetchBadgeList = createAsyncThunk("badgeConfiguration/fetch", async (_, thunkAPI) => {
@@ -45,7 +45,7 @@ const deleteBadgeList = createAsyncThunk(
       thunkAPI.dispatch(badgeConfigurationActions.removeBadge(id));
     }
     return res.data;
-  },
+  }
 );
 
 const updateBadgeList = createAsyncThunk(
@@ -91,7 +91,7 @@ const updateBadgeList = createAsyncThunk(
       await thunkAPI.dispatch(badgeConfigurationAsyncActions.fetchBadgeList());
     }
     return res.data;
-  },
+  }
 );
 const initialState: InitState = {
   list: [],
@@ -161,10 +161,11 @@ const badgeConfigurationSlice = createSlice({
       const indexOfObj = state.list.findIndex((item) => item.id === id);
       if (indexOfObj === -1) return;
       state.list[indexOfObj].imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${newImgURL}`;
-      state.list[indexOfObj].thumbnailUrl =
-        `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${thumbnailPath}`;
+      state.list[
+        indexOfObj
+      ].thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${thumbnailPath}`;
     });
-    builder.addCase(updateBadgeList.fulfilled, (state, action) => {
+    builder.addCase(updateBadgeList.fulfilled, (_state, _action) => {
       return;
     });
   },

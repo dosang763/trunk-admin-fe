@@ -36,7 +36,7 @@ const uploadItemsImage = createAsyncThunk(
   async (options: UploadImage) => {
     const res = await FileService.uploadMultiImage(options);
     return { ...res.data, index: options.index };
-  },
+  }
 );
 
 const fetchItemConfiguration = createAsyncThunk("ItemConfiguration/fetch", async (type: string) => {
@@ -76,11 +76,11 @@ const updateItemConfiguration = createAsyncThunk(
     if (res.status.toString().startsWith("20")) {
       thunkAPI.dispatch(toastMessageActions.addToastMessage(TOAST_MESSAGE.SUCCESS));
       await thunkAPI.dispatch(
-        itemConfigurationAsyncActions.fetchItemConfiguration(options.itemType),
+        itemConfigurationAsyncActions.fetchItemConfiguration(options.itemType)
       );
     }
     return res.data;
-  },
+  }
 );
 
 const deleteItemList = createAsyncThunk(
@@ -94,19 +94,19 @@ const deleteItemList = createAsyncThunk(
         await thunkAPI.dispatch(boxAsyncActions.getBoxConfigurations());
       }
       return res.data;
-    } catch (err) {
+    } catch {
       thunkAPI.dispatch(toastMessageActions.addToastMessage(TOAST_MESSAGE.ERROR));
     } finally {
       await thunkAPI.dispatch(
-        itemConfigurationAsyncActions.fetchItemConfiguration(options.itemType),
+        itemConfigurationAsyncActions.fetchItemConfiguration(options.itemType)
       );
     }
-  },
+  }
 );
 
 const _setItemConfiguration: CaseReducer<InitState, PayloadAction<TItemConfigurationData[]>> = (
   state,
-  action,
+  action
 ) => {
   state.list = action.payload;
 };
@@ -114,7 +114,7 @@ const _setItemConfiguration: CaseReducer<InitState, PayloadAction<TItemConfigura
 const _removeImage: CaseReducer<InitState, PayloadAction<TRemoveItemImage>> = (state, action) => {
   const { index, url } = action.payload;
   state.list[index].itemImageUrls = state.list[index].itemImageUrls.filter(
-    (image) => image.url !== url,
+    (image) => image.url !== url
   );
 };
 const _removeItem: CaseReducer<InitState, PayloadAction<string | number>> = (state, action) => {
@@ -126,7 +126,7 @@ const _setItemType: CaseReducer<InitState, PayloadAction<string>> = (state, acti
 
 const _addNewItem: CaseReducer<InitState, PayloadAction<TItemConfigurationData>> = (
   state,
-  action,
+  action
 ) => {
   state.list.push(action.payload);
 };
@@ -147,10 +147,10 @@ const itemConfigurationSystemConfiguration = createSlice({
       state.firstUpdateList = action.payload?.map((value) => mapItemConfigurationData(value));
       return;
     });
-    builder.addCase(fetchItemConfiguration.rejected, (state, action) => {
+    builder.addCase(fetchItemConfiguration.rejected, (_state, _action) => {
       return;
     });
-    builder.addCase(updateItemConfiguration.fulfilled, (state, action) => {
+    builder.addCase(updateItemConfiguration.fulfilled, (_state, _action) => {
       return;
     });
     builder.addCase(uploadItemsImage.fulfilled, (state, action) => {
@@ -159,7 +159,7 @@ const itemConfigurationSystemConfiguration = createSlice({
         listPath.map((item, index) => ({
           url: `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${item}`,
           thumbnailUrl: `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${listPathThumbnail[index]}`,
-        })),
+        }))
       );
     });
   },

@@ -1,6 +1,8 @@
+import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo } from "react";
+import { listLoginSNS } from "../constants/social";
 import transDetailAPI from "../features/transDetail/transDetailAPI";
 import {
   IFiltersTransDetail,
@@ -23,8 +25,6 @@ import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
 import { TDatePicker } from "./UserActivityTrackingComponent";
-import { listLoginSNS } from "../constants/social";
-import classNames from "classnames";
 
 const listPaymentMethod = [
   { label: "Token", value: "all" },
@@ -61,11 +61,11 @@ const TransactionDetailsComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<ITransDetail>[] = [
@@ -178,7 +178,7 @@ const TransactionDetailsComponent = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -214,7 +214,7 @@ const TransactionDetailsComponent = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -230,7 +230,7 @@ const TransactionDetailsComponent = () => {
             className="btn btn-primary btn-md"
             onClick={() =>
               router.push(
-                `/user-management/member-list/member-details?email=${item?.to}&id=${item?.userId}`,
+                `/user-management/member-list/member-details?email=${item?.to}&id=${item?.userId}`
               )
             }
           >
@@ -265,21 +265,21 @@ const TransactionDetailsComponent = () => {
     (page: number) => {
       dispatch(transDetailActions.setFilter({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(transDetailActions.setFilter({ ...filters, take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersTransDetail) => {
       dispatch(transDetailActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -303,10 +303,10 @@ const TransactionDetailsComponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -316,9 +316,9 @@ const TransactionDetailsComponent = () => {
         transDetailAsyncActions.fetchTransDetailList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -352,7 +352,7 @@ const TransactionDetailsComponent = () => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);
@@ -362,7 +362,7 @@ const TransactionDetailsComponent = () => {
     dispatch(
       transDetailAsyncActions.fetchTransDetailList({
         ...params,
-      }),
+      })
     );
   }, [dispatch, filters.page, filters.take]);
 

@@ -109,7 +109,7 @@ export default function PermissionSettingModal({
             title: "Changes saved",
             description: "All your changes have been saved.",
             type: "success",
-          }),
+          })
         );
         dispatch(modalSliceActions.shiftFromQueue());
       }
@@ -121,7 +121,7 @@ export default function PermissionSettingModal({
             title: "Update unsuccessfully",
             description: "This account does not exist.",
             type: "danger",
-          }),
+          })
         );
       }
       dispatch(modalSliceActions.shiftFromQueue());
@@ -163,7 +163,7 @@ export default function PermissionSettingModal({
           };
           dispatch(permissionSliceAction.toggleUserPermissionFetched(params));
         }
-      } catch (error) {
+      } catch {
         return;
       }
     })();
@@ -180,7 +180,7 @@ export default function PermissionSettingModal({
           <div
             className={cn(
               "flex flex-row justify-between rounded-lg bg-[#171717] bg-opacity-[0.07] h-14 py-3 px-4",
-              "cursor-pointer",
+              "cursor-pointer"
             )}
             onClick={() => setCollapseCharacterSetting(!bCollapseCharacterSetting)}
           >
@@ -188,14 +188,14 @@ export default function PermissionSettingModal({
             <HalfArrowDownIcon
               className={cn(
                 "fill-icon-dark w-4 transition-all duration-500",
-                bCollapseCharacterSetting ? "rotate-0" : "rotate-180",
+                bCollapseCharacterSetting ? "rotate-0" : "rotate-180"
               )}
             />
           </div>
           <div
             className={cn(
               "flex flex-col transition-all duration-500 overflow-hidden",
-              bCollapseCharacterSetting ? "h-0" : "h-[188px]",
+              bCollapseCharacterSetting ? "h-0" : "h-[188px]"
             )}
           >
             <div className="flex flex-row mx-4 mb-4 mt-4 justify-between">
@@ -248,7 +248,7 @@ export default function PermissionSettingModal({
           <div
             className={cn(
               "flex flex-row justify-between rounded-lg bg-[#171717] bg-opacity-[0.07] h-14 py-3 px-4",
-              "cursor-pointer",
+              "cursor-pointer"
             )}
             onClick={() => setCollapseEquipmentSetting(!bCollapseEquipmentSetting)}
           >
@@ -256,14 +256,14 @@ export default function PermissionSettingModal({
             <HalfArrowDownIcon
               className={cn(
                 "fill-icon-dark  w-4 transition-all duration-500",
-                bCollapseEquipmentSetting ? "rotate-0" : "rotate-180",
+                bCollapseEquipmentSetting ? "rotate-0" : "rotate-180"
               )}
             />
           </div>
           <div
             className={cn(
               "flex flex-col transition-all duration-500 overflow-hidden",
-              bCollapseEquipmentSetting ? "h-0" : "h-[154px]",
+              bCollapseEquipmentSetting ? "h-0" : "h-[154px]"
             )}
           >
             <div className="flex flex-row mx-4 mb-4 mt-4 justify-between">
@@ -307,7 +307,7 @@ export default function PermissionSettingModal({
           <div
             className={cn(
               "flex flex-row justify-between rounded-lg bg-[#171717] bg-opacity-[0.07] h-14 py-3 px-4",
-              "cursor-pointer",
+              "cursor-pointer"
             )}
             onClick={() => setCollapseReadToEarnSetting(!bCollapseReadToEarnSetting)}
           >
@@ -315,14 +315,14 @@ export default function PermissionSettingModal({
             <HalfArrowDownIcon
               className={cn(
                 "fill-icon-dark w-4 transition-all duration-500",
-                bCollapseReadToEarnSetting ? "rotate-0" : "rotate-180",
+                bCollapseReadToEarnSetting ? "rotate-0" : "rotate-180"
               )}
             />
           </div>
           <div
             className={cn(
               "flex flex-col transition-all duration-500 overflow-hidden",
-              bCollapseReadToEarnSetting ? "h-0" : "h-[50px]",
+              bCollapseReadToEarnSetting ? "h-0" : "h-[50px]"
             )}
           >
             <div className="flex flex-row mx-4 mb-4 mt-4 justify-between">

@@ -30,7 +30,7 @@ export const PopularDisplay = () => {
       .then((d) => {
         setComics(d.data);
       })
-      .catch((e) => {
+      .catch(() => {
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
@@ -55,11 +55,11 @@ export const PopularDisplay = () => {
               title: "Changes saved",
               description: "All your changes have been saved",
               type: "success",
-            }),
+            })
           );
         else throw new Error();
       })
-      .catch((e) => {
+      .catch(() => {
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
@@ -97,7 +97,7 @@ interface BoxOrderProps {
 const BoxOrder = ({ items, swapItem }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
 
-  function handleDragStart(event: DragStartEvent) {
+  function handleDragStart(_event: DragStartEvent) {
     // setActiveId(Number(event.active.id));
   }
 

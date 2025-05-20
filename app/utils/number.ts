@@ -13,7 +13,7 @@ export const convertStringToNumber = (value: string) => {
   return value.toString().length === 0 ? "" : Number(value);
 };
 
-function deseparator(number: string | number) {
+export function deseparator(number: string | number) {
   return number.toString().replaceAll(",", "");
 }
 export const deFormatCommaNumber = (value: string | number) => {

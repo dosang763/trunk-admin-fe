@@ -1,6 +1,8 @@
+import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo } from "react";
+import { listLoginSNS } from "../constants/social";
 import transMintAPI from "../features/transMint/transMintAPI";
 import {
   IFiltersTransMint,
@@ -18,8 +20,6 @@ import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
 import { TDatePicker } from "./UserActivityTrackingComponent";
-import { listLoginSNS } from "../constants/social";
-import classNames from "classnames";
 
 const listSearchBy = [{ label: "User ID", value: "user_id" }];
 
@@ -44,11 +44,11 @@ const TransactionMintingComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const toDatePicker: TDatePicker = useMemo(() => {
@@ -100,7 +100,7 @@ const TransactionMintingComponent = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -163,7 +163,7 @@ const TransactionMintingComponent = () => {
               className="btn btn-primary btn-md"
               onClick={() =>
                 router.push(
-                  `/user-management/member-list/member-details?email=${item?.from}&id=${item?.userId}`,
+                  `/user-management/member-list/member-details?email=${item?.from}&id=${item?.userId}`
                 )
               }
             >
@@ -179,21 +179,21 @@ const TransactionMintingComponent = () => {
     (page: number) => {
       dispatch(transMintActions.setFilter({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(transMintActions.setFilter({ ...filters, take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersTransMint) => {
       dispatch(transMintActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -217,10 +217,10 @@ const TransactionMintingComponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -231,9 +231,9 @@ const TransactionMintingComponent = () => {
         transMintAsyncActions.fetchTransMintList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -252,7 +252,7 @@ const TransactionMintingComponent = () => {
           return item.fromUser.email.toString();
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);

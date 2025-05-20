@@ -51,11 +51,11 @@ const TransactionWalletComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<ITransactionWallet>[] = [
@@ -142,7 +142,7 @@ const TransactionWalletComponent = () => {
             className="btn btn-primary btn-md"
             onClick={() =>
               router.push(
-                `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`,
+                `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`
               )
             }
           >
@@ -179,10 +179,10 @@ const TransactionWalletComponent = () => {
         transactionWalletActions.setFilter({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -192,10 +192,10 @@ const TransactionWalletComponent = () => {
           ...filters,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const fetchSuggestList = useCallback(async () => {
@@ -220,7 +220,7 @@ const TransactionWalletComponent = () => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);
@@ -229,7 +229,7 @@ const TransactionWalletComponent = () => {
     (value: string | number, keyToChange: keyof IFiltersTransactionWallet) => {
       dispatch(transactionWalletActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -253,10 +253,10 @@ const TransactionWalletComponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -266,9 +266,9 @@ const TransactionWalletComponent = () => {
         transactionWalletAsyncActions.fetchTransactionWalletList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);

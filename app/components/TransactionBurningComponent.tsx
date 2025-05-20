@@ -1,6 +1,8 @@
+import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
-import { useMemo, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
+import { listLoginSNS } from "../constants/social";
 import {
   IFiltersTransBurn,
   ITransBurn,
@@ -16,8 +18,6 @@ import { Input } from "./bases/Input";
 import Tooltip from "./bases/Tooltip";
 import Table, { IColumn } from "./commons/Table";
 import { TDatePicker } from "./UserActivityTrackingComponent";
-import { listLoginSNS } from "../constants/social";
-import classNames from "classnames";
 
 // interface Props {}
 
@@ -49,11 +49,11 @@ const TransactionBurningComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<ITransBurn>[] = [
@@ -92,7 +92,7 @@ const TransactionBurningComponent = () => {
               >
                 {shortenString(
                   (user.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -141,7 +141,7 @@ const TransactionBurningComponent = () => {
               router.push(
                 `/user-management/member-list/member-details?email=${
                   item?.user?.email || item?.user?.social?.socialId
-                }&id=${item?.userId}`,
+                }&id=${item?.userId}`
               )
             }
           >
@@ -175,21 +175,21 @@ const TransactionBurningComponent = () => {
     (page: number) => {
       dispatch(transBurnActions.setFilter({ ...filters, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
     (take: number, page: number) => {
       dispatch(transBurnActions.setFilter({ ...filters, take, page }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersTransBurn) => {
       dispatch(transBurnActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -213,10 +213,10 @@ const TransactionBurningComponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -226,9 +226,9 @@ const TransactionBurningComponent = () => {
         transBurnAsyncActions.fetchTransBurnList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -238,7 +238,7 @@ const TransactionBurningComponent = () => {
     dispatch(
       transBurnAsyncActions.fetchTransBurnList({
         ...params,
-      }),
+      })
     );
   }, [filters.page, filters.take]);
 

@@ -4,6 +4,8 @@ import moment from "moment";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { FileService } from "../API/FileService";
+import { TOKEN_TYPE } from "../classes/Character";
 import { ComicManagementTypeError } from "../constants/constant";
 import authorApi from "../features/content/author/authorApi";
 import { getAuthors } from "../features/content/author/authorSlice";
@@ -17,6 +19,7 @@ import {
   EWebtoonComicsPaymentFormat,
 } from "../features/content/comic/comicType";
 import { getGenres } from "../features/content/genre/genreSlice";
+import { EEventPartnerSite } from "../features/event/eventListSlice";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { removeEmptyElementFromObj } from "../utils/utils";
@@ -25,12 +28,9 @@ import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
 import { UploadInput } from "./bases/UploadInput";
 import FormGrid from "./commons/FormGrid";
-import OpenFolderIcon from "./icons/OpenFolderIcon";
-import LoadingIcon from "./icons/LoadingIcon";
-import { EEventPartnerSite } from "../features/event/eventListSlice";
 import { base64EncodingUrl } from "./EventFormComponent";
-import { TOKEN_TYPE } from "../classes/Character";
-import { FileService } from "../API/FileService";
+import LoadingIcon from "./icons/LoadingIcon";
+import OpenFolderIcon from "./icons/OpenFolderIcon";
 
 interface Props {
   comic?: ComicItem;
@@ -124,7 +124,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
       imagePcThumbnail: "",
       imageMobileThumbnail: "",
     }),
-    [],
+    []
   );
 
   const genreOptions = useMemo(() => {
@@ -166,7 +166,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
 
   const isExpiredRelease = useMemo(
     () => Boolean(comic && moment(comic.expectedReleaseDate).diff(now) < 0),
-    [comic, now],
+    [comic, now]
   );
 
   const fetchAuthors = useCallback(async () => {
@@ -179,7 +179,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
       }));
 
       setAuthors(resAuthors);
-    } catch (e) {
+    } catch {
       return null;
     }
   }, []);
@@ -206,7 +206,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
         setClassification((prev) => [...prev, value]);
       }
     },
-    [classification, clearErrors],
+    [classification, clearErrors]
   );
 
   const handleChangeDay = useCallback(
@@ -219,18 +219,18 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
         setDay((prev) => [...prev, value]);
       }
     },
-    [day, clearErrors],
+    [day, clearErrors]
   );
 
   const handleChangePaymentFormatStat = useCallback(
     (
       e: React.ChangeEvent<HTMLInputElement>,
-      key: EWebtoonComicsPaymentFormat.RS | EWebtoonComicsPaymentFormat.MG,
+      key: EWebtoonComicsPaymentFormat.RS | EWebtoonComicsPaymentFormat.MG
     ) => {
       setValue(key, e.target.value);
       clearErrors("paymentFormat");
     },
-    [clearErrors, setValue],
+    [clearErrors, setValue]
   );
 
   const handleChangeImage = useCallback(
@@ -262,7 +262,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
             thumbnail: `${IMAGE_PATH}/${res.data.thumbnailPath}`,
           });
         }
-      } catch (e) {
+      } catch {
         return null;
       } finally {
         if (key === "pc") {
@@ -272,7 +272,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
         }
       }
     },
-    [clearErrors],
+    [clearErrors]
   );
 
   const handleDeleteImage = useCallback((key: "pc" | "mobile") => {
@@ -541,7 +541,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                   {...field}
                   className={cn(
                     "input-border input-sm w-1/2",
-                    errors.authorName && "!border-red-400",
+                    errors.authorName && "!border-red-400"
                   )}
                 />
                 {errors.authorName && <p className="text-red-400">{errors.authorName.message}</p>}
@@ -576,7 +576,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                   {...field}
                   className={cn(
                     "input-border input-sm w-1/2",
-                    errors.contentsCode && "!border-red-400",
+                    errors.contentsCode && "!border-red-400"
                   )}
                 />
                 {errors.contentsCode && (
@@ -604,7 +604,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                 },
               },
             }}
-            render={({ field }) => (
+            render={() => (
               <>
                 <div className="flex flex-row gap-2">
                   <div className="basis-5/12">
@@ -641,7 +641,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                         if (!linkEncode) return;
                         setValue(
                           "link",
-                          process.env.NEXT_PUBLIC_TOOMICS_LOGIN_POPUP_URL + linkEncode,
+                          process.env.NEXT_PUBLIC_TOOMICS_LOGIN_POPUP_URL + linkEncode
                         );
                       }}
                       className="mt-1 btn btn-green-primary btn-md w-full"
@@ -691,7 +691,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                   {...field}
                   className={cn(
                     "input-border w-4/5 h-[175px] p-3 rounded-xl",
-                    errors.description && "!border-red-400",
+                    errors.description && "!border-red-400"
                   )}
                 />
                 {errors.description && <p className="text-red-400">{errors.description.message}</p>}
@@ -729,7 +729,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                     min={now.format("YYYY-MM-DD HH:mm")}
                     className={cn(
                       "input-border input-sm w-full",
-                      errors.expectedReleaseDate && "!border-red-400",
+                      errors.expectedReleaseDate && "!border-red-400"
                     )}
                     disabled={isExpiredRelease && !isEditExpiredRelease}
                   />
@@ -746,7 +746,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
                         if (isExpiredRelease && isEditExpiredRelease) {
                           setValue(
                             "expectedReleaseDate",
-                            moment(comic?.expectedReleaseDate).format("YYYY-MM-DD HH:mm"),
+                            moment(comic?.expectedReleaseDate).format("YYYY-MM-DD HH:mm")
                           );
                         }
 
@@ -930,7 +930,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
     ),
     watch("landingSite") === EEventPartnerSite.TOOTHREE &&
       [EWebtoonComicsPaymentFormat.MG, EWebtoonComicsPaymentFormat.RS_MG].includes(
-        watch("paymentFormat") as EWebtoonComicsPaymentFormat,
+        watch("paymentFormat") as EWebtoonComicsPaymentFormat
       ) && (
         <FormGrid.Column
           key="Author Payment Type"
@@ -1120,17 +1120,17 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
           webtoonGenresId: Number(data.webtoonGenresId),
           webtoonAuthorsId: Number(data.webtoonAuthorsId),
           rs: [EWebtoonComicsPaymentFormat.MG, EWebtoonComicsPaymentFormat.NONE].includes(
-            data.paymentFormat as EWebtoonComicsPaymentFormat,
+            data.paymentFormat as EWebtoonComicsPaymentFormat
           )
             ? null
             : Number(data.rs),
           mg: [EWebtoonComicsPaymentFormat.RS, EWebtoonComicsPaymentFormat.NONE].includes(
-            data.paymentFormat as EWebtoonComicsPaymentFormat,
+            data.paymentFormat as EWebtoonComicsPaymentFormat
           )
             ? null
             : Number(data.mg),
           paymentType: [EWebtoonComicsPaymentFormat.NONE, EWebtoonComicsPaymentFormat.RS].includes(
-            data.paymentFormat as EWebtoonComicsPaymentFormat,
+            data.paymentFormat as EWebtoonComicsPaymentFormat
           )
             ? null
             : data.paymentType,
@@ -1153,7 +1153,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
               toastMessageActions.addToastMessage({
                 title: "Edit Comic Successfully!",
                 type: "success",
-              }),
+              })
             );
             router.back();
           }
@@ -1164,7 +1164,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
               toastMessageActions.addToastMessage({
                 title: "Upload Comic Successfully!",
                 type: "success",
-              }),
+              })
             );
             router.back();
           }
@@ -1188,11 +1188,11 @@ const ComicUploadForm: React.FC<Props> = ({ comic }) => {
           toastMessageActions.addToastMessage({
             title: "Upload Comic Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [classification, day, imagePC, imageMobile, dispatch, router, comic],
+    [classification, day, imagePC, imageMobile, dispatch, router, comic]
   );
 
   const handleNavigateToComicManagement = useCallback(() => {

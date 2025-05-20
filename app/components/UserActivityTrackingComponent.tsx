@@ -63,7 +63,7 @@ const UserActivityTrackingComponent = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { filters, headerTab, earningList, spendingList, walletList } = useAppSelector(
-    (state) => state.activityTracking,
+    (state) => state.activityTracking
   );
 
   const handleClickEmail = useCallback(
@@ -71,11 +71,11 @@ const UserActivityTrackingComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const fromDatePicker: TDatePicker = useMemo(() => {
@@ -101,7 +101,7 @@ const UserActivityTrackingComponent = () => {
       if (tab === headerTab) return;
       dispatch(userActivityTracingActions.changeHeaderTab({ tab: tab as TTypeActivity }));
     },
-    [dispatch, headerTab],
+    [dispatch, headerTab]
   );
 
   const getTokenAmount = useCallback(
@@ -142,7 +142,7 @@ const UserActivityTrackingComponent = () => {
           };
       }
     },
-    [],
+    []
   );
 
   const getStatusField = useCallback((record?: TUserWalletActivity): React.ReactNode => {
@@ -220,7 +220,7 @@ const UserActivityTrackingComponent = () => {
                     >
                       {shortenString(
                         (user.email as string) || (user?.social?.socialId as string),
-                        user.email ? 20 : 18,
+                        user.email ? 20 : 18
                       )}
                     </div>
                   </Tooltip>
@@ -335,7 +335,7 @@ const UserActivityTrackingComponent = () => {
                     >
                       {shortenString(
                         (user.email as string) || (user?.social?.socialId as string),
-                        user.email ? 20 : 18,
+                        user.email ? 20 : 18
                       )}
                     </div>
                   </Tooltip>
@@ -409,13 +409,13 @@ const UserActivityTrackingComponent = () => {
                       onClick={() =>
                         handleClickEmail(
                           (email as string) || (item?.social_id as string),
-                          item?.user_id || "",
+                          item?.user_id || ""
                         )
                       }
                     >
                       {shortenString(
                         (email as string) || (item?.social_id as string),
-                        email ? 20 : 18,
+                        email ? 20 : 18
                       )}
                     </div>
                   </Tooltip>
@@ -464,10 +464,10 @@ const UserActivityTrackingComponent = () => {
         userActivityTracingActions.handleChangeFilter({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -477,10 +477,10 @@ const UserActivityTrackingComponent = () => {
           ...filters,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleSubmitQuery = useCallback(
@@ -490,10 +490,10 @@ const UserActivityTrackingComponent = () => {
           ...filters,
           email: keyword,
           page: 1,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeDate = useCallback(
@@ -502,24 +502,24 @@ const UserActivityTrackingComponent = () => {
         userActivityTracingActions.handleChangeFilter({
           ...filters,
           [key]: e.target.value,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurDate = useCallback(
     (
       e: React.ChangeEvent<HTMLInputElement>,
       key: keyof TUserActivityFilters,
-      picker: TDatePicker,
+      picker: TDatePicker
     ) => {
       if (moment(e.target.value).valueOf() > picker.maxValue) {
         dispatch(
           userActivityTracingActions.handleChangeFilter({
             ...filters,
             [key]: picker.maxDate,
-          }),
+          })
         );
         return;
       }
@@ -529,7 +529,7 @@ const UserActivityTrackingComponent = () => {
           userActivityTracingActions.handleChangeFilter({
             ...filters,
             [key]: picker.minDate,
-          }),
+          })
         );
         return;
       }
@@ -539,7 +539,7 @@ const UserActivityTrackingComponent = () => {
           userActivityTracingActions.handleChangeFilter({
             ...filters,
             [key]: moment().format("YYYY-MM-DD"),
-          }),
+          })
         );
         return;
       }
@@ -548,10 +548,10 @@ const UserActivityTrackingComponent = () => {
         userActivityTracingActions.handleChangeFilter({
           ...filters,
           [key]: e.target.value,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const dataTable = useMemo(() => {
@@ -570,27 +570,23 @@ const UserActivityTrackingComponent = () => {
     }
   }, [earningList, headerTab, spendingList, walletList]);
 
-  const fetchSuggestList = useCallback(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    async (email: string, _page = 1, _take?: number) => {
-      try {
-        const res = await userActivityTrackingApi.getUserActivityTrackingSuggest({
-          email,
-        });
-        return {
-          total: 0,
-          data: res.data.map((item) => {
-            return {
-              email: item,
-            };
-          }),
-        };
-      } catch (error) {
-        return null;
-      }
-    },
-    [],
-  );
+  const fetchSuggestList = useCallback(async (email: string, _page = 1, _take?: number) => {
+    try {
+      const res = await userActivityTrackingApi.getUserActivityTrackingSuggest({
+        email,
+      });
+      return {
+        total: 0,
+        data: res.data.map((item) => {
+          return {
+            email: item,
+          };
+        }),
+      };
+    } catch {
+      return null;
+    }
+  }, []);
 
   const paramsQuery = useMemo(() => {
     return removeEmptyElementFromObj({

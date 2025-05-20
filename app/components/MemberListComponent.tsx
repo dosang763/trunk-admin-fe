@@ -1,19 +1,18 @@
-import { AxiosError, AxiosResponse } from "axios";
-import BigNumber from "bignumber.js";
 import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { listLoginSNS } from "../constants/social";
-import { REQUEST_STATUS } from "../features/admin/adminAPI";
+import {
+  adminNotificationsActions,
+  adminNotificationsAsyncActions,
+} from "../features/customerService/notificationsSlice";
 import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import userAPI, { TUserSortBy } from "../features/user/userAPI";
 import { IMemberListFilterParams, IPlayer, userActions } from "../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { removeEmptyElementFromObj } from "../utils/utils";
-import { MSG_ERROR } from "../utils/validation";
 import { TDatePicker } from "./UserActivityTrackingComponent";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
@@ -22,10 +21,6 @@ import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
 import EditIcon from "./icons/EditIcon";
-import {
-  adminNotificationsActions,
-  adminNotificationsAsyncActions,
-} from "../features/customerService/notificationsSlice";
 
 const listTypeUser = [
   { label: "All Users", value: "all" },
@@ -54,7 +49,7 @@ const MemberList = () => {
   const { memberListFilter } = useAppSelector((state) => state.user);
 
   const [users, setUsers] = useState<IPlayer[]>([]);
-  const [timeStampFetch, setTimeStampFetch] = useState<number>();
+  const [timeStampFetch] = useState<number>();
   const [total, setTotal] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -237,15 +232,15 @@ const MemberList = () => {
     },
     {
       title: "Detailed Information",
-      render: (text, item) => {
+      render: (_text, item) => {
         return (
           <Button
             className="btn btn-primary btn-md"
             onClick={() =>
               router.push(
                 `/user-management/member-list/member-details?email=${encodeURIComponent(
-                  String(item?.email),
-                )}&id=${item?.id}`,
+                  String(item?.email)
+                )}&id=${item?.id}`
               )
             }
           >
@@ -256,7 +251,7 @@ const MemberList = () => {
     },
     {
       title: "",
-      render: (text, item) => {
+      render: (_text, item) => {
         return (
           <div className="flex items-center justify-center">
             <button
@@ -266,13 +261,6 @@ const MemberList = () => {
             >
               <EditIcon />
             </button>
-            {/* <button
-                            type="button"
-                            onClick={() => handleOnDeleteBtnClicked(item as IPlayer)}
-                            className="w-5 h-5 ml-8 opacity-30"
-                        >
-                            <DeleteIcon className="icon-fill-dard" />
-                        </button> */}
           </div>
         );
       },
@@ -305,79 +293,15 @@ const MemberList = () => {
     (page: number) => {
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, page }));
     },
-    [dispatch, memberListFilter],
+    [dispatch, memberListFilter]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, size, page }));
     },
-    [dispatch, memberListFilter],
+    [dispatch, memberListFilter]
   );
-
-  const handleConfirmDeleteUser = useCallback(
-    async (user: IPlayer | undefined) => {
-      if (!user) return;
-
-      try {
-        const res = await userAPI.deleteUser({ id: user.id || "" });
-        if ((res as AxiosResponse).status === REQUEST_STATUS.REQUEST_SUCCESS) {
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "User deleted",
-              description: `User ${user.email} is successfully deleted.`,
-              type: "success",
-            }),
-          );
-        }
-        setTimeout(() => {
-          if (
-            memberListFilter.page === 1 ||
-            new BigNumber(memberListFilter.page || 1)
-              .minus(1)
-              .times(memberListFilter.size || 1)
-              .plus(1)
-              .lt(memberListFilter.total || 1)
-          ) {
-            setTimeStampFetch(Date.now());
-          } else {
-            dispatch(
-              userActions.setMemberListFilter({
-                ...memberListFilter,
-                page: new BigNumber(memberListFilter.page || 1).minus(1).toNumber() || 1,
-              }),
-            );
-          }
-        }, 1000);
-      } catch (error) {
-        const errorData = (error as AxiosError).response?.data;
-        if ((errorData as { type: string })?.type === MSG_ERROR.USER_NOT_EXIST.type) {
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Delete unsuccessfully",
-              description: "This account does not exist.",
-              type: "danger",
-            }),
-          );
-        }
-      }
-    },
-    [dispatch, memberListFilter],
-  );
-
-  // const handleOnDeleteBtnClicked = useCallback(
-  //     (user: IPlayer) => {
-  //         dispatch(
-  //             modalSliceActions.addToQueue({
-  //                 type: "popup/confirm",
-  //                 title: "Delete this user",
-  //                 content: `Email address: ${shortenString(user.email as string, 30)}`,
-  //                 onActionHandler: () => handleConfirmDeleteUser(user),
-  //             })
-  //         );
-  //     },
-  //     [dispatch, handleConfirmDeleteUser]
-  // );
 
   const handleOnEditBtnClicked = useCallback(
     (item: IPlayer) => {
@@ -385,10 +309,10 @@ const MemberList = () => {
         modalSliceActions.addToQueue({
           type: "popup/permission-setting",
           propsState: item,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleSortTable = (field: string) => {
@@ -400,9 +324,9 @@ const MemberList = () => {
           memberListFilter.sortBy !== field
             ? memberListFilter.direction
             : memberListFilter.direction === "ASC"
-              ? "DESC"
-              : "ASC",
-      }),
+            ? "DESC"
+            : "ASC",
+      })
     );
   };
 
@@ -440,7 +364,7 @@ const MemberList = () => {
         }),
         social: memberListFilter.searchBy === "id" && res.data.users.map((item) => item.social),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [memberListFilter]);
@@ -449,7 +373,7 @@ const MemberList = () => {
     (value: string | number, keyToChange: keyof IMemberListFilterParams) => {
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, [keyToChange]: value }));
     },
-    [memberListFilter, dispatch],
+    [memberListFilter, dispatch]
   );
 
   const handleBlurInput = useCallback(
@@ -464,7 +388,7 @@ const MemberList = () => {
           userActions.setMemberListFilter({
             ...memberListFilter,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -479,10 +403,10 @@ const MemberList = () => {
             ...memberListFilter,
             fromDate: String(datePicked),
             toDate: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, memberListFilter],
+    [dispatch, memberListFilter]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -513,9 +437,9 @@ const MemberList = () => {
           size,
           total: Number(totalRow),
           totalPage,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, memberListFilter]);
@@ -571,10 +495,10 @@ const MemberList = () => {
           totalPage,
           searchBy: "pid",
           search: pid as string,
-        }),
+        })
       );
     },
-    [dispatch, memberListFilter],
+    [dispatch, memberListFilter]
   );
 
   const handleClickFilterDuplicatePID = useCallback(async () => {
@@ -606,7 +530,7 @@ const MemberList = () => {
         totalPage,
         searchBy: "duplicate-pid",
         search: "",
-      }),
+      })
     );
   }, [dispatch, memberListFilter]);
 
@@ -639,9 +563,9 @@ const MemberList = () => {
             size,
             total: Number(totalRow),
             totalPage,
-          }),
+          })
         );
-      } catch (error) {
+      } catch {
         return;
       }
     })();

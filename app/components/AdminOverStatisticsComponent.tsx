@@ -32,7 +32,7 @@ const AdminOverStatisticsComponent = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { headerTab, filtersDaily, filtersHourly, filtersMonthly, isSearching } = useAppSelector(
-    (state) => state.adminOverallStatistics,
+    (state) => state.adminOverallStatistics
   );
 
   const handleClickChangeHeaderTab = useCallback(
@@ -41,16 +41,12 @@ const AdminOverStatisticsComponent = () => {
       dispatch(
         adminOverallStatisticsActions.changeHeaderTab({
           tab: tab as TTypeAdminStatisticsHeader,
-        }),
+        })
       );
       dispatch(adminOverallStatisticsActions.handleChangeStateSearch(true));
     },
-    [dispatch, headerTab],
+    [dispatch, headerTab]
   );
-
-  const convertToUTC = useCallback((time: string) => {
-    return moment.utc(moment(time).utc()).format("YYYY-MM-DD");
-  }, []);
 
   const handleGenerateDateObj = useCallback(
     (tab: TTypeAdminStatisticsHeader) => {
@@ -73,13 +69,7 @@ const AdminOverStatisticsComponent = () => {
           };
       }
     },
-    [
-      filtersDaily.from,
-      filtersDaily.to,
-      filtersHourly.from,
-      filtersMonthly.from,
-      filtersMonthly.to,
-    ],
+    [filtersDaily.from, filtersDaily.to, filtersHourly.from, filtersMonthly.from, filtersMonthly.to]
   );
 
   const handleGetData = useCallback(
@@ -91,7 +81,7 @@ const AdminOverStatisticsComponent = () => {
       };
       dispatch(adminOverallStatisticsAsyncActions.fetchOverallStatistics(body));
     },
-    [dispatch, handleGenerateDateObj, headerTab],
+    [dispatch, handleGenerateDateObj, headerTab]
   );
 
   useEffect(() => {
@@ -106,7 +96,7 @@ const AdminOverStatisticsComponent = () => {
       dispatch(
         adminOverallStatisticsActions.handleChangeFilterHourly({
           from: date.toString(),
-        }),
+        })
       );
       handleClickChangeHeaderTab(HOURLY);
       return;

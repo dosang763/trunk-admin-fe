@@ -15,14 +15,9 @@ module.exports = [
       },
     },
     plugins: {
-    "@typescript-eslint": require("@typescript-eslint/eslint-plugin"),
-    "unused-imports": require("eslint-plugin-unused-imports"),
+      "@typescript-eslint": require("@typescript-eslint/eslint-plugin"),
+      "unused-imports": require("eslint-plugin-unused-imports"),
     },
-    extends: [
-      "eslint:recommended",
-      "plugin:@typescript-eslint/recommended",
-      "plugin:next/core-web-vitals"
-    ],
     rules: {
       semi: ["warn", "always"],
       quotes: ["warn", "double"],

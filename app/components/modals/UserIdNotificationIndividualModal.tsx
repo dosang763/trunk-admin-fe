@@ -1,26 +1,20 @@
-import moment from "moment";
-import {
-  IUserPartnerHistoryList,
-  detailBasicInfoActions,
-  detailBasicInfoAsyncActions,
-} from "../../features/detailBasicInfo/detailBasicInfoSlice";
-import { useAppDispatch, useAppSelector } from "../../hooks/common";
-import Modal from "../bases/Modal";
-import Table, { IColumn } from "../commons/Table";
+import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
+import { listLoginSNS } from "../../constants/social";
 import {
   adminNotificationsActions,
   adminNotificationsAsyncActions,
   TUserIndividual,
 } from "../../features/customerService/notificationsSlice";
-import { listLoginSNS } from "../../constants/social";
-import Tooltip from "../bases/Tooltip";
-import classNames from "classnames";
-import { shortenString } from "../../utils/format";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
-import SearchTerm from "../commons/SearchTerm";
+import { useAppDispatch, useAppSelector } from "../../hooks/common";
+import { shortenString } from "../../utils/format";
 import { Button } from "../bases/Button";
+import Modal from "../bases/Modal";
+import Tooltip from "../bases/Tooltip";
+import SearchTerm from "../commons/SearchTerm";
+import Table, { IColumn } from "../commons/Table";
 
 export interface IUserIdNotificationIndividualModalProps {
   container: HTMLElement;
@@ -78,7 +72,7 @@ const UserIdNotificationIndividualModal = ({
               >
                 {shortenString(
                   (text as string) || (item?.social?.socialId as string),
-                  text ? 20 : 18,
+                  text ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -114,23 +108,23 @@ const UserIdNotificationIndividualModal = ({
             .filter((_, index) => listCheckbox[index])
             .map((ele) => ele.id);
           const filterUserListId = userListId.filter(
-            (ele) => userIds.findIndex((num) => num === ele) === -1,
+            (ele) => userIds.findIndex((num) => num === ele) === -1
           );
           const filterListUserIdRegistrationIndividual = listUserIdRegistrationIndividual.filter(
-            (ele) => userIds.findIndex((num) => num === ele.id) === -1,
+            (ele) => userIds.findIndex((num) => num === ele.id) === -1
           );
           dispatch(adminNotificationsActions.handleChangeUserIds(filterUserListId));
           dispatch(
             adminNotificationsActions.handleChangeListUserIdRegistrationIndividual(
-              filterListUserIdRegistrationIndividual,
-            ),
+              filterListUserIdRegistrationIndividual
+            )
           );
           dispatch(modalSliceActions.shiftFromQueue());
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Delete successfully",
               type: "success",
-            }),
+            })
           );
         }
       }
@@ -143,7 +137,7 @@ const UserIdNotificationIndividualModal = ({
       userListId,
       listUserIdRegistrationIndividual,
       isDeleting,
-    ],
+    ]
   );
 
   const handleGetData = useCallback(async () => {
@@ -151,7 +145,7 @@ const UserIdNotificationIndividualModal = ({
     await dispatch(
       adminNotificationsAsyncActions.fetchNotificationsDetail({
         id: notificationId,
-      }),
+      })
     );
     setIsLoading(false);
   }, [dispatch, notificationId]);
@@ -200,7 +194,7 @@ const UserIdNotificationIndividualModal = ({
         toastMessageActions.addToastMessage({
           title: "Delete successfully",
           type: "success",
-        }),
+        })
       );
     } else if (bDeletingUserId === "rejected") {
       dispatch(
@@ -208,7 +202,7 @@ const UserIdNotificationIndividualModal = ({
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(adminNotificationsActions.resetDeletingUserId());
@@ -248,7 +242,7 @@ const UserIdNotificationIndividualModal = ({
             "text-[15px] text-center",
             !isLoading &&
               listUserId.length > 0 &&
-              "overflow-auto scrollbar-thin max-h-[324px] block",
+              "overflow-auto scrollbar-thin max-h-[324px] block"
           )}
           isDisplayHeaderCenter
           showPagination={false}

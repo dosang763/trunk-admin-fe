@@ -13,7 +13,7 @@ interface Props {
   alt?: string;
 }
 
-const ImageDistributeNft = ({ id, src, alt }: Props) => {
+const ImageDistributeNft = ({ id, src }: Props) => {
   const dispatch = useAppDispatch();
   const { fileImageLocal } = useAppSelector((state) => state.distributeNft);
 
@@ -33,13 +33,13 @@ const ImageDistributeNft = ({ id, src, alt }: Props) => {
             title: "Upload error",
             content:
               "Your image could not be uploaded. Images should be less than or equal to 7 MB and saved as PNG, JPG files",
-          }),
+          })
         );
         return;
       }
       dispatch(distributeNftActions.setFileImageLocal(file));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const imgUrlPreview: string = useMemo(() => {

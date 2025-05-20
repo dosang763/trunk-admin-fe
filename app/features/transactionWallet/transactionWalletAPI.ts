@@ -1,8 +1,6 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { RARITY } from "../../classes/Character";
-import { IFromOrToUser } from "../user/userAPI";
 import { ITransactionWallet } from "./transactionWalletSlice";
 
 export type TTransactionWalletReturn = {
@@ -32,7 +30,7 @@ const _getTransactionWalletList: TRequest<TTransactionWalletReturn, TTransaction
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/wallet-histories`, {
           params: { ...options },
-        }),
+        })
       );
     });
   });

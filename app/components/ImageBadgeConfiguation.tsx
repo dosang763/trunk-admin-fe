@@ -14,7 +14,7 @@ type Props = {
   alt?: string;
   something?: boolean;
 };
-function ImageBadgeConfiguation({ src, alt, id }: Props) {
+function ImageBadgeConfiguation({ src, id }: Props) {
   const dispatch = useAppDispatch();
   const [isAddingImage, setIsAddingImage] = useState<boolean>(false);
 
@@ -35,7 +35,7 @@ function ImageBadgeConfiguation({ src, alt, id }: Props) {
             title: "Upload error",
             content:
               "Your image could not be uploaded. Images should be less than or equal to 7 MB and saved as PNG, JPG files",
-          }),
+          })
         );
       }
       await dispatch(
@@ -43,11 +43,11 @@ function ImageBadgeConfiguation({ src, alt, id }: Props) {
           file,
           folder: "badge",
           id,
-        }),
+        })
       );
       setIsAddingImage(false);
     },
-    [dispatch, id],
+    [dispatch, id]
   );
   return (
     <>

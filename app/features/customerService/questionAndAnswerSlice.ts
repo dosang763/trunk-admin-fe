@@ -1,13 +1,12 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { TActionStage } from "../../classes/API";
 import { TFilePitch } from "../../components/QuestionAndAnswerDetail";
-import { ISocial } from "../user/userSlice";
+import { IFromOrToUser } from "../user/userAPI";
 import questionAndAnswerAPI, {
   TQuestionAndAnswerDetailsParams,
   TQuestionAndAnswerOptionsDetails,
   TQuestionAndAnswerParams,
 } from "./questionAndAnswerAPI";
-import { IFromOrToUser } from "../user/userAPI";
 
 export type TStatusQA =
   | "pending"
@@ -188,7 +187,7 @@ const fetchQuestionAndAnswer = createAsyncThunk(
   async (params: TQuestionAndAnswerParams) => {
     const res = await questionAndAnswerAPI.fetchQuestionAndAnswer(params);
     return res.data;
-  },
+  }
 );
 
 const fetchQuestionAndAnswerDetail = createAsyncThunk(
@@ -196,7 +195,7 @@ const fetchQuestionAndAnswerDetail = createAsyncThunk(
   async (params: TQuestionAndAnswerDetailsParams) => {
     const res = await questionAndAnswerAPI.fetchQuestionAndAnswerDetails(params);
     return res.data;
-  },
+  }
 );
 
 const fetchQuestionAndAnswerStatistics = createAsyncThunk(
@@ -204,7 +203,7 @@ const fetchQuestionAndAnswerStatistics = createAsyncThunk(
   async () => {
     const res = await questionAndAnswerAPI.fetchStatisticsAnalyse({});
     return res.data;
-  },
+  }
 );
 
 const updateQuestionAndAnserDetail = createAsyncThunk(
@@ -212,7 +211,7 @@ const updateQuestionAndAnserDetail = createAsyncThunk(
   async (params: TQuestionAndAnswerOptionsDetails) => {
     const res = await questionAndAnswerAPI.updateQuestionAndAnswerDetails(params);
     return res.data;
-  },
+  }
 );
 
 const addNewReponse = createAsyncThunk(
@@ -220,19 +219,19 @@ const addNewReponse = createAsyncThunk(
   async (params: TQuestionAndAnswerOptionsDetails) => {
     const res = await questionAndAnswerAPI.addNewResponse(params);
     return res.data;
-  },
+  }
 );
 
 const _changeStatusDelete: CaseReducer<TQuestionAndAnswerState, PayloadAction<number>> = (
   state,
-  action,
+  action
 ) => {
   state.listDelete[action.payload] = !state.listDelete[action.payload];
 };
 
 const _handleChangeFilter: CaseReducer<TQuestionAndAnswerState, PayloadAction<TFilterAction>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = {
     ...state.filters,
@@ -252,7 +251,7 @@ const _handleChangeOptionsDetail: CaseReducer<
 
 const _addNewFormReply: CaseReducer<TQuestionAndAnswerState, PayloadAction<TOptionsDetails>> = (
   state,
-  action,
+  action
 ) => {
   state.bodyDetail.push(action.payload);
 };
@@ -309,21 +308,21 @@ const _resetState: CaseReducer<
 
 const _handleSetLoading: CaseReducer<TQuestionAndAnswerState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.loading = action.payload;
 };
 
 const _setCurrentPage: CaseReducer<TQuestionAndAnswerState, PayloadAction<number>> = (
   state,
-  action,
+  action
 ) => {
   state.currentPage = action.payload;
 };
 
 const _setCurrentSize: CaseReducer<TQuestionAndAnswerState, PayloadAction<number>> = (
   state,
-  action,
+  action
 ) => {
   state.currentSize = action.payload;
 };

@@ -12,7 +12,6 @@ import {
 } from "../features/customerService/questionAndAnswerSlice";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { useProfileUser } from "../hooks/useProfileUser";
 import { convertToHTML } from "../utils/format";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
@@ -29,11 +28,8 @@ const QuestionAndAnswerDetail = () => {
   const router = useRouter();
   const { id, page, size } = router.query;
   const { questionAndAnswerDetail, bodyDetail, bUpdating } = useAppSelector(
-    (state) => state.adminQuestionAndAnswer,
+    (state) => state.adminQuestionAndAnswer
   );
-  const user = useProfileUser();
-  // const [filePitch, setFilePitch] = useState<TFilePitch[]>([]);
-  // const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const statusOptions = [
     {
@@ -84,12 +80,12 @@ const QuestionAndAnswerDetail = () => {
             response,
             status,
             files: [...(defaultReplyFiles || []), ...(filesConvert || [])],
-          }),
+          })
         );
         await dispatch(
           adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail({
             id: questionAndAnswerDetail.id,
-          }),
+          })
         );
         return;
       }
@@ -99,15 +95,15 @@ const QuestionAndAnswerDetail = () => {
           response,
           status,
           files: [...(defaultReplyFiles || []), ...(filesConvert || [])],
-        }),
+        })
       );
       await dispatch(
         adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail({
           id: questionAndAnswerDetail.id,
-        }),
+        })
       );
     },
-    [bodyDetail, dispatch, questionAndAnswerDetail.id],
+    [bodyDetail, dispatch, questionAndAnswerDetail.id]
   );
 
   const handleClickPlusReply = useCallback(async () => {
@@ -139,16 +135,16 @@ const QuestionAndAnswerDetail = () => {
         | boolean
         | string[]
         | (string | TFilePitch)[],
-      key: keyof TOptionsDetails,
+      key: keyof TOptionsDetails
     ) => {
       dispatch(
         adminQuestionAndAnswerActions.handleChangeOptionsDetail({
           index,
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleDownload = useCallback(async (image: string) => {
@@ -161,20 +157,20 @@ const QuestionAndAnswerDetail = () => {
       dispatch(
         adminQuestionAndAnswerActions.handleChangeFilter({
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
   const onUpload = useCallback(
-    (listPath: string[], index: number, currentFiles: TFilePitch[], item: TOptionsDetails) => {
+    (listPath: string[], index: number, currentFiles: TFilePitch[], _item: TOptionsDetails) => {
       handleChangeOptions(index, false, "isLoading");
       const arr = currentFiles.map((files, index) => {
         return typeof files !== "string" ? { ...files, url: listPath[index] } : files;
       });
       handleChangeOptions(index, [...arr], "files");
     },
-    [handleChangeOptions],
+    [handleChangeOptions]
   );
 
   const onDelete = (
@@ -182,7 +178,7 @@ const QuestionAndAnswerDetail = () => {
     index: number,
     currentFiles: TFilePitch[],
     indexImg: number,
-    item: TOptionsDetails,
+    item: TOptionsDetails
   ) => {
     const arr =
       indexImg !== -1 && !url
@@ -201,7 +197,7 @@ const QuestionAndAnswerDetail = () => {
         toastMessageActions.addToastMessage({
           title: "Reply successfully",
           type: "success",
-        }),
+        })
       );
       router.push("/customer-service/question-answer");
     } else if (bUpdating === "rejected") {
@@ -210,7 +206,7 @@ const QuestionAndAnswerDetail = () => {
           title: "Reply unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(adminQuestionAndAnswerActions.resetUpdating());
@@ -254,7 +250,7 @@ const QuestionAndAnswerDetail = () => {
             <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[35%]">
               {questionAndAnswerDetail.responseCheckTime
                 ? moment(String(questionAndAnswerDetail.responseCheckTime)).format(
-                    "YYYY-MM-DD HH:mm:ss",
+                    "YYYY-MM-DD HH:mm:ss"
                   )
                 : "-"}
             </div>
@@ -272,7 +268,7 @@ const QuestionAndAnswerDetail = () => {
                 <Button
                   onClick={() =>
                     router.push(
-                      `/user-management/member-list/member-details?email=${questionAndAnswerDetail?.user.email}&id=${questionAndAnswerDetail?.userId}`,
+                      `/user-management/member-list/member-details?email=${questionAndAnswerDetail?.user.email}&id=${questionAndAnswerDetail?.userId}`
                     )
                   }
                   className="btn-primary font-input px-3 py-[10px] rounded-lg"

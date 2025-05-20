@@ -1,23 +1,23 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { removeEmptyElementFromObj } from "../utils/utils";
-import Table, { IColumn } from "./commons/Table";
-import { convertWithdrawStatusWebtoonAuthor, formatIntBalance } from "../utils/format";
+import classNames from "classnames";
+import moment from "moment";
 import { useRouter } from "next/router";
+import { useCallback, useEffect, useState } from "react";
+import { NETWORK_DETAILS } from "../constants/networks";
+import { WITHDRAW_STATUS } from "../features/activityTracking/userTrackingSlice";
 import {
   TAsset,
   TClaimRequestData,
   claimRequestsActions,
   claimRequestsAsyncActions,
 } from "../features/claim/claimSlice";
-import { NETWORK_DETAILS } from "../constants/networks";
-import Tooltip from "./bases/Tooltip";
-import moment from "moment";
-import classNames from "classnames";
-import { Button } from "./bases/Button";
-import { modalSliceActions } from "../features/modal/modal";
-import { WITHDRAW_STATUS } from "../features/activityTracking/userTrackingSlice";
 import { authorActions, authorAsyncActions } from "../features/content/author/authorSlice";
+import { modalSliceActions } from "../features/modal/modal";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { convertWithdrawStatusWebtoonAuthor, formatIntBalance } from "../utils/format";
+import { removeEmptyElementFromObj } from "../utils/utils";
+import { Button } from "./bases/Button";
+import Tooltip from "./bases/Tooltip";
+import Table, { IColumn } from "./commons/Table";
 
 const AuthorPaymentDetailComponent = () => {
   const router = useRouter();
@@ -51,10 +51,10 @@ const AuthorPaymentDetailComponent = () => {
             ...request,
             setIsRefeshData,
           },
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickRejectRequestBtn = useCallback(
@@ -67,10 +67,10 @@ const AuthorPaymentDetailComponent = () => {
             ...request,
             setIsRefeshData,
           },
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const renderLastColumnTable = useCallback((): IColumn<TClaimRequestData> => {
@@ -103,8 +103,8 @@ const AuthorPaymentDetailComponent = () => {
                 item?.status === WITHDRAW_STATUS.APPROVED
                   ? "text-[#149709] bg-[#B8DEB5]"
                   : item?.status === WITHDRAW_STATUS.DONE
-                    ? "text-[#0075FF] bg-[#CBE3FF]"
-                    : "text-[#DC413A]/90 bg-[#DC413A]/10",
+                  ? "text-[#0075FF] bg-[#CBE3FF]"
+                  : "text-[#DC413A]/90 bg-[#DC413A]/10"
               )}
             >
               {convertWithdrawStatusWebtoonAuthor(String(item?.status))}
@@ -194,7 +194,7 @@ const AuthorPaymentDetailComponent = () => {
         claimRequestsActions.handleChangeFilterWebtoonAuthor({
           ...filters,
           webtoonAuthorId: Number(router.query.id),
-        }),
+        })
       );
 
       const args = removeEmptyElementFromObj({
@@ -216,10 +216,10 @@ const AuthorPaymentDetailComponent = () => {
           ...filters,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleChangePage = useCallback(
@@ -228,10 +228,10 @@ const AuthorPaymentDetailComponent = () => {
         claimRequestsActions.handleChangeFilterWebtoonAuthor({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   return (
@@ -245,7 +245,7 @@ const AuthorPaymentDetailComponent = () => {
           {formatIntBalance(Number(statisticByAuthor.earningsGT), 4)} FLKZ (Withdrawable FLKZ :{" "}
           {formatIntBalance(
             Number(statisticByAuthor.earningsGT) - Number(statisticByAuthor.earnedGT),
-            4,
+            4
           )}{" "}
           FLKZ / Total Withdrew Amount : {formatIntBalance(Number(statisticByAuthor.earnedGT), 4)}{" "}
           FLKZ)

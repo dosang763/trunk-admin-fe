@@ -1,14 +1,13 @@
 import classNames from "classnames";
 import moment from "moment";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { TOverallStatistics } from "../features/overallStatistics/overallStatisticsAPI";
+import { TRefOverall } from "../features/refOverall/refOverallAPI";
+import { refOverallActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 import CustomTable, { TTrTable } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
-import { refOverallActions } from "../features/refOverall/refOverallSlice";
-import { TRefOverall } from "../features/refOverall/refOverallAPI";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
@@ -27,13 +26,13 @@ const RefOverallHourly = () => {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
           [key]: value,
-        }),
+        })
       );
       if (isArrow) {
         handleSearch();
       }
     },
-    [dispatch, handleSearch],
+    [dispatch, handleSearch]
   );
 
   const listHeader = useMemo(() => {
@@ -154,7 +153,7 @@ const RefOverallHourly = () => {
           className={classNames(
             "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
             ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
           )}
           style={{
             backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -170,7 +169,7 @@ const RefOverallHourly = () => {
         </td>
       );
     },
-    [indexHovered],
+    [indexHovered]
   );
 
   const handleRenderBodyTable = useCallback(() => {
@@ -197,7 +196,7 @@ const RefOverallHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                 >
                   {(text as string) + " "}
@@ -247,7 +246,7 @@ const RefOverallHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -278,7 +277,7 @@ const RefOverallHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -309,7 +308,7 @@ const RefOverallHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",

@@ -1,15 +1,13 @@
 import moment from "moment";
-import { useRouter } from "next/router";
-import React, { useState, useEffect } from "react";
-import { useAppDispatch } from "../hooks/common";
-import { Button } from "./bases/Button";
-import eventAPI from "../features/event/eventAPI";
-import { ALLOWED_IMAGE } from "../utils/validate";
 import Image from "next/image";
-import { modalSliceActions } from "../features/modal/modal";
-import cn from "classnames";
-import { formatIntBalance, shortenString } from "../utils/format";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import eventAPI from "../features/event/eventAPI";
 import { EEventPartnerSite } from "../features/event/eventListSlice";
+import { modalSliceActions } from "../features/modal/modal";
+import { useAppDispatch } from "../hooks/common";
+import { formatIntBalance, shortenString } from "../utils/format";
+import { Button } from "./bases/Button";
 
 const limitTypes = [
   { value: "user", label: "User" },
@@ -71,7 +69,7 @@ const EventDetailComponent = () => {
       modalSliceActions.addToQueue({
         type: "popup/preview-image-modal",
         propsState: eventData.imageUrl,
-      }),
+      })
     );
   };
 
@@ -196,6 +194,7 @@ const EventDetailComponent = () => {
                 <div className="w-[68px] h-[68px] relative">
                   <Image
                     src={eventData.imageUrl}
+                    alt={eventData.imageName || "Event image"}
                     height={68}
                     width={68}
                     className="object-cover"

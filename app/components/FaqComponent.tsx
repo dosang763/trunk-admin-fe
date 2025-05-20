@@ -1,19 +1,18 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/router";
-import { DEFAULT_PAGE_LIMIT } from "../constants/constant";
-import Table, { IColumn } from "./commons/Table";
 import moment from "moment";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { faqActions, faqAsyncActions } from "../features/customerService/faqSlice";
-import faqAPI, { IFiltersFAQ, TFaq } from "../features/customerService/faqAPI";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { modalSliceActions } from "../features/modal/modal";
+import { useRouter } from "next/router";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { categoriesAsyncActions } from "../features/customerService/categoriesSlice";
+import faqAPI, { IFiltersFAQ, TFaq } from "../features/customerService/faqAPI";
+import { faqActions, faqAsyncActions } from "../features/customerService/faqSlice";
+import { modalSliceActions } from "../features/modal/modal";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { removeEmptyElementFromObj } from "../utils/utils";
+import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
 import SearchTerm from "./commons/SearchTerm";
-import { Button } from "./bases/Button";
-import { removeEmptyElementFromObj } from "../utils/utils";
+import Table, { IColumn } from "./commons/Table";
 import { TDatePicker } from "./UserActivityTrackingComponent";
 
 const FAQComponent = () => {
@@ -53,7 +52,7 @@ const FAQComponent = () => {
       });
       setFaqToDelete(listIdActive);
     },
-    [listFaq],
+    [listFaq]
   );
 
   const fromDatePicker: TDatePicker = useMemo(() => {
@@ -86,7 +85,7 @@ const FAQComponent = () => {
           !item?.customerServiceCategory ||
           (listFilterActiveStatusCategory.length > 0 &&
             listFilterActiveStatusCategory.findIndex(
-              (ele) => ele.id === item.customerServiceCategoryId,
+              (ele) => ele.id === item.customerServiceCategoryId
             ) === -1)
         )
           return <pre className="font-primary text-center">-</pre>;
@@ -162,10 +161,10 @@ const FAQComponent = () => {
         faqActions.setFilter({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -175,10 +174,10 @@ const FAQComponent = () => {
           ...filters,
           page,
           take,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleDeleteFaq = useCallback(async () => {
@@ -203,20 +202,20 @@ const FAQComponent = () => {
                 confirmText: "Delete",
                 onActionHandler: () => handleDeleteFaq(),
                 customClassnameContent: "font-bold text-[#171717]",
-              }),
+              })
             );
           }
           break;
       }
     },
-    [router, dispatch, handleDeleteFaq, faqToDelete],
+    [router, dispatch, handleDeleteFaq, faqToDelete]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersFAQ) => {
       dispatch(faqActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleBlurInput = useCallback(
@@ -240,10 +239,10 @@ const FAQComponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -260,9 +259,9 @@ const FAQComponent = () => {
         faqAsyncActions.fetchPostList({
           ...params,
           type: "faq",
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);
@@ -280,7 +279,7 @@ const FAQComponent = () => {
           return item.title;
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [filters]);
@@ -297,7 +296,7 @@ const FAQComponent = () => {
         toastMessageActions.addToastMessage({
           title: "Delete successfully",
           type: "success",
-        }),
+        })
       );
     } else if (bDeleting === "rejected") {
       dispatch(
@@ -305,7 +304,7 @@ const FAQComponent = () => {
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(faqActions.resetDeleting());

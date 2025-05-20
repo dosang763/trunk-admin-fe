@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import ConfigurationSection from "./commons/ConfigurationSection";
+import { useAppDispatch } from "../hooks/common";
 import CheckBox from "./bases/CheckBox";
+import ConfigurationSection from "./commons/ConfigurationSection";
 
 import userMenuAPI from "../features/user-menu//userMenuApi";
 
@@ -27,13 +27,13 @@ const MenuDisplaySetting = () => {
       .updateUserMenu({
         listStatus,
       })
-      .then((res: any) => {
+      .then((_res: any) => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Changes saved",
             description: "All your changes have been saved.",
             type: "success",
-          }),
+          })
         );
         setUpdating(false);
       });
@@ -48,7 +48,7 @@ const MenuDisplaySetting = () => {
         confirmText: "Yes",
         cancelText: "No",
         customClassnameContent: "font-bold text-[#171717]",
-      }),
+      })
     );
   }, [dispatch, userMenu, handleConfirmUpdate]);
 

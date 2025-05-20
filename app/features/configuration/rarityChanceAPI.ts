@@ -1,7 +1,6 @@
-import axios, { AxiosResponse, AxiosStatic } from "axios";
+import axios, { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TMintingPolicyData } from "../../classes/MintingPolicy";
 import { TRarityChanceData, TRarityChanceRawData } from "../../classes/RarityChance";
 
 export type TReturnRarityChanceAPI = AxiosResponse<TRarityChanceRawData[]>;
@@ -49,7 +48,7 @@ const _updateRarityChance: TRequest<TReturnRarityChanceAPI, TRarityChanceData[]>
 const fetchRarityChance = attachAbortController<TReturnRarityChanceAPI>(_fetchRarityChance);
 
 const updateRarityChance = attachAbortController<TReturnRarityChanceAPI, TRarityChanceData[]>(
-  _updateRarityChance,
+  _updateRarityChance
 );
 
 const rarityChanceAPI = { fetchRarityChance, updateRarityChance };

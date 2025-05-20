@@ -191,10 +191,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           type: "popup/list-response-qa",
           qaId,
           userId: Number(id),
-        }),
+        })
       );
     },
-    [dispatch, id],
+    [dispatch, id]
   );
 
   const handleClickPopupPreviewImage = useCallback(
@@ -203,10 +203,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         modalSliceActions.addToQueue({
           type: "popup/preview-image-modal",
           propsState: urlImage,
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
 
   const columnNFTHistory: IColumn<INftHistory>[] = [
@@ -646,7 +646,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               onClick={() => {
                 const newWindow = window.open(
                   `/customer-service/question-answer/details?id=${item?.id}`,
-                  "_blank",
+                  "_blank"
                 );
                 newWindow?.focus();
               }}
@@ -822,7 +822,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       walletTransactionHistory,
       inquiryHistory,
       filters,
-    ],
+    ]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -849,7 +849,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               ...walletTransactionHistory,
               page,
               size,
-            }),
+            })
           );
           break;
         case "inquiryHistory":
@@ -873,7 +873,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       walletTransactionHistory,
       inquiryHistory,
       filters,
-    ],
+    ]
   );
 
   const handleChangeNftTransFilters = useCallback(
@@ -882,10 +882,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         userActions.setNftTransFilter({
           ...nftTransHisDetailFilter,
           [keyToChange]: value,
-        }),
+        })
       );
     },
-    [dispatch, nftTransHisDetailFilter],
+    [dispatch, nftTransHisDetailFilter]
   );
 
   const handleBlurInputNftTrans = useCallback(
@@ -900,7 +900,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           userActions.setNftTransFilter({
             ...nftTransHisDetailFilter,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -915,10 +915,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
             ...nftTransHisDetailFilter,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, nftTransHisDetailFilter],
+    [dispatch, nftTransHisDetailFilter]
   );
 
   const handleClickNftTransSearch = useCallback(async () => {
@@ -930,9 +930,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           page: 1,
           take: nftTransHisDetailFilter.size,
           userId: id,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, nftTransHisDetailFilter, id]);
@@ -969,7 +969,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [nftTransHisDetailFilter, id]);
@@ -1010,10 +1010,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         userActions.setTokenListFilter({
           ...tokenListFilters,
           [keyToChange]: value,
-        }),
+        })
       );
     },
-    [dispatch, tokenListFilters],
+    [dispatch, tokenListFilters]
   );
 
   const handleBlurInputTokenList = useCallback(
@@ -1028,7 +1028,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           userActions.setTokenListFilter({
             ...tokenListFilters,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -1043,10 +1043,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
             ...tokenListFilters,
             from: String(datePicked),
             to: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, tokenListFilters],
+    [dispatch, tokenListFilters]
   );
 
   const handleClickTokenListSearch = useCallback(async () => {
@@ -1058,9 +1058,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           page: 1,
           take: tokenListFilters.size,
           userId: Number(id),
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, tokenListFilters, id]);
@@ -1081,7 +1081,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               take: nftHistoryFilter.size,
               collection: "all",
               userId: Number(id),
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1096,7 +1096,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: nftTransHisDetailFilter.page,
               take: nftTransHisDetailFilter.size,
               userId: id,
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1110,7 +1110,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: saleInformation.page,
               take: saleInformation.size,
               userId: id,
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1125,7 +1125,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: tokenListFilters.page,
               take: tokenListFilters.size,
               userId: Number(id),
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1139,7 +1139,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: tokenSwap.page,
               take: tokenSwap.size,
               userId: Number(id),
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1154,7 +1154,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               take: walletTransactionHistory.size,
               userId: Number(id),
               type: "wallet",
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1168,7 +1168,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: inquiryHistory.page,
               take: inquiryHistory.size,
               id: Number(id),
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1182,7 +1182,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               page: filters.page,
               take: filters.size,
               userId: Number(id),
-            }),
+            })
           ),
         ]).then(() => setLoading(false));
         break;
@@ -1235,12 +1235,12 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         {tableName === "tokenList" &&
           ` | Total: Earned ${formatIntBalance(
             Number(totalAmount.spendingAndEarning.RTEarning),
-            4,
+            4
           )}EP / Spent ${formatIntBalance(
             Number(totalAmount.spendingAndEarning.GTSpending),
-            4,
+            4
           )}FLKZ, ${formatIntBalance(Number(totalAmount.spendingAndEarning.RTSpending), 4)}EP`}
-        {tableName === "walletTransactionHistory" && ` | Total: xx FLKZ / xx EP / xx NFT`}
+        {tableName === "walletTransactionHistory" && " | Total: xx FLKZ / xx EP / xx NFT"}
       </div>
       {tableName === "nftTransHistory" && (
         <div className="flex flex-col border-t gap-5 pt-3 pb-3">

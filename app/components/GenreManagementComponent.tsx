@@ -1,17 +1,17 @@
+import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import cn from "classnames";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "./bases/Button";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { genreActions, getGenres } from "../features/content/genre/genreSlice";
 import { useRouter } from "next/router";
-import FormGrid from "./commons/FormGrid";
+import React, { useCallback, useEffect, useState } from "react";
 import genreApi from "../features/content/genre/genreApi";
+import { genreActions, getGenres } from "../features/content/genre/genreSlice";
+import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
+import FormGrid from "./commons/FormGrid";
 import DeleteIcon from "./icons/DeleteIcon";
 import PlusIcon from "./icons/PlusIcon";
-import { modalSliceActions } from "../features/modal/modal";
-import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 
 // a little function to help us with reordering the result
 const reorder = <T,>(list: T[], startIndex: number, endIndex: number) => {
@@ -54,7 +54,7 @@ const GenreManagementComponent = () => {
       }
 
       const checkName = genres.find(
-        (genre: any) => genre.title.toLowerCase() === genreNewName.toLowerCase(),
+        (genre: any) => genre.title.toLowerCase() === genreNewName.toLowerCase()
       );
       if (checkName) {
         setGenreError(`This genre is the same as the one in line ${genres.indexOf(checkName) + 1}`);
@@ -67,18 +67,18 @@ const GenreManagementComponent = () => {
           toastMessageActions.addToastMessage({
             title: "Create Genre Sucessfully!",
             type: "success",
-          }),
+          })
         );
         setIsCreatingNewGenre(false);
         setGenreName("");
         dispatch(getGenres());
       }
-    } catch (err: any) {
+    } catch {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Something went wrong",
           type: "danger",
-        }),
+        })
       );
     }
   }, [dispatch, genreName]);
@@ -92,16 +92,16 @@ const GenreManagementComponent = () => {
           toastMessageActions.addToastMessage({
             title: "Update Genres Sucessfully!",
             type: "success",
-          }),
+          })
         );
         router.push("/contents/comics-management");
       }
-    } catch (err: any) {
+    } catch {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Something went wrong",
           type: "danger",
-        }),
+        })
       );
     }
   }, [dispatch, genres]);
@@ -115,7 +115,7 @@ const GenreManagementComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Delete Genre Sucessfully!",
               type: "success",
-            }),
+            })
           );
           dispatch(getGenres());
         }
@@ -127,11 +127,11 @@ const GenreManagementComponent = () => {
                 ? "There are comics using this genre"
                 : "Something went wrong",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleOpenDeleteGenreConfirmModal = useCallback(
@@ -141,10 +141,10 @@ const GenreManagementComponent = () => {
           type: "popup/confirm",
           content: "Are you sure want to delete this genre?",
           onActionHandler: () => handleDeleteGenre(genreId),
-        }),
+        })
       );
     },
-    [dispatch, handleDeleteGenre],
+    [dispatch, handleDeleteGenre]
   );
 
   const rows = [
@@ -191,7 +191,7 @@ const GenreManagementComponent = () => {
                             <div
                               className={cn(
                                 isCreatingNewGenre ? "cursor-text" : "cursor-grab",
-                                "flex-1",
+                                "flex-1"
                               )}
                             >
                               {index + 1}. {item.title}
@@ -221,7 +221,7 @@ const GenreManagementComponent = () => {
                 <Input
                   className={cn(
                     "input-border rounded-xl px-3 w-full",
-                    genreError && "!border-red-400",
+                    genreError && "!border-red-400"
                   )}
                   value={genreName}
                   onChange={handleChangeGenreName}

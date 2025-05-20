@@ -1,8 +1,10 @@
+import classNames from "classnames";
 import moment from "moment";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RARITY, SLOT } from "../classes/Character";
+import { listLoginSNS } from "../constants/social";
 import userAPI from "../features/user/userAPI";
 import {
   INftHistory,
@@ -17,11 +19,9 @@ import { TDatePicker } from "./UserActivityTrackingComponent";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
+import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
-import { listLoginSNS } from "../constants/social";
-import Tooltip from "./bases/Tooltip";
-import classNames from "classnames";
 
 const listCollection = [
   { label: "NFT", value: "all" },
@@ -66,11 +66,11 @@ const TransactionNftComponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<INftHistory>[] = [
@@ -181,7 +181,7 @@ const TransactionNftComponent = () => {
               >
                 {shortenString(
                   (user?.email as string) || (user?.social?.socialId as string),
-                  user?.email ? 20 : 18,
+                  user?.email ? 20 : 18
                 )}
               </div>
             </Tooltip>
@@ -197,7 +197,7 @@ const TransactionNftComponent = () => {
             className="btn btn-primary btn-md"
             onClick={() =>
               router.push(
-                `/user-management/member-list/member-details?email=${item?.email}&id=${item?.userId}`,
+                `/user-management/member-list/member-details?email=${item?.email}&id=${item?.userId}`
               )
             }
           >
@@ -249,10 +249,10 @@ const TransactionNftComponent = () => {
         userActions.setNftHistoryFilter({
           ...nftHistoryFilter,
           page,
-        }),
+        })
       );
     },
-    [dispatch, nftHistoryFilter],
+    [dispatch, nftHistoryFilter]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -262,10 +262,10 @@ const TransactionNftComponent = () => {
           ...nftHistoryFilter,
           page,
           size,
-        }),
+        })
       );
     },
-    [nftHistoryFilter, dispatch],
+    [nftHistoryFilter, dispatch]
   );
 
   const handleChangeFilters = useCallback(
@@ -273,7 +273,7 @@ const TransactionNftComponent = () => {
       if (!keyToChange) return;
       dispatch(userActions.setNftHistoryFilter({ ...nftHistoryFilter, [keyToChange]: value }));
     },
-    [dispatch, nftHistoryFilter],
+    [dispatch, nftHistoryFilter]
   );
 
   const handleBlurInput = useCallback(
@@ -288,7 +288,7 @@ const TransactionNftComponent = () => {
           userActions.setNftHistoryFilter({
             ...nftHistoryFilter,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -303,10 +303,10 @@ const TransactionNftComponent = () => {
             ...nftHistoryFilter,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, nftHistoryFilter],
+    [dispatch, nftHistoryFilter]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -320,10 +320,10 @@ const TransactionNftComponent = () => {
         userAsyncActions.getNFTHistory({
           ...params,
           page: 1,
-        }),
+        })
       );
       setLoading(false);
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, nftHistoryFilter]);
@@ -353,7 +353,7 @@ const TransactionNftComponent = () => {
           }
         }),
       };
-    } catch (error) {
+    } catch {
       return null;
     }
   }, [nftHistoryFilter]);
@@ -379,7 +379,7 @@ const TransactionNftComponent = () => {
             rarity: RARITY.COMMON,
             item: undefined,
             benefit: undefined,
-          }),
+          })
         );
         break;
       case "equipment":
@@ -389,7 +389,7 @@ const TransactionNftComponent = () => {
             rarity: undefined,
             item: SLOT.HAT,
             benefit: undefined,
-          }),
+          })
         );
         break;
       case "badge":
@@ -399,7 +399,7 @@ const TransactionNftComponent = () => {
             rarity: undefined,
             item: undefined,
             benefit: "r2e_episode",
-          }),
+          })
         );
         break;
       default:
@@ -409,7 +409,7 @@ const TransactionNftComponent = () => {
             rarity: undefined,
             item: undefined,
             benefit: undefined,
-          }),
+          })
         );
         break;
     }
@@ -459,8 +459,8 @@ const TransactionNftComponent = () => {
                 nftHistoryFilter.collection === "characters"
                   ? nftHistoryFilter.rarity
                   : nftHistoryFilter.collection === "equipment"
-                    ? nftHistoryFilter.item
-                    : nftHistoryFilter.benefit
+                  ? nftHistoryFilter.item
+                  : nftHistoryFilter.benefit
               }
               options={listEachCollectionType}
               onChange={(value) =>
@@ -469,10 +469,10 @@ const TransactionNftComponent = () => {
                   nftHistoryFilter.collection === "all"
                     ? null
                     : nftHistoryFilter.collection === "characters"
-                      ? "rarity"
-                      : nftHistoryFilter.collection === "equipment"
-                        ? "item"
-                        : "benefit",
+                    ? "rarity"
+                    : nftHistoryFilter.collection === "equipment"
+                    ? "item"
+                    : "benefit"
                 )
               }
               customClassName="text-[14px]"
@@ -487,7 +487,7 @@ const TransactionNftComponent = () => {
           <SearchTerm
             handleChangeInput={(value) => handleChangeFilters(value, "search")}
             placeHolder={capitalizeFirstLetter(
-              nftHistoryFilter.searchBy === "id" ? "nft" : nftHistoryFilter.searchBy,
+              nftHistoryFilter.searchBy === "id" ? "nft" : nftHistoryFilter.searchBy
             )}
             defaultValue={nftHistoryFilter.search}
             callbackApi={fetchNftHistoryList}

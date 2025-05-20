@@ -15,7 +15,7 @@ const initialState: InitState = {
 
 const _setMintingPolicy: CaseReducer<InitState, PayloadAction<TMintingPolicyData[]>> = (
   state,
-  action,
+  action
 ) => {
   state.list = action.payload;
 };
@@ -39,7 +39,7 @@ const updateInformation = createAsyncThunk(
       thunkAPI.dispatch(toastMessageActions.addToastMessage(TOAST_MESSAGE.SUCCESS));
     }
     return res.data;
-  },
+  }
 );
 const mintingtPolicyConfigurationSlice = createSlice({
   name: "mintingPolicyConfiguration",
@@ -61,7 +61,7 @@ const mintingtPolicyConfigurationSlice = createSlice({
       state.list = convertFloatValue.map((item) => mapMintingPolicyData(item));
       state.firstUpdateList = convertFloatValue.map((item) => mapMintingPolicyData(item));
     });
-    builder.addCase(updateInformation.fulfilled, (state, action) => {
+    builder.addCase(updateInformation.fulfilled, (_state, _action) => {
       return;
     });
   },

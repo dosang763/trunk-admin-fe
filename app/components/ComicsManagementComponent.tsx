@@ -171,10 +171,10 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch, searchFilter],
+    [dispatch, searchFilter]
   );
 
   const handleBlurInput = useCallback(
@@ -190,7 +190,7 @@ const ComicsManagementComponent = () => {
             ...searchFilter,
             isSearchAbsolute: false,
             [keyToChange]: datePicked,
-          }),
+          })
         );
       }
       if (
@@ -206,10 +206,10 @@ const ComicsManagementComponent = () => {
             isSearchAbsolute: false,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, searchFilter],
+    [dispatch, searchFilter]
   );
 
   const transformSearchFilter = useCallback(() => {
@@ -229,7 +229,7 @@ const ComicsManagementComponent = () => {
       dispatch(
         getComics({
           ...transformFilter,
-        }),
+        })
       );
     }
   }, [dispatch, searchFilter.status, transformSearchFilter]);
@@ -241,17 +241,17 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           page,
-        }),
+        })
       );
       const transformFilter = transformSearchFilter();
       dispatch(
         getComics({
           ...transformFilter,
           page,
-        }),
+        })
       );
     },
-    [dispatch, searchFilter, transformSearchFilter],
+    [dispatch, searchFilter, transformSearchFilter]
   );
 
   const handleChangeSize = useCallback(
@@ -261,7 +261,7 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           take: size,
-        }),
+        })
       );
       const transformFilter = transformSearchFilter();
       if (searchFilter.status === undefined) {
@@ -269,18 +269,18 @@ const ComicsManagementComponent = () => {
           getComics({
             ...transformFilter,
             take: size,
-          }),
+          })
         );
       } else {
         dispatch(
           getComics({
             ...transformFilter,
             take: size,
-          }),
+          })
         );
       }
     },
-    [dispatch, searchFilter, transformSearchFilter],
+    [dispatch, searchFilter, transformSearchFilter]
   );
 
   const renderPaymentFormat = (item?: ComicItem) => {
@@ -320,20 +320,20 @@ const ComicsManagementComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Change Status Comic Successfully!",
               type: "success",
-            }),
+            })
           );
           dispatch(getComics(transformFilter));
         }
-      } catch (err) {
+      } catch {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Change Status Comic Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [dispatch, transformSearchFilter],
+    [dispatch, transformSearchFilter]
   );
 
   const handleOpenConfirmChangeStatusComicModal = useCallback(
@@ -346,10 +346,10 @@ const ComicsManagementComponent = () => {
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
     },
-    [dispatch, handleChangeComicStatus],
+    [dispatch, handleChangeComicStatus]
   );
 
   const columns: Array<IColumn<ComicItem>> = [
@@ -375,7 +375,7 @@ const ComicsManagementComponent = () => {
                 modalSliceActions.addToQueue({
                   type: "popup/preview-image-modal",
                   propsState: item.imagePc,
-                }),
+                })
               );
           }}
         ></div>
@@ -430,7 +430,7 @@ const ComicsManagementComponent = () => {
                     author: item?.webtoonAuthor?.name,
                   },
                 },
-                "/contents/author-management",
+                "/contents/author-management"
               );
             }
           }}
@@ -556,14 +556,14 @@ const ComicsManagementComponent = () => {
     (id: number) => {
       router.push(`/contents/comics-management/${id}`);
     },
-    [router],
+    [router]
   );
 
   const handleNavigateToEpisodeList = useCallback(
     (id: number) => {
       router.push(`/contents/comics-management/${id}/episode-list`);
     },
-    [router],
+    [router]
   );
 
   useEffect(() => {
@@ -586,7 +586,7 @@ const ComicsManagementComponent = () => {
           searchBy: "author",
           search: router.query.author as string,
           isSearchAbsolute: true,
-        }),
+        })
       );
 
       transformFilter.searchBy = "author";

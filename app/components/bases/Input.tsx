@@ -1,7 +1,7 @@
 import cn from "classnames";
 import React, { useCallback, useState } from "react";
 
-const INPUT_LEVELS = ["sm", "md", "lg", "xl"] as const;
+export const INPUT_LEVELS = ["sm", "md", "lg", "xl"] as const;
 export type TInputLevel = (typeof INPUT_LEVELS)[number];
 
 interface Props {
@@ -18,7 +18,7 @@ export const Input = React.forwardRef<
     (event: React.KeyboardEvent<HTMLInputElement>) => {
       onEnter && event.key === "Enter" && onEnter();
     },
-    [onEnter],
+    [onEnter]
   );
 
   return (

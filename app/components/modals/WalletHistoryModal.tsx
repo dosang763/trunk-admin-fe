@@ -3,7 +3,6 @@ import { useCallback, useEffect } from "react";
 import {
   detailBasicInfoActions,
   detailBasicInfoAsyncActions,
-  ILoginHistoryList,
   IWalletHistoryList,
 } from "../../features/detailBasicInfo/detailBasicInfoSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
@@ -19,7 +18,7 @@ export interface IWalletHistoryModalProps {
 
 const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => {
   const { walletHistoryList, walletHistoryFilter } = useAppSelector(
-    (state) => state.detailBasicInfo,
+    (state) => state.detailBasicInfo
   );
   const dispatch = useAppDispatch();
 
@@ -51,7 +50,7 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
     (page: number) => {
       dispatch(detailBasicInfoActions.setFilterWalletHistory({ ...walletHistoryFilter, page }));
     },
-    [dispatch, walletHistoryFilter],
+    [dispatch, walletHistoryFilter]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -61,10 +60,10 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
           ...walletHistoryFilter,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [dispatch, walletHistoryFilter],
+    [dispatch, walletHistoryFilter]
   );
 
   useEffect(() => {
@@ -72,7 +71,7 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
       detailBasicInfoAsyncActions.fetchWalletHistoryList({
         ...walletHistoryFilter,
         userId: Number(userId),
-      }),
+      })
     );
   }, [dispatch, userId, walletHistoryFilter.page, walletHistoryFilter.take]);
 

@@ -1,7 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TCharacterLevelData, TCharacterLevelRawData } from "../../classes/Character";
 import { TMintingPolicyData, TMintingPolicyRawData } from "../../classes/MintingPolicy";
 
 export type TUpdateCharacterLevelAPI = TMintingPolicyData;

@@ -1,6 +1,8 @@
+import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo } from "react";
+import { listLoginSNS } from "../constants/social";
 import swapRequestAPI from "../features/swap/swapAPI";
 import {
   swapRequestActions,
@@ -20,8 +22,6 @@ import Tooltip from "./bases/Tooltip";
 import SearchBar from "./commons/SearchBar";
 import Table, { IColumn } from "./commons/Table";
 import { TDatePicker } from "./UserActivityTrackingComponent";
-import { listLoginSNS } from "../constants/social";
-import classNames from "classnames";
 
 const searchField = [
   {
@@ -48,11 +48,11 @@ const TransactionSwapConponent = () => {
       if (!email || !userId) return;
       router.push(
         `/user-management/member-list/member-details?email=${encodeURIComponent(
-          String(email),
-        )}&id=${userId}`,
+          String(email)
+        )}&id=${userId}`
       );
     },
-    [router],
+    [router]
   );
 
   const columns: IColumn<TSwapRequestData>[] = [
@@ -143,7 +143,7 @@ const TransactionSwapConponent = () => {
             className="btn btn-primary btn-md"
             onClick={() =>
               router.push(
-                `/user-management/member-list/member-details?email=${item?.email}&id=${item?.userId}`,
+                `/user-management/member-list/member-details?email=${item?.email}&id=${item?.userId}`
               )
             }
           >
@@ -180,10 +180,10 @@ const TransactionSwapConponent = () => {
         swapRequestActions.setFilter({
           ...filters,
           page,
-        }),
+        })
       );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -193,10 +193,10 @@ const TransactionSwapConponent = () => {
           ...filters,
           page,
           take: size,
-        }),
+        })
       );
     },
-    [filters, dispatch],
+    [filters, dispatch]
   );
 
   const fetchSuggestList = useCallback(
@@ -215,18 +215,18 @@ const TransactionSwapConponent = () => {
             };
           }),
         };
-      } catch (error) {
+      } catch {
         return null;
       }
     },
-    [filters],
+    [filters]
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof TFiltersTransSwap) => {
       dispatch(swapRequestActions.setFilter({ ...filters, [keyToChange]: value }));
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleBlurInput = useCallback(
@@ -250,10 +250,10 @@ const TransactionSwapConponent = () => {
             ...filters,
             fromTime: String(datePicked),
             toTime: String(datePicked),
-          }),
+          })
         );
     },
-    [dispatch, filters],
+    [dispatch, filters]
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -263,9 +263,9 @@ const TransactionSwapConponent = () => {
         swapRequestAsyncActions.fetchSwapRequestList({
           ...params,
           page: 1,
-        }),
+        })
       );
-    } catch (error) {
+    } catch {
       return;
     }
   }, [dispatch, filters]);

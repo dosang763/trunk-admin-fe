@@ -22,8 +22,8 @@ const NotificationRegistration = () => {
   const user = useProfileUser();
 
   const { id } = router.query;
-  const { bodyDetail, bUpdating, bAdding, notificationsDetail, filters } = useAppSelector(
-    (state) => state.adminNotifications,
+  const { bodyDetail, bUpdating, bAdding, notificationsDetail } = useAppSelector(
+    (state) => state.adminNotifications
   );
   const { control, getValues, reset, setValue, watch } = useForm({
     defaultValues: {
@@ -114,14 +114,14 @@ const NotificationRegistration = () => {
         await dispatch(
           bodyDetail.id !== -1
             ? adminNotificationsAsyncActions.updateNotificationsDetail(
-                body as TNotificationsOptionsDetail,
+                body as TNotificationsOptionsDetail
               )
-            : adminNotificationsAsyncActions.addNotifications(body),
+            : adminNotificationsAsyncActions.addNotifications(body)
         );
         handleResetFormData();
       }
     },
-    [getValues, dispatch, bodyDetail, handleResetFormData],
+    [getValues, dispatch, bodyDetail, handleResetFormData]
   );
 
   const handlePreview = useCallback(
@@ -135,10 +135,10 @@ const NotificationRegistration = () => {
             title,
             createdAt: notificationsDetail.createdAt,
           },
-        }),
+        })
       );
     },
-    [dispatch, getValues, notificationsDetail.createdAt],
+    [dispatch, getValues, notificationsDetail.createdAt]
   );
 
   const setFormValues = useCallback(() => {
@@ -181,7 +181,7 @@ const NotificationRegistration = () => {
         toastMessageActions.addToastMessage({
           title: `${message} successfully`,
           type: "success",
-        }),
+        })
       );
       router.push("/customer-service/notifications");
     } else if (bUpdating === "rejected" || bAdding === "rejected") {
@@ -190,13 +190,13 @@ const NotificationRegistration = () => {
           title: `${message} unsuccessfully`,
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(
       message === "Edit"
         ? adminNotificationsActions.resetUpdating()
-        : adminNotificationsActions.resetAdding(),
+        : adminNotificationsActions.resetAdding()
     );
   }, [bUpdating, bAdding, dispatch]);
 

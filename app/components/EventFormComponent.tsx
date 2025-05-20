@@ -34,7 +34,7 @@ const partnerSites = [
 ];
 
 const regexURL = new RegExp(
-  /https?:\/\/(www\.)?[-a-zA-Z0-9@:%.\+#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%\+.#?&//=]*)/,
+  /https?:\/\/(www\.)?[-a-zA-Z0-9@:%.\+#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%\+.#?&//=]*)/
 );
 
 export const base64EncodingUrl = (plainText: string) => {
@@ -100,7 +100,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
         if (res.data.link.includes(process.env.NEXT_PUBLIC_TOOMICS_LOGIN_POPUP_URL)) {
           const linkEncrypted = res.data.link.replace(
             process.env.NEXT_PUBLIC_TOOMICS_LOGIN_POPUP_URL,
-            "",
+            ""
           );
           setLinkEncode(linkEncrypted);
           setLinkRaw(base64DecodingUrl(linkEncrypted));
@@ -293,7 +293,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
               toastMessageActions.addToastMessage({
                 title: "Edit successfully",
                 type: "success",
-              }),
+              })
             );
             setEventData(initialEventData);
             setTimeout(() => {
@@ -309,7 +309,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
               toastMessageActions.addToastMessage({
                 title: "Add successfully",
                 type: "success",
-              }),
+              })
             );
             setEventData(initialEventData);
             setTimeout(() => {
@@ -344,7 +344,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
       modalSliceActions.addToQueue({
         type: "popup/preview-image-modal",
         propsState: eventData.imageUrl,
-      }),
+      })
     );
   };
 
@@ -382,7 +382,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                     placeholder="Event Name"
                     className={cn(
                       "input-md input-border max-w-[300px]",
-                      errorList.find((item: any) => item.field === "name") && "input-error",
+                      errorList.find((item: any) => item.field === "name") && "input-error"
                     )}
                     disabled={!!(query.id && eventData?.status !== "upcoming")}
                   />
@@ -426,8 +426,8 @@ const EventFormComponent = ({ type }: { type: string }) => {
                             "input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]",
                             errorList.find(
                               (item: any) =>
-                                item.field === "eventDate" || item.field === "startDate",
-                            ) && "input-error",
+                                item.field === "eventDate" || item.field === "startDate"
+                            ) && "input-error"
                           )}
                           value={eventData?.startDate}
                           onChange={(e) =>
@@ -457,8 +457,8 @@ const EventFormComponent = ({ type }: { type: string }) => {
                           className={cn(
                             "input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]",
                             errorList.find(
-                              (item: any) => item.field === "eventDate" || item.field === "endDate",
-                            ) && "input-error",
+                              (item: any) => item.field === "eventDate" || item.field === "endDate"
+                            ) && "input-error"
                           )}
                           value={eventData?.endDate}
                           onChange={(e) =>
@@ -571,7 +571,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                     placeholder="Amount"
                     className={cn(
                       "input-md input-border max-w-[300px]",
-                      errorList.find((item: any) => item.field === "amount") && "input-error",
+                      errorList.find((item: any) => item.field === "amount") && "input-error"
                     )}
                     disabled={!!(query.id && eventData?.status !== "upcoming")}
                   />
@@ -609,8 +609,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                       placeholder="Limit Amount"
                       className={cn(
                         "input-md input-border max-w-[300px]",
-                        errorList.find((item: any) => item.field === "limitAmount") &&
-                          "input-error",
+                        errorList.find((item: any) => item.field === "limitAmount") && "input-error"
                       )}
                       disabled={!!(query.id && eventData?.status !== "upcoming")}
                     />
@@ -661,7 +660,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                     className={cn(
                       "input-md input-border max-w-[200px]",
                       errorList.find((item: any) => item.field === "missionEpisode") &&
-                        "input-error",
+                        "input-error"
                     )}
                     disabled={!!(query.id && eventData?.status !== "upcoming")}
                   />
@@ -690,7 +689,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                     placeholder="Contents Code"
                     className={cn(
                       "input-md input-border max-w-[200px]",
-                      errorList.find((item: any) => item.field === "contentsCode") && "input-error",
+                      errorList.find((item: any) => item.field === "contentsCode") && "input-error"
                     )}
                     disabled={!!(query.id && eventData?.status !== "upcoming")}
                   />
@@ -767,7 +766,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                     }
                     className={cn(
                       "input-md input-border w-full",
-                      errorList.find((item: any) => item.field === "link") && "input-error",
+                      errorList.find((item: any) => item.field === "link") && "input-error"
                     )}
                     onChange={(e) =>
                       setEventData((prevState: any) => ({
@@ -830,7 +829,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                           title: "Upload error",
                           content:
                             "Your image could not be uploaded. Images should be less than or equal to 7 MB and saved as PNG, JPG files",
-                        }),
+                        })
                       );
                     }
                     const reader = new FileReader();
@@ -849,6 +848,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
                   <div className="w-[68px] h-[68px] relative">
                     <Image
                       src={eventData.imageUrl}
+                      alt="Event image"
                       height={68}
                       width={68}
                       className="object-cover"

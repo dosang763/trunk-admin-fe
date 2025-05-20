@@ -1,20 +1,20 @@
-import { useCallback, useEffect, useState } from "react";
-import { Input } from "./bases/Input";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { swapConfigActions, swapConfigAsyncActions } from "../features/configuration/swapSlice";
-import { Button } from "./bases/Button";
-import { deFormatCommaNumber, formatCommaNumber } from "../utils/number";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { formatIntBalance } from "../utils/format";
-import { EXCHANGE_RATE, INIT_POOL, SWAP_FEE } from "../constants/constant";
 import moment from "moment";
+import { useCallback, useEffect, useState } from "react";
+import { EXCHANGE_RATE, INIT_POOL, SWAP_FEE } from "../constants/constant";
+import { swapConfigActions, swapConfigAsyncActions } from "../features/configuration/swapSlice";
 import { modalSliceActions } from "../features/modal/modal";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { formatIntBalance } from "../utils/format";
+import { deFormatCommaNumber, formatCommaNumber } from "../utils/number";
+import { Button } from "./bases/Button";
+import { Input } from "./bases/Input";
 
 const SwapRateConfigurationSection = () => {
   const dispatch = useAppDispatch();
 
-  const [errorSwap, setErrorSwap] = useState<boolean>(false);
-  const [errorExchangeRate, setErrorExchangeRate] = useState<boolean>(false);
+  const [errorSwap] = useState<boolean>(false);
+  const [errorExchangeRate] = useState<boolean>(false);
 
   const {
     swapRate,
@@ -75,16 +75,16 @@ const SwapRateConfigurationSection = () => {
         case SWAP_FEE:
           dispatch(
             swapConfigActions.setSwapRateNextSetting(
-              valueConvert && +valueConvert > 0 ? validateInputPercent(valueConvert) : swapRate,
-            ),
+              valueConvert && +valueConvert > 0 ? validateInputPercent(valueConvert) : swapRate
+            )
           );
           break;
 
         case EXCHANGE_RATE:
           dispatch(
             swapConfigActions.setExchangeRateNextSetting(
-              valueConvert && +valueConvert > 0 ? validateInputPercent(valueConvert) : exchangeRate,
-            ),
+              valueConvert && +valueConvert > 0 ? validateInputPercent(valueConvert) : exchangeRate
+            )
           );
           break;
 
@@ -94,9 +94,9 @@ const SwapRateConfigurationSection = () => {
               +valueConvert < 0
                 ? formatIntBalance(valueOfInjection)
                 : +deFormatCommaNumber(validateInput(valueConvert, 10)) > +maximum
-                  ? maximum
-                  : validateInput(valueConvert, 10),
-            ),
+                ? maximum
+                : validateInput(valueConvert, 10)
+            )
           );
           break;
       }
@@ -109,7 +109,7 @@ const SwapRateConfigurationSection = () => {
       validateInputPercent,
       calculateMaximumThreshold,
       valueOfInjection,
-    ],
+    ]
   );
 
   const handleChangeInputRate = useCallback(
@@ -124,7 +124,7 @@ const SwapRateConfigurationSection = () => {
 
         case EXCHANGE_RATE:
           dispatch(
-            swapConfigActions.setExchangeRateNextSetting(validateInputPercent(valueConvert)),
+            swapConfigActions.setExchangeRateNextSetting(validateInputPercent(valueConvert))
           );
           break;
 
@@ -133,7 +133,7 @@ const SwapRateConfigurationSection = () => {
           break;
       }
     },
-    [dispatch, validateInput, validateInputPercent],
+    [dispatch, validateInput, validateInputPercent]
   );
 
   const handleBlurDate = useCallback(
@@ -153,7 +153,7 @@ const SwapRateConfigurationSection = () => {
 
       dispatch(swapConfigActions.setNextApplyingDate(e.target.value));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleGetData = useCallback(async () => {
@@ -168,7 +168,7 @@ const SwapRateConfigurationSection = () => {
       await dispatch(swapConfigAsyncActions.deleteScheduleSwap({ id }));
       await handleGetData();
     },
-    [dispatch, handleGetData],
+    [dispatch, handleGetData]
   );
 
   const handleClickBtnNextSetting = useCallback(async () => {
@@ -180,7 +180,7 @@ const SwapRateConfigurationSection = () => {
           confirmText: "Delete",
           onActionHandler: () => handleDeleteSchedule(listSchedule.id),
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
       return;
     }
@@ -214,7 +214,7 @@ const SwapRateConfigurationSection = () => {
     (e: React.ChangeEvent<HTMLInputElement>) => {
       dispatch(swapConfigActions.setNextApplyingDate(e.target.value));
     },
-    [dispatch],
+    [dispatch]
   );
 
   useEffect(() => {
@@ -228,7 +228,7 @@ const SwapRateConfigurationSection = () => {
           title: "Add successfully",
           description: "The record has been added.",
           type: "success",
-        }),
+        })
       );
     } else if (bUpdating === "rejected") {
       dispatch(
@@ -236,7 +236,7 @@ const SwapRateConfigurationSection = () => {
           title: "Add unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(swapConfigActions.resetUpdating());
@@ -249,7 +249,7 @@ const SwapRateConfigurationSection = () => {
           title: "Deleted successfully",
           description: "The record has been deleted.",
           type: "success",
-        }),
+        })
       );
     } else if (bDeleting === "rejected") {
       dispatch(
@@ -257,7 +257,7 @@ const SwapRateConfigurationSection = () => {
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(swapConfigActions.resetDeleting());

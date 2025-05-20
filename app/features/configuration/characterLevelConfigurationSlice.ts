@@ -50,8 +50,8 @@ const updateCharacterAttribute = createAsyncThunk(
         Object.keys(otherPropertys).forEach(
           (key) =>
             (otherPropertys[key as keyof typeof otherPropertys] = Number(
-              otherPropertys[key as keyof typeof otherPropertys],
-            )),
+              otherPropertys[key as keyof typeof otherPropertys]
+            ))
         );
         return {
           ...otherPropertys,
@@ -68,11 +68,11 @@ const updateCharacterAttribute = createAsyncThunk(
       await thunkAPI.dispatch(characterLevelAsyncActions.fetchCharacterLevel());
     }
     return res.data;
-  },
+  }
 );
 const _setCharacter: CaseReducer<InitState, PayloadAction<TCharacterLevelData[]>> = (
   state,
-  action,
+  action
 ) => {
   state.list = action.payload;
 };
@@ -100,7 +100,7 @@ const _setMaxLevelWithValidate: CaseReducer<InitState, PayloadAction<number>> = 
     const newList = fillCharacterLevel(
       newLevels,
       state.list.length,
-      state.list[state.list.length - 1],
+      state.list[state.list.length - 1]
     );
     state.list = state.list.concat(newList);
   }
@@ -118,7 +118,7 @@ const characterLevelConfigurationSlice = createSlice({
     setMaxLevelWithValidate: _setMaxLevelWithValidate,
   },
   extraReducers: (builder) => {
-    builder.addCase(fetchCharacterLevel.pending, (state, action) => {
+    builder.addCase(fetchCharacterLevel.pending, (_state, _action) => {
       return;
     });
     builder.addCase(fetchCharacterLevel.fulfilled, (state, action) => {

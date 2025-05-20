@@ -24,11 +24,11 @@ const updateRarityChance = createAsyncThunk(
       thunkAPI.dispatch(toastMessageActions.addToastMessage(TOAST_MESSAGE.SUCCESS));
     }
     return res.data;
-  },
+  }
 );
 const _setRarityChance: CaseReducer<InitState, PayloadAction<TRarityChanceData[]>> = (
   state,
-  action,
+  action
 ) => {
   //automatically update legendary rate
   state.list = action.payload.map((item) => {
@@ -48,7 +48,7 @@ const rarityChanceConfigurationSlice = createSlice({
     builder.addCase(fetchRarityChance.fulfilled, (state, action) => {
       state.list = action.payload.map((value) => mapRarityChanceData(value));
     });
-    builder.addCase(updateRarityChance.fulfilled, (state, action) => {
+    builder.addCase(updateRarityChance.fulfilled, (_state, _action) => {
       return;
     });
   },

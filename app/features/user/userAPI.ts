@@ -251,7 +251,7 @@ type TNFTEquipment = {
   deletedAt: string;
 };
 
-interface ITradingHistories {
+export interface ITradingHistories {
   id: string;
   createdAt: string;
   updatedAt: string;
@@ -332,10 +332,10 @@ const _getTopPlayers: TRequest<TPlayerResponse, TParams> = requestCreator<TPlaye
             page,
             size,
           },
-        }),
+        })
       );
     });
-  },
+  }
 );
 
 const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
@@ -350,7 +350,7 @@ const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
           from,
           to,
         },
-      }),
+      })
     );
   });
 });
@@ -365,7 +365,7 @@ const _getUserList: TRequest<TPlayerResponse, TUserListOption> = requestCreator<
         params: {
           ...options,
         },
-      }),
+      })
     );
   });
 });
@@ -381,7 +381,7 @@ const _getUserPermission: TRequest<AxiosResponse, TPathID> = requestCreator<Axio
     return new Promise((resolve) => {
       resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`));
     });
-  },
+  }
 );
 
 const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCreator<
@@ -392,7 +392,7 @@ const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCr
     resolve(
       axios.put(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`, {
         ...options.params,
-      }),
+      })
     );
   });
 });
@@ -414,7 +414,7 @@ const _getNFTTransactionHistory: TRequest<
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-completed-by-user`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
@@ -425,7 +425,7 @@ const _getSaleInformation: TRequest<TNftOrSaleTransHistoryResponse, TParamsNftOr
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-pending-by-user`, {
           params: { ...options },
-        }),
+        })
       );
     });
   });
@@ -438,8 +438,8 @@ const _adminChangePasswordUser: TRequest<boolean, TChangePasswordUserOptions> = 
     resolve(
       axios.put(
         `${process.env.NEXT_PUBLIC_API_URL}/user/change-password-for-user/${options.id}`,
-        options,
-      ),
+        options
+      )
     );
   });
 });
@@ -450,7 +450,7 @@ const _getStaminaHpHistory: TRequest<TStaminaHpHistoryResponse, TStaminaHpHistor
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/stamina-or-hp-history-by-user`, {
           params: { ...options },
-        }),
+        })
       );
     });
   });
@@ -464,7 +464,7 @@ const _getNFTHistory: TRequest<TNFTHistoryReturn, TNFTHistoryRequest> = requestC
         params: {
           ...options,
         },
-      }),
+      })
     );
   });
 });
@@ -475,10 +475,10 @@ const getUserList = attachAbortController<TPlayerResponse, TUserListOption>(_get
 const deleteUser = attachAbortController<unknown, TPathID>(_deleteUser);
 const getUserPermission = attachAbortController<AxiosResponse, TPathID>(_getUserPermission);
 const setUserPermission = attachAbortController<AxiosResponse, TParamsPermission>(
-  _setUserPermission,
+  _setUserPermission
 );
 const getBasicInfoMemberDetail = attachAbortController<TBasicInfoMemberDetailResponse, TPathID>(
-  _getBasicInfoMemberDetail,
+  _getBasicInfoMemberDetail
 );
 const getNFTTransactionHistory = attachAbortController<
   TNftOrSaleTransHistoryResponse,
@@ -493,7 +493,7 @@ const getSaleInformation = attachAbortController<
   TParamsNftOrSaleTransHistory
 >(_getSaleInformation);
 const adminChangePasswordUser = attachAbortController<boolean, TChangePasswordUserOptions>(
-  _adminChangePasswordUser,
+  _adminChangePasswordUser
 );
 const getNFTHistory = attachAbortController<TNFTHistoryReturn, TNFTHistoryRequest>(_getNFTHistory);
 

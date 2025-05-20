@@ -41,17 +41,17 @@ export default function ConfirmApproveClaimRequestModal({
             title: "Approved Successfully",
             description: `You have approved the claim request of user ${propsState.email}`,
             type: "success",
-          }),
+          })
         );
       }
-    } catch (error) {
+    } catch {
       dispatch(modalSliceActions.shiftFromQueue());
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Approve unsuccessfully",
           description: "This request does not exist.",
           type: "danger",
-        }),
+        })
       );
     }
     setTimeout(() => {
@@ -71,7 +71,7 @@ export default function ConfirmApproveClaimRequestModal({
           claimRequestsActions.handleChangeFilter({
             ...filters,
             page: new BigNumber(filters.page || 1).minus(1).toNumber() || 1,
-          }),
+          })
         );
       }
     }, 1000);

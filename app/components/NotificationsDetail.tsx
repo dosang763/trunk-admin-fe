@@ -16,9 +16,7 @@ const NotificationsDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id, type } = router.query;
-  const { notificationsDetail, bodyDetail, filters } = useAppSelector(
-    (state) => state.adminNotifications,
-  );
+  const { notificationsDetail, bodyDetail } = useAppSelector((state) => state.adminNotifications);
 
   const handleGetData = useCallback(() => {
     if (id) {
@@ -33,7 +31,7 @@ const NotificationsDetail = () => {
     router.push(
       `/customer-service/notifications/${
         router.query.type === NOTIFICATION_TYPE.INDIVIDUAL ? "individual-" : ""
-      }registration?id=${id}`,
+      }registration?id=${id}`
     );
   }, [router, id]);
 
@@ -42,7 +40,7 @@ const NotificationsDetail = () => {
     dispatch(
       adminNotificationsActions.handleChangeFilter({
         type: type ? (type as string) : "all_user",
-      }),
+      })
     );
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
