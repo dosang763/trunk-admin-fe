@@ -419,10 +419,10 @@ const OverallStatisticsMonthly = () => {
                           month: moment(ele.Date).format("YYYY-MM"),
                         },
                       }}
+                      className="text-[#006dff]"
+                      target="_blank"
                     >
-                      <a className="text-[#006dff]" target="_blank">
-                        {(text as string) + " "}
-                      </a>
+                      {(text as string) + " "}
                     </Link>
                   )}
                 </td>

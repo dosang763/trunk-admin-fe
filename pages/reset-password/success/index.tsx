@@ -15,10 +15,8 @@ function ResetPasswordSuccessAnnouncement() {
         <p className="text-[16px] leading-[22px] text-[#171717]/70 mt-3">
           Log in with your new password
         </p>
-        <Link href="/login">
-          <a title="Login" className="w-[280px] btn btn-primary btn-lg mt-8">
-            Log in
-          </a>
+        <Link href="/login" className="w-[280px] btn btn-primary btn-lg mt-8">
+          Log in
         </Link>
       </div>
     </div>

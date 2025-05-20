@@ -92,27 +92,23 @@ export default function Sidebar(): React.ReactElement {
                 {accessibilityState.bSidebarOn ? (
                   <div className="max-w-[225px] w-[210px] h-[62px] relative">
                     <Link href="/" passHref>
-                      <a>
-                        <Image
-                          src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
-                          layout="fill"
-                          alt="logo"
-                          className="cursor-pointer"
-                        />
-                      </a>
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
+                        layout="fill"
+                        alt="logo"
+                        className="cursor-pointer"
+                      />
                     </Link>
                   </div>
                 ) : (
                   <div className="w-[54px] h-[54px] relative">
                     <Link href="/" passHref>
-                      <a>
-                        <Image
-                          src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
-                          layout="fill"
-                          alt="logo-sm"
-                          className="cursor-pointer"
-                        />
-                      </a>
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
+                        layout="fill"
+                        alt="logo-sm"
+                        className="cursor-pointer"
+                      />
                     </Link>
                   </div>
                 )}

@@ -287,10 +287,11 @@ const LoginForm = () => {
             <span>Log in</span>
           </Button>
         </div>
-        <Link href="/forgot-password">
-          <a className="self-end mt-4 text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer">
-            Forgot password?
-          </a>
+        <Link
+          href="/forgot-password"
+          className="self-end mt-4 text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer"
+        >
+          Forgot password?
         </Link>
       </form>
     </div>

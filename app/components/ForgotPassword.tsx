@@ -182,10 +182,11 @@ const ForgotPassword = () => {
             Retrieve password
           </Button>
         </div>
-        <Link href="/login">
-          <a className="text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer">
-            Back to login
-          </a>
+        <Link
+          href="/login"
+          className="text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer"
+        >
+          Back to login
         </Link>
       </div>
     </div>

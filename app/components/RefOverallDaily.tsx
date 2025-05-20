@@ -254,17 +254,14 @@ const RefOverallDaily = () => {
                             currentRef,
                           },
                         }}
+                        className={classNames(
+                          "text-[#000]",
+                          moment(ele.Date).format("ddd") === "Sat" && "!text-[#006dff]",
+                          moment(ele.Date).format("ddd") === "Sun" && "!text-[#DC413A]"
+                        )}
+                        target="_blank"
                       >
-                        <a
-                          className={classNames(
-                            "text-[#000]",
-                            moment(ele.Date).format("ddd") === "Sat" && "!text-[#006dff]",
-                            moment(ele.Date).format("ddd") === "Sun" && "!text-[#DC413A]"
-                          )}
-                          target="_blank"
-                        >
-                          ({moment(ele.Date).format("ddd")})
-                        </a>
+                        ({moment(ele.Date).format("ddd")})
                       </Link>
                     )}
                   </div>
