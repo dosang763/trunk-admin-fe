@@ -1,0 +1,303 @@
+import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { ComicItem, ComicParams, EpisodeInfo, EpisodeParams } from "./comicType";
+import comicApi from "./comicApi";
+import { TError } from "../../../classes/API";
+
+export enum EWebtoonComicsClassificationFilter {
+  ALL = "all",
+  DAILY = "daily",
+  NEW = "new",
+  POPULAR = "popular",
+  COMPLETED = "completed",
+}
+export enum EWebtoonComicsDayFilter {
+  ALL = "all",
+  MON = "mon",
+  TUE = "tue",
+  WED = "wed",
+  THU = "thu",
+  FRI = "fri",
+  SAT = "sat",
+  SUN = "sun",
+}
+export enum EWebtoonComicsPaymentFormatFilter {
+  ALL = "all",
+  NONE = "none",
+  RS = "rs",
+  MG = "mg",
+  RS_MG = "rs_mg",
+}
+
+export enum EWebtoonComicsStatusFilter {
+  ALL = "all",
+  SHOW = "show",
+  HIDDEN = "hidden",
+}
+
+export enum EWebtoonLandingSiteFilter {
+  ALL = "all",
+  TOOTHREE = "toothree",
+  TOOMICS = "toomics",
+}
+
+export type ComicFilter = {
+  page: number;
+  take: number;
+  landingSite: EWebtoonLandingSiteFilter;
+  status: EWebtoonComicsStatusFilter;
+  webtoonGenresId?: number;
+  classification: EWebtoonComicsClassificationFilter;
+  day: EWebtoonComicsDayFilter;
+  paymentFormat: EWebtoonComicsPaymentFormatFilter;
+  searchByDate?: string;
+  fromTime?: string;
+  toTime?: string;
+  searchBy?: "author" | "title";
+  search?: string;
+  isSearchAbsolute?: boolean;
+  isComicRelease?: boolean;
+};
+
+export type EpisodeFilter = {
+  page: number;
+  take: number;
+};
+
+type ComicState = {
+  searchFilter: ComicFilter;
+  comics: ComicItem[];
+  comic: ComicItem | undefined;
+  comicTotal: number;
+  episodeFilter: EpisodeFilter;
+  episodes: EpisodeInfo[];
+  firstEpisodeId: number;
+  episode: EpisodeInfo | undefined;
+  episodeTotal: number;
+  nextEpisode: number | undefined;
+};
+
+const initialState: ComicState = {
+  searchFilter: {
+    page: 1,
+    take: 10,
+    landingSite: EWebtoonLandingSiteFilter.ALL,
+    status: EWebtoonComicsStatusFilter.ALL,
+    webtoonGenresId: 0,
+    classification: EWebtoonComicsClassificationFilter.ALL,
+    day: EWebtoonComicsDayFilter.ALL,
+    paymentFormat: EWebtoonComicsPaymentFormatFilter.ALL,
+    searchByDate: "registered_date",
+    fromTime: "",
+    toTime: "",
+    searchBy: "author",
+    search: "",
+    isSearchAbsolute: false,
+  },
+  comics: [],
+  comic: undefined,
+  comicTotal: 0,
+  episodeFilter: {
+    page: 1,
+    take: 10,
+  },
+  episodes: [],
+  firstEpisodeId: 0,
+  episode: undefined,
+  episodeTotal: 0,
+  nextEpisode: undefined,
+};
+
+const _resetState: CaseReducer<ComicState> = (state) => {
+  state.searchFilter = initialState.searchFilter;
+  state.comics = initialState.comics;
+  state.comic = initialState.comic;
+  state.comicTotal = initialState.comicTotal;
+  state.episodeFilter = initialState.episodeFilter;
+  state.episodes = initialState.episodes;
+  state.firstEpisodeId = initialState.firstEpisodeId;
+  state.episode = initialState.episode;
+  state.episodeTotal = initialState.episodeTotal;
+  state.nextEpisode = initialState.nextEpisode;
+};
+
+const _setSearchFilter: CaseReducer<ComicState, PayloadAction<ComicFilter>> = (state, action) => {
+  state.searchFilter = action.payload;
+};
+
+const _setEpisodeFilter: CaseReducer<ComicState, PayloadAction<EpisodeFilter>> = (
+  state,
+  action,
+) => {
+  state.episodeFilter = action.payload;
+};
+
+const _clearComic: CaseReducer<ComicState> = (state) => {
+  state.comic = undefined;
+};
+
+const _clearEpisodes: CaseReducer<ComicState> = (state) => {
+  state.episodes = [];
+  state.firstEpisodeId = 0;
+};
+
+const _clearEpisode: CaseReducer<ComicState> = (state) => {
+  state.episode = undefined;
+};
+
+const _clearNextEpisode: CaseReducer<ComicState> = (state) => {
+  state.nextEpisode = undefined;
+};
+
+export const getComics = createAsyncThunk(
+  "content/getComics",
+  (params: ComicParams, { rejectWithValue }) => {
+    const res = comicApi
+      .getComics(params)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getComicDetail = createAsyncThunk(
+  "content/getComicDetail",
+  (comicId: number, { rejectWithValue }) => {
+    const res = comicApi
+      .getComicDetail(comicId)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getEpisodes = createAsyncThunk(
+  "content/getEpisodes",
+  (params: EpisodeParams, { rejectWithValue }) => {
+    const res = comicApi
+      .getEpisodes(params)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getEpisodeDetail = createAsyncThunk(
+  "content/getEpisodeDetail",
+  (episodeId: number, { rejectWithValue }) => {
+    const res = comicApi
+      .getEpisodeDetail(episodeId)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getNextEpisode = createAsyncThunk(
+  "content/getNextEpisode",
+  (comicId: number, { rejectWithValue }) => {
+    const res = comicApi
+      .getNextEpisode(comicId)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+const comicSlice = createSlice({
+  name: "comic",
+  initialState,
+  reducers: {
+    setSearchFilter: _setSearchFilter,
+    setEpisodeFilter: _setEpisodeFilter,
+    clearComic: _clearComic,
+    clearEpisodes: _clearEpisodes,
+    clearEpisode: _clearEpisode,
+    clearNextEpisode: _clearNextEpisode,
+    resetState: _resetState,
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getComics.fulfilled, (state, action) => {
+        state.comics = action.payload.data;
+        state.comicTotal = action.payload.total;
+      })
+      .addCase(getComics.rejected, (state) => {
+        state.comics = [];
+        state.comicTotal = 0;
+      })
+      .addCase(getComicDetail.fulfilled, (state, action) => {
+        state.comic = action.payload;
+      })
+      .addCase(getComicDetail.rejected, (state) => {
+        state.comic = undefined;
+      })
+      .addCase(getEpisodes.fulfilled, (state, action) => {
+        state.episodes = action.payload.data;
+        state.episodeTotal = action.payload.totalRow;
+        state.firstEpisodeId = action.payload.firstEpisodeId;
+      })
+      .addCase(getEpisodes.rejected, (state) => {
+        state.episodes = [];
+        state.episodeTotal = 0;
+        state.firstEpisodeId = 0;
+      })
+      .addCase(getEpisodeDetail.fulfilled, (state, action) => {
+        state.episode = action.payload;
+      })
+      .addCase(getEpisodeDetail.rejected, (state) => {
+        state.episode = undefined;
+      })
+      .addCase(getNextEpisode.fulfilled, (state, action) => {
+        state.nextEpisode = action.payload.nextEpisodeNumber;
+      })
+      .addCase(getNextEpisode.rejected, (state) => {
+        state.nextEpisode = undefined;
+      });
+  },
+});
+
+export const comicActions = comicSlice.actions;
+export const comicAsyncActions = {
+  getComics,
+  getComicDetail,
+  getEpisodes,
+  getEpisodeDetail,
+  getNextEpisode,
+};
+
+export default comicSlice.reducer;

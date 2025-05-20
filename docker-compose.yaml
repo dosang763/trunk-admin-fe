@@ -1,0 +1,18 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # target: development
+    container_name: toomic-admin
+    restart: always
+    volumes:
+      # Required to sync file changes.
+      - ./:/usr/apps/toomic-admin
+      # Required node modules.
+      - /usr/apps/toomic-admin/node_modules
+      # Required for next
+      - /usr/apps/toomic-admin/.next
+    ports:
+      - 3005:3005
+    command: npm run dev

@@ -1,0 +1,172 @@
+import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { AuthorEditLogs, AuthorInfo, AuthorParams, AuthorRegistrationRequest } from "./authorType";
+import authorApi from "./authorApi";
+import { TError } from "../../../classes/API";
+import { EWebtoonComicsPaymentFormatFilter } from "../comic/comicSlice";
+
+export enum SearchBy {
+  AUTHOR = "author",
+  TOOTHREE_LINKED_ID = "toothree_linked_id",
+}
+
+export enum SearchPaymentStatus {
+  ALL = "all",
+  PAYMENT_REQUEST = "payment_request",
+  PAYMENT_COMPELETED = "payment_completed",
+}
+
+export type AuthorFilter = {
+  page: number;
+  take: number;
+  paymentStatus?: SearchPaymentStatus;
+  paymentFormat?: EWebtoonComicsPaymentFormatFilter;
+  fromTime?: string;
+  toTime?: string;
+  searchBy?: SearchBy;
+  search?: string;
+  isSearchAbsolute: boolean;
+};
+
+type AuthorState = {
+  searchFilter: AuthorFilter;
+  authors: AuthorInfo[];
+  authorEditLogs: AuthorEditLogs[];
+  author: AuthorInfo | undefined;
+  authorTotal: number;
+};
+
+const initialState: AuthorState = {
+  searchFilter: {
+    page: 1,
+    take: 10,
+    paymentStatus: SearchPaymentStatus.ALL,
+    paymentFormat: EWebtoonComicsPaymentFormatFilter.ALL,
+    fromTime: "",
+    toTime: "",
+    searchBy: SearchBy.AUTHOR,
+    search: "",
+    isSearchAbsolute: false,
+  },
+  authors: [],
+  authorEditLogs: [],
+  author: undefined,
+  authorTotal: 0,
+};
+
+const _setSearchFilter: CaseReducer<AuthorState, PayloadAction<AuthorFilter>> = (state, action) => {
+  state.searchFilter = action.payload;
+};
+
+const _clearAuthor: CaseReducer<AuthorState> = (state) => {
+  state.author = undefined;
+};
+
+const _resetState: CaseReducer<AuthorState> = (state) => {
+  state.searchFilter = initialState.searchFilter;
+  state.authors = initialState.authors;
+  state.author = initialState.author;
+  state.authorTotal = initialState.authorTotal;
+  state.authorEditLogs = initialState.authorEditLogs;
+};
+
+export const getAuthors = createAsyncThunk(
+  "content/getAuthors",
+  (params: AuthorParams, { rejectWithValue }) => {
+    const res = authorApi
+      .getAuthors(params)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getAuthorEditLogs = createAsyncThunk(
+  "content/getAuthorEditLogs",
+  (authorId: number, { rejectWithValue }) => {
+    const res = authorApi
+      .getAuthorEditLogs(authorId)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const getAuthorDetail = createAsyncThunk(
+  "content/getAuthorDetail",
+  (authorId: number, { rejectWithValue }) => {
+    const res = authorApi
+      .getAuthorDetail(authorId)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
+);
+
+export const createAuthor = createAsyncThunk(
+  "content/createAuthor",
+  async (params: AuthorRegistrationRequest) => {
+    const res = await authorApi.createAuthor(params);
+    return res;
+  },
+);
+
+const authorSlice = createSlice({
+  name: "author",
+  initialState,
+  reducers: {
+    setSearchFilter: _setSearchFilter,
+    clearAuthor: _clearAuthor,
+    resetState: _resetState,
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getAuthors.fulfilled, (state, action) => {
+        state.authors = action.payload.data;
+        state.authorTotal = action.payload.total;
+      })
+      .addCase(getAuthors.rejected, (state) => {
+        state.authors = [];
+        state.authorTotal = 0;
+      })
+      .addCase(getAuthorEditLogs.fulfilled, (state, action) => {
+        state.authorEditLogs = action.payload;
+      })
+      .addCase(getAuthorDetail.fulfilled, (state, action) => {
+        state.author = action.payload;
+      })
+      .addCase(getAuthorDetail.rejected, (state) => {
+        state.author = undefined;
+      });
+  },
+});
+
+export const authorActions = authorSlice.actions;
+export const authorAsyncActions = {
+  getAuthors,
+  createAuthor,
+  getAuthorDetail,
+  getAuthorEditLogs,
+};
+
+export default authorSlice.reducer;

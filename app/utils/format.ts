@@ -1,0 +1,122 @@
+import { BigNumber as BN } from "bignumber.js";
+import { BigNumber, ethers } from "ethers";
+import { WITHDRAW_STATUS } from "../features/activityTracking/userTrackingSlice";
+
+// Shorten address
+export function shortenAddress(string: string, start?: number, end?: number): string {
+  if (typeof string !== "string") return "";
+  return (string.slice(0, start || 6) + "..." + string.slice(-(end || 4))).toLowerCase();
+}
+
+export const formatIntBalance = (num: string | number, decimal = 4, fillZero = 0) => {
+  let balanceSplit = String(num).split(".");
+
+  balanceSplit[1] = balanceSplit.length > 1 ? balanceSplit[1].slice(0, decimal) : "0";
+  num = new BN(`${balanceSplit[0]}.${balanceSplit[1]}`).toFixed();
+  balanceSplit = String(num).split(".");
+
+  if (balanceSplit.length === 1 || balanceSplit[1] === "0") {
+    const formatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: fillZero,
+    });
+
+    return formatter.format(Number(balanceSplit[0]) || 0);
+  } else {
+    const formatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 0,
+    });
+    return `${formatter.format(Number(balanceSplit[0]))}.${balanceSplit[1]}`;
+  }
+};
+
+export function toFixedDecimal(val: string | number, decimals = 18): string {
+  val = String(val);
+  const split = val.split(".");
+  if (split.length > 1) {
+    if (decimals) {
+      return split[0] + "." + split[1].substr(0, decimals);
+    } else {
+      return split[0];
+    }
+  } else {
+    return val;
+  }
+}
+
+export const formatBalance = (value: ethers.BigNumberish, decimals = 18, maxFraction = 0) => {
+  let formatted = ethers.utils.formatUnits(
+    Number(value) ? toFixedDecimal(new BN(value.toString()).toFixed(), 0) : BigNumber.from("0"),
+    decimals,
+  );
+  formatted = new BN(formatted).toFixed();
+
+  if (maxFraction > 0) {
+    const split = formatted.split(".");
+    if (split.length > 1) {
+      return split[0] + "." + split[1].substr(0, maxFraction);
+    }
+  }
+  return formatted;
+};
+
+export const shortenString = (str: string, maxLength = 30, isNumber?: boolean) => {
+  if (!str) return "";
+  if (str.length > maxLength) {
+    if (isNumber) {
+      const replaceAll = str.replaceAll(",", "");
+      let num = replaceAll.slice(0, maxLength);
+      if (num.includes(".")) {
+        num = replaceAll.slice(0, maxLength + 1);
+      }
+      return `${formatIntBalance(num)}...`;
+    }
+    return `${str.slice(0, maxLength)}...`;
+  }
+  return str;
+};
+
+export const convertToHTML = (text: string) => {
+  return {
+    __html: text,
+  };
+};
+
+export const convertDateNumber = (number: string | number) => {
+  return +number < 10 ? `0${number}` : number;
+};
+
+export const convertWithdrawStatus = (text: string) => {
+  if (!text) return "-";
+  switch (text) {
+    case WITHDRAW_STATUS.PENDING:
+      return "Approved";
+    case WITHDRAW_STATUS.APPROVED:
+      return "Approved";
+    case WITHDRAW_STATUS.REJECTED:
+      return "Rejected";
+    case WITHDRAW_STATUS.DONE:
+      return "Approved";
+    case WITHDRAW_STATUS.CANCEL:
+      return "Cancel";
+    default:
+      return "-";
+  }
+};
+
+export const convertWithdrawStatusWebtoonAuthor = (text: string) => {
+  if (!text) return "-";
+  switch (text) {
+    case WITHDRAW_STATUS.PENDING:
+      return "Approved";
+    case WITHDRAW_STATUS.APPROVED:
+      return "Approved";
+    case WITHDRAW_STATUS.REJECTED:
+      return "Rejected";
+    case WITHDRAW_STATUS.DONE:
+      return "Complete";
+    case WITHDRAW_STATUS.CANCEL:
+      return "Cancel";
+    default:
+      return "-";
+  }
+};

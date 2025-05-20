@@ -1,0 +1,81 @@
+import { RARITY, RARITY_NAME } from "../classes/Character";
+import { ACTIVITY_SUBTYPE } from "../features/activityTracking/userTrackingSlice";
+
+export const copyToClipboard = async (text: string) => {
+  if ("clipboard" in navigator) {
+    return await navigator.clipboard.writeText(text);
+  } else {
+    return document.execCommand("copy", true, text);
+  }
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const removeEmptyElementFromObj = (obj: any) => {
+  const entries = Object.entries(obj);
+  const arrEmptyElement = entries.filter((item) => !item[1]);
+  arrEmptyElement.map((item) => {
+    delete obj[item[0]];
+  });
+
+  return obj;
+};
+
+export const scrollToEndOfElement = (id: string) => {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.scrollBy({ top: 9999, behavior: "smooth" });
+};
+
+export const capitalizeFirstLetter = (text: string) => {
+  if (!text || (text && text.toLocaleLowerCase() === "null")) return "-";
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+export const checkOnlyNullOrUndefined = (text: string | number | null | undefined | any) => {
+  return !text && text !== 0 ? "-" : text;
+};
+
+export const convertRarity = (rarity: RARITY) => {
+  switch (rarity) {
+    case RARITY.COMMON:
+      return RARITY_NAME.COMMON;
+    case RARITY.RARE:
+      return RARITY_NAME.RARE;
+    case RARITY.UNIQUE:
+      return RARITY_NAME.UNIQUE;
+    case RARITY.HEROIC:
+      return RARITY_NAME.HEROIC;
+    case RARITY.LEGENDARY:
+      return RARITY_NAME.LEGENDARY;
+    default:
+      return "";
+  }
+};
+
+export const convertClassification = (
+  subType: ACTIVITY_SUBTYPE,
+  type: string,
+  adminName?: string,
+) => {
+  if (!adminName) return "-";
+  switch (subType) {
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_HP:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_SRT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_SGT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_STAMINA:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_CHARACTER:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_EQUIPMENT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_PAYMENT_BADGE:
+      return `earning (admin_${adminName})`;
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_HP:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_SRT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_SGT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_STAMINA:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_CHARACTER:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_EQUIPMENT:
+    case ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_BADGE:
+      return `spending (admin_${adminName})`;
+    default:
+      return type;
+  }
+};

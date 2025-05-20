@@ -1,0 +1,144 @@
+import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers } from "redux";
+import accessibilityReducer, {
+  accessibilityActions,
+} from "./features/accessibility/accessibilitySlice";
+import userActivityTracingReducer from "./features/activityTracking/userTrackingSlice";
+import adminActivityTrackingReducer from "./features/activityTracking/adminTrackingSlice";
+import authReducer from "./features/auth/authSlice";
+import claimRequestsReducer from "./features/claim/claimSlice";
+import badgeConfigurationReducer from "./features/configuration/badgeConfigurationSlice";
+import boxConfigurationReducer from "./features/configuration/boxConfigurationSlice";
+import characterAttributeConfigurationReducer from "./features/configuration/characterAttributeConfigurationSlice";
+import characterLevelConfigurationReducer from "./features/configuration/characterLevelConfigurationSlice";
+import earningReducer from "./features/configuration/earningSlice";
+import episodeReducer from "./features/configuration/episodeSlice";
+import itemConfigurationReducer from "./features/configuration/itemConfigurationSlice";
+import marketFeeReducer from "./features/configuration/marketFeeSlice";
+import mintingPolicyConfigurationReducer from "./features/configuration/mintingPolicyConfigurationSlice";
+import otherStatReducer from "./features/configuration/otherStatSlice";
+import rarityChanceConfigurationReducer from "./features/configuration/rarityChanceConfigurationSlice";
+import systemConfigurationReducer from "./features/configuration/systemConfigurationSlice";
+import withdrawConfigurationReducer from "./features/configuration/withdrawConfigurationSlice";
+import modalSliceReducer from "./features/modal/modal";
+import routeReducer from "./features/route/routeSlice";
+import permissionReducer from "./features/setting/permissionSlice";
+import toastMessageReducer from "./features/toastMessage/toastMessageSlice";
+import userReducer from "./features/user/userSlice";
+import swapConfigReducer from "./features/configuration/swapSlice";
+import poolConfigReducer from "./features/configuration/configPoolSlice";
+import { authMiddleware } from "./middlewares/auth";
+import { netMiddleware } from "./middlewares/net";
+import { staleMiddleware } from "./middlewares/stale";
+import { toastMiddleware } from "./middlewares/toast";
+import swapRequestsReducer from "./features/swap/swapSlice";
+import registrationRewardReducer from "./features/configuration/registrationRewardSlice";
+import adminOverallStatisticsReducer from "./features/overallStatistics/overallStatisticSlice";
+import adminQuestionAndAnswerReducer from "./features/customerService/questionAndAnswerSlice";
+import adminReducer from "./features/admin/adminSlice";
+import accessOnOffSettingReducer from "./features/configuration/accessOnOffSettingSlice";
+import transDetailReducer from "./features/transDetail/transDetailSlice";
+import transMintReducer from "./features/transMint/transMintSlice";
+import transBurnReducer from "./features/transBurn/transBurnSlice";
+import detailBasicInfoReducer from "./features/detailBasicInfo/detailBasicInfoSlice";
+import faqReducer from "./features/customerService/faqSlice";
+import adminNotificationsReducer from "./features/customerService/notificationsSlice";
+import categoriesReducer from "./features/customerService/categoriesSlice";
+import termOfUseReducer from "./features/customerService/termOfUseSlice";
+import privacyPolicyReducer from "./features/customerService/privacyPolicySlice";
+import distributeNftReducer from "./features/distributeNft/distributeNftSlice";
+import memberSanctionsReducer from "./features/memberSanctions/memberSanctionsSlice";
+import linktreeConfigReudcer from "./features/configuration/linktreeManagingCategoriesSlice";
+import transactionWalletReducer from "./features/transactionWallet/transactionWalletSlice";
+import menuManagementReducer from "./features/admin/menuManagementSlice";
+import deleteAccountsReducer from "./features/customerService/deleteAccountSlice";
+import refOverallReducer from "./features/refOverall/refOverallSlice";
+import unverifiedMembersReducer from "./features/unverifiedMembers/unverifiedMembersSlice";
+import referralManagingReducer from "./features/configuration/referralManagingSlice";
+import eventListReducer from "./features/event/eventListSlice";
+import eventUserListReducer from "./features/event/eventUserListSlice";
+import eventDetailListReducer from "./features/event/eventDetailListSlice";
+import comicReducer from "./features/content/comic/comicSlice";
+import genreReducer from "./features/content/genre/genreSlice";
+import authorReducer from "./features/content/author/authorSlice";
+
+const rootReducer = combineReducers({
+  route: routeReducer,
+  toastMessage: toastMessageReducer,
+  accessibility: accessibilityReducer,
+  modal: modalSliceReducer,
+  permission: permissionReducer,
+  auth: authReducer,
+  user: userReducer,
+  systemConfiguration: systemConfigurationReducer,
+  characterAttributeConfiguration: characterAttributeConfigurationReducer,
+  characterLevelConfiguration: characterLevelConfigurationReducer,
+  mintingPolicyConfiguration: mintingPolicyConfigurationReducer,
+  rarityChanceConfiguration: rarityChanceConfigurationReducer,
+  episode: episodeReducer,
+  boxConfiguration: boxConfigurationReducer,
+  badgeConfiguration: badgeConfigurationReducer,
+  itemConfiguration: itemConfigurationReducer,
+  otherStat: otherStatReducer,
+  earning: earningReducer,
+  marketFee: marketFeeReducer,
+  withdrawConfiguration: withdrawConfigurationReducer,
+  claim: claimRequestsReducer,
+  activityTracking: userActivityTracingReducer,
+  adminActivityTracking: adminActivityTrackingReducer,
+  swapConfig: swapConfigReducer,
+  poolConfig: poolConfigReducer,
+  swap: swapRequestsReducer,
+  registrationReward: registrationRewardReducer,
+  adminOverallStatistics: adminOverallStatisticsReducer,
+  adminQuestionAndAnswer: adminQuestionAndAnswerReducer,
+  adminNotifications: adminNotificationsReducer,
+  admin: adminReducer,
+  accessOnOffSetting: accessOnOffSettingReducer,
+  transDetail: transDetailReducer,
+  transMint: transMintReducer,
+  transBurn: transBurnReducer,
+  detailBasicInfo: detailBasicInfoReducer,
+  faq: faqReducer,
+  categories: categoriesReducer,
+  termOfUse: termOfUseReducer,
+  privacyPolicy: privacyPolicyReducer,
+  distributeNft: distributeNftReducer,
+  memberSanctions: memberSanctionsReducer,
+  linktree: linktreeConfigReudcer,
+  transactionWallet: transactionWalletReducer,
+  menuManagement: menuManagementReducer,
+  deleteAccount: deleteAccountsReducer,
+  refOverall: refOverallReducer,
+  unverifiedMembers: unverifiedMembersReducer,
+  referralManaging: referralManagingReducer,
+  eventList: eventListReducer,
+  eventUserList: eventUserListReducer,
+  eventDetailList: eventDetailListReducer,
+  comic: comicReducer,
+  genre: genreReducer,
+  author: authorReducer,
+});
+
+const store = configureStore({
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ["modalSlice/addToQueue", accessibilityActions.turnOffAllMenu.name],
+        ignoreState: true,
+      },
+    })
+      .concat(netMiddleware)
+      .concat(authMiddleware)
+      .concat(toastMiddleware)
+      .concat(staleMiddleware),
+  // .concat(timeoutSchedulerMiddleware)
+  // .concat(thunk)
+  // .concat(vanillaPromiseMiddleware)
+  // .concat(loggerMiddleware),
+});
+
+export type TRootState = ReturnType<typeof rootReducer>;
+export type TAppDispatch = typeof store.dispatch;
+export default store;

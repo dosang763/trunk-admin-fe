@@ -1,0 +1,20 @@
+{
+  "cSpell.words": [
+    "comicaljs",
+    "coor",
+    "extralight",
+    "FULLNODE",
+    "Sceneframe",
+    "SGT",
+    "tailwindcss",
+    "Toomic",
+    "toomics",
+    "ultrabold",
+    "uuidv",
+    "Webtoon"
+  ],
+  "editor.formatOnSave": true,
+  "prettier.tabWidth": 2,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "workbench.preferredDarkColorTheme": "Default Light+"
+}

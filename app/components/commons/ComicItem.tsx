@@ -1,0 +1,145 @@
+/* eslint-disable @next/next/no-img-element */
+import { DraggableAttributes } from "@dnd-kit/core";
+import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
+import { IComicsDisplay } from "../../shared/types/comics";
+import { ComicUtils } from "../../utils/comic";
+import CloseIcon from "../icons/CloseIcon";
+
+const sizesCard = {
+  l: {
+    h: "555px",
+    w: "390px",
+  },
+  m: {
+    h: "195px",
+    w: "114px",
+  },
+};
+
+export interface ComicsItemProps extends IComicsDisplay {
+  sortable: {
+    attributes: DraggableAttributes;
+    listeners: SyntheticListenerMap | undefined;
+  };
+  onAdd?: (item: IComicsDisplay) => void;
+  onRemove?: (item: IComicsDisplay) => void;
+  genreId?: number;
+}
+
+export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
+  const { attributes, listeners } = sortable;
+  const { id, imagePcThumbnail, title, dataStatistic, webtoonGenre, itemNew } = item;
+  if (itemNew)
+    return (
+      <div className="relative bg-white rounded-[10px] overflow-hidden w-[228px] h-[415px] flex items-center justify-center shadow-md">
+        <div
+          className={`h-icon-sm w-icon-sm`}
+          onClick={(e) => {
+            onAdd?.(item);
+          }}
+        >
+          <CloseIcon
+            className={`fill-icon rounded-[20px] shadow-md ${
+              (genreId && genreId > 0 && "cursor-pointer") || "cursor-auto"
+            }`}
+            style={{
+              transform: "scale(3) rotate(45deg)",
+            }}
+          />
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
+      {/* Cover */}
+      <img src={imagePcThumbnail} alt={title} className={`w-[228px] h-[324px]`} {...listeners} />
+      {/* Icon close */}
+      {onRemove && (
+        <div
+          className="absolute self-end h-icon-sm w-icon-sm top-2 right-2 cursor-pointer"
+          onClick={() => {
+            onRemove?.(item);
+          }}
+        >
+          <CloseIcon className="fill-icon rounded-[20px] shadow-md" />
+        </div>
+      )}
+      {/* Info */}
+      <div className="p-[15px] flex flex-col gap-[5px] self-stretch relative w-full" {...listeners}>
+        <p className="font-semibold leading-[21px] text-base text-black/90 h-[38px] line-clamp-1 text-ellipsis !inline-block">
+          {title}
+        </p>
+        <div className="flex justify-between items-start self-stretch relative w-full bg-transparent">
+          <div className="flex gap-2.5 items-start relative bg-transparent">
+            <small
+              className={
+                "font-medium leading-[18px] text-sm " + ComicUtils.getColorGenre(webtoonGenre.title)
+              }
+            >
+              {webtoonGenre.title}
+            </small>
+          </div>
+          {dataStatistic && (
+            <div className="rounded-[10px] px-2.5 flex gap-2.5 justify-center items-center relative h-[18px] bg-black/[0.06]">
+              <small className="font-medium leading-[11px] text-[11px] text-black/50">
+                {dataStatistic.count}
+              </small>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProps) => {
+  const { attributes, listeners } = sortable;
+  const { id, imagePcThumbnail, title, dataStatistic, webtoonGenre } = item;
+  const size = sizesCard["l"];
+  return (
+    <div
+      className={`overflow-hidden rounded-[10px] flex flex-col gap-0 items-start relative w-[${size.w}] bg-black`}
+      {...attributes}
+    >
+      {/* Cover */}
+      <img src={imagePcThumbnail} alt={title} className={`w-[228px] h-[324px]`} {...listeners} />
+      {/* Overlay */}
+      <div
+        className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}
+        {...listeners}
+      ></div>
+      {/* Icon close */}
+      <div
+        className="absolute self-end h-icon-sm w-icon-sm  top-[17px] right-[9px] cursor-pointer"
+        onClick={() => {
+          onRemove?.(item);
+        }}
+      >
+        <CloseIcon className="fill-icon" />
+      </div>
+      {/* Title */}
+      <div className="absolute bottom-0 flex justify-center w-full">
+        <div className="pt-0 pb-[30px] flex flex-col gap-2.5 justify-end items-start self-stretch w-[330px] bg-transparent">
+          <div className="flex flex-col gap-[7px] justify-end items-start self-stretch relative w-full bg-transparent">
+            <h1 className="pl-3 font-semibold leading-[23px] text-[21px] text-white line-clamp-2 text-ellipsis">
+              {title}
+            </h1>
+            <div className="px-3 flex justify-between items-center self-stretch relative w-full bg-transparent">
+              <div className="flex gap-2.5 items-start relative bg-transparent">
+                <p className="font-medium text-[14px] leading-[21px] text-base text-white/70">
+                  {webtoonGenre?.title}
+                </p>
+              </div>
+              <div className="rounded-[10px] px-2.5 flex gap-2.5 justify-center items-center relative h-[18px] bg-black/70">
+                <small className="font-medium leading-[10px] text-[10px] text-white/70">
+                  {dataStatistic?.count}
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

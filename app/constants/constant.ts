@@ -1,0 +1,82 @@
+export type TToken = "0" | "1";
+
+export type TDenom = {
+  name: "EP" | "FLKZ";
+  symbol: "EP" | "FLKZ";
+  tokenType: TToken;
+};
+
+export const SRT: TDenom = {
+  name: "EP",
+  symbol: "EP",
+  tokenType: "0",
+};
+
+export const SGT: TDenom = {
+  name: "FLKZ",
+  symbol: "FLKZ",
+  tokenType: "1",
+};
+
+export const TOAST_MESSAGE = {
+  SUCCESS: {
+    title: "Changes saved",
+    description: "All your changes have been saved",
+    type: "success" as const,
+  },
+
+  DELETE_SUCCESS: {
+    title: "Deleted successfully",
+    description: "The record has been deleted successfully.",
+    type: "success" as const,
+  },
+  ERROR: {
+    title: "Something went wrong",
+    type: "danger" as const,
+  },
+};
+
+export const DEFAULT_PAGE_LIMIT = 20;
+
+export const VALUE_OF_INJECTION = "VALUE_OF_INJECTION";
+export const MINUTES_OF_ROUTINE_INJECTION = "MINUTES_OF_ROUTINE_INJECTION";
+export const MINIMUM_VALUE_OF_CURRENT_POOL = "MINIMUM_VALUE_OF_CURRENT_POOL";
+export const INIT_POOL = "INIT_POOL";
+export const SWAP_FEE = "SWAP_FEE";
+export const EXCHANGE_RATE = "EXCHANGE_RATE";
+
+export const DATEPICKER_FROM = "from";
+export const DATEPICKER_TO = "to";
+export const DAILY = "Daily";
+export const MONTHLY = "Monthly";
+export const HOURLY = "Hourly";
+export const MAX_DATE = 90;
+
+export const DESKTOP = "desktop";
+export const SMART_PHONE = "smartphone";
+export const TABLET = "tablet";
+export const PC = "PC";
+export const MOBILE = "Mobile";
+export const IPAD = "Ipad";
+
+export const TIME_START_CHECK_EXPIRED = Number(process.env.NEXT_PUBLIC_START_CHECK_EXPIRED);
+
+export const NOTIFICATION_TYPE = {
+  ALL: "all_user",
+  INDIVIDUAL: "individual",
+};
+export const START_DATE = "startDate";
+export const END_DATE = "endDate";
+
+export enum ComicManagementTypeError {
+  EXISTED = "webtoon-title/existed",
+}
+
+export enum EpisodeManagementTypeError {
+  TITLE_EXISTED = "webtoon-title/existed",
+  EPISODE_EXISTED = "webtoon-episode/existed",
+}
+
+export const REG_EXP = {
+  DECIMAL_NUMBER: /^\d*\.?\d*$/,
+};

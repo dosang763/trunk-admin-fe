@@ -1,0 +1,103 @@
+import axios, { AxiosResponse } from "axios";
+
+export type UploadFolder =
+  | "badge"
+  | "items"
+  | "setting"
+  | "common"
+  | "event"
+  | "webtoon"
+  | "ai_webtoon";
+
+export type TReturnUploadImage = AxiosResponse<{ path: string; thumbnailPath: string }>;
+export type TReturnMultiUploadImage = AxiosResponse<{
+  listPath: string[];
+  listPathThumbnail: string[];
+}>;
+export type TReturnUploadMultiFile = AxiosResponse<{
+  listPath: string[];
+}>;
+
+export type TReturnGenerateUploadSignature = AxiosResponse<{
+  urls: string[];
+  thumbnailUrls: string[];
+}>;
+
+export type TUploadOptions = {
+  folder: UploadFolder;
+  file: File;
+};
+
+export type TMultiUploadOptions = {
+  folder: UploadFolder;
+  files: FileList;
+};
+
+export type TGenerateUploadSignatureOptions = {
+  keys: string[];
+  folder: UploadFolder;
+};
+
+export const FileService = {
+  uploadImage: (options: TUploadOptions): Promise<TReturnUploadImage> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      formData.append("image", options.file);
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/image/${options.folder}`, formData)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+    });
+  },
+  uploadMultiImage: (options: TMultiUploadOptions): Promise<TReturnMultiUploadImage> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      Array.from(options.files).forEach((file) => formData.append("images", file));
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/multiple-image/${options.folder}`, formData)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+    });
+  },
+  uploadMultiFile: (options: TMultiUploadOptions): Promise<TReturnUploadMultiFile> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      Array.from(options.files).forEach((file) => formData.append("files", file));
+
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/multiple-file/${options.folder}`, formData)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
+  },
+  generateUploadSignature: (
+    options: TGenerateUploadSignatureOptions,
+  ): Promise<TReturnGenerateUploadSignature> => {
+    return new Promise((resolve, reject) => {
+      if (options.keys.some((key) => /\s/.test(key))) {
+        reject(new Error("Keys cannot contain whitespace"));
+        return;
+      }
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/generate-upload-signature`, options)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+    });
+  },
+};

@@ -1,0 +1,32 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws --version
+      - aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin 616618033330.dkr.ecr.${AWS_REGION}.amazonaws.com
+      - export COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-8)
+      - export IMAGE_TAG=${COMMIT_HASH}
+      - export REPOSITORY_URI=616618033330.dkr.ecr.${AWS_REGION}.amazonaws.com/${ENV}-bullet-r2e-admin-fe
+      - echo "REPOSITORY_URI ${REPOSITORY_URI}"
+      - export ENV_FOR=${ENV_FOR}
+  build:
+    commands:
+      - echo Build started on `date` at commitID ${COMMIT_HASH}
+      - echo Adding ENV, config ...
+      - aws ssm get-parameter --with-decryption --name /${ENV}/r2e-admin-fe/env --region ${AWS_REGION} | jq -r '.Parameter.Value' > .env
+      # - cp .env.local.example .env
+      - cat .env
+      - echo Building the Docker image... $REPOSITORY_URI:$IMAGE_TAG
+      - docker build -t $REPOSITORY_URI:latest -f Dockerfile .
+      - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo pushing to repo
+      - docker push $REPOSITORY_URI:latest
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - echo Writing image definitions file with IMAGE_TAG ${IMAGE_TAG}
+      - printf '[{"name":"r2e-admin-fe","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > ${ENV}-bullet-r2e-admin-fe.json
+artifacts:
+  files: ${ENV}-bullet-r2e-admin-fe.json
