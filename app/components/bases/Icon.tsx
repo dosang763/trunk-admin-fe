@@ -17,10 +17,7 @@ export default function Icon({
 }: IconProps): React.ReactElement {
   return (
     <svg
-      className={cn(
-        "w-full h-full select-none cursor-pointer",
-        className ? className : "fill-white",
-      )}
+      className={cn("select-none cursor-pointer", className ? className : "fill-white")}
       xmlns="http://www.w3.org/2000/svg"
       width={viewBoxWidth}
       height={viewBoxHeight}
