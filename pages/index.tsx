@@ -7,7 +7,7 @@ import DefaultLayout from "../app/components/layouts/DefaultLayout";
 import Protector from "../app/components/layouts/Protector";
 import { useAppSelector } from "../app/hooks/common";
 import { findRouteAllowAccessForLogin } from "../app/utils/validate";
-import LoadingFullScreen from "../app/components/LoadingFullScreen";
+// import LoadingFullScreen from "../app/components/LoadingFullScreen";
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -25,12 +25,13 @@ const Home: NextPage = () => {
     router.push(routeForLogin);
   }, [router, menuAllowAdminAccess]);
 
+  {
+    /* <LoadingFullScreen /> */
+  }
   return (
     <Protector>
       {(() => {
-        if (menuAllowAdminAccess.length === 0) {
-          return <LoadingFullScreen />;
-        } else if (menuAllowAdminAccess.length > 0 && !bShowNotAllowAccessPage) {
+        if (menuAllowAdminAccess.length > 0 && !bShowNotAllowAccessPage) {
           return (
             <DefaultLayout title="TOO3" description="TOO3 Admin Home Page">
               <AdminOverStatisticsComponent />

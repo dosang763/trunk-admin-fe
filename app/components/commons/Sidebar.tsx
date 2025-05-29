@@ -187,7 +187,7 @@ export default function Sidebar(): React.ReactElement {
               "rotate-180": !accessibilityState.bSidebarOn,
             })}
           >
-            <HalfArrowLeftIcon className="fill-icon-primary" />
+            <HalfArrowLeftIcon className="fill-icon-primary w-full h-full" />
           </div>
         </div>
       </div>

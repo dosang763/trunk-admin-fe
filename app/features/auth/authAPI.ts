@@ -7,10 +7,12 @@ import { TUser } from "./authSlice";
 
 export type TLoginReturn = {
   data: {
-    access_token?: string;
-    refresh_token?: string;
-    type: string;
-    message: string[];
+    data: {
+      access_token?: string;
+      refresh_token?: string;
+      type: string;
+      message: string[];
+    };
   };
 };
 export type TLoginOption = { username: string; password: string; delay?: number };
@@ -52,7 +54,7 @@ const _login: TRequest<TLoginReturn, TLoginOption> = requestCreator<TLoginReturn
           reject(err.response);
         });
     });
-  },
+  }
 );
 
 const _fetchProfile: TRequest<TProfileReturn> = requestCreator<TProfileReturn, unknown>(() => {
@@ -85,7 +87,7 @@ const _resetPassword: TRequest<unknown, TResetPasswordOption> = requestCreator<
     resolve(
       axios.put(`${process.env.NEXT_PUBLIC_API_URL}/auth/reset-password/${options.token}`, {
         password: options.password,
-      }),
+      })
     );
   });
 });
@@ -98,7 +100,7 @@ const _setPassword: TRequest<unknown, TSetPasswordOption> = requestCreator<
     resolve(
       axios.put(`${process.env.NEXT_PUBLIC_API_URL}/auth/set-password/${options.token}`, {
         password: options.password,
-      }),
+      })
     );
   });
 });
@@ -109,10 +111,10 @@ const _fetchResetPasswordToken: TRequest<unknown, string> = requestCreator<unkno
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
           params: { token },
-        }),
+        })
       );
     });
-  },
+  }
 );
 
 const _fetchSetPasswordToken: TRequest<unknown, string> = requestCreator<unknown, string>(
@@ -121,10 +123,10 @@ const _fetchSetPasswordToken: TRequest<unknown, string> = requestCreator<unknown
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
           params: { token },
-        }),
+        })
       );
     });
-  },
+  }
 );
 
 const _refreshToken: TRequest<TLoginReturn, string> = requestCreator<TLoginReturn, string>(
@@ -141,7 +143,7 @@ const _refreshToken: TRequest<TLoginReturn, string> = requestCreator<TLoginRetur
           reject(err.response);
         });
     });
-  },
+  }
 );
 
 const login = attachAbortController<TLoginReturn, TLoginOption>(_login);

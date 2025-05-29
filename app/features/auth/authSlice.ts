@@ -71,7 +71,7 @@ const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (s
 
 const _setRefreshToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (
   state,
-  action,
+  action
 ) => {
   state.refreshToken = action.payload;
 };
@@ -142,7 +142,7 @@ const login = createAsyncThunk("auth/login", (options: TLoginOption, { rejectWit
     .login(options)
     .then((response) => {
       return {
-        ...response.data,
+        ...response.data.data,
         username: options.username,
       };
     })
@@ -167,7 +167,7 @@ const fetchProfile = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const forgotPassword = createAsyncThunk(
@@ -185,7 +185,7 @@ const forgotPassword = createAsyncThunk(
         return rejectWithValue(err.data);
       });
     return res;
-  },
+  }
 );
 
 const resetPassword = createAsyncThunk(
@@ -193,7 +193,7 @@ const resetPassword = createAsyncThunk(
   async (options: TResetPasswordOption) => {
     const res = await authAPI.resetPassword(options);
     return res;
-  },
+  }
 );
 
 const setPassword = createAsyncThunk("auth/set-password", async (options: TSetPasswordOption) => {
@@ -206,7 +206,7 @@ const fetchResetPasswordToken = createAsyncThunk(
   async (token: string) => {
     const res = await authAPI.fetchResetPasswordToken(token);
     return res;
-  },
+  }
 );
 
 const fetchSetPasswordToken = createAsyncThunk(
@@ -214,7 +214,7 @@ const fetchSetPasswordToken = createAsyncThunk(
   async (token: string) => {
     const res = await authAPI.fetchSetPasswordToken(token);
     return res;
-  },
+  }
 );
 
 const refreshToken = createAsyncThunk(
@@ -231,7 +231,7 @@ const refreshToken = createAsyncThunk(
         return rejectWithValue(err.data);
       });
     return res;
-  },
+  }
 );
 
 const authSlice = createSlice({
@@ -357,8 +357,8 @@ const authSlice = createSlice({
     builder
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.bLoadingRefreshToken = "fulfilled";
-        const accessToken = action.payload.access_token;
-        const refreshToken = action.payload.refresh_token;
+        const accessToken = action.payload.data.access_token;
+        const refreshToken = action.payload.data.refresh_token;
         state.token = accessToken;
         state.refreshToken = refreshToken;
         window && window.localStorage.setItem(LOCAL_STORAGE_KEYS.accessToken, accessToken || "");
