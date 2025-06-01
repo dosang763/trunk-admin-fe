@@ -140,7 +140,9 @@ const LanguageManagement = () => {
               "btn-primary": status === STATUS.ACTIVE,
               "btn-third": status === STATUS.INACTIVE,
             })}
-            onClick={handleOpenConfirmChangeStatus.bind(null, item?.langId, status)}
+            onClick={() => {
+              if (item?.langId) handleOpenConfirmChangeStatus(item?.langId, status as STATUS);
+            }}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
           </Button>

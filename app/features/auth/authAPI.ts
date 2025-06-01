@@ -4,6 +4,7 @@ import { requestCreator, TRequest } from "../../classes/API";
 // import { useAppDispatch } from "../../hooks/common";
 // import { toastMessageActions } from "../toastMessage/toastMessageSlice";
 import { TUser } from "./authSlice";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TLoginReturn = {
   data: {
@@ -42,7 +43,7 @@ const _login: TRequest<TLoginReturn, TLoginOption> = requestCreator<TLoginReturn
   (options) => {
     return new Promise((resolve, reject) => {
       const { username, password } = options;
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/login`, {
           username,
           password,

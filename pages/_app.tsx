@@ -15,16 +15,15 @@ import { useAppDispatch, useAppSelector, useModalQueue, useMouseClick } from "..
 import store, { persistor } from "../app/store";
 import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
-import "../styles/globals.css";
 import { menuManagementAsyncActions } from "../app/features/admin/menuManagementSlice";
 import { PersistGate } from "redux-persist/integration/react";
+import { publicRoute } from "@/app/constants/constant";
+import "../styles/globals.css";
 
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);
-  const { token } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
-  const publicRoute = ["/login", "/forgot-password", "/reset-password"];
   const pathname = router.pathname;
   // App context
   const [langSelected, setLangSelected] = useState<TLanguage>("en");

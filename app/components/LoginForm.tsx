@@ -63,7 +63,6 @@ const LoginForm = () => {
         password: password,
       })
     );
-    router.push("/system-config/menu-setting");
   }, [username, password, dispatch, validator]);
 
   useLayoutEffect(() => {
@@ -72,20 +71,6 @@ const LoginForm = () => {
         if (previousRoute) {
           router.push(previousRoute);
         } else {
-          // dispatch(
-          //   routeActions.updateExpand({
-          //     stats: true,
-          //     user: false,
-          //     trans: false,
-          //     system: false,
-          //     claim: false,
-          //     customer: false,
-          //     admin: false,
-          //     event: false,
-          //     contents: false,
-          //   })
-          // );
-          // await dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
           router.push("/");
         }
       }

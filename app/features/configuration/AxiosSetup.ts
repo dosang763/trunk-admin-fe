@@ -6,10 +6,9 @@ import axios, { AxiosError } from "axios";
 import _ from "lodash";
 // import { useAuthStore } from "@/stores/authStore";
 import { baseURL } from "@/app/constants/env";
-import authAPI from "../auth/authAPI";
+// import authAPI from "../auth/authAPI";
 import { accessTokenStorage, refreshTokenStorage } from "@/app/utils/storageManager";
-
-let refreshingFn: ReturnType<typeof authAPI.refreshToken> | undefined = undefined;
+// let refreshingFn: ReturnType<typeof authAPI.refreshToken> | undefined = undefined;
 
 function isUnauthorizedError(error: AxiosError<unknown>) {
   return error.response?.status === 401 && !error.response.config.url?.includes("refresh-token");
@@ -87,7 +86,6 @@ axiosInstance.interceptors.response.use(
       // }
       accessTokenStorage.delete();
       refreshTokenStorage.delete();
-      logout();
     }
 
     const isProtectedRoute = originalConfig.url?.includes("auth");
