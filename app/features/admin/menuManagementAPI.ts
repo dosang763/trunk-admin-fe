@@ -2,6 +2,8 @@ import axios from "axios";
 import { TRequest, requestCreator } from "../../classes/API";
 import { TAdminRole, TSectionsPage, TStatus } from "./menuManagementSlice";
 import { attachAbortController } from "../../classes/AbortSignal";
+import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../configuration/AxiosSetup";
 
 type TMenuManagementData = {
   id: number;
@@ -14,11 +16,17 @@ type TMenuManagementData = {
 
 type TMenuAllowAdminAccessData = {
   id: number;
-  title: TSectionsPage;
-  subtitle: string;
-  status: TStatus;
   createdAt: string;
   updatedAt: string;
+  deletedAt: null;
+  key: string;
+  label: string;
+  icon: string;
+  route: string;
+  order: number;
+  status: string;
+  parentId: number;
+  children: Omit<TMenuAllowAdminAccessData, "children">[];
 };
 
 export type TMenuManagementReturn = {
@@ -29,9 +37,7 @@ type TUpdateMenuManagementReturn = {
   data: boolean;
 };
 
-export type TMenuAllowAdminAccessReturn = {
-  data: TMenuAllowAdminAccessData[];
-};
+export type TMenuAllowAdminAccessReturn = IResponseData<TMenuAllowAdminAccessData[]>;
 
 export type TMenuManagementRequest = {
   adminId: number;
@@ -54,7 +60,7 @@ const _updateMenuManagement: TRequest<TUpdateMenuManagementReturn, TMenuManageme
       resolve(
         axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/action-menu-active-by-admin`, {
           ...options,
-        }),
+        })
       );
     });
   });
@@ -64,12 +70,12 @@ const _fetMenuAllowAdminAccess: TRequest<TMenuAllowAdminAccessReturn, unknown> =
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin-menu/menu`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/menu`));
   });
 });
 
 const fetchMenuManagement = attachAbortController<TMenuManagementReturn, number>(
-  _fetchMenuManagement,
+  _fetchMenuManagement
 );
 
 const updateMenuManagement = attachAbortController<
@@ -78,7 +84,7 @@ const updateMenuManagement = attachAbortController<
 >(_updateMenuManagement);
 
 const fetMenuAllowAdminAccess = attachAbortController<TMenuAllowAdminAccessReturn, unknown>(
-  _fetMenuAllowAdminAccess,
+  _fetMenuAllowAdminAccess
 );
 
 const menuManagementAPI = { fetchMenuManagement, updateMenuManagement, fetMenuAllowAdminAccess };

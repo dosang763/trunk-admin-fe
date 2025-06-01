@@ -12,17 +12,20 @@ import { adminQuestionAndAnswerAsyncActions } from "../app/features/customerServ
 import { modalSliceActions } from "../app/features/modal/modal";
 import { isRoute, routeActions } from "../app/features/route/routeSlice";
 import { useAppDispatch, useAppSelector, useModalQueue, useMouseClick } from "../app/hooks/common";
-import store from "../app/store";
+import store, { persistor } from "../app/store";
 import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
 import "../styles/globals.css";
 import { menuManagementAsyncActions } from "../app/features/admin/menuManagementSlice";
+import { PersistGate } from "redux-persist/integration/react";
 
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);
+  const { token } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
-
+  const publicRoute = ["/login", "/forgot-password", "/reset-password"];
+  const pathname = router.pathname;
   // App context
   const [langSelected, setLangSelected] = useState<TLanguage>("en");
 
@@ -54,10 +57,12 @@ function App({ children }: { children: React.ReactElement }) {
   }, [dispatch, router]);
 
   useEffect(() => {
-    dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
-    dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
-    dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
-  }, [dispatch]);
+    if (!publicRoute.includes(pathname)) {
+      dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
+      dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
+      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
+    }
+  }, [dispatch, pathname]);
 
   useEffect(() => {
     // get old token from local storage
@@ -79,9 +84,11 @@ function App({ children }: { children: React.ReactElement }) {
 function Root({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
-      <App>
-        <Component {...pageProps} />
-      </App>
+      <PersistGate loading={null} persistor={persistor}>
+        <App>
+          <Component {...pageProps} />
+        </App>
+      </PersistGate>
     </Provider>
   );
 }

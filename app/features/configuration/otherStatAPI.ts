@@ -1,11 +1,10 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TOtherStatConfiguration, TOtherStatRequest } from "./otherStatSlice";
+import { TAdminSettingAccessPage, TAdminSettingGroup, TOtherStatRequest } from "./otherStatSlice";
+import { IResponseData } from "@/app/shared/types/type";
 
-export type TOtherStatReturn = {
-  data: TOtherStatConfiguration;
-};
+export type TOtherStatReturn = IResponseData<TAdminSettingAccessPage>;
 
 export type TUpdateOtherStatReturn = {
   status: number;
@@ -16,8 +15,21 @@ const _fetchOtherStat: TRequest<TOtherStatReturn> = requestCreator<TOtherStatRet
     return new Promise((resolve) => {
       resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/system-config/other-config`));
     });
-  },
+  }
 );
+
+const _fetchSettingByGroup: TRequest<TOtherStatReturn, TAdminSettingGroup> = requestCreator<
+  TOtherStatReturn,
+  TAdminSettingGroup
+>((params) => {
+  return new Promise((resolve) => {
+    resolve(
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
+        params,
+      })
+    );
+  });
+});
 
 const _updateOtherStat: TRequest<TUpdateOtherStatReturn, TOtherStatRequest> = requestCreator<
   TUpdateOtherStatReturn,
@@ -29,10 +41,13 @@ const _updateOtherStat: TRequest<TUpdateOtherStatReturn, TOtherStatRequest> = re
 });
 
 const fetchOtherStat = attachAbortController<TOtherStatReturn>(_fetchOtherStat);
+const fetchSettingByGroup = attachAbortController<TOtherStatReturn, TAdminSettingGroup>(
+  _fetchSettingByGroup
+);
 const updateOtherStat = attachAbortController<TUpdateOtherStatReturn, TOtherStatRequest>(
-  _updateOtherStat,
+  _updateOtherStat
 );
 
-const otherStatAPI = { fetchOtherStat, updateOtherStat };
+const otherStatAPI = { fetchOtherStat, fetchSettingByGroup, updateOtherStat };
 
 export default otherStatAPI;

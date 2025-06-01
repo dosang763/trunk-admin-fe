@@ -1,0 +1,12 @@
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+export const formatDate = (date: string, is12HourFormat = false) => {
+  const localTimezone = dayjs.tz.guess();
+  const format = is12HourFormat ? "YYYY-MM-DD HH:mm:ss A" : "YYYY-MM-DD HH:mm:ss";
+  return dayjs(date).tz(localTimezone).format(format);
+};

@@ -14,13 +14,22 @@ const nextConfig = {
       "random.imagecdn.app",
     ],
   },
-  webpack(config, { dev, isServer }) {
-    if (dev && !isServer) {
-      config.watchOptions = {
-        poll: 1000,
-        aggregateTimeout: 300,
-      };
-    }
+  // webpack(config, { dev, isServer }) {
+  //   if (dev && !isServer) {
+  //     config.watchOptions = {
+  //       poll: 1000,
+  //       aggregateTimeout: 300,
+  //     };
+  //   }
+  //   return config;
+  // },
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/i,
+      include: /.*\.svg$/, // this allows icon.svg in app dir to work. All SVGs to be handled by SVGR are in src/assets
+      use: ["@svgr/webpack"],
+    });
+
     return config;
   },
 };

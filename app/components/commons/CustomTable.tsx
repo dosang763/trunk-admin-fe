@@ -41,7 +41,7 @@ const CustomTable = ({
       <table
         className={cn(
           "border-[1px] border-solid border-[#1717171a] w-full",
-          customClassTable ? customClassTable : "",
+          customClassTable ? customClassTable : ""
         )}
       >
         <thead>
@@ -56,7 +56,7 @@ const CustomTable = ({
                       "py-2 bg-[#f8f8f8] border border-solid border-[#1717171a] text-sm text-[#17171780] font-[600]",
                       `min-w-[${th.width ? th.width : "80px"}]`,
                       th.customClass ? th.customClass : "",
-                      isStickyHeader ? "sticky top-0 z-[2] border-t-0 border-l-0" : "",
+                      isStickyHeader ? "sticky top-0 z-[2] border-t-0 border-l-0" : ""
                     )}
                     style={th.customStyle}
                     rowSpan={th.rowSpan}
@@ -65,7 +65,7 @@ const CustomTable = ({
                   >
                     {th.value}
                   </th>
-                ),
+                )
               )}
             </tr>
           ))}

@@ -17,6 +17,9 @@ const SystemConfigSideBarSection = ({ handleClickTab }: Props) => {
       const isTabAllowAccess = checkTabAllowAccess(item.value, menuAllowAdminAccess);
       if (isTabAllowAccess) return item;
     });
+
+    console.log(tabs);
+
     if (tabs.length) setShowSection(true);
     else setShowSection(false);
   }, [menuAllowAdminAccess]);

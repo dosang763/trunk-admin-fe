@@ -1,0 +1,12 @@
+export enum SettingGroup {
+  UI_MENU = "ui_menu",
+  ACCESS_PAGE = "access_page",
+  IMAGE_ACCESS_PAGE = "image_access_page",
+  LINK_TREE = "link_tree",
+  LINK_TREE_WHITEPAPER = "link_tree_whitepaper",
+}
+
+export enum STATUS {
+  ACTIVE = "active",
+  INACTIVE = "inactive",
+}

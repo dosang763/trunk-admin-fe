@@ -14,21 +14,23 @@ import ExpiredTimeClock from "../ExpiredTimeClock";
 import HalfArrowLeftIcon from "../icons/HalfArrowLeftIcon";
 import LogoutIcon from "../icons/LogoutIcon";
 import { rolesOption } from "../modals/CreateAdminAccountModal";
-import {
-  AdminSideBarSection,
-  ClaimRequestSideBarSection,
-  ContentSideBarSection,
-  CustomerSideBarSection,
-  EventSideBarSection,
-  StatisticSideBarSection,
-  SystemConfigSideBarSection,
-  TransactionSideBarSection,
-  UserSideBarSection,
-} from "../sideBar";
+// import {
+//   AdminSideBarSection,
+//   ClaimRequestSideBarSection,
+//   ContentSideBarSection,
+//   CustomerSideBarSection,
+//   EventSideBarSection,
+//   StatisticSideBarSection,
+//   SystemConfigSideBarSection,
+//   TransactionSideBarSection,
+//   UserSideBarSection,
+// } from "../sideBar";
+import SideBarSection from "./SideBarSection";
 
 export default function Sidebar(): React.ReactElement {
   const router = useRouter();
   const accessibilityState = useAppSelector((state) => state.accessibility);
+  const { menuAllowAdminAccess } = useAppSelector((state) => state.menuManagement);
   const user = useProfileUser();
   const isMobile = useWindowResizeMobile(1025);
 
@@ -66,6 +68,8 @@ export default function Sidebar(): React.ReactElement {
     );
     rSideBar.current?.scrollTo(0, Number(initPositionSideBar));
   }, []);
+
+  console.log(menuAllowAdminAccess);
 
   const renderContent = useCallback((): React.ReactElement => {
     return (
@@ -114,7 +118,7 @@ export default function Sidebar(): React.ReactElement {
                 )}
               </div>
               <div className="flex flex-col">
-                <StatisticSideBarSection handleClickTab={handleSideBarScroll} />
+                {/* <StatisticSideBarSection handleClickTab={handleSideBarScroll} />
                 <UserSideBarSection handleClickTab={handleSideBarScroll} />
                 <ContentSideBarSection handleClickTab={handleSideBarScroll} />
                 <EventSideBarSection handleClickTab={handleSideBarScroll} />
@@ -122,7 +126,19 @@ export default function Sidebar(): React.ReactElement {
                 <SystemConfigSideBarSection handleClickTab={handleSideBarScroll} />
                 <ClaimRequestSideBarSection handleClickTab={handleSideBarScroll} />
                 <CustomerSideBarSection handleClickTab={handleSideBarScroll} />
-                <AdminSideBarSection handleClickTab={handleSideBarScroll} />
+                <AdminSideBarSection handleClickTab={handleSideBarScroll} /> */}
+                {menuAllowAdminAccess.map((menu) => {
+                  return (
+                    <SideBarSection
+                      title={menu.label}
+                      keyRoute={menu.key}
+                      icon={menu.icon}
+                      handleClickTab={handleSideBarScroll}
+                      route={menu.route}
+                      subMenu={menu.children}
+                    ></SideBarSection>
+                  );
+                })}
               </div>
             </div>
             <div

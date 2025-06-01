@@ -3,12 +3,10 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import methods from "validator";
 import { TObject, TRule } from "../classes/Validator";
-import { menuManagementAsyncActions } from "../features/admin/menuManagementSlice";
 import { authActions, authAsyncActions } from "../features/auth/authSlice";
-import { routeActions } from "../features/route/routeSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { useValidator } from "../hooks/useValidator";
 import { Button } from "./bases/Button";
@@ -65,28 +63,29 @@ const LoginForm = () => {
         password: password,
       })
     );
+    router.push("/system-config/menu-setting");
   }, [username, password, dispatch, validator]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     (async () => {
       if (token) {
         if (previousRoute) {
           router.push(previousRoute);
         } else {
-          dispatch(
-            routeActions.updateExpand({
-              stats: true,
-              user: false,
-              trans: false,
-              system: false,
-              claim: false,
-              customer: false,
-              admin: false,
-              event: false,
-              contents: false,
-            })
-          );
-          await dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
+          // dispatch(
+          //   routeActions.updateExpand({
+          //     stats: true,
+          //     user: false,
+          //     trans: false,
+          //     system: false,
+          //     claim: false,
+          //     customer: false,
+          //     admin: false,
+          //     event: false,
+          //     contents: false,
+          //   })
+          // );
+          // await dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
           router.push("/");
         }
       }
@@ -251,6 +250,8 @@ const LoginForm = () => {
     password,
     showPassword,
   ]);
+
+  if (token) return;
 
   return (
     <div className="flex flex-col items-center justify-center w-screen h-screen p-5">

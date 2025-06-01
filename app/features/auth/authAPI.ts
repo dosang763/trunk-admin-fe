@@ -43,7 +43,7 @@ const _login: TRequest<TLoginReturn, TLoginOption> = requestCreator<TLoginReturn
     return new Promise((resolve, reject) => {
       const { username, password } = options;
       axios
-        .post(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/login`, {
           username,
           password,
         })

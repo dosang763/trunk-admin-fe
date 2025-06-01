@@ -455,8 +455,9 @@ const OverallStatisticsDaily = () => {
                 >
                   <div className="flex justify-between">
                     <div>{(text as string) + " "}</div>
-                    {ele.Date !== "Total" && (
+                    {/* {ele.Date !== "Total" && (
                       <Link
+                        passHref
                         href={{
                           pathname: "/statistics/overall-stats",
                           query: {
@@ -471,7 +472,7 @@ const OverallStatisticsDaily = () => {
                       >
                         ({moment(ele.Date).format("ddd")})
                       </Link>
-                    )}
+                    )} */}
                   </div>
                 </td>
               );
@@ -695,6 +696,8 @@ const OverallStatisticsDaily = () => {
       setHeightTh(heightTh + 1);
     }
   }, [dailyList]);
+
+  console.log(listBody);
 
   return (
     <>

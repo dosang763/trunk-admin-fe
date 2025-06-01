@@ -5,7 +5,8 @@ import { useAppDispatch } from "../hooks/common";
 import CheckBox from "./bases/CheckBox";
 import ConfigurationSection from "./commons/ConfigurationSection";
 
-import userMenuAPI from "../features/user-menu//userMenuApi";
+import adminSettingAPI from "../features/configuration/adminSettingAPI";
+import { SettingGroup, STATUS } from "../utils/enum";
 
 const MenuDisplaySetting = () => {
   const dispatch = useAppDispatch();
@@ -13,19 +14,25 @@ const MenuDisplaySetting = () => {
   const [userMenu, setUserMenu] = useState<any[]>([]);
 
   useEffect(() => {
-    userMenuAPI.getUserMenu({}).then((res: any) => {
-      setUserMenu(res.data);
-    });
+    adminSettingAPI
+      .fetchAdminUIMenu({
+        group: SettingGroup.UI_MENU,
+      })
+      .then((res) => {
+        setUserMenu(res.data.data);
+      });
   }, []);
 
   const handleConfirmUpdate = useCallback(() => {
     setUpdating(true);
-    const listStatus = userMenu.map((item) => {
-      return item.status;
-    });
-    userMenuAPI
-      .updateUserMenu({
-        listStatus,
+    adminSettingAPI
+      .updateAdminSetting({
+        settings: userMenu.map((item) => {
+          return {
+            key: item.key,
+            status: item.status,
+          };
+        }),
       })
       .then((_res: any) => {
         dispatch(
@@ -53,9 +60,9 @@ const MenuDisplaySetting = () => {
   }, [dispatch, userMenu, handleConfirmUpdate]);
 
   const changeStatus = (item: any) => {
-    const newMenuUser = userMenu.map((menu: any) => {
+    const newMenuUser = userMenu.map((menu) => {
       if (menu.id === item.id) {
-        return { ...menu, status: !menu.status };
+        return { ...menu, status: menu.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE };
       }
       return menu;
     });
@@ -68,12 +75,13 @@ const MenuDisplaySetting = () => {
       onUpdateBtnClickedHandler={handleOnUpdateBtnClicked}
       isButtonUpdate={true}
       isUpdating={updating}
+      expand
     >
-      <div className="flex flex-row gap-8">
-        {userMenu.map((item: any) => (
+      <div className="flex flex-row gap-8 overflow-auto">
+        {userMenu.map((item) => (
           <div key={item.id} className="flex items-center justify-between gap-2">
-            <CheckBox checked={item.status} onClick={() => changeStatus(item)} />
-            <div>{item.title}</div>
+            <CheckBox checked={item.status === STATUS.ACTIVE} onClick={() => changeStatus(item)} />
+            <div>{item.value}</div>
           </div>
         ))}
       </div>

@@ -1,165 +1,70 @@
 import cn from "classnames";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TRoute, routeActions } from "../../features/route/routeSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
-import {
-  TShortName,
-  useIsExpand,
-  useIsSideBarSectionActive,
-} from "../../hooks/useIsSideBarSectionActive";
-import { ClaimIcon } from "../icons/ClaimIcon";
-import DiagramIcon from "../icons/DiagramIcon";
+import { useIsExpand } from "../../hooks/useIsSideBarSectionActive";
+// import { ClaimIcon } from "../icons/ClaimIcon";
+// import DiagramIcon from "../icons/DiagramIcon";
 import DropDownIcon from "../icons/DropDownIcon";
-import SettingIcon from "../icons/SettingIcon";
-import UserBusinessIcon from "../icons/UserBusinessIcon";
-import UserIcon from "../icons/UserIcon";
+// import SettingIcon from "../icons/SettingIcon";
+// import UserBusinessIcon from "../icons/UserBusinessIcon";
+// import UserIcon from "../icons/UserIcon";
+import { ISubMenu } from "@/app/features/admin/menuManagementSlice";
+import { useIsActive } from "@/app/hooks/useIsActive";
+import Link from "next/link";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   title: string;
-  value: TShortName;
-  firstRoute: TRoute;
+  keyRoute: string;
+  route: TRoute | string;
+  icon?: string;
   showRedDot?: boolean;
+  subMenu?: ISubMenu[];
   handleClickTab: () => void;
 }
 
 const SideBarSection = ({
   title,
-  value,
-  firstRoute,
-  handleClickTab,
-  children,
+  keyRoute,
+  route,
+  icon,
   showRedDot,
+  subMenu,
+  handleClickTab,
 }: Props) => {
   const router = useRouter();
+  const routeHere = router.pathname;
   const accessibilityState = useAppSelector((state) => state.accessibility);
-  const { here: routeHere, expandSideBarSection } = useAppSelector((state) => state.route);
+  const { expandSideBarSection } = useAppSelector((state) => state.route);
   const { countWithdrawPending } = useAppSelector((state) => state.claim);
   const dispatch = useAppDispatch();
-  const isActive = useIsSideBarSectionActive(value);
-  const isExpand = useIsExpand(value);
+  const isActive = useIsActive({ to: route, relative: true });
+  const isExpand = useIsExpand(keyRoute);
+
   const [bIsOpen, setbIsOpen] = useState<boolean>(isExpand);
   const rfConfigurationSection = useRef<HTMLElement>(null);
-
-  const iconArr: Record<TShortName, JSX.Element> = useMemo(() => {
-    return {
-      stats: (
-        <DiagramIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere === "/" || routeHere.startsWith("/statistics"),
-          })}
-        />
-      ),
-      user: (
-        <UserIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/user-management"),
-          })}
-        />
-      ),
-      event: (
-        <ClaimIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/event"),
-          })}
-        />
-      ),
-      trans: (
-        <ClaimIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/transaction"),
-          })}
-        />
-      ),
-      system: (
-        <SettingIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/system-config"),
-          })}
-        />
-      ),
-      claim: (
-        <ClaimIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/claim-requests"),
-          })}
-        />
-      ),
-      customer: (
-        <DiagramIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/customer-service"),
-          })}
-        />
-      ),
-      admin: (
-        <UserBusinessIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/admin-management"),
-          })}
-        />
-      ),
-      contents: (
-        <ClaimIcon
-          className={cn("w-[20px] h-[20px] fill-white/30", {
-            "!fill-white": routeHere.includes("/contents"),
-          })}
-        />
-      ),
-    };
-  }, [routeHere]);
+  const isSubMenu = subMenu && subMenu.length > 0;
 
   const handleClickSection = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
       e.stopPropagation();
       e.preventDefault();
       handleClickTab && handleClickTab();
-
-      switch (value) {
-        case "stats":
-          if (routeHere === "/statistics") window.location.reload();
-          break;
-        case "user":
-          if (routeHere === "/user-management") window.location.reload();
-          break;
-        case "contents":
-          if (routeHere === "/contents") window.location.reload();
-          break;
-        case "event":
-          if (routeHere === "/event") window.location.reload();
-          break;
-        case "trans":
-          if (routeHere === "/transaction") window.location.reload();
-          break;
-        case "system":
-          if (routeHere === "/system-config") window.location.reload();
-          break;
-        case "claim":
-          if (routeHere === "/claim-requests") window.location.reload();
-          break;
-        case "customer":
-          if (routeHere === "/customer-service") window.location.reload();
-          break;
-        case "admin":
-          if (routeHere === "/admin-management") window.location.reload();
-          break;
-        default:
-          break;
-      }
-      dispatch(routeActions.setRoute(firstRoute));
-      router.push(firstRoute);
+      dispatch(routeActions.setRoute(isSubMenu ? subMenu[0].route : route));
+      router.push(isSubMenu ? subMenu[0].route : route);
     },
-    [handleClickTab, value, routeHere, dispatch, router, firstRoute],
+    [handleClickTab, keyRoute, routeHere, dispatch, router, route]
   );
 
   const handleExpansionToggleClicked = useCallback(() => {
-    dispatch(routeActions.updateExpand({ ...expandSideBarSection, [value]: !bIsOpen }));
+    dispatch(routeActions.updateExpand({ ...expandSideBarSection, [keyRoute]: !bIsOpen }));
     setbIsOpen((state) => !state);
-  }, [dispatch, expandSideBarSection, value, bIsOpen]);
+  }, [dispatch, expandSideBarSection, keyRoute, bIsOpen]);
 
   useEffect(() => {
     if (isActive) {
-      dispatch(routeActions.updateExpand({ ...expandSideBarSection, [value]: isActive }));
+      dispatch(routeActions.updateExpand({ ...expandSideBarSection, [keyRoute]: isActive }));
       setbIsOpen(isActive);
     }
   }, [isActive]);
@@ -171,10 +76,10 @@ const SideBarSection = ({
     >
       <div className="flex justify-between items-center min-h-[30px] cursor-pointer">
         <div className="relative flex items-center gap-2 w-full" onClick={handleClickSection}>
-          {(value === "system" || value === "claim" || value === "event") && isActive && (
+          {(keyRoute === "system" || keyRoute === "claim" || keyRoute === "event") && isActive && (
             <div className="active-route"></div>
           )}
-          <div className={cn("ml-4 mr-4 last:mr-0")}>{iconArr[value]}</div>
+          <div className={cn("ml-4 mr-4 last:mr-0")}>{icon}</div>
           {showRedDot && <div className="w-[7px] h-[7px] rounded-lg bg-[#dc413a]"></div>}
 
           {accessibilityState.bSidebarOn && (
@@ -182,15 +87,15 @@ const SideBarSection = ({
               className={cn(
                 "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
                 {
-                  "!text-white": isActive || (value === "stats" && routeHere === "/"),
-                },
+                  "!text-white": isActive,
+                }
               )}
             >
               {title}
             </div>
           )}
         </div>
-        {value !== "system" && value !== "claim" && value !== "event" && (
+        {subMenu?.length && (
           <div className="flex flex-row justify-end items-center gap-2 mr-3">
             <div
               className={cn("transition-transform duration-300 rotate-0", {
@@ -202,19 +107,54 @@ const SideBarSection = ({
             </div>
           </div>
         )}
-        {value === "claim" && countWithdrawPending !== 0 && (
+        {keyRoute === "claim" && countWithdrawPending !== 0 && (
           <div className="w-[18px] h-[15px] bg-[#dc413a] rounded-lg text-[10px] text-white flex justify-center items-center mr-6">
             {countWithdrawPending}
           </div>
         )}
       </div>
-      {value !== "system" && value !== "claim" && value !== "event" && (
+      {keyRoute !== "system" && keyRoute !== "claim" && keyRoute !== "event" && (
         <div
           className={cn("transition-all ease-out duration-300 hidden mt-3 scrollbar-none", {
             " !block": bIsOpen,
           })}
         >
-          {children}
+          {subMenu?.length && (
+            <div className="flex flex-col">
+              {subMenu.map((item, i) => {
+                return (
+                  <Link passHref key={i} href={item.route}>
+                    <div
+                      className={cn(
+                        "flex justify-start relative items-center px-6 py-3 min-h-[20px]",
+                        {
+                          "!bg-[#363636]":
+                            routeHere.includes(item.route) &&
+                            item.route === "/statistics/overall-stats",
+                          "justify-center": !accessibilityState.bSidebarOn,
+                        }
+                      )}
+                    >
+                      {routeHere.includes(item.route) && <div className="active-route"></div>}
+                      <div className={cn("ml-3 mr-4 last:mr-0 ")}>{item.icon}</div>
+                      {accessibilityState.bSidebarOn && (
+                        <div
+                          className={cn(
+                            "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
+                            {
+                              "!text-white": routeHere.includes(item.route),
+                            }
+                          )}
+                        >
+                          {item.label}
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
     </section>

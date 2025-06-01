@@ -61,6 +61,8 @@ import eventDetailListReducer from "./features/event/eventDetailListSlice";
 import comicReducer from "./features/content/comic/comicSlice";
 import genreReducer from "./features/content/genre/genreSlice";
 import authorReducer from "./features/content/author/authorSlice";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 
 const rootReducer = combineReducers({
   route: routeReducer,
@@ -120,12 +122,24 @@ const rootReducer = combineReducers({
   author: authorReducer,
 });
 
+const persisrConfig = {
+  key: "root",
+  storage,
+  whitelist: ["auth"], // only navigation will be persisted
+};
+const persistedReducer = persistReducer(persisrConfig, rootReducer);
 const store = configureStore({
-  reducer: rootReducer,
+  reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-        ignoredActions: ["modalSlice/addToQueue", accessibilityActions.turnOffAllMenu.name],
+        ignoredActions: [
+          "modalSlice/addToQueue",
+          accessibilityActions.turnOffAllMenu.name,
+          "persist/PERSIST",
+          "persist/REHYDRATE",
+        ],
+        ignoredPaths: ["register", "rehydrate"], // optional
         ignoreState: true,
       },
     })
@@ -139,6 +153,7 @@ const store = configureStore({
   // .concat(loggerMiddleware),
 });
 
+export const persistor = persistStore(store);
 export type TRootState = ReturnType<typeof rootReducer>;
 export type TAppDispatch = typeof store.dispatch;
 export default store;

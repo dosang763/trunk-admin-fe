@@ -23,10 +23,20 @@ export type TDataMenu = {
 
 export interface IMenu {
   id: number;
-  title: TSectionsPage;
-  subtitle: string;
-  status: TStatus;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  key: string;
+  label: string;
+  icon: string;
+  route: string;
+  order: number;
+  status: string;
+  parentId: number;
+  children: ISubMenu[];
 }
+
+export type ISubMenu = Omit<IMenu, "children">;
 
 export type TMenuManagementState = {
   menuManagement: IMenu[];
@@ -51,7 +61,7 @@ const updateMenuManagement = createAsyncThunk(
   async (options: TMenuManagementRequest) => {
     const res = await menuManagementAPI.updateMenuManagement(options);
     return res.data;
-  },
+  }
 );
 
 const fetchMenuAllowAdminAccess = createAsyncThunk("get/menu-allow-admin-access", async () => {
@@ -61,7 +71,7 @@ const fetchMenuAllowAdminAccess = createAsyncThunk("get/menu-allow-admin-access"
 
 const _setMenuManagement: CaseReducer<TMenuManagementState, PayloadAction<number>> = (
   state,
-  action,
+  action
 ) => {
   state.menuManagement[action.payload].status =
     state.menuManagement[action.payload].status === "active" ? "inactive" : "active";
@@ -73,14 +83,14 @@ const _resetMenuManagement: CaseReducer<TMenuManagementState> = (state) => {
 
 const _setAdminRole: CaseReducer<TMenuManagementState, PayloadAction<TAdminRole>> = (
   state,
-  action,
+  action
 ) => {
   state.adminRole = action.payload;
 };
 
 const _setSelectAll: CaseReducer<TMenuManagementState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.menuManagement.forEach((_item, index) => {
     state.menuManagement[index].status = action.payload ? "active" : "inactive";
@@ -124,7 +134,9 @@ const menuManagementSlice = createSlice({
         state.bMenuUpdating = "rejected";
       });
     builder.addCase(fetchMenuAllowAdminAccess.fulfilled, (state, action) => {
-      state.menuAllowAdminAccess = action.payload;
+      console.log(action.payload.data);
+
+      state.menuAllowAdminAccess = action.payload.data;
     });
   },
 });

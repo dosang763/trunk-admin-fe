@@ -73,7 +73,7 @@ export type TRouteSideBar = {
 };
 
 export type TExpandSideBar = {
-  [key in TShortName]: boolean;
+  [key: string]: boolean;
 };
 
 export function isRoute(type: string): type is TRoute {
@@ -81,26 +81,16 @@ export function isRoute(type: string): type is TRoute {
 }
 
 export type TRouteState = {
-  here: TRoute;
+  here: TRoute | string;
   expandSideBarSection: TExpandSideBar;
 };
 
 const initialState: TRouteState = {
   here: "/",
-  expandSideBarSection: {
-    stats: false,
-    user: false,
-    event: false,
-    trans: false,
-    system: false,
-    claim: false,
-    customer: false,
-    admin: false,
-    contents: false,
-  },
+  expandSideBarSection: {},
 };
 
-const _setRoute: CaseReducer<TRouteState, PayloadAction<TRoute>> = (state, action) => {
+const _setRoute: CaseReducer<TRouteState, PayloadAction<TRoute | string>> = (state, action) => {
   state.here = action.payload;
 };
 
