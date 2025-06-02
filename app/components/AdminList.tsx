@@ -6,7 +6,6 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { DEFAULT_PAGE_LIMIT } from "../constants/constant";
 import adminAPI, { REQUEST_STATUS } from "../features/admin/adminAPI";
-import { TUser } from "../features/auth/authSlice";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
@@ -20,6 +19,8 @@ import Table, { IColumn } from "./commons/Table";
 import DeleteIcon from "./icons/DeleteIcon";
 import PlusIconWhite from "./icons/PlusIconWhite";
 import { rolesOption } from "./modals/CreateAdminAccountModal";
+import { TAdmin } from "../shared/types/adminManagement.type";
+import { STATUS } from "../utils/enum";
 
 const searchField = [
   {
@@ -36,7 +37,7 @@ const AdminList = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const [admins, setAdmins] = useState<TUser[]>([]);
+  const [admins, setAdmins] = useState<TAdmin[]>([]);
   const [search, setSearch] = useState<string>("");
   const { user } = useAppSelector((state) => state.auth);
 
@@ -47,7 +48,7 @@ const AdminList = () => {
   });
   const [timeStampFetch, setTimeStampFetch] = useState<number>();
 
-  const columns: IColumn<TUser>[] = [
+  const columns: IColumn<TAdmin>[] = [
     {
       title: "Username",
       dataIndex: "username",
@@ -87,19 +88,19 @@ const AdminList = () => {
     },
     {
       title: "Status",
-      dataIndex: "activated",
+      dataIndex: "status",
       sortable: false,
-      render: (text) => {
+      render: (value) => {
         return (
           <div
             className={classNames(
               "w-20 rounded-lg text-sm py-1 text-center",
-              (text as boolean)
+              (value as STATUS) === STATUS.ACTIVE
                 ? "text-[#27AE60]/90 bg-[#27AE60]/10"
                 : "text-[rgba(23,23,23,0.3)] bg-[rgba(23,23,23,0.03)]"
             )}
           >
-            {(text as boolean) ? "Active" : "Inactive"}
+            {(value as STATUS) === STATUS.ACTIVE ? "Active" : "Inactive"}
           </div>
         );
       },
@@ -118,7 +119,7 @@ const AdminList = () => {
               </Button>
               <button
                 type="button"
-                onClick={() => handleOnOpenModalDeleteAdmin(item as TUser)}
+                onClick={() => handleOnOpenModalDeleteAdmin(item as TAdmin)}
                 className="w-5 h-5 opacity-30"
               >
                 <DeleteIcon className="icon-fill-dard" />
@@ -130,10 +131,10 @@ const AdminList = () => {
   ];
 
   const handleOnDeleteBtnClicked = useCallback(
-    async (user: TUser | undefined) => {
+    async (user: TAdmin | undefined) => {
       if (!user) return;
       try {
-        const res = await adminAPI.deleteAdmin({ username: user.username || "" });
+        const res = await adminAPI.deleteAdmin({ id: `${user.id}` });
         if ((res as AxiosResponse).status === REQUEST_STATUS.REQUEST_SUCCESS) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -186,7 +187,7 @@ const AdminList = () => {
   }, [dispatch]);
 
   const handleOnOpenModalDeleteAdmin = useCallback(
-    (user: TUser) => {
+    (user: TAdmin) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
@@ -241,12 +242,10 @@ const AdminList = () => {
         page,
         take,
       });
-
       const res = await adminAPI.getAdminList({ ...params });
-
       return {
-        total: res.data.totalRow,
-        data: res.data.data,
+        total: res.data.data.total,
+        data: res.data.data.data,
       };
     } catch {
       return null;

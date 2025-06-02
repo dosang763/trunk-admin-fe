@@ -134,8 +134,6 @@ const menuManagementSlice = createSlice({
         state.bMenuUpdating = "rejected";
       });
     builder.addCase(fetchMenuAllowAdminAccess.fulfilled, (state, action) => {
-      console.log(action.payload.data);
-
       state.menuAllowAdminAccess = action.payload.data;
     });
   },

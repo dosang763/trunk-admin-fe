@@ -1,6 +1,5 @@
 import { default as classNames, default as cn } from "classnames";
 import React, { useCallback, useEffect, useState } from "react";
-import { TUser } from "../../features/auth/authSlice";
 import { TTransDetailData } from "../../features/transDetail/transDetailAPI";
 import { TUserSortBy } from "../../features/user/userAPI";
 import { IPlayer } from "../../features/user/userSlice";
@@ -11,7 +10,7 @@ import { Input } from "../bases/Input";
 import CloseSmallIcon from "../icons/CloseSmallIcon";
 import FolderIcon from "../icons/FolderIcon";
 import SearchIcon from "../icons/SearchIcon";
-import { listLoginSNS } from "../../constants/social";
+import { TAdmin } from "@/app/shared/types/adminManagement.type";
 
 type searchField = "username" | "email" | "role" | "social_id";
 
@@ -28,10 +27,10 @@ interface IProps {
     page?: number,
     take?: number,
     sortBy?: TUserSortBy,
-    direction?: "ASC" | "DESC",
+    direction?: "ASC" | "DESC"
   ) => Promise<{
     total: number;
-    data: TUser[] | IPlayer[] | TTransDetailData[] | { address: number }[];
+    data: TAdmin[] | IPlayer[] | TTransDetailData[] | { address: number }[];
   } | null>;
   setPreKeySearch?: (key: string) => void;
   customClass?: string;
@@ -41,7 +40,7 @@ interface IProps {
   handleEnterSearch?: () => void;
 }
 
-interface ISearchResult extends TUser {
+interface ISearchResult extends TAdmin {
   address: string;
   social_id: string;
 }
@@ -76,7 +75,7 @@ const SearchBar = ({
       handleSubmitQuery(value.trimStart());
       setKeyword(value.trimStart());
     },
-    [handleChangeVisibleDropdown, handleSubmitQuery],
+    [handleChangeVisibleDropdown, handleSubmitQuery]
   );
 
   const handleClickItemSearch = useCallback(
@@ -86,7 +85,7 @@ const SearchBar = ({
       setPreKeySearch && setPreKeySearch(key);
       setIsVisible(false);
     },
-    [handleSubmitQuery, setPreKeySearch],
+    [handleSubmitQuery, setPreKeySearch]
   );
   const handleKeyUp = useCallback(
     (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -95,7 +94,7 @@ const SearchBar = ({
         handleEnterSearch && handleEnterSearch();
       }
     },
-    [handleClickItemSearch, handleEnterSearch, keyword],
+    [handleClickItemSearch, handleEnterSearch, keyword]
   );
 
   useEffect(() => {
@@ -123,7 +122,7 @@ const SearchBar = ({
             "search-border py-[8px] px-11 text-sm",
             "placeholder:text-[14px] placeholder:leading-5 placeholder:text-[#171717]/30",
             "max-w-[253px]",
-            customClass ? customClass : "",
+            customClass ? customClass : ""
           )}
           placeholder={placeHolder || ""}
           value={keyword}
@@ -135,7 +134,7 @@ const SearchBar = ({
         <div
           className={classNames(
             "btn rounded-none border-0 flex justify-center items-center absolute left-0 top-0",
-            "h-10 ml-[14px] mr-[10px] cursor-default",
+            "h-10 ml-[14px] mr-[10px] cursor-default"
           )}
         >
           <div className="h-icon-sm grow-0 shrink-0 w-5">
@@ -145,7 +144,7 @@ const SearchBar = ({
         <div
           className={classNames(
             "btn rounded-none border-0 flex justify-center items-center absolute right-0 top-0",
-            "h-10 mr-[14px] ml-[10px] cursor-default",
+            "h-10 mr-[14px] ml-[10px] cursor-default"
           )}
         >
           <div
@@ -173,7 +172,7 @@ const SearchBar = ({
                       .filter((item) =>
                         item[filter.key as searchField]
                           ?.toLowerCase()
-                          ?.includes(keySearch.trim().toLowerCase()),
+                          ?.includes(keySearch.trim().toLowerCase())
                       )
                       .slice(0, 4)
                       .map((item, index: number) => {
@@ -183,14 +182,14 @@ const SearchBar = ({
                             className={cn(
                               "mt-1 px-4 py-[10px] text-[14px] leading-5 text-[#171717]/90",
                               "hover:bg-[rgba(23,23,23,0.07)] cursor-pointer",
-                              "flex flex-row items-center justify-start gap-2",
+                              "flex flex-row items-center justify-start gap-2"
                             )}
                             onClick={() =>
                               handleClickItemSearch(item[filter.key as searchField] || "")
                             }
                           >
                             <div className="w-[27px] h-[27px]">
-                              {item?.social && (
+                              {/* {item?.social && (
                                 <div
                                   className={
                                     listLoginSNS.find((ele) => ele.type === item.social?.type)
@@ -199,7 +198,7 @@ const SearchBar = ({
                                 >
                                   {listLoginSNS.find((ele) => ele.type === item.social?.type)?.icon}
                                 </div>
-                              )}
+                              )} */}
                             </div>
                             <pre className="font-primary">
                               {filter.key === "email" || filter.key === "social_id"

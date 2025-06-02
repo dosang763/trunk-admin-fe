@@ -10,3 +10,13 @@ export enum STATUS {
   ACTIVE = "active",
   INACTIVE = "inactive",
 }
+
+export enum ROLE_ADMIN {
+  ADMIN = "admin",
+  SUPPER_ADMIN = "super_admin",
+}
+
+export enum STATE_ON_OFF {
+  ON = "on",
+  OFF = "off",
+}

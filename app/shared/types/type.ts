@@ -12,3 +12,16 @@ export interface IData<Data> extends IMeta {
 export type IResponseData<Data> = {
   data: IData<Data>;
 };
+
+export type IDataWithPage<Data> = {
+  data: Data[];
+  total: number;
+  totalPages: number;
+  currentPage: string;
+};
+
+export type IErrorResponse = {
+  error: string;
+  message: string;
+  statusCode: number;
+};

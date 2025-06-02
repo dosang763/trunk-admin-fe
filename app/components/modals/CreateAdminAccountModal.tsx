@@ -4,15 +4,16 @@ import { Button } from "../bases/Button";
 import { modalSliceActions } from "../../features/modal/modal";
 import { useAppDispatch } from "../../hooks/common";
 import { Input } from "../bases/Input";
-import adminAPI, { REQUEST_STATUS, TRegisterReturn } from "../../features/admin/adminAPI";
+import adminAPI, { REQUEST_STATUS } from "../../features/admin/adminAPI";
 import SelectBox from "../bases/SelectBox";
 import { useForm } from "react-hook-form";
-import { MSG_ERROR, VALIDATOR } from "../../utils/validation";
+import { VALIDATOR } from "../../utils/validation";
 import HelperText from "../commons/HelperText";
 import cn from "classnames";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
-import { AxiosError } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import classNames from "classnames";
+import { IErrorResponse } from "@/app/shared/types/type";
 
 export interface ICreateAdminAccountModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
@@ -24,6 +25,7 @@ export interface ICreateAdminAccountModalProps extends BaseHTMLAttributes<HTMLDi
 interface ICreateAdminForm {
   username: string;
   email: string;
+  password: string;
   role: string;
 }
 
@@ -43,7 +45,6 @@ export default function CreateAdminAccountModal({
   onConfirmHandler,
 }: ICreateAdminAccountModalProps): React.ReactElement {
   const dispatch = useAppDispatch();
-
   const {
     handleSubmit,
     formState: { errors },
@@ -57,6 +58,7 @@ export default function CreateAdminAccountModal({
     defaultValues: {
       username: "",
       email: "",
+      password: "",
       role: "0",
     },
   });
@@ -71,52 +73,61 @@ export default function CreateAdminAccountModal({
         data = {
           email: data.email.trim(),
           username: data.username.trim(),
+          password: data.password.trim(),
           role: data.role,
         };
 
-        const res: TRegisterReturn = await adminAPI.register(data);
-        if (res.status === REQUEST_STATUS.CREATE_SUCCESS) {
+        const res = await adminAPI.register(data);
+        if ((res as AxiosResponse).status === REQUEST_STATUS.CREATE_SUCCESS) {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Account created",
               description:
                 "Your account has been created successfully. Please check mail to set your password.",
               type: "success",
-            }),
+            })
           );
           onConfirmHandler && onConfirmHandler();
           dispatch(modalSliceActions.shiftFromQueue());
         }
       } catch (error) {
-        const errResponse = (error as AxiosError)?.response?.data;
-        switch ((errResponse as { type?: string })?.type) {
-          case MSG_ERROR.EMAIL_EXISTED.type:
-            setError("email", { message: MSG_ERROR.EMAIL_EXISTED.message });
-            break;
-          case MSG_ERROR.USERNAME_EXISTED.type:
-            setError("username", { message: MSG_ERROR.USERNAME_EXISTED.message });
-            break;
+        const errResponse = (error as AxiosError<IErrorResponse>)?.response?.data;
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "System error!",
+            description: errResponse?.message,
+            type: "danger",
+          })
+        );
 
-          default:
-            dispatch(
-              toastMessageActions.addToastMessage({
-                title: "System error!",
-                description: "",
-                type: "danger",
-              }),
-            );
-            break;
-        }
+        // switch ((errResponse as { type?: string })?.type) {
+        //   case MSG_ERROR.EMAIL_EXISTED.type:
+        //     setError("email", { message: MSG_ERROR.EMAIL_EXISTED.message });
+        //     break;
+        //   case MSG_ERROR.USERNAME_EXISTED.type:
+        //     setError("username", { message: MSG_ERROR.USERNAME_EXISTED.message });
+        //     break;
+
+        //   default:
+        //     dispatch(
+        //       toastMessageActions.addToastMessage({
+        //         title: "System error!",
+        //         description: "",
+        //         type: "danger",
+        //       })
+        //     );
+        //     break;
+        // }
       }
     },
-    [dispatch, onConfirmHandler, setError],
+    [dispatch, onConfirmHandler, setError]
   );
 
   const handleOnChangeRole = useCallback(
     (value: unknown) => {
       setValue("role", value as string);
     },
-    [setValue],
+    [setValue]
   );
 
   return (
@@ -166,6 +177,27 @@ export default function CreateAdminAccountModal({
               })}
             />
             <HelperText>{errors.username?.message}</HelperText>
+          </div>
+          <div className="flex flex-col mt-[10px]">
+            <div>
+              <label className="text-[14px] leading-[20px] text-[#171717]/70 font-bold">
+                Password{" "}
+              </label>
+              <span className="text-[#E36761] mb-5">*</span>
+            </div>
+            <Input
+              placeholder="Enter password"
+              maxLength={20}
+              className={cn("input-md input-border mt-1", errors.password?.message && "border-err")}
+              {...register("password", {
+                ...VALIDATOR.password,
+                onChange: (event) => {
+                  setError("password", {});
+                  setValue("password", event.target.value);
+                },
+              })}
+            />
+            <HelperText>{errors.password?.message}</HelperText>
           </div>
           <div className="flex flex-col mt-[10px]">
             <div>

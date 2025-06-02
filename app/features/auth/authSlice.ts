@@ -21,7 +21,7 @@ export type TUser = {
 
 type Error = {
   type: string;
-  message: string[];
+  message: string;
 };
 
 export type TLoginError = {
@@ -46,6 +46,7 @@ export type TAuthState = {
   refreshToken?: string;
   user?: TUser;
   loginError?: TLoginError;
+  loginErrorMessage?: string;
   previousRoute?: TRoute;
   bLoadingForgotPassword?: TActionStage;
   forgotPasswordErrors?: ForgotPasswordErrors;
@@ -90,6 +91,10 @@ const _resetForgotPasswordErrors: CaseReducer<TAuthState> = (state) => {
 
 const _resetLoginErrors: CaseReducer<TAuthState> = (state) => {
   state.loginError = undefined;
+};
+
+const _resetLoginErrorMessage: CaseReducer<TAuthState> = (state) => {
+  state.loginErrorMessage = undefined;
 };
 
 const _setProfile: CaseReducer<TAuthState, PayloadAction<TUser | undefined>> = (state, action) => {
@@ -246,6 +251,7 @@ const authSlice = createSlice({
     setProfile: _setProfile,
     resetForgotPasswordErrors: _resetForgotPasswordErrors,
     resetLoginErrors: _resetLoginErrors,
+    resetLoginErrorMessage: _resetLoginErrorMessage,
     resetLoadingResetPassword: _resetLoadingResetPassword,
     resetPasswordTokenExprired: _resetPasswordTokenExprired,
     setLoadingSetPassword: _setLoadingSetPassword,
@@ -274,21 +280,23 @@ const authSlice = createSlice({
     });
     builder.addCase(login.rejected, (state, action) => {
       state.bLogging = "rejected";
-      const type = (action.payload as Error)?.type;
+      // const type = (action.payload as Error)?.type;
       const message = (action.payload as Error)?.message;
-      switch (type) {
-        case "auth/validate/username/exist":
-          {
-            state.loginError = {
-              username: message[0],
-            };
-          }
-          break;
-        case "auth/validate/password/incorrect":
-          state.loginError = {
-            password: message[0],
-          };
-      }
+      state.loginErrorMessage = message;
+
+      // switch (type) {
+      //   case "auth/validate/username/exist":
+      //     {
+      //       state.loginError = {
+      //         username: message[0],
+      //       };
+      //     }
+      //     break;
+      //   case "auth/validate/password/incorrect":
+      //     state.loginError = {
+      //       password: message[0],
+      //     };
+      // }
 
       state.token = undefined;
       state.refreshToken = undefined;

@@ -19,13 +19,13 @@ export interface IColumn<Item> {
     text?: Item[keyof Item],
     item?: Item,
     index?: number,
-    onClickPreviewImage?: (url: string) => void,
+    onClickPreviewImage?: (url: string) => void
   ) => React.ReactNode;
   renderHeader?: (
     text?: Item[keyof Item],
     item?: Item,
     index?: number,
-    onClickPreviewImage?: (url: string) => void,
+    onClickPreviewImage?: (url: string) => void
   ) => React.ReactNode;
   sortable?: boolean;
   displayError?: (index: number) => boolean;
@@ -164,7 +164,7 @@ export default function Table<Item>({
       cloneArr[index] = !cloneArr[index];
       setListActiveCheckbox(cloneArr);
     },
-    [listActiveCheckbox, data.length],
+    [listActiveCheckbox, data.length]
   );
 
   useEffect(() => {
@@ -209,12 +209,12 @@ export default function Table<Item>({
       </div>
       <div
         className={classNames(
-          "relative border rounded-[9px]",
+          "relative border rounded-[9px] overflow-auto",
           {
             "max-h-[60vh] overflow-y-auto scrollbar-thin": isFixedSize,
             "mb-5": isNeedMargin,
           },
-          customClassForWrapper ? customClassForWrapper : "",
+          customClassForWrapper ? customClassForWrapper : ""
         )}
       >
         <table
@@ -234,7 +234,7 @@ export default function Table<Item>({
                       onClick={() =>
                         handleClickCheckbox(
                           -1,
-                          listActiveCheckbox.every((ele) => ele) && data.length > 0,
+                          listActiveCheckbox.every((ele) => ele) && data.length > 0
                         )
                       }
                     />
@@ -251,7 +251,7 @@ export default function Table<Item>({
                     {
                       "border-r flex items-center justify-center leading-[30px]": isBorderForNo,
                     },
-                    customClassForNoTh,
+                    customClassForNoTh
                   )}
                 >
                   No
@@ -318,7 +318,7 @@ export default function Table<Item>({
                     "h-full border-b last:border-b-0 text-[#171717]/90",
                     propertiesCheckForActiveTr && (item as any)[propertiesCheckForActiveTr]
                       ? "bg-[#f2f2f2] font-[400]"
-                      : "font-[700]",
+                      : "font-[700]"
                   )}
                   key={rowIndex}
                 >
@@ -346,12 +346,11 @@ export default function Table<Item>({
                             ? `0${(filter?.page - 1) * (filter.size || 10) + rowIndex + 1}`
                             : `${(filter?.page - 1) * (filter.size || 10) + rowIndex + 1}`
                           : filter?.total - ((filter?.page - 1) * (filter.size || 10) + rowIndex) <
-                              10
-                            ? `0${
-                                filter?.total -
-                                ((filter?.page - 1) * (filter.size || 10) + rowIndex)
-                              }`
-                            : filter?.total - ((filter?.page - 1) * (filter.size || 10) + rowIndex)}
+                            10
+                          ? `0${
+                              filter?.total - ((filter?.page - 1) * (filter.size || 10) + rowIndex)
+                            }`
+                          : filter?.total - ((filter?.page - 1) * (filter.size || 10) + rowIndex)}
                       </td>
                     ) : (
                       <td
@@ -364,8 +363,8 @@ export default function Table<Item>({
                             ? `0${rowIndex + 1}`
                             : `${rowIndex + 1}`
                           : data.length - rowIndex < 10
-                            ? `0${data.length - rowIndex}`
-                            : `${data.length - rowIndex}`}
+                          ? `0${data.length - rowIndex}`
+                          : `${data.length - rowIndex}`}
                       </td>
                     ))}
 
@@ -380,8 +379,8 @@ export default function Table<Item>({
                           ? `${rowIndex + 1}`
                           : `0${rowIndex + 1}`
                         : data.length - rowIndex < 10
-                          ? `0${data.length - rowIndex}`
-                          : `${data.length - rowIndex}`}
+                        ? `0${data.length - rowIndex}`
+                        : `${data.length - rowIndex}`}
                     </td>
                   ) : null}
                   {columns.map((column, colIndex) => (
@@ -396,7 +395,7 @@ export default function Table<Item>({
                           "border-[#171717]/10 leading-[30px]": isBorderForNo,
                         },
                         column.width ? `min-w-[${column.width}]` : "min-w-auto",
-                        column.customClassTd ? column.customClassTd : "",
+                        column.customClassTd ? column.customClassTd : ""
                       )}
                       key={colIndex}
                     >
@@ -405,7 +404,7 @@ export default function Table<Item>({
                           className={classNames(
                             "w-full h-full",
                             customDisplayData,
-                            column.customWrapper ? column.customWrapper : "",
+                            column.customWrapper ? column.customWrapper : ""
                           )}
                         >
                           {column.dataIndex
@@ -413,7 +412,7 @@ export default function Table<Item>({
                                 item[column.dataIndex],
                                 item,
                                 rowIndex,
-                                onClickPreviewImage,
+                                onClickPreviewImage
                               )
                             : column.render(undefined, item, rowIndex, onClickPreviewImage)}
                         </div>
@@ -474,7 +473,7 @@ export default function Table<Item>({
                 disabled={ele === "Delete" && listActiveCheckbox.every((ele) => ele === false)}
                 className={classNames(
                   "even:btn-primary odd:btn-secondary font-input px-3 h-[40px] py-[10px] rounded-lg",
-                  listBtnCheckbox.length === 1 ? "!btn-primary" : "",
+                  listBtnCheckbox.length === 1 ? "!btn-primary" : ""
                 )}
               >
                 {ele}

@@ -51,7 +51,7 @@ const Pagination: React.FC<TProps> = ({
 
   const totalPageCount = useMemo(
     () => Math.ceil(totalItems / itemPerPage),
-    [totalItems, itemPerPage],
+    [totalItems, itemPerPage]
   );
   const paginationRange = usePagination({
     totalPageCount,
@@ -84,7 +84,7 @@ const Pagination: React.FC<TProps> = ({
         return onChangePage(pageReturn);
       }
     },
-    [currentPage, onChangePage, pageInputed, paginationRange],
+    [currentPage, onChangePage, pageInputed, paginationRange]
   );
 
   const handleClickPage = useCallback(
@@ -94,7 +94,7 @@ const Pagination: React.FC<TProps> = ({
       onChangePage(page);
       setPageInputed(page.toString());
     },
-    [currentPage, onChangePage],
+    [currentPage, onChangePage]
   );
 
   const handleSelectItemPerPage = useCallback(
@@ -104,7 +104,7 @@ const Pagination: React.FC<TProps> = ({
       onChangeItemPerPage(limit as number, 1);
       setPageInputed("1");
     },
-    [onChangeItemPerPage, itemPerPage],
+    [onChangeItemPerPage, itemPerPage]
   );
 
   useEffect(() => {
@@ -116,7 +116,7 @@ const Pagination: React.FC<TProps> = ({
       <li
         className={classNames(
           "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
-          { invisible: currentPage === 1 },
+          { invisible: currentPage === 1 }
         )}
         onClick={() => handleClickPage(currentPage - 1)}
       >
@@ -128,7 +128,7 @@ const Pagination: React.FC<TProps> = ({
             <li
               key={index}
               className={classNames(
-                "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30",
+                "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30"
               )}
             >
               {DOTS}
@@ -141,7 +141,7 @@ const Pagination: React.FC<TProps> = ({
             className={classNames(
               "border rounded w-fit min-w-[28px] h-[28px] flex justify-center items-center cursor-pointer text-sm px-1",
               { "bg-[#DC413A] font-bold text-white border-0": currentPage === item },
-              { "text-[#171717]/30": currentPage !== item },
+              { "text-[#171717]/30": currentPage !== item }
             )}
             key={index}
             onClick={() => handleClickPage(Number(item))}
@@ -153,7 +153,7 @@ const Pagination: React.FC<TProps> = ({
       <li
         className={classNames(
           "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
-          { hidden: currentPage === totalPageCount || !paginationRange?.length },
+          { hidden: currentPage === totalPageCount || !paginationRange?.length }
         )}
         onClick={() => handleClickPage(currentPage + 1)}
       >
@@ -167,19 +167,24 @@ const Pagination: React.FC<TProps> = ({
           customClassName={classNames(
             "border-[1px] rounded py-1 px-[6px]",
             "w-fit h-fit min-w-[97px]",
-            "small-select",
+            "small-select"
           )}
           optionsClass="text-[14px] options"
           onChange={handleSelectItemPerPage}
         />
       )}
-      <div className={classNames("text-sm font-normal text-[#171717]/50")}>
+      <div
+        className={classNames(
+          "text-sm font-normal text-[#171717]/50",
+          "flex flex-row items-center whitespace-nowrap"
+        )}
+      >
         Go to page
         <Input
           className={classNames(
             "border rounded w-[50px] h-[28px] px-2 ml-2",
             "first:odd:text-sm even:text-sm text-center",
-            "text-[#171717]/50",
+            "text-[#171717]/50"
           )}
           maxLength={4}
           value={pageInputed}

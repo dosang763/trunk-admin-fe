@@ -26,6 +26,12 @@ export const VALIDATOR = {
     //     message: "This is not a valid username format",
     // },
   },
+  password: {
+    required: {
+      value: true,
+      message: "Password is a required field.",
+    },
+  },
 };
 
 export const MSG_ERROR = {

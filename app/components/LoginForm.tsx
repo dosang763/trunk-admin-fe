@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import methods from "validator";
@@ -15,6 +15,7 @@ import CloseEyeIcon from "./icons/CloseEyeIcon";
 import ErrorIcon from "./icons/ErrorIcon";
 import EyeIcon from "./icons/EyeIcon";
 import LoadingIcon from "./icons/LoadingIcon";
+import HelperText from "./commons/HelperText";
 
 const rules: TRule[] = [
   {
@@ -39,7 +40,9 @@ const LoginForm = () => {
   const rfForm = useRef<HTMLFormElement>(null);
   const validator = useValidator(rules);
 
-  const { token, bLogging, loginError, previousRoute } = useAppSelector((state) => state.auth);
+  const { token, bLogging, loginError, loginErrorMessage, previousRoute } = useAppSelector(
+    (state) => state.auth
+  );
 
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -107,6 +110,8 @@ const LoginForm = () => {
 
   const handleOnChangeUsername: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
+      dispatch(authActions.resetLoginErrorMessage());
+
       handleOnUsernameErrorBtnClicked();
       setUsername(event.target.value);
     },
@@ -115,6 +120,8 @@ const LoginForm = () => {
 
   const handleOnChangePassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
+      dispatch(authActions.resetLoginErrorMessage());
+
       handleOnPasswordErrorBtnClicked();
       setPassword(event.target.value);
     },
@@ -160,9 +167,11 @@ const LoginForm = () => {
             </div>
           )}
         </div>
-        <label className="text-[12px] leading-[18px] text-[#E36761] mt-1 h-[18px]">
-          {errors.requireUsername || errors.usernameNotMatch}
-        </label>
+        {(errors.requireUsername || errors.usernameNotMatch) && (
+          <label className="text-[12px] leading-[18px] text-[#E36761] mt-1 h-[18px]">
+            {errors.requireUsername || errors.usernameNotMatch}
+          </label>
+        )}
       </div>
     );
   }, [
@@ -175,7 +184,7 @@ const LoginForm = () => {
 
   const renderPasswordInput = useCallback(() => {
     return (
-      <div className="flex flex-col mt-5">
+      <div className="flex flex-col mt-4">
         <div>
           <label className="text-[14px] leading-[20px] text-[#171717]/70 font-bold">
             Password{" "}
@@ -220,9 +229,11 @@ const LoginForm = () => {
             </div>
           )}
         </div>
-        <label className="text-[12px] leading-[18px] text-[#E36761] mt-1 h-[18px]">
-          {errors.requirePassword || errors.passwordNotMatch}
-        </label>
+        {(errors.requirePassword || errors.passwordNotMatch) && (
+          <label className="text-[12px] leading-[18px] text-[#E36761] mt-1 h-[18px]">
+            {errors.requirePassword || errors.passwordNotMatch}
+          </label>
+        )}
       </div>
     );
   }, [
@@ -254,6 +265,7 @@ const LoginForm = () => {
         <div className="mt-5 mb-8">
           {renderUsernameInput()}
           {renderPasswordInput()}
+          {loginErrorMessage && <HelperText className="mt-4">{loginErrorMessage}</HelperText>}
         </div>
         <div>
           <Button
@@ -269,12 +281,12 @@ const LoginForm = () => {
             <span>Log in</span>
           </Button>
         </div>
-        <Link
+        {/* <Link
           href="/forgot-password"
           className="self-end mt-4 text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer"
         >
           Forgot password?
-        </Link>
+        </Link> */}
       </form>
     </div>
   );

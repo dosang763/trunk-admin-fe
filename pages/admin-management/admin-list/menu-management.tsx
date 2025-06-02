@@ -1,6 +1,5 @@
 import { NextPage } from "next";
 import DefaultLayout from "../../../app/components/layouts/DefaultLayout";
-import Protector from "../../../app/components/layouts/Protector";
 import MenuManagementComponent from "../../../app/components/MenuManagementComponent";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks/common";
 import { useEffect } from "react";
@@ -15,11 +14,9 @@ const MenuManagement: NextPage = () => {
   }, [dispatch]);
 
   return (
-    <Protector>
-      <DefaultLayout title="Menu Management" description="Menu Management">
-        {!Number(user?.role) && <MenuManagementComponent />}
-      </DefaultLayout>
-    </Protector>
+    <DefaultLayout title="Menu Management" description="Menu Management">
+      {!Number(user?.role) && <MenuManagementComponent />}
+    </DefaultLayout>
   );
 };
 

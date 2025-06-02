@@ -28,6 +28,7 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
 
   useEffect(() => {
     const routeForLogin = findRouteAllowAccessForLogin(menuAllowAdminAccess);
+
     if (!routeForLogin) {
       setShowNotAllowAccessPage(true);
       return;
@@ -38,6 +39,8 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   }, [router, menuAllowAdminAccess]);
 
   if (menuAllowAdminAccess.length === 0) return <LoadingFullScreen />;
+
+  return <>{children}</>;
   return (
     <>{!bShowNotAllowAccessPage && bAllowAdminAccess ? children : <NotAllowAccessWithSideBar />}</>
   );

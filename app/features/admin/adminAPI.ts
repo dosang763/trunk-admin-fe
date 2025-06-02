@@ -1,7 +1,9 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TUser } from "../auth/authSlice";
+import { TAdmin, TAdminListReturn } from "@/app/shared/types/adminManagement.type";
+import axiosInstance from "../configuration/AxiosSetup";
+import { IResponseData } from "@/app/shared/types/type";
 
 export const REQUEST_STATUS = {
   CREATE_SUCCESS: 201,
@@ -12,23 +14,7 @@ export const REQUEST_STATUS = {
 export type TCategoryAdminReq = "payment" | "deduct";
 export type TTypeOfPaymentAdminReq = "sgt" | "srt" | "stamina" | "hp";
 
-export type TRegisterReturn = {
-  data: {
-    message?: string;
-  };
-  status: number;
-};
-
-export type TAdminListReturn = {
-  data: {
-    data: TUser[];
-    totalRow: number;
-    totalPage: number;
-    page: number;
-    size: number;
-  };
-  status: number;
-};
+export type TRegisterReturn = IResponseData<TAdmin>;
 
 export type TResponseApiSettingReturn = {
   data: TResponseApiSetting[];
@@ -65,8 +51,14 @@ export type TResponseApiSettingBody = {
   type: string;
 };
 
-export type TRegisterOption = { username: string; email: string; role: string; delay?: number };
-export type TDeleteOption = { username: string; delay?: number };
+export type TRegisterOption = {
+  username: string;
+  email: string;
+  password: string;
+  role: string;
+  delay?: number;
+};
+export type TDeleteOption = { id: string; delay?: number };
 export type TAdminListOption = { keyword?: string; page?: number; take?: number };
 export type TAdminRequestOptions = {
   user_id?: number;
@@ -81,23 +73,16 @@ const _register: TRequest<TRegisterReturn, TRegisterOption> = requestCreator<
   TRegisterOption
 >((options) => {
   return new Promise((resolve) => {
-    const { username, email, role } = options;
-    resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/create`, {
-        username,
-        email,
-        role,
-      }),
-    );
+    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/create-admin`, options));
   });
 });
 
 const _deleteAdmin: TRequest<unknown, TDeleteOption> = requestCreator<unknown, TDeleteOption>(
   (options: TDeleteOption) => {
     return new Promise((resolve) => {
-      resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/delete`, { data: options }));
+      resolve(axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/admin/${options.id}`));
     });
-  },
+  }
 );
 
 const _getAdminList: TRequest<TAdminListReturn, TAdminListOption> = requestCreator<
@@ -107,13 +92,13 @@ const _getAdminList: TRequest<TAdminListReturn, TAdminListOption> = requestCreat
   return new Promise((resolve) => {
     const { keyword, page, take } = options;
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin`, {
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/admin`, {
         params: {
-          keyword,
+          search: keyword,
           page,
-          take,
+          limit: take,
         },
-      }),
+      })
     );
   });
 });
@@ -132,10 +117,10 @@ const _updateResponseApiSetting: TRequest<TResponseApiSettingReturn, TResponseAp
     (options: TResponseApiSettingParams) => {
       return new Promise((resolve) => {
         resolve(
-          axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/set-response-api-setting`, options),
+          axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/set-response-api-setting`, options)
         );
       });
-    },
+    }
   );
 
 const _adminRequest: TRequest<TAdminRequestReturn, TAdminRequestOptions> = requestCreator<
@@ -157,7 +142,7 @@ const updateResponseApiSetting = attachAbortController<
   TResponseApiSettingParams
 >(_updateResponseApiSetting);
 const adminRequest = attachAbortController<TAdminRequestReturn, TAdminRequestOptions>(
-  _adminRequest,
+  _adminRequest
 );
 
 const adminAPI = {

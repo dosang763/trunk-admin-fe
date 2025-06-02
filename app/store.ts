@@ -5,7 +5,7 @@ import accessibilityReducer, {
 } from "./features/accessibility/accessibilitySlice";
 import userActivityTracingReducer from "./features/activityTracking/userTrackingSlice";
 import adminActivityTrackingReducer from "./features/activityTracking/adminTrackingSlice";
-import authReducer from "./features/auth/authSlice";
+import authReducer, { TAuthState } from "./features/auth/authSlice";
 import claimRequestsReducer from "./features/claim/claimSlice";
 import badgeConfigurationReducer from "./features/configuration/badgeConfigurationSlice";
 import boxConfigurationReducer from "./features/configuration/boxConfigurationSlice";
@@ -51,6 +51,7 @@ import memberSanctionsReducer from "./features/memberSanctions/memberSanctionsSl
 import linktreeConfigReudcer from "./features/configuration/linktreeManagingCategoriesSlice";
 import transactionWalletReducer from "./features/transactionWallet/transactionWalletSlice";
 import menuManagementReducer from "./features/admin/menuManagementSlice";
+import languageManagementReducer from "./features/admin/languageManagementSlice";
 import deleteAccountsReducer from "./features/customerService/deleteAccountSlice";
 import refOverallReducer from "./features/refOverall/refOverallSlice";
 import unverifiedMembersReducer from "./features/unverifiedMembers/unverifiedMembersSlice";
@@ -61,7 +62,7 @@ import eventDetailListReducer from "./features/event/eventDetailListSlice";
 import comicReducer from "./features/content/comic/comicSlice";
 import genreReducer from "./features/content/genre/genreSlice";
 import authorReducer from "./features/content/author/authorSlice";
-import { persistReducer, persistStore } from "redux-persist";
+import { createTransform, persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 const rootReducer = combineReducers({
@@ -120,12 +121,29 @@ const rootReducer = combineReducers({
   comic: comicReducer,
   genre: genreReducer,
   author: authorReducer,
+  languageManagement: languageManagementReducer,
 });
+
+const authTransform = createTransform<TAuthState, TAuthState>(
+  // transform state on its way to being serialized and persisted.
+  (inboundState, _key) => {
+    const { loginErrorMessage: _, ...rest } = inboundState;
+    return rest;
+  },
+  (outboundState, _key) => {
+    return {
+      ...outboundState,
+      loginErrorMessage: undefined,
+    };
+  },
+  { whitelist: ["auth"] }
+);
 
 const persisrConfig = {
   key: "root",
   storage,
   whitelist: ["auth"], // only navigation will be persisted
+  transforms: [authTransform],
 };
 const persistedReducer = persistReducer(persisrConfig, rootReducer);
 const store = configureStore({
