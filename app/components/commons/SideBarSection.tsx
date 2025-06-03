@@ -18,7 +18,7 @@ interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   title: string;
   keyRoute: string;
   route: TRoute | string;
-  icon?: string;
+  icon?: React.ReactNode;
   showRedDot?: boolean;
   subMenu?: ISubMenu[];
   handleClickTab: () => void;
@@ -136,7 +136,7 @@ const SideBarSection = ({
                       )}
                     >
                       {routeHere.includes(item.route) && <div className="active-route"></div>}
-                      <div className={cn("ml-3 mr-4 last:mr-0 ")}>{item.icon}</div>
+                      <div className={cn("ml-3 mr-4 last:mr-0 ")}>•</div>
                       {accessibilityState.bSidebarOn && (
                         <div
                           className={cn(

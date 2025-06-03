@@ -14,6 +14,7 @@ import { toastMessageActions } from "../../features/toastMessage/toastMessageSli
 import { AxiosError, AxiosResponse } from "axios";
 import classNames from "classnames";
 import { IErrorResponse } from "@/app/shared/types/type";
+import { ROLE_ADMIN } from "@/app/utils/enum";
 
 export interface ICreateAdminAccountModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
@@ -32,11 +33,11 @@ interface ICreateAdminForm {
 export const rolesOption = [
   {
     label: "Super Admin",
-    value: "0",
+    value: ROLE_ADMIN.SUPPER_ADMIN,
   },
   {
     label: "Admin",
-    value: "1",
+    value: ROLE_ADMIN.ADMIN,
   },
 ];
 

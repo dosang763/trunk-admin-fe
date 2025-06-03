@@ -2,7 +2,6 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { NUMBER_OF_ROWS } from "../config/decentralize";
 import {
-  TAdminRole,
   menuManagementActions,
   menuManagementAsyncActions,
 } from "../features/admin/menuManagementSlice";
@@ -11,22 +10,23 @@ import { Button } from "./bases/Button";
 import CheckBox from "./bases/CheckBox";
 import RadioButton from "./bases/RadioButton";
 import LoadingIcon from "./icons/LoadingIcon";
+import { ROLE_ADMIN, STATUS } from "../utils/enum";
 
 const MenuManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { menuManagement, adminRole, bMenuUpdating } = useAppSelector(
-    (state) => state.menuManagement,
+  const { menuManagement, statusMenu, adminRole, adminInfo, bMenuUpdating } = useAppSelector(
+    (state) => state.menuManagement
   );
   const [selectAll, setSelectAll] = useState<boolean>(false);
 
   const { adminId, role } = router.query;
 
   const handleChangeChecked = useCallback(
-    (idx: number) => {
-      dispatch(menuManagementActions.setMenuManagement(idx));
+    (menuId: number) => {
+      dispatch(menuManagementActions.setStatusMenu(menuId));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickCancel = useCallback(() => {
@@ -35,24 +35,27 @@ const MenuManagementComponent = () => {
 
   const handleClickConfirm = useCallback(async () => {
     if (!adminId) return;
-    const actionMenuActive = menuManagement.map((item) => item.status);
+    if (adminInfo)
+      await dispatch(
+        menuManagementAsyncActions.updateRoleAdmin({
+          adminId: Number(adminId),
+          role: adminRole,
+        })
+      );
     await dispatch(
-      menuManagementAsyncActions.updateMenuManagement({
-        adminId: Number(adminId),
-        role: adminRole,
-        actionMenuActive,
-      }),
+      menuManagementAsyncActions.updateStatusMenu({ adminId: Number(adminId), menus: statusMenu })
     );
-    dispatch(menuManagementAsyncActions.fetchMenuManagement(Number(adminId)));
-    dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
-  }, [dispatch, menuManagement, adminId, adminRole]);
+    dispatch(menuManagementAsyncActions.fetchMenuManagement());
+    dispatch(menuManagementAsyncActions.fetchStatusMenuById(Number(adminId)));
+    dispatch(menuManagementAsyncActions.fetchAdminInfoById(Number(adminId)));
+  }, [dispatch, menuManagement, adminId, statusMenu, adminInfo, adminRole]);
 
   const handleChangeAdminRole = useCallback(
     (role: string | null) => {
       if (!role) return;
-      dispatch(menuManagementActions.setAdminRole(role as TAdminRole));
+      dispatch(menuManagementActions.setAdminRole(role as ROLE_ADMIN));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleClickSelectAll = useCallback(() => {
@@ -62,13 +65,19 @@ const MenuManagementComponent = () => {
 
   useEffect(() => {
     if (!adminId) return;
-    dispatch(menuManagementAsyncActions.fetchMenuManagement(Number(adminId)));
+    dispatch(menuManagementAsyncActions.fetchMenuManagement());
+    dispatch(menuManagementAsyncActions.fetchStatusMenuById(Number(adminId)));
+    dispatch(menuManagementAsyncActions.fetchAdminInfoById(Number(adminId)));
   }, [dispatch, adminId]);
 
   useEffect(() => {
     if (!role) return;
-    dispatch(menuManagementActions.setAdminRole(role as TAdminRole));
+    dispatch(menuManagementActions.setAdminRole(role as ROLE_ADMIN));
   }, [dispatch, role]);
+
+  const isActive = (id: number) => {
+    return statusMenu.find((item) => item.menuId === id)?.status === STATUS.ACTIVE;
+  };
 
   return (
     <div className="grid grid-cols-none grid-rows-[150px_1fr]">
@@ -78,15 +87,15 @@ const MenuManagementComponent = () => {
         </div>
         <div className="flex flex-row gap-3">
           <RadioButton
-            checked={adminRole === "0"}
-            data-value={0}
+            checked={adminRole === ROLE_ADMIN.SUPPER_ADMIN}
+            data-value={ROLE_ADMIN.SUPPER_ADMIN}
             onClick={(e) => handleChangeAdminRole(e.currentTarget.getAttribute("data-value"))}
           >
             Super Admin
           </RadioButton>
           <RadioButton
-            checked={adminRole === "1"}
-            data-value={1}
+            checked={adminRole === ROLE_ADMIN.ADMIN}
+            data-value={ROLE_ADMIN.ADMIN}
             onClick={(e) => handleChangeAdminRole(e.currentTarget.getAttribute("data-value"))}
           >
             Admin
@@ -118,12 +127,12 @@ const MenuManagementComponent = () => {
                   className="grid grid-cols-[5fr_5fr_1fr] border-b-[2px]"
                   key={`listPage${index}`}
                 >
-                  <div className="p-3 border-r-2">{item.title}</div>
-                  <div className="p-3 border-r-2">{item.subtitle}</div>
+                  <div className="p-3 border-r-2">{item.parentLabel}</div>
+                  <div className="p-3 border-r-2">{item.label}</div>
                   <div className="p-3 border-r-2 flex items-center justify-center">
                     <CheckBox
-                      checked={menuManagement[index].status === "active" ? true : false}
-                      onClick={() => handleChangeChecked(index)}
+                      checked={isActive(item.id)}
+                      onClick={() => handleChangeChecked(item.id)}
                     />
                   </div>
                 </div>

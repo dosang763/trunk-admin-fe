@@ -26,6 +26,8 @@ import { rolesOption } from "../modals/CreateAdminAccountModal";
 //   UserSideBarSection,
 // } from "../sideBar";
 import SideBarSection from "./SideBarSection";
+import MenuMultiIcon from "../../../public/svg/menu-multi.svg";
+import HomeIcon from "../../../public/svg/home.svg";
 
 export default function Sidebar(): React.ReactElement {
   const router = useRouter();
@@ -132,7 +134,7 @@ export default function Sidebar(): React.ReactElement {
                     <SideBarSection
                       title={menu.label}
                       keyRoute={menu.key}
-                      icon={menu.icon}
+                      icon={menu.key === "menu_stat" ? <HomeIcon /> : <MenuMultiIcon />}
                       handleClickTab={handleSideBarScroll}
                       route={menu.route}
                       subMenu={menu.children}
