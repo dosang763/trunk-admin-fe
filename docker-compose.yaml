@@ -1,18 +1,13 @@
+version: "3.8"
+
 services:
-  web:
+  trunk-webapp:
+    working_dir: /app
     build:
       context: .
       dockerfile: Dockerfile
-      # target: development
-    container_name: toomic-admin
-    restart: always
-    volumes:
-      # Required to sync file changes.
-      - ./:/usr/apps/toomic-admin
-      # Required node modules.
-      - /usr/apps/toomic-admin/node_modules
-      # Required for next
-      - /usr/apps/toomic-admin/.next
     ports:
-      - 3005:3005
-    command: npm run dev
+      - "3002:3005"
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped

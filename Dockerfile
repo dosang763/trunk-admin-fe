@@ -1,20 +1,37 @@
-FROM 616618033330.dkr.ecr.us-east-1.amazonaws.com/node:alpine3.18
-# For bash
-RUN apk update && apk add bash
+# Build stage
+FROM node:18-alpine AS builder
+WORKDIR /app
 
-RUN mkdir -p /usr/apps/toomic-admin
-WORKDIR /usr/apps/toomic-admin
+# Copy package files first to leverage Docker cache
+COPY package*.json ./
+RUN npm i -f
 
-COPY package*.json /usr/apps/toomic-admin/
-RUN npm install
-
-COPY . /usr/apps/toomic-admin
-
-# RUN chown -R node:node /usr/apps/toomic-admin/
-# USER node
-
+# Copy rest of the code
+COPY . .
 RUN npm run build
 
-EXPOSE 3005
+# Production stage
+FROM node:18-alpine
+WORKDIR /app
 
-CMD [ "npm", "run", "start" ]
+# Copy built assets from builder stage
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.env ./.env
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/languages ./languages
+COPY --from=builder /app/cache ./cache
+COPY package*.json ./
+COPY next.config.js ./
+COPY next-env.d.ts ./
+COPY postcss.config.js ./
+COPY tailwind.config.js ./
+COPY tsconfig.json ./
+COPY css-data.json ./
+
+EXPOSE 3000
+
+# Use non-root user for better security
+USER node
+
+CMD ["npm", "run", "start"]
