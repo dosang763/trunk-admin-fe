@@ -6,6 +6,7 @@ import {
   IAddLanguageManagementRequest,
   IAddLanguageManagementReturn,
   IDeleteLanguageManagementReturn,
+  IDeleteMultiLanguageRequest,
   ILanguageManagementRequest,
   IUpdateLanguageManagementReturn,
   TLanguageManagementData,
@@ -59,6 +60,19 @@ const _deleteLanguageManagement: TRequest<IDeleteLanguageManagementReturn, numbe
   });
 });
 
+const _deleteMultiLanguageManagement: TRequest<
+  IDeleteLanguageManagementReturn,
+  IDeleteMultiLanguageRequest
+> = requestCreator<IDeleteLanguageManagementReturn, IDeleteMultiLanguageRequest>((params) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/multiple-language`, {
+        data: params,
+      })
+    );
+  });
+});
+
 const fetchLanguageManagement = attachAbortController<TLanguageListReturn, unknown>(
   _fetchLanguageManagement
 );
@@ -77,11 +91,17 @@ const deleteLanguageManagement = attachAbortController<IDeleteLanguageManagement
   _deleteLanguageManagement
 );
 
+const deleteMultiLanguageManagement = attachAbortController<
+  IDeleteLanguageManagementReturn,
+  IDeleteMultiLanguageRequest
+>(_deleteMultiLanguageManagement);
+
 const languageManagementAPI = {
   fetchLanguageManagement,
   createLanguageManagement,
   updateLanguageManagement,
   deleteLanguageManagement,
+  deleteMultiLanguageManagement,
 };
 
 export default languageManagementAPI;

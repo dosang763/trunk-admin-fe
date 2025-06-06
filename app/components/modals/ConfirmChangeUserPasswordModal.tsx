@@ -6,6 +6,8 @@ import { modalSliceActions } from "../../features/modal/modal";
 import userAPI from "../../features/user/userAPI";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import LoadingIcon from "../icons/LoadingIcon";
+import { AxiosError } from "axios";
+import { IErrorResponse } from "@/app/shared/types/type";
 
 export interface IConfirmChangeUserPasswordNodalProps {
   container: HTMLElement;
@@ -33,23 +35,35 @@ const ConfirmChangeUserPasswordModal = ({
           email,
           password: newPassword,
         },
-      }),
+      })
     );
     dispatch(modalSliceActions.shiftFromQueue());
   }, [dispatch, id, email, newPassword]);
 
   const handleConfirmActions = useCallback(async () => {
-    setUpdating(true);
-    await userAPI.adminChangePasswordUser({ id, newPassword });
-    dispatch(
-      toastMessageActions.addToastMessage({
-        title: "Admin Change User Password",
-        description: "Change password successfully",
-        type: "success",
-      }),
-    );
-    setUpdating(false);
-    dispatch(modalSliceActions.clearAll());
+    try {
+      setUpdating(true);
+      await userAPI.adminChangePasswordUser({ userId: Number(id), password: newPassword });
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Admin Change User Password",
+          description: "Change password successfully",
+          type: "success",
+        })
+      );
+    } catch (err) {
+      const errorData = (err as AxiosError<IErrorResponse>).response?.data;
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Admin Change User Password",
+          description: errorData?.message[0],
+          type: "danger",
+        })
+      );
+      setUpdating(false);
+    } finally {
+      dispatch(modalSliceActions.clearAll());
+    }
   }, [dispatch, id, newPassword]);
 
   return (

@@ -6,14 +6,14 @@ import { TOverallStatistics } from "../features/overallStatistics/overallStatist
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 
 const OverallStatisticsHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList } = useAppSelector((state) => state.adminOverallStatistics);
 
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [heightThSecondLine, setHeightTh] = useState(0);
 
@@ -26,13 +26,13 @@ const OverallStatisticsHourly = () => {
       dispatch(
         adminOverallStatisticsActions.handleChangeFilterHourly({
           [key]: value,
-        }),
+        })
       );
       if (isArrow) {
         handleSearch();
       }
     },
-    [dispatch, handleSearch],
+    [dispatch, handleSearch]
   );
 
   const listHeader = useMemo(() => {
@@ -302,13 +302,13 @@ const OverallStatisticsHourly = () => {
       volume: "0",
       Date: "Total",
     } as TOverallStatistics;
-    hourlyList.forEach((ele, index) => {
-      for (const props in ele) {
-        if (props !== "Date" && props) {
-          total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
-        }
-      }
-    });
+    // hourlyList.forEach((ele, index) => {
+    //   for (const props in ele) {
+    //     if (props !== "Date" && props) {
+    //       total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
+    //     }
+    //   }
+    // });
     return total;
   }, [hourlyList]);
 
@@ -320,7 +320,7 @@ const OverallStatisticsHourly = () => {
           className={classNames(
             "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
             ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
           )}
           style={{
             backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -336,7 +336,7 @@ const OverallStatisticsHourly = () => {
         </td>
       );
     },
-    [indexHovered],
+    [indexHovered]
   );
 
   const handleRenderBodyTable = useCallback(() => {
@@ -392,7 +392,7 @@ const OverallStatisticsHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                 >
                   {(text as string) + " "}
@@ -437,7 +437,7 @@ const OverallStatisticsHourly = () => {
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
                     ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]",
+                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
                     backgroundColor: index === indexHovered ? "#f5f5f5" : "",
@@ -597,7 +597,7 @@ const OverallStatisticsHourly = () => {
         ],
       };
     });
-    setListBody(listBody as TTrTable[]);
+    setListBody(listBody as any[]);
   }, [hourlyList, calculateTotal, listHeader, indexHovered, renderTd]);
 
   useEffect(() => {
@@ -635,14 +635,14 @@ const OverallStatisticsHourly = () => {
       </div>
 
       <div className="mt-5">
-        <CustomTable
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </>
   );

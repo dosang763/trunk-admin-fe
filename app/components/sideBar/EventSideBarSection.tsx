@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppSelector } from "../../hooks/common";
-import SideBarSection from "../commons/SideBarSection";
+// import SideBarSection from "../commons/SideBarSection";
 
 interface Props {
   handleClickTab: () => void;
@@ -18,14 +18,15 @@ const EventSideBarSection = ({ handleClickTab }: Props) => {
     else setShowSection(false);
   }, [menuAllowAdminAccess]);
 
-  return bShowSection ? (
-    <SideBarSection
-      title="Event"
-      value="event"
-      handleClickTab={handleClickTab}
-      firstRoute="/event"
-    />
-  ) : null;
+  return null;
+  // return bShowSection ? (
+  //   <SideBarSection
+  //     title="Event"
+  //     value="event"
+  //     handleClickTab={handleClickTab}
+  //     firstRoute="/event"
+  //   />
+  // ) : null;
 };
 
 export default EventSideBarSection;

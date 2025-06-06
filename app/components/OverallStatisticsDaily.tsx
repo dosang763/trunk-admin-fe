@@ -8,8 +8,10 @@ import { adminOverallStatisticsActions } from "../features/overallStatistics/ove
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
+import AppTextWithTooltip from "./bases/AppTextWithTooltip";
+import { formatDate } from "../utils/formatDate";
 
 const OverallStatisticsDaily = () => {
   const dispatch = useAppDispatch();
@@ -18,7 +20,7 @@ const OverallStatisticsDaily = () => {
   );
   const [errorMsg] = useState<string>("");
 
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [heightThSecondLine, setHeightTh] = useState(0);
 
@@ -335,13 +337,13 @@ const OverallStatisticsDaily = () => {
 
   const calculateTotal = useCallback(() => {
     const total = generateDefaultBodyRow() as TOverallStatistics;
-    dailyList.forEach((ele, index) => {
-      for (const props in ele) {
-        if (props !== "Date") {
-          total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
-        }
-      }
-    });
+    // dailyList.forEach((ele, index) => {
+    //   for (const props in ele) {
+    //     if (props !== "Date") {
+    //       total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
+    //     }
+    //   }
+    // });
     return total;
   }, [dailyList, generateDefaultBodyRow]);
 
@@ -683,7 +685,7 @@ const OverallStatisticsDaily = () => {
         ],
       };
     });
-    setListBody(listBody as TTrTable[]);
+    setListBody(listBody as any[]);
   }, [dailyList, calculateTotal, generateArrayDate, indexHovered, renderTd]);
 
   useEffect(() => {
@@ -697,7 +699,200 @@ const OverallStatisticsDaily = () => {
     }
   }, [dailyList]);
 
-  console.log(listBody);
+  const STATS_COLUMNS: CustomTableColumnDef<TOverallStatistics>[] = [
+    {
+      field: "createdAt",
+      headerName: "Date",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Views",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "DAU",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Login",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Sign-ups",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Sign-ups",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Sign-up Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Account Deletions",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Adult Verification",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Verified",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Verification Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "First Purchase",
+      colSpan: 4,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase Attempt",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Re-Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Total Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+  ];
 
   return (
     <>
@@ -724,13 +919,20 @@ const OverallStatisticsDaily = () => {
 
       <div className="mt-5">
         <CustomTable
+          columns={STATS_COLUMNS}
+          rows={[]}
+          // customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
+          // customClassTable="!border-separate !border-spacing-0 !border-0"
+          // hoverLineTable={true}
+        />
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </>
   );

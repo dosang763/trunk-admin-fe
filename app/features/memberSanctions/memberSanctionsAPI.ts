@@ -16,12 +16,12 @@ export interface IUserSanctions {
 }
 
 export type TMemberSanctionsOptions = {
-  id: number;
+  userId: number;
   type: TTypeSanctions;
-  reasons?: string;
-  notes?: string;
-  startTheBanTime?: string;
-  endTheBanTime?: string;
+  reason: string;
+  adminNote: string;
+  startDate: string;
+  endDate: string;
 };
 
 type TAdminInfo = {
@@ -67,7 +67,9 @@ const _memberSanction: TRequest<boolean, TMemberSanctionsOptions> = requestCreat
   TMemberSanctionsOptions
 >((options: TMemberSanctionsOptions) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/user/sanctions/${options.id}`, options));
+    resolve(
+      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/user-management/sanction-user`, options)
+    );
   });
 });
 
@@ -80,10 +82,10 @@ const _getMemberSanctionsInfo: TRequest<
       resolve(
         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/sanctions/`, {
           params: { ...options },
-        }),
+        })
       );
     });
-  },
+  }
 );
 
 const memberSanction = attachAbortController<boolean, TMemberSanctionsOptions>(_memberSanction);

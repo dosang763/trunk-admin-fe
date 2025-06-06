@@ -136,7 +136,7 @@ const AdminOverStatisticsComponent = () => {
           <OverallStatisticsDaily />
         </div>
       )}
-      {headerTab === HOURLY && (
+      {/* {headerTab === HOURLY && (
         <div className="px-9 py-4">
           {" "}
           <OverallStatisticsHourly />
@@ -147,7 +147,7 @@ const AdminOverStatisticsComponent = () => {
           {" "}
           <OverallStatisticsMonthly />
         </div>
-      )}
+      )} */}
     </div>
   );
 };

@@ -45,7 +45,7 @@ const initialState: UnverifiedMembersState = {
 
 const _setFilters: CaseReducer<UnverifiedMembersState, PayloadAction<IUnverifiedMembersFilter>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -57,17 +57,17 @@ const _resetFilters: CaseReducer<UnverifiedMembersState> = (state) => {
 export const getUnverifiedMembers = createAsyncThunk(
   "user/getUnverifiedMemebers",
   async (params: TUserListOption, { rejectWithValue }) => {
-    const res = await userAPI
-      .getUserList({ ...params, is_verify: "no" })
-      .then((res) => res.data)
-      .catch((err) => {
-        const error: TError = {
-          status: err.response?.status,
-        };
-        return rejectWithValue({ error });
-      });
-    return res;
-  },
+    // const res = await userAPI
+    //   .getUserList({ ...params, is_verify: "no" })
+    //   .then((res) => res.data)
+    //   .catch((err) => {
+    //     const error: TError = {
+    //       status: err.response?.status,
+    //     };
+    //     return rejectWithValue({ error });
+    //   });
+    // return res;
+  }
 );
 
 const unverifiedMembersSlice = createSlice({
@@ -79,21 +79,21 @@ const unverifiedMembersSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(getUnverifiedMembers.fulfilled, (state, action) => {
-      state.filters.page = action.payload.page;
-      state.filters.size = action.payload.size;
-      state.filters.total = Number(action.payload.totalRow);
-      state.filters.totalPage = action.payload.totalPage;
-      const data = action.payload.users;
-      const unverifiedMembers = data.map((item) => {
-        return {
-          id: item.id,
-          publisherId: item.publisherId,
-          email: item.email,
-          createdAt: item.createdAt,
-          ipSignup: item.ipSignup,
-        };
-      });
-      state.listUnverifiedMembers = unverifiedMembers;
+      // state.filters.page = action.payload.page;
+      // state.filters.size = action.payload.size;
+      // state.filters.total = Number(action.payload.totalRow);
+      // state.filters.totalPage = action.payload.totalPage;
+      // const data = action.payload.users;
+      // const unverifiedMembers = data.map((item) => {
+      //   return {
+      //     id: item.id,
+      //     publisherId: item.publisherId,
+      //     email: item.email,
+      //     createdAt: item.createdAt,
+      //     ipSignup: item.ipSignup,
+      //   };
+      // });
+      // state.listUnverifiedMembers = unverifiedMembers;
     });
   },
 });

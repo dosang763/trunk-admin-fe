@@ -10,7 +10,7 @@ import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
 import LoadingIcon from "../icons/LoadingIcon";
-import moment from "moment";
+import dayjs from "dayjs";
 
 export interface IConfirmSanctionsModalProps {
   container: HTMLElement;
@@ -25,53 +25,60 @@ const ConfirmSanctionsActionsModal = ({ container, propsState }: IConfirmSanctio
   const [punishing, setPunishing] = useState<boolean>(false);
 
   const handleConfirmActions = useCallback(async () => {
-    setPunishing(true);
-    if (typeConfirm === "confirmSanctions") {
-      await dispatch(
-        memberSanctionsAsyncActions.sanctionsMember({
-          ...params,
-          reasons: params.reasons && params.reasons.trim(),
-          notes: params.notes && params.notes.trim(),
-          startTheBanTime: moment(`${params.startTheBanTime} 00:00:00`).format(
-            "YYYY-MM-DD HH:mm:ss",
-          ),
-          endTheBanTime: moment(`${params.endTheBanTime} 23:59:59`).format("YYYY-MM-DD HH:mm:ss"),
-          id,
-        }),
+    try {
+      setPunishing(true);
+      if (typeConfirm === "confirmSanctions") {
+        await dispatch(
+          memberSanctionsAsyncActions.sanctionsMember({
+            userId: Number(id),
+            type: params.type,
+            reason: params.reasons || "",
+            startDate: params.startTheBanTime
+              ? dayjs(params.startTheBanTime).startOf("date").format("YYYY-MM-DD HH:mm:ss")
+              : "",
+            endDate: params.endTheBanTime
+              ? dayjs(params.endTheBanTime).endOf("date").format("YYYY-MM-DD HH:mm:ss")
+              : "",
+            adminNote: params.notes || "",
+          })
+        ).unwrap();
+      } else {
+        // await dispatch(
+        //   memberSanctionsAsyncActions.sanctionsMember({
+        //     ...params,
+        //     id,
+        //     type: "none",
+        //     reasons: "",
+        //     notes: "",
+        //   })
+        // );
+      }
+      await dispatch(userAsyncActions.getBasicInfoMemberDetail({ id }));
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Member Sanctions",
+          description: `${
+            typeConfirm === "confirmSanctions"
+              ? "Sanctions successfully"
+              : "Cancel sanctions successfully "
+          }`,
+          type: "success",
+        })
       );
-    } else {
-      await dispatch(
-        memberSanctionsAsyncActions.sanctionsMember({
-          ...params,
-          id,
-          type: "none",
-          reasons: "",
-          notes: "",
-        }),
+    } catch (err) {
+      console.log(err);
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Member Sanctions",
+          description: "Failed to sanctions",
+          type: "danger",
+        })
       );
+    } finally {
+      setPunishing(false);
+      dispatch(modalSliceActions.clearAll());
+      dispatch(memberSanctionsActions.setBGetInfo(false));
     }
-    await dispatch(userAsyncActions.getBasicInfoMemberDetail({ id }));
-    await dispatch(
-      memberSanctionsAsyncActions.getMemberSanctionsInfo({
-        page: 1,
-        take: 5,
-        userId: Number(id),
-      }),
-    );
-    dispatch(
-      toastMessageActions.addToastMessage({
-        title: "Member Sanctions",
-        description: `${
-          typeConfirm === "confirmSanctions"
-            ? "Sanctions successfully"
-            : "Cancel sanctions successfully "
-        }`,
-        type: "success",
-      }),
-    );
-    setPunishing(false);
-    dispatch(memberSanctionsActions.setBGetInfo(false));
-    dispatch(modalSliceActions.clearAll());
   }, [dispatch, params, id, typeConfirm]);
 
   const handleCancelActions = useCallback(() => {

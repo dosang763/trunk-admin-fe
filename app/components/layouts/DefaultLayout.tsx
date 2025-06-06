@@ -34,7 +34,8 @@ export default function DefaultLayout({
       <main
         className={cn(
           "relative grow w-full bg-primary-background",
-          "flex flex-col flex-nowrap justify-start items-stretch"
+          "flex flex-col flex-nowrap justify-start items-stretch",
+          "h-full"
         )}
       >
         {children}

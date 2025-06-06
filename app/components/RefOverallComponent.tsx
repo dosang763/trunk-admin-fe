@@ -12,7 +12,7 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
 
@@ -20,7 +20,7 @@ const RefOverallComponent = () => {
   const dispatch = useAppDispatch();
   const { refList, filters, currentRef } = useAppSelector((state) => state.refOverall);
   const [heightThSecondLine, setHeightTh] = useState(0);
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [isSearching, setIsSearching] = useState(false);
   const router = useRouter();
@@ -169,13 +169,13 @@ const RefOverallComponent = () => {
 
   const calculateTotal = useCallback(() => {
     const total = generateDefaultBodyRow() as TRefOverall;
-    refList.forEach((ele, index) => {
-      for (const props in ele) {
-        if (props !== "ref") {
-          total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
-        }
-      }
-    });
+    // refList.forEach((ele, index) => {
+    //   for (const props in ele) {
+    //     if (props !== "ref") {
+    //       total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
+    //     }
+    //   }
+    // });
     return total;
   }, [refList, generateDefaultBodyRow]);
 
@@ -230,7 +230,7 @@ const RefOverallComponent = () => {
                   onClick={() => handleClickOnRef(ele)}
                   className={classNames(
                     "font-primary min-w-[80px] px-3 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+                    // ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]",
                     ele.ref !== "Total" && "cursor-pointer"
                   )}
@@ -281,7 +281,7 @@ const RefOverallComponent = () => {
                   key={index}
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+                    // ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
@@ -312,7 +312,7 @@ const RefOverallComponent = () => {
                   key={index}
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+                    // ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
@@ -343,7 +343,7 @@ const RefOverallComponent = () => {
                   key={index}
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+                    // ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   style={{
@@ -365,7 +365,7 @@ const RefOverallComponent = () => {
                   key={index}
                   className={classNames(
                     "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] border-t-0 border-l-0 cursor-pointer text-center",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+                    // ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
                     index === 0 && "sticky left-0 bg-[#fff] z-[1]"
                   )}
                   onClick={() =>
@@ -387,7 +387,7 @@ const RefOverallComponent = () => {
         ],
       };
     });
-    setListBody(listBody as TTrTable[]);
+    setListBody(listBody as any[]);
   }, [refList, calculateTotal, indexHovered, renderTd, handleClickOnRef, router]);
 
   const fetchSuggestList = useCallback(async () => {
@@ -438,6 +438,201 @@ const RefOverallComponent = () => {
     }
   }, [router.query, dispatch]);
 
+  const RE_OVERALL_COLUMNS: CustomTableColumnDef<TRefList>[] = [
+    {
+      field: "ref",
+      headerName: "Date",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Views",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "DAU",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Login",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Sign-ups",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Sign-ups",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Sign-up Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Account Deletions",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Adult Verification",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Verified",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Verification Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "First Purchase",
+      colSpan: 4,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase Attempt",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Re-Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Total Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+  ];
+
   return currentRef ? (
     <AdminReferralOverallComponent />
   ) : (
@@ -474,14 +669,15 @@ const RefOverallComponent = () => {
         </Button>
       </div>
       <div className="mt-5">
-        <CustomTable
+        <CustomTable columns={RE_OVERALL_COLUMNS} rows={[]} />
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </div>
   );

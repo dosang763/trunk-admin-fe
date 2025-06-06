@@ -20,12 +20,15 @@ export type TParamsMemberSanctions = {
 };
 
 export type TMemberSanctionsInfo = {
-  actions: string;
+  id: number;
   createdAt: string;
-  sanctionsPeriod: string;
-  reasons: string;
-  notes: string;
-  createdBy: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  type: TTypeSanctions;
+  reason: string;
+  adminNote: string;
+  startDate: string;
+  endDate: string;
 };
 
 type TFiltersMemberSanctionInfo = {
@@ -67,12 +70,15 @@ const initialState: TMemberSanctionsState = {
   },
   memberSanctionsInfo: [
     {
-      actions: "",
+      adminNote: "",
+      endDate: "",
+      id: 0,
+      reason: "",
+      startDate: "",
+      type: "none",
+      updatedAt: "",
+      deletedAt: null,
       createdAt: "",
-      sanctionsPeriod: "",
-      reasons: "",
-      notes: "",
-      createdBy: "",
     },
   ],
   filters: {
@@ -99,7 +105,7 @@ const sanctionsMember = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const getMemberSanctionsInfo = createAsyncThunk(
@@ -116,7 +122,7 @@ const getMemberSanctionsInfo = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setMemberSanctionsParams: CaseReducer<
@@ -132,14 +138,14 @@ const _resetMemberSanctionsParams: CaseReducer<TMemberSanctionsState> = (state) 
 
 const _setBGetInfo: CaseReducer<TMemberSanctionsState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.bGetInfo = action.payload;
 };
 
 const _setFilters: CaseReducer<TMemberSanctionsState, PayloadAction<TFiltersMemberSanctionInfo>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -200,43 +206,43 @@ const memberSanctionsSlice = createSlice({
           createdBy: item.admin?.username,
         };
       });
-      state.memberSanctionsInfo = memberSanctionInfo;
+      // state.memberSanctionsInfo = memberSanctionInfo;
     });
     builder.addCase(getBasicInfoMemberDetail.fulfilled, (state, action) => {
-      const userSanctions = action.payload.userSanctions;
-      if (userSanctions) {
-        if (
-          userSanctions.endTheBanTime &&
-          new Date().setHours(0, 0, 0, 0) >
-            new Date(userSanctions.endTheBanTime?.replace("Z", "")).setHours(0, 0, 0, 0)
-        ) {
-          state.params = initialState.params;
-          state.originParams = initialState.originParams;
-        } else {
-          state.params = {
-            ...userSanctions,
-            startTheBanTime:
-              userSanctions.type !== "period"
-                ? initialState.params.startTheBanTime
-                : moment(userSanctions.startTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
-            endTheBanTime:
-              userSanctions.type !== "period"
-                ? initialState.params.endTheBanTime
-                : moment(userSanctions.endTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
-          };
-          state.originParams = {
-            ...userSanctions,
-            startTheBanTime:
-              userSanctions.type !== "period"
-                ? initialState.params.startTheBanTime
-                : moment(userSanctions.startTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
-            endTheBanTime:
-              userSanctions.type !== "period"
-                ? initialState.params.endTheBanTime
-                : moment(userSanctions.endTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
-          };
-        }
-      }
+      // const userSanctions = action.payload.userSanctions;
+      // if (userSanctions) {
+      //   if (
+      //     userSanctions.endTheBanTime &&
+      //     new Date().setHours(0, 0, 0, 0) >
+      //       new Date(userSanctions.endTheBanTime?.replace("Z", "")).setHours(0, 0, 0, 0)
+      //   ) {
+      //     state.params = initialState.params;
+      //     state.originParams = initialState.originParams;
+      //   } else {
+      //     state.params = {
+      //       ...userSanctions,
+      //       startTheBanTime:
+      //         userSanctions.type !== "period"
+      //           ? initialState.params.startTheBanTime
+      //           : moment(userSanctions.startTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
+      //       endTheBanTime:
+      //         userSanctions.type !== "period"
+      //           ? initialState.params.endTheBanTime
+      //           : moment(userSanctions.endTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
+      //     };
+      //     state.originParams = {
+      //       ...userSanctions,
+      //       startTheBanTime:
+      //         userSanctions.type !== "period"
+      //           ? initialState.params.startTheBanTime
+      //           : moment(userSanctions.startTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
+      //       endTheBanTime:
+      //         userSanctions.type !== "period"
+      //           ? initialState.params.endTheBanTime
+      //           : moment(userSanctions.endTheBanTime?.replace("Z", "")).format("YYYY-MM-DD"),
+      //     };
+      //   }
+      // }
     });
   },
 });

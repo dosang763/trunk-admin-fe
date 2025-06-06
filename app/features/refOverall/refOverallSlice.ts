@@ -37,7 +37,7 @@ export type TRefList = {
   ref: string;
   ownerEmail: string;
   ownerId: string;
-  [key: string]: string;
+  // [key: string]: string;
 };
 
 type TRefOverallState = {
@@ -119,7 +119,7 @@ const fetchRefOverall = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchRefOverallDetail = createAsyncThunk(
@@ -135,12 +135,12 @@ const fetchRefOverallDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TRefOverallState, PayloadAction<TParamsRefOverall>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = {
     ...state.filters,
@@ -209,7 +209,7 @@ const _handleChangeFilterHourly: CaseReducer<
 
 const _handleChangeStateSearch: CaseReducer<TRefOverallState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.isSearching = action.payload;
 };

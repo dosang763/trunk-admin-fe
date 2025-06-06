@@ -29,7 +29,7 @@ export const ToomicsPartnerDisplay = () => {
   const [isShowToomicsComics, setIsShowToomicsComics] = useState<number>(1);
 
   useEffect(() => {
-    setIsShowToomicsComics(otherStat.isShowToomicsComics ? 1 : 0);
+    // setIsShowToomicsComics(otherStat.isShowToomicsComics ? 1 : 0);
   }, [otherStat]);
 
   useEffect(() => {

@@ -39,7 +39,7 @@ function SelectBox({
     options.find((option) => option.value === defaultValue) || {
       label: allowBlank ? "" : placeholder || "-- Please Select --",
       value: "",
-    },
+    }
   );
   const [expanded, setExpanded] = useState<boolean>(false);
   const [selectionPostion, setSelectionPosition] = useState("");
@@ -50,7 +50,7 @@ function SelectBox({
       if (disabled) return;
       setExpanded((state) => !state);
     },
-    [disabled],
+    [disabled]
   );
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -65,7 +65,7 @@ function SelectBox({
       if (res === false) return;
       setSelected(option);
     },
-    [onChange],
+    [onChange]
   );
 
   const handleCollapse = useCallback(() => {
@@ -99,7 +99,7 @@ function SelectBox({
       options.find((option) => option.value === defaultValue) || {
         label: allowBlank ? "" : placeholder || "-- Please Select --",
         value: "",
-      },
+      }
     );
   }, [defaultValue, options, allowBlank, placeholder]);
   return (
@@ -107,14 +107,14 @@ function SelectBox({
       ref={dropdownRef}
       onClick={handleExpanded}
       className={cn(
-        "relative w-full h-10 px-4 flex items-center selectBox cursor-pointer min-w-[110px] bg-white",
+        "relative h-10 px-4 flex items-center selectBox cursor-pointer min-w-[110px] bg-white",
         "border-[2px] border-solid border-[#171717]/20 rounded-xl hover:border-[#171717]/30",
         "transition-all ease-in-out duration-300",
         {
           "cursor-not-allowed text-[#171717]/90  bg-[#171717]/10 border-[#171717]/10": disabled,
           "border-[#171717]/50 hover:border-[#171717]/50": expanded,
         },
-        customClassName,
+        customClassName
       )}
       tabIndex={0}
       // useOutsideClick={handleCollapse}
@@ -138,7 +138,7 @@ function SelectBox({
             "absolute z-10 left-0 right-0 top-full bg-white rounded-md drop-shadow-[0px_4px_20px_rgba(0,0,0,0.08)] ",
             "transition-all duration-300 ease-in overflow-auto scrollbar-thin",
             expanded ? "max-h-[430px]" : "max-h-0 h-0",
-            optionsClass,
+            optionsClass
           )}
           id={`selection-list-${generatedId}`}
           style={{

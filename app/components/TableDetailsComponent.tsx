@@ -38,7 +38,7 @@ import { fromDatePicker, toDatePicker } from "../utils/date";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { getActionName, getAssetField, getFromSubType } from "../utils/userActivityTrackingUtils";
 import { capitalizeFirstLetter, convertRarity, removeEmptyElementFromObj } from "../utils/utils";
-import { TABLENAME, TTabelName } from "./MemberDetailsComponent";
+import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
@@ -725,60 +725,61 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     },
   ];
 
-  const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [
-    {
-      title: "Actions",
-      dataIndex: "actions",
-      render: (text) => {
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Date",
-      dataIndex: "createdAt",
-      render: (text) => {
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Sanctions period",
-      dataIndex: "sanctionsPeriod",
-      render: (text) => {
-        return <>{text || "-"}</>;
-      },
-    },
-    {
-      title: "Reasons",
-      dataIndex: "reasons",
-      render: (text) => {
-        if (!text) return "-";
-        return (
-          <Tooltip message={text as string} position="left">
-            {shortenString(text, 36)}
-          </Tooltip>
-        );
-      },
-    },
-    {
-      title: "Admin notes",
-      dataIndex: "notes",
-      render: (text) => {
-        if (!text) return "-";
-        return (
-          <Tooltip message={text as string} position="left">
-            {shortenString(text, 36)}
-          </Tooltip>
-        );
-      },
-    },
-    {
-      title: "Created by",
-      dataIndex: "createdBy",
-      render: (text) => {
-        return <>{text}</>;
-      },
-    },
-  ];
+  const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [];
+  // const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [
+  //   {
+  //     title: "Actions",
+  //     dataIndex: "actions",
+  //     render: (text) => {
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Date",
+  //     dataIndex: "createdAt",
+  //     render: (text) => {
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Sanctions period",
+  //     dataIndex: "sanctionsPeriod",
+  //     render: (text) => {
+  //       return <>{text || "-"}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Reasons",
+  //     dataIndex: "reasons",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return (
+  //         <Tooltip message={text as string} position="left">
+  //           {shortenString(text, 36)}
+  //         </Tooltip>
+  //       );
+  //     },
+  //   },
+  //   {
+  //     title: "Admin notes",
+  //     dataIndex: "notes",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return (
+  //         <Tooltip message={text as string} position="left">
+  //           {shortenString(text, 36)}
+  //         </Tooltip>
+  //       );
+  //     },
+  //   },
+  //   {
+  //     title: "Created by",
+  //     dataIndex: "createdBy",
+  //     render: (text) => {
+  //       return <>{text}</>;
+  //     },
+  //   },
+  // ];
 
   const handleChangePage = useCallback(
     (page: number) => {

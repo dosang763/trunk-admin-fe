@@ -137,7 +137,7 @@ const SearchBar = ({
             "h-10 ml-[14px] mr-[10px] cursor-default"
           )}
         >
-          <div className="h-icon-sm grow-0 shrink-0 w-5">
+          <div className="h-icon-sm grow-0 shrink-0 w-5 flex justify-center items-center">
             <SearchIcon className="fill-icon-dark cursor-default" />
           </div>
         </div>
@@ -148,7 +148,7 @@ const SearchBar = ({
           )}
         >
           <div
-            className="h-icon-sm grow-0 shrink-0 w-5"
+            className="h-icon-sm grow-0 shrink-0 w-5 flex justify-center items-center"
             onClick={() => {
               if (!keyword) return;
               handleOnSearchChanged(undefined);

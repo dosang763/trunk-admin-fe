@@ -1,9 +1,7 @@
 import cn from "classnames";
 import React, { useCallback, useEffect, useMemo } from "react";
-import SelectBox from "./bases/SelectBox";
-import { Input } from "./bases/Input";
-import { Button } from "./bases/Button";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { Button } from "../../bases/Button";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import {
   ComicFilter,
   EWebtoonComicsClassificationFilter,
@@ -13,119 +11,32 @@ import {
   EWebtoonLandingSiteFilter,
   comicActions,
   getComics,
-} from "../features/content/comic/comicSlice";
+} from "../../../features/content/comic/comicSlice";
 import {
   ComicItem,
   ComicParams,
   EWebtoonComicsPaymentFormat,
-} from "../features/content/comic/comicType";
-import { capitalizeFirstLetter, removeEmptyElementFromObj } from "../utils/utils";
-import Table, { IColumn } from "./commons/Table";
+} from "../../../features/content/comic/comicType";
+import { capitalizeFirstLetter, removeEmptyElementFromObj } from "../../../utils/utils";
+import Table, { IColumn } from "../../commons/Table";
 import moment from "moment";
-import { formatIntBalance, shortenString } from "../utils/format";
+import { formatIntBalance, shortenString } from "../../../utils/format";
 import { useRouter } from "next/router";
-import { getGenres } from "../features/content/genre/genreSlice";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import comicApi from "../features/content/comic/comicApi";
-import { modalSliceActions } from "../features/modal/modal";
-import { TOKEN_TYPE } from "../classes/Character";
-import { EEventPartnerSite } from "../features/event/eventListSlice";
+import { getGenres } from "../../../features/content/genre/genreSlice";
+import { toastMessageActions } from "../../../features/toastMessage/toastMessageSlice";
+import comicApi from "../../../features/content/comic/comicApi";
+import { modalSliceActions } from "../../../features/modal/modal";
+import { TOKEN_TYPE } from "../../../classes/Character";
+import { EEventPartnerSite } from "../../../features/event/eventListSlice";
+import SearchFilter from "./SearchFilter";
+import { TDatePicker } from "./type";
 
-type TDatePicker = {
-  minValue: number;
-  minDate: string;
-  maxValue: number;
-  maxDate: string;
-};
-
-const landingSiteOptions = [
-  { label: "Landing Site", value: EWebtoonLandingSiteFilter.ALL },
-  {
-    label: capitalizeFirstLetter(EWebtoonLandingSiteFilter.TOOTHREE),
-    value: EWebtoonLandingSiteFilter.TOOTHREE,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonLandingSiteFilter.TOOMICS),
-    value: EWebtoonLandingSiteFilter.TOOMICS,
-  },
-];
-
-const statusOptions = [
-  { label: "Status", value: EWebtoonComicsStatusFilter.ALL },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsStatusFilter.SHOW),
-    value: EWebtoonComicsStatusFilter.SHOW,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsStatusFilter.HIDDEN),
-    value: EWebtoonComicsStatusFilter.HIDDEN,
-  },
-];
-
-const classificationOptions = [
-  { label: "Classification", value: EWebtoonComicsClassificationFilter.ALL },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsClassificationFilter.DAILY),
-    value: EWebtoonComicsClassificationFilter.DAILY,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsClassificationFilter.NEW),
-    value: EWebtoonComicsClassificationFilter.NEW,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsClassificationFilter.POPULAR),
-    value: EWebtoonComicsClassificationFilter.POPULAR,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsClassificationFilter.COMPLETED),
-    value: EWebtoonComicsClassificationFilter.COMPLETED,
-  },
-];
-const dayOptions = [
-  { label: "Day", value: EWebtoonComicsDayFilter.ALL },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.MON),
-    value: EWebtoonComicsDayFilter.MON,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.TUE),
-    value: EWebtoonComicsDayFilter.TUE,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.WED),
-    value: EWebtoonComicsDayFilter.WED,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.THU),
-    value: EWebtoonComicsDayFilter.THU,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.FRI),
-    value: EWebtoonComicsDayFilter.FRI,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.SAT),
-    value: EWebtoonComicsDayFilter.SAT,
-  },
-  {
-    label: capitalizeFirstLetter(EWebtoonComicsDayFilter.SUN),
-    value: EWebtoonComicsDayFilter.SUN,
-  },
-];
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
   { label: "None", value: EWebtoonComicsPaymentFormatFilter.NONE },
   { label: "RS", value: EWebtoonComicsPaymentFormatFilter.RS },
   { label: "MG", value: EWebtoonComicsPaymentFormatFilter.MG },
   { label: "MG+RS", value: EWebtoonComicsPaymentFormatFilter.RS_MG },
-];
-const dateOptions = [
-  { label: "Registerd Date", value: "registered_date" },
-  { label: "Release Date", value: "release_date" },
-];
-const searchOptions = [
-  { label: "Author", value: "author" },
-  { label: "Title", value: "title" },
 ];
 
 const ComicsManagementComponent = () => {
@@ -598,110 +509,13 @@ const ComicsManagementComponent = () => {
   }, [router.query.author]);
 
   return (
-    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3">
+    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Contents {">"} Comics Managements
       </div>
       <div className="relative pt-5 flex flex-col border-t gap-5">
         <div className="flex gap-8 justify-between">
-          <div className="flex w-2/3 flex-col justify-between">
-            <div className="flex items-center gap-4">
-              <div className="text-sm w-1/12">Filter</div>
-              <div className="flex gap-2">
-                <SelectBox
-                  defaultValue={searchFilter.landingSite}
-                  options={landingSiteOptions}
-                  onChange={(value) => handleChangeFilters(value, "landingSite")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Landing Site"
-                />
-                <SelectBox
-                  defaultValue={searchFilter.status}
-                  options={statusOptions}
-                  onChange={(value) => handleChangeFilters(value, "status")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Status"
-                />
-                <SelectBox
-                  defaultValue={searchFilter.webtoonGenresId}
-                  options={genreOptions}
-                  onChange={(value) => handleChangeFilters(value, "webtoonGenresId")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Genre"
-                />
-                <SelectBox
-                  defaultValue={searchFilter.classification}
-                  options={classificationOptions}
-                  onChange={(value) => handleChangeFilters(value, "classification")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Classification"
-                />
-                <SelectBox
-                  defaultValue={searchFilter.day}
-                  options={dayOptions}
-                  onChange={(value) => handleChangeFilters(value, "day")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Day"
-                />
-                <SelectBox
-                  defaultValue={searchFilter.paymentFormat}
-                  options={paymentFormatOptions}
-                  onChange={(value) => handleChangeFilters(value, "paymentFormat")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Author Payment Format"
-                />
-              </div>
-            </div>
-            <div className="flex items-center gap-4 mt-4">
-              <div className="text-sm w-1/12">Date</div>
-              <div className="flex gap-2">
-                <SelectBox
-                  defaultValue={searchFilter.searchByDate}
-                  options={dateOptions}
-                  onChange={(value) => handleChangeFilters(value, "searchByDate")}
-                  customClassName="text-[14px] w-[200px]"
-                  placeholder="Date"
-                />
-                <Input
-                  type="date"
-                  className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[200px]"
-                  value={searchFilter.fromTime}
-                  min={fromDatePicker.minDate}
-                  max={fromDatePicker.maxDate}
-                  onChange={(e) => handleChangeFilters(e.target.value, "fromTime")}
-                  onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
-                />
-                <Input
-                  type="date"
-                  className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[200px]"
-                  value={searchFilter.toTime}
-                  min={toDatePicker.minDate}
-                  max={toDatePicker.maxDate}
-                  onChange={(e) => handleChangeFilters(e.target.value, "toTime")}
-                  onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
-                />
-              </div>
-            </div>
-            <div className="flex items-center gap-4 mt-4">
-              <div className="text-sm w-1/12">Search</div>
-              <div className="flex gap-2">
-                <SelectBox
-                  defaultValue={searchFilter.searchBy}
-                  options={searchOptions}
-                  onChange={(value) => handleChangeFilters(value, "searchBy")}
-                  customClassName="text-[14px] !min-w-[200px]"
-                />
-                <Input
-                  className="input-sm input-border input-date text-[14px] min-w-[200px]"
-                  value={searchFilter.search}
-                  onChange={(e) => handleChangeFilters(e.target.value, "search")}
-                />
-                <Button className="btn btn-primary btn-md" onClick={handleSearch}>
-                  Search
-                </Button>
-              </div>
-            </div>
-          </div>
+          <SearchFilter filter={searchFilter} onChangeFilters={handleChangeFilters} />
           <div className="flex gap-4 self-end">
             <Button
               className="btn btn-green-primary btn-md"

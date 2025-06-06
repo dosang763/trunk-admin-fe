@@ -14,14 +14,20 @@ export type IResponseData<Data> = {
 };
 
 export type IDataWithPage<Data> = {
-  data: Data[];
+  data: Data;
   total: number;
   totalPages: number;
-  currentPage: string;
+  currentPage: number;
+  limit: number;
 };
 
 export type IErrorResponse = {
   error: string;
   message: string;
   statusCode: number;
+};
+
+export type TMetaPage = {
+  page: number;
+  limit: number;
 };

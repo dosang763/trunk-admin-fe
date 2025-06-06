@@ -24,14 +24,15 @@ const SystemConfigSideBarSection = ({ handleClickTab }: Props) => {
     else setShowSection(false);
   }, [menuAllowAdminAccess]);
 
-  return bShowSection ? (
-    <SideBarSection
-      title="System Configuration"
-      value="system"
-      handleClickTab={handleClickTab}
-      firstRoute="/system-config"
-    />
-  ) : null;
+  return null;
+  // return bShowSection ? (
+  //   <SideBarSection
+  //     title="System Configuration"
+  //     value="system"
+  //     handleClickTab={handleClickTab}
+  //     firstRoute="/system-config"
+  //   />
+  // ) : null;
 };
 
 export default SystemConfigSideBarSection;

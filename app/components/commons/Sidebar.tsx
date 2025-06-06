@@ -26,7 +26,7 @@ import { rolesOption } from "../modals/CreateAdminAccountModal";
 //   UserSideBarSection,
 // } from "../sideBar";
 import SideBarSection from "./SideBarSection";
-import MenuMultiIcon from "../../../public/svg/menu-multi.svg";
+import MenuMultiIcon from "../../../public/svg/menu-sidebar.svg";
 import HomeIcon from "../../../public/svg/home.svg";
 
 export default function Sidebar(): React.ReactElement {

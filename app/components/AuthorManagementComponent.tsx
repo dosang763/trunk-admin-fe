@@ -18,7 +18,7 @@ import { listLoginSNS } from "../constants/social";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { useRouter } from "next/router";
 import Tooltip from "./bases/Tooltip";
-import { paymentFormatOptions } from "./ComicsManagementComponent";
+import { paymentFormatOptions } from "./pages/comics-management/ComicsManagementComponent";
 
 type TDatePicker = {
   minValue: number;
@@ -85,10 +85,10 @@ const AuthorManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           [key]: value,
-        }),
+        })
       );
     },
-    [dispatch, searchFilter],
+    [dispatch, searchFilter]
   );
 
   const handleSearch = useCallback(() => {
@@ -112,7 +112,7 @@ const AuthorManagementComponent = () => {
           searchBy: SearchBy.AUTHOR,
           search: router.query.author as string,
           isSearchAbsolute: true,
-        }),
+        })
       );
 
       transformFilter.searchBy = SearchBy.AUTHOR;
@@ -129,17 +129,17 @@ const AuthorManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           page,
-        }),
+        })
       );
       const transformFilter = transformSearchFilter();
       dispatch(
         getAuthors({
           ...transformFilter,
           page,
-        }),
+        })
       );
     },
-    [dispatch, searchFilter, transformSearchFilter],
+    [dispatch, searchFilter, transformSearchFilter]
   );
 
   const handleChangeSize = useCallback(
@@ -149,17 +149,17 @@ const AuthorManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           take: size,
-        }),
+        })
       );
       const transformFilter = transformSearchFilter();
       dispatch(
         getAuthors({
           ...transformFilter,
           take: size,
-        }),
+        })
       );
     },
-    [dispatch, searchFilter, transformSearchFilter],
+    [dispatch, searchFilter, transformSearchFilter]
   );
 
   const renderPaymentStatus = useCallback((item?: AuthorInfo) => {
@@ -216,7 +216,7 @@ const AuthorManagementComponent = () => {
               <div>
                 {shortenString(
                   (item?.user?.email as string) || (item?.user?.social?.socialId as string),
-                  20,
+                  20
                 )}
               </div>
             </Tooltip>
@@ -238,7 +238,7 @@ const AuthorManagementComponent = () => {
                   author: item?.name,
                 },
               },
-              "/contents/comics-management",
+              "/contents/comics-management"
             )
           }
         >
@@ -365,18 +365,18 @@ const AuthorManagementComponent = () => {
     (authorId: number) => {
       router.push(`/contents/author-management/${authorId}`);
     },
-    [router],
+    [router]
   );
 
   const handleNavigateToPaymentDetailAuthor = useCallback(
     (authorId: number) => {
       router.push(`/contents/author-management/payment-detail?id=${authorId}`);
     },
-    [router],
+    [router]
   );
 
   return (
-    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3">
+    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Contents {">"} Author Managements
       </div>

@@ -78,3 +78,9 @@ export const convertClassification = (
       return type;
   }
 };
+
+export const get: any = (object: Record<string | number, any>, path: string, defaultValue = {}) =>
+  path
+    .split(/[\.\[\]\'\"]/)
+    .filter((p) => p)
+    .reduce((o, p) => (o ? o[p] : defaultValue), object);

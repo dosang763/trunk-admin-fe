@@ -44,7 +44,7 @@ export const fetchDeleteAccountList = createAsyncThunk(
   async (params: TUserListOption) => {
     const res = await userAPI.getUserList(params);
     return res.data;
-  },
+  }
 );
 
 const _resetState: CaseReducer<TDeleteAccountState> = (state) => {
@@ -67,7 +67,7 @@ const _handleChangeFilter: CaseReducer<
 
 const _handleSetLoading: CaseReducer<TDeleteAccountState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.loading = action.payload;
 };
@@ -82,11 +82,11 @@ const deleteAccountSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(fetchDeleteAccountList.fulfilled, (state, action) => {
-      const { users, totalPage, totalRow } = action.payload;
-      state.listDeleteAccount = users;
-      state.loading = false;
-      state.filters.totalPage = totalPage;
-      state.filters.total = +totalRow;
+      // const { users, totalPage, totalRow } = action.payload;
+      // state.listDeleteAccount = users;
+      // state.loading = false;
+      // state.filters.totalPage = totalPage;
+      // state.filters.total = +totalRow;
     });
   },
 });

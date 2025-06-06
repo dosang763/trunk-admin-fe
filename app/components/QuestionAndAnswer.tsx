@@ -11,7 +11,7 @@ import {
   adminQuestionAndAnswerActions,
   adminQuestionAndAnswerAsyncActions,
 } from "../features/customerService/questionAndAnswerSlice";
-import { modalSliceActions } from "../features/modal/modal";
+// import { modalSliceActions } from "../features/modal/modal";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
@@ -19,7 +19,7 @@ import SelectBox from "./bases/SelectBox";
 import { listLoginSNS } from "../constants/social";
 import { otherStatAsyncActions } from "../features/configuration/otherStatSlice";
 import { shortenString } from "../utils/format";
-import { deFormatCommaNumber } from "../utils/number";
+// import { deFormatCommaNumber } from "../utils/number";
 import { TDatePicker } from "./UserActivityTrackingComponent";
 import { Input } from "./bases/Input";
 import Tooltip from "./bases/Tooltip";
@@ -482,32 +482,32 @@ const QuestionAndAnswer = () => {
   }, [filters]);
 
   const handleClickToggleAutoReply = useCallback(async () => {
-    if (otherStat.qaAutoReplyStatus === "active") {
-      await dispatch(
-        otherStatAsyncActions.updateOtherStat({
-          defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
-          reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-          // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-          refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
-          increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
-          intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
-          refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
-          tokenRefillHp: otherStat.tokenRefillHp,
-          fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
-          rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
-          rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
-          rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
-          enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
-          defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
-          pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
-          qaAutoReplyContent: otherStat.qaAutoReplyContent,
-          qaAutoReplyStatus: "inactive",
-        })
-      );
-      await dispatch(otherStatAsyncActions.fetchOtherStat());
-    } else {
-      dispatch(modalSliceActions.addToQueue({ type: "popup/automated-reply" }));
-    }
+    // if (otherStat.qaAutoReplyStatus === "active") {
+    //   await dispatch(
+    //     otherStatAsyncActions.updateOtherStat({
+    //       defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
+    //       reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //       // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //       refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
+    //       increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
+    //       intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
+    //       refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
+    //       tokenRefillHp: otherStat.tokenRefillHp,
+    //       fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
+    //       rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
+    //       rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
+    //       rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
+    //       enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
+    //       defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
+    //       pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
+    //       qaAutoReplyContent: otherStat.qaAutoReplyContent,
+    //       qaAutoReplyStatus: "inactive",
+    //     })
+    //   );
+    //   await dispatch(otherStatAsyncActions.fetchOtherStat());
+    // } else {
+    //   dispatch(modalSliceActions.addToQueue({ type: "popup/automated-reply" }));
+    // }
   }, [dispatch, otherStat]);
   const handleClearData = useCallback(() => {
     dispatch(
@@ -531,7 +531,7 @@ const QuestionAndAnswer = () => {
 
   return (
     <div className="h-full pb-7">
-      <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3">
+      <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
         <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center border-b pb-3">
           Admin {">"} Customer Service {">"} 1:1 Q&A
         </div>
@@ -597,7 +597,7 @@ const QuestionAndAnswer = () => {
             >
               Search
             </Button>
-            <Button
+            {/* <Button
               className={classNames("absolute font-input px-3 py-[10px] rounded-lg right-2", {
                 "btn-primary": otherStat.qaAutoReplyStatus === "active",
                 "btn-third": otherStat.qaAutoReplyStatus === "inactive",
@@ -605,7 +605,7 @@ const QuestionAndAnswer = () => {
               onClick={handleClickToggleAutoReply}
             >
               Automated Reply {otherStat.qaAutoReplyStatus === "active" ? "Off" : "On"}
-            </Button>
+            </Button> */}
           </div>
         </div>
         <div className="col-span-1 border-t">

@@ -6,14 +6,14 @@ import { refOverallActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList } = useAppSelector((state) => state.refOverall);
 
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [heightThSecondLine, setHeightTh] = useState(0);
 
@@ -324,7 +324,7 @@ const RefOverallHourly = () => {
         ],
       };
     });
-    setListBody(listBody as TTrTable[]);
+    setListBody(listBody as any[]);
   }, [hourlyList, calculateTotal, indexHovered, renderTd]);
 
   useEffect(() => {
@@ -362,14 +362,14 @@ const RefOverallHourly = () => {
       </div>
 
       <div className="mt-5">
-        <CustomTable
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </>
   );

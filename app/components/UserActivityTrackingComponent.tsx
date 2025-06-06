@@ -615,7 +615,7 @@ const UserActivityTrackingComponent = () => {
         additionalHeaderComponent={
           <SearchBar
             handleSubmitQuery={handleSubmitQuery}
-            callbackApi={fetchSuggestList}
+            // callbackApi={fetchSuggestList}
             placeHolder="Search users by email"
             textNoResult="No users found"
             textSearchAll="Press Enter to search all users"

@@ -7,7 +7,7 @@ import { adminOverallStatisticsActions } from "../features/overallStatistics/ove
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 
 const OverallStatisticsMonthly = () => {
@@ -19,7 +19,7 @@ const OverallStatisticsMonthly = () => {
 
   const [errorMsg] = useState<string>("");
 
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
 
   const [heightThSecondLine, setHeightTh] = useState(0);
 
@@ -330,13 +330,13 @@ const OverallStatisticsMonthly = () => {
 
   const calculateTotal = useCallback(() => {
     const total = generateDefaultBodyRow() as TOverallStatistics;
-    monthlyList.forEach((ele, index) => {
-      for (const props in ele) {
-        if (props !== "Date") {
-          total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
-        }
-      }
-    });
+    // monthlyList.forEach((ele, index) => {
+    //   for (const props in ele) {
+    //     if (props !== "Date") {
+    //       total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
+    //     }
+    //   }
+    // });
     return total;
   }, [monthlyList, generateDefaultBodyRow]);
 
@@ -387,251 +387,251 @@ const OverallStatisticsMonthly = () => {
     const total = calculateTotal();
     const newArrDate = generateArrayDate();
 
-    const listBody = [...newArrDate, total].map((ele) => {
-      const newEle =
-        ele.Date === "Total"
-          ? ele
-          : monthlyList.find(
-              (e) =>
-                +e.Month === +moment(ele.Date).format("MM") &&
-                +e.YEAR === +moment(ele.Date).format("YYYY")
-            );
-      return {
-        listTd: [
-          {
-            value: ele.Date === "Total" ? "Total" : moment(ele.Date).format("MMM-YYYY"),
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                >
-                  {ele.Date === "Total" && (text as string) + " "}
-                  {ele.Date !== "Total" && (
-                    <Link
-                      href={{
-                        pathname: "/statistics/overall-stats",
-                        query: {
-                          month: moment(ele.Date).format("YYYY-MM"),
-                        },
-                      }}
-                      className="text-[#006dff]"
-                      target="_blank"
-                    >
-                      {(text as string) + " "}
-                    </Link>
-                  )}
-                </td>
-              );
-            },
-          },
-          {
-            value: newEle && newEle.views ? newEle.views : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.MAU ? (newEle.Date === "Total" ? "-" : newEle.MAU) : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.login ? newEle.login : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.signUpCount ? newEle.signUpCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value:
-              newEle && +newEle.signUpCount !== 0 && +newEle.views !== 0
-                ? ((+newEle.signUpCount / +newEle.views) * 100).toFixed(2)
-                : 0,
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                  style={{
-                    backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-                  }}
-                  onMouseEnter={() => setIndexHovered(index)}
-                  onMouseLeave={() => setIndexHovered(-1)}
-                >
-                  {text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"} %
-                </td>
-              );
-            },
-          },
-          {
-            value: newEle && newEle.deleteAccountCount ? newEle.deleteAccountCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.spendingSGTCount ? newEle.spendingSGTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.spendingSGTCoin ? newEle.spendingSGTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.spendingSRTCount ? newEle.spendingSRTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.spendingSRTCoin ? newEle.spendingSRTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.earningSGTCount ? newEle.earningSGTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.earningSGTCoin ? newEle.earningSGTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.earningSRTCount ? newEle.earningSRTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.earningSRTCoin ? newEle.earningSRTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.listing ? newEle.listing : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.cancel ? newEle.cancel : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.sold ? newEle.sold : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.volume ? newEle.volume : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.sWalletSGTCount ? newEle.sWalletSGTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.sWalletSGTCoin ? newEle.sWalletSGTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.sWalletNftCount ? newEle.sWalletNftCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.walletSSGTCount ? newEle.walletSSGTCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.walletSSGTCoin ? newEle.walletSSGTCoin : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.walletSNftCount ? newEle.walletSNftCount : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.swapSGT ? newEle.swapSGT : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.swapSRT ? newEle.swapSRT : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.burnSGT ? newEle.burnSGT : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.burnSRT ? newEle.burnSRT : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-          {
-            value: newEle && newEle.feeSGT ? newEle.feeSGT : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index, true);
-            },
-          },
-        ],
-      };
-    });
-    setListBody(listBody as TTrTable[]);
+    // const listBody = [...newArrDate, total].map((ele) => {
+    //   const newEle =
+    //     ele.Date === "Total"
+    //       ? ele
+    //       : monthlyList.find(
+    //           (e) =>
+    //             +e.Month === +moment(ele.Date).format("MM") &&
+    //             +e.YEAR === +moment(ele.Date).format("YYYY")
+    //         );
+    //   return {
+    //     listTd: [
+    //       {
+    //         value: ele.Date === "Total" ? "Total" : moment(ele.Date).format("MMM-YYYY"),
+    //         render: (text: string, index: number) => {
+    //           return (
+    //             <td
+    //               key={index}
+    //               className={classNames(
+    //                 "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
+    //                 ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
+    //                 index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+    //               )}
+    //             >
+    //               {ele.Date === "Total" && (text as string) + " "}
+    //               {ele.Date !== "Total" && (
+    //                 <Link
+    //                   href={{
+    //                     pathname: "/statistics/overall-stats",
+    //                     query: {
+    //                       month: moment(ele.Date).format("YYYY-MM"),
+    //                     },
+    //                   }}
+    //                   className="text-[#006dff]"
+    //                   target="_blank"
+    //                 >
+    //                   {(text as string) + " "}
+    //                 </Link>
+    //               )}
+    //             </td>
+    //           );
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.views ? newEle.views : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.MAU ? (newEle.Date === "Total" ? "-" : newEle.MAU) : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.login ? newEle.login : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.signUpCount ? newEle.signUpCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value:
+    //           newEle && +newEle.signUpCount !== 0 && +newEle.views !== 0
+    //             ? ((+newEle.signUpCount / +newEle.views) * 100).toFixed(2)
+    //             : 0,
+    //         render: (text: string, index: number) => {
+    //           return (
+    //             <td
+    //               key={index}
+    //               className={classNames(
+    //                 "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
+    //                 ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
+    //                 index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+    //               )}
+    //               style={{
+    //                 backgroundColor: index === indexHovered ? "#f5f5f5" : "",
+    //               }}
+    //               onMouseEnter={() => setIndexHovered(index)}
+    //               onMouseLeave={() => setIndexHovered(-1)}
+    //             >
+    //               {text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"} %
+    //             </td>
+    //           );
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.deleteAccountCount ? newEle.deleteAccountCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.spendingSGTCount ? newEle.spendingSGTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.spendingSGTCoin ? newEle.spendingSGTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.spendingSRTCount ? newEle.spendingSRTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.spendingSRTCoin ? newEle.spendingSRTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.earningSGTCount ? newEle.earningSGTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.earningSGTCoin ? newEle.earningSGTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.earningSRTCount ? newEle.earningSRTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.earningSRTCoin ? newEle.earningSRTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.listing ? newEle.listing : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.cancel ? newEle.cancel : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.sold ? newEle.sold : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.volume ? newEle.volume : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.sWalletSGTCount ? newEle.sWalletSGTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.sWalletSGTCoin ? newEle.sWalletSGTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.sWalletNftCount ? newEle.sWalletNftCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.walletSSGTCount ? newEle.walletSSGTCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.walletSSGTCoin ? newEle.walletSSGTCoin : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.walletSNftCount ? newEle.walletSNftCount : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.swapSGT ? newEle.swapSGT : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.swapSRT ? newEle.swapSRT : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.burnSGT ? newEle.burnSGT : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.burnSRT ? newEle.burnSRT : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //       {
+    //         value: newEle && newEle.feeSGT ? newEle.feeSGT : 0,
+    //         render: (text: string, index: number) => {
+    //           return renderTd(ele, text, index, true);
+    //         },
+    //       },
+    //     ],
+    //   };
+    // });
+    setListBody(listBody as any[]);
   }, [monthlyList, calculateTotal, renderTd, indexHovered, generateArrayDate]);
 
   useEffect(() => {
@@ -669,14 +669,14 @@ const OverallStatisticsMonthly = () => {
       </div>
 
       <div className="mt-5">
-        <CustomTable
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </>
   );

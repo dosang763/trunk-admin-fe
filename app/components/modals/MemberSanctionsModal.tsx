@@ -50,10 +50,10 @@ const MemberSanctionsModal = ({ container }: IMemberSanctionsModalProps) => {
         memberSanctionsActions.setMemberSanctionsParams({
           ...params,
           [keyToChange]: value,
-        }),
+        })
       );
     },
-    [dispatch, params],
+    [dispatch, params]
   );
 
   const handleConfirmSanctions = useCallback(() => {
@@ -61,7 +61,7 @@ const MemberSanctionsModal = ({ container }: IMemberSanctionsModalProps) => {
       modalSliceActions.addToFirstIndexOfQueue({
         type: "popup/confirm-sanctions-actions",
         propsState: { id: memberDetail.id, typeConfirm: "confirmSanctions" },
-      }),
+      })
     );
   }, [dispatch, memberDetail.id]);
 
@@ -70,7 +70,7 @@ const MemberSanctionsModal = ({ container }: IMemberSanctionsModalProps) => {
       modalSliceActions.addToFirstIndexOfQueue({
         type: "popup/confirm-sanctions-actions",
         propsState: { id: memberDetail.id, typeConfirm: "cancelSanctions" },
-      }),
+      })
     );
   }, [dispatch, memberDetail.id]);
 

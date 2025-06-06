@@ -35,7 +35,7 @@ const setErr = (id: string | number | undefined, field: string, message: string)
 
 export const isValueInObjectEmpty = <TObject extends { id?: string | number | undefined }>(
   arr: TObject[],
-  options: TValidateObject<TObject>[],
+  options: TValidateObject<TObject>[]
 ) => {
   let result: TErrorBadge = {
     id: undefined,
@@ -63,13 +63,13 @@ export const isValueInObjectEmpty = <TObject extends { id?: string | number | un
 
             const value = arr[i][options[j].key];
             const index = arrayOfType.findIndex(
-              (it) => String(it).trim().toLowerCase() === String(value).trim().toLowerCase(),
+              (it) => String(it).trim().toLowerCase() === String(value).trim().toLowerCase()
             );
             if (index !== -1) {
               result = setErr(
                 arr[i].id,
                 options[j].key as string,
-                `This badge name is the same as the one in line ${index + 1}`,
+                `This badge name is the same as the one in line ${index + 1}`
               );
               break;
             }
@@ -103,12 +103,12 @@ export const checkAllowAccess = (route: TRoute, menuAllowAdminAccess: IMenu[]): 
     case "/statistics":
     case "/statistics/overall-stats":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.STATS_OVERALL_STATISTICS,
+        (item) => item.id === DECENTRALIZE_ID.STATS_OVERALL_STATISTICS
       );
       break;
     case "/statistics/platform-overview":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.STATS_PLATFORM_OVERVIEW,
+        (item) => item.id === DECENTRALIZE_ID.STATS_PLATFORM_OVERVIEW
       );
       break;
     case "/statistics/referral-stats":
@@ -122,12 +122,12 @@ export const checkAllowAccess = (route: TRoute, menuAllowAdminAccess: IMenu[]): 
       break;
     case "/user-management/unverified-members":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.USER_UNVERIFIED_MEMBERS,
+        (item) => item.id === DECENTRALIZE_ID.USER_UNVERIFIED_MEMBERS
       );
       break;
     case "/user-management/user-activity":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.USER_ACTIVITY_TRACKING,
+        (item) => item.id === DECENTRALIZE_ID.USER_ACTIVITY_TRACKING
       );
       break;
     case "/event":
@@ -191,7 +191,7 @@ export const checkAllowAccess = (route: TRoute, menuAllowAdminAccess: IMenu[]): 
       break;
     case "/admin-management/admin-activity":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.ADMIN_ACTIVITY_TRACKING,
+        (item) => item.id === DECENTRALIZE_ID.ADMIN_ACTIVITY_TRACKING
       );
       break;
     case "/contents/comics-management":
@@ -214,22 +214,22 @@ export const checkTabAllowAccess = (tab: string, menuAllowAdminAccess: IMenu[]):
   switch (tab) {
     case "tab/character":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_CHARACTER_PROPERTIES,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_CHARACTER_PROPERTIES
       );
       break;
     case "tab/reward":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_REWARD_CONFIGURATION,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_REWARD_CONFIGURATION
       );
       break;
     case "tab/swap":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_SWAP_CONFIGURATION,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_SWAP_CONFIGURATION
       );
       break;
     case "tab/api-setup":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_API_SETUP_FOR_TOOMICS,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_API_SETUP_FOR_TOOMICS
       );
       break;
     case "tab/access-setting":
@@ -237,12 +237,12 @@ export const checkTabAllowAccess = (tab: string, menuAllowAdminAccess: IMenu[]):
       break;
     case "tab/managing-categories":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGING_CATEGORIES,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGING_CATEGORIES
       );
       break;
     case "tab/managing-refLinks":
       data = menuAllowAdminAccess.find(
-        (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGIN_REFERRAL_LINKS,
+        (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGIN_REFERRAL_LINKS
       );
       break;
     case "0":
@@ -270,19 +270,19 @@ export const findRouteAllowAccessForLogin = (menuAllowAdminAccess: IMenu[]): TRo
 
 export const findFirstTab = (
   section: "system" | "claim",
-  menuAllowAdminAccess: IMenu[],
+  menuAllowAdminAccess: IMenu[]
 ): TSystemConfigurationTab | TClaimHeaderTabs | null => {
   let data: IMenu | undefined;
   if (!menuAllowAdminAccess.length) return null;
   switch (section) {
     case "system":
       data = menuAllowAdminAccess.find(
-        (item) => item.title === TITLE_SIDEBAR_SECTION.SYSTEM_CONFIGURATION,
+        (item) => item.label === TITLE_SIDEBAR_SECTION.SYSTEM_CONFIGURATION
       );
       break;
     case "claim":
       data = menuAllowAdminAccess.find(
-        (item) => item.title === TITLE_SIDEBAR_SECTION.CLAIM_REQUESTS,
+        (item) => item.label === TITLE_SIDEBAR_SECTION.CLAIM_REQUESTS
       );
       break;
     default:
@@ -319,36 +319,36 @@ const convertTabNameToValue = (id: number): TSystemConfigurationTab | TClaimHead
 
 export const findFirstRouteChild = (
   section: TShortName,
-  menuAllowAdminAccess: IMenu[],
+  menuAllowAdminAccess: IMenu[]
 ): TRoute | null => {
   let data: IMenu | undefined;
   if (!menuAllowAdminAccess.length) return null;
   switch (section) {
     case "stats":
-      data = menuAllowAdminAccess.find((item) => item.title === TITLE_SIDEBAR_SECTION.STATISTICS);
+      data = menuAllowAdminAccess.find((item) => item.label === TITLE_SIDEBAR_SECTION.STATISTICS);
       break;
     case "user":
       data = menuAllowAdminAccess.find(
-        (item) => item.title === TITLE_SIDEBAR_SECTION.USER_MANAGEMENT,
+        (item) => item.label === TITLE_SIDEBAR_SECTION.USER_MANAGEMENT
       );
       break;
     case "event":
-      data = menuAllowAdminAccess.find((item) => item.title === TITLE_SIDEBAR_SECTION.EVENT);
+      data = menuAllowAdminAccess.find((item) => item.label === TITLE_SIDEBAR_SECTION.EVENT);
       break;
     case "contents":
-      data = menuAllowAdminAccess.find((item) => item.title === TITLE_SIDEBAR_SECTION.CONTENT);
+      data = menuAllowAdminAccess.find((item) => item.label === TITLE_SIDEBAR_SECTION.CONTENT);
       break;
     case "trans":
-      data = menuAllowAdminAccess.find((item) => item.title === TITLE_SIDEBAR_SECTION.TRANSACTION);
+      data = menuAllowAdminAccess.find((item) => item.label === TITLE_SIDEBAR_SECTION.TRANSACTION);
       break;
     case "customer":
       data = menuAllowAdminAccess.find(
-        (item) => item.title === TITLE_SIDEBAR_SECTION.CUSTOMER_SERVICE,
+        (item) => item.label === TITLE_SIDEBAR_SECTION.CUSTOMER_SERVICE
       );
       break;
     case "admin":
       data = menuAllowAdminAccess.find(
-        (item) => item.title === TITLE_SIDEBAR_SECTION.ADMIN_MANAGEMENT,
+        (item) => item.label === TITLE_SIDEBAR_SECTION.ADMIN_MANAGEMENT
       );
       break;
     default:

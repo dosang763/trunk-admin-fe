@@ -1,0 +1,320 @@
+import { useRouter } from "next/router";
+import { useCallback, useEffect, useState } from "react";
+import userAPI, { TUserManagement } from "../../../features/user/userAPI";
+import { IMemberListFilterParams, IPlayer, userActions } from "../../../features/user/userSlice";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import { removeEmptyElementFromObj } from "../../../utils/utils";
+import SearchFilter from "./SearchFilter";
+import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
+import { Button } from "../../bases/Button";
+import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
+import { formatDate } from "@/app/utils/formatDate";
+
+const MemberList = () => {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const { memberListFilter } = useAppSelector((state) => state.user);
+
+  const [users, setUsers] = useState<IPlayer[]>([]);
+  const [total, setTotal] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const handleChangePage = useCallback(
+    (page: number) => {
+      dispatch(userActions.setMemberListFilter({ ...memberListFilter, page }));
+    },
+    [dispatch, memberListFilter]
+  );
+
+  const handleChangeItemPerPage = useCallback(
+    (size: number, page: number) => {
+      dispatch(userActions.setMemberListFilter({ ...memberListFilter, size, page }));
+    },
+    [dispatch, memberListFilter]
+  );
+
+  const handleChangeFilters = useCallback(
+    (value: string | number, keyToChange: keyof IMemberListFilterParams) => {
+      dispatch(userActions.setMemberListFilter({ ...memberListFilter, [keyToChange]: value }));
+    },
+    [memberListFilter, dispatch]
+  );
+
+  const handleClickSearch = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params = removeEmptyElementFromObj({
+        search: memberListFilter.search,
+        page: memberListFilter.page,
+        limit: memberListFilter.size,
+
+        userType: memberListFilter.user === "all" ? "" : memberListFilter.user,
+        platform: memberListFilter.platform === "all" ? "" : memberListFilter.platform,
+        dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
+        dateFieldFilterStart: memberListFilter.fromDate,
+        dateFieldFilterEnd: memberListFilter.toDate,
+      });
+      const res = await userAPI.getUserList({ ...params });
+      setLoading(false);
+      if (!res) return;
+      const { total, totalPages, limit, data } = res.data.data;
+      setUsers(data);
+      setTotal(total || 0);
+      dispatch(
+        userActions.setMemberListFilter({
+          ...memberListFilter,
+          page: 1,
+          size: limit,
+          total,
+          totalPage: totalPages,
+        })
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch, memberListFilter]);
+
+  const navigateToUserDetail = (item: IPlayer) => {
+    router.push(
+      `/user-management/member-list/member-details?email=${encodeURIComponent(
+        String(item?.email)
+      )}&id=${item?.id}`
+    );
+  };
+
+  useEffect(() => {
+    (async () => {
+      try {
+        setLoading(true);
+        const params = removeEmptyElementFromObj({
+          search: memberListFilter.search,
+          page: memberListFilter.page,
+          limit: memberListFilter.size,
+
+          userType: memberListFilter.user === "all" ? "" : memberListFilter.user,
+          platform: memberListFilter.platform === "all" ? "" : memberListFilter.platform,
+          dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
+          dateFieldFilterStart: memberListFilter.fromDate,
+          dateFieldFilterEnd: memberListFilter.toDate,
+        });
+        const res = await userAPI.getUserList({ ...params });
+        if (!res) return;
+        const { total, totalPages, currentPage, limit, data } = res.data.data;
+        setUsers(data);
+        setTotal(total || 0);
+        dispatch(
+          userActions.setMemberListFilter({
+            ...memberListFilter,
+            page: currentPage,
+            size: limit,
+            total,
+            totalPage: totalPages,
+          })
+        );
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [
+    memberListFilter.page,
+    memberListFilter.size,
+    memberListFilter.sortBy,
+    memberListFilter.direction,
+  ]);
+
+  const TOTAL_TRANSACTION_COLUMNS: CustomTableColumnDef<TUserManagement>[] = [
+    {
+      field: "id",
+      headerName: "No",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "id",
+      headerName: "User Type",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "ref",
+      headerName: "REF",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "platform",
+      headerName: "Platform",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "email",
+      headerName: "ID",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      render(rowItem) {
+        // const findInfoSocial =
+        //   ele?.social && listLoginSNS.find((item) => item.type === ele.social?.type);
+        return (
+          <div className="flex flex-row items-center gap-2">
+            {/* <div className="w-[27px] h-[27px]">
+                        {findInfoSocial && (
+                          <div className={findInfoSocial?.class}>{findInfoSocial?.icon}</div>
+                        )}
+                      </div> */}
+            <AppTextWithTooltip text={rowItem.email}>{rowItem.email}</AppTextWithTooltip>
+          </div>
+        );
+      },
+    },
+    {
+      field: "",
+      headerName: "Access",
+      colSpan: 8,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "createdAt",
+      headerName: "Sign-up Date",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return value ? formatDate(value as string) : "-";
+      },
+    },
+    {
+      field: "signUpIp",
+      headerName: "Sign-up IP",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "id",
+      headerName: "Verification Date",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "verificationIp",
+      headerName: "Verification IP",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "lastSignInDate",
+      headerName: "Recent Sign-in Date",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "signInIp",
+      headerName: "Recent IP",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "deletedAt",
+      headerName: "Deleted Date",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "restrictedDate",
+      headerName: "Restricted Date",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+    },
+    {
+      field: "totalPurchases",
+      headerName: "Purchases",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "id",
+      headerName: "Detailed Information",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      render(rowItem) {
+        return (
+          <Button
+            className="btn btn-md btn-primary w-full"
+            onClick={navigateToUserDetail.bind(null, rowItem)}
+          >
+            View
+          </Button>
+        );
+      },
+    },
+  ];
+
+  return (
+    <div className="h-full pb-7 px-9 mt-3">
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
+        Admin {">"} User Management {">"} Member list
+      </div>
+      <div className="flex flex-col gap-5 border-t mt-3 pt-3">
+        <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">User List</p>
+        <div className="pl-[15px] left-0 gap-2 flex flex-rows text-[15px]">
+          <div className="font-medium">Total Users:</div>
+          <div>{total}</div>
+        </div>
+        <SearchFilter
+          filter={memberListFilter}
+          onChangeFilters={handleChangeFilters}
+          onSearch={handleClickSearch}
+        />
+      </div>
+      <div className="mt-10">
+        <div className="mb-3">Total : {total} ㅣ 일반회원 2 / 탈퇴회원 1 / 제재회원 1</div>
+        <CustomTable
+          columns={TOTAL_TRANSACTION_COLUMNS}
+          rows={users}
+          hoverLineTable
+          count={0}
+          page={0}
+          loading={loading}
+          filter={memberListFilter}
+          handleChangePage={handleChangePage}
+          handleChangeItemPerPage={handleChangeItemPerPage}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default MemberList;

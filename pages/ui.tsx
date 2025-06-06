@@ -91,37 +91,38 @@ const UI: NextPage = () => {
     count += 1;
   }, [dispatch]);
 
-  const columns: Array<IColumn<IPlayer>> = [
-    {
-      title: "Email address",
-      dataIndex: "email",
-    },
-    {
-      title: "RT spending",
-      dataIndex: "RTSpending",
-      render: (text) => `${text} RT`,
-      sortable: true,
-    },
-    {
-      title: "GT spending",
-      dataIndex: "GTSpending",
-      render: (text) => `${text} GT`,
-      sortable: true,
-    },
-    {
-      title: "",
-      render: () => (
-        <div className="flex items-center gap-x-8">
-          <span className="h-4">
-            <EditIcon className="fill-[#171717]/30" />
-          </span>
-          <span className="h-4">
-            <DeleteIcon className="fill-[#171717]/30" />
-          </span>
-        </div>
-      ),
-    },
-  ];
+  const columns: Array<IColumn<IPlayer>> = [];
+  // const columns: Array<IColumn<IPlayer>> = [
+  //   {
+  //     title: "Email address",
+  //     dataIndex: "email",
+  //   },
+  //   {
+  //     title: "RT spending",
+  //     dataIndex: "RTSpending",
+  //     render: (text) => `${text} RT`,
+  //     sortable: true,
+  //   },
+  //   {
+  //     title: "GT spending",
+  //     dataIndex: "GTSpending",
+  //     render: (text) => `${text} GT`,
+  //     sortable: true,
+  //   },
+  //   {
+  //     title: "",
+  //     render: () => (
+  //       <div className="flex items-center gap-x-8">
+  //         <span className="h-4">
+  //           <EditIcon className="fill-[#171717]/30" />
+  //         </span>
+  //         <span className="h-4">
+  //           <DeleteIcon className="fill-[#171717]/30" />
+  //         </span>
+  //       </div>
+  //     ),
+  //   },
+  // ];
 
   return (
     <div className="p-8">

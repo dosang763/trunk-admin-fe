@@ -12,4 +12,4 @@ export type TAdmin = {
   status: STATUS;
 };
 
-export type TAdminListReturn = IResponseData<IDataWithPage<TAdmin>>;
+export type TAdminListReturn = IResponseData<IDataWithPage<TAdmin[]>>;

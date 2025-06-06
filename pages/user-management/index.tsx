@@ -1,5 +1,5 @@
 import type { NextPage } from "next";
-import MemberListComponent from "../../app/components/MemberListComponent";
+import MemberListComponent from "../../app/components/pages/user-management/MemberListComponent";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
 import Protector from "../../app/components/layouts/Protector";
 import { useAppDispatch, useAppSelector } from "../../app/hooks/common";

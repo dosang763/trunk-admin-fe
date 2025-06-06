@@ -2,19 +2,23 @@ import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@redu
 import languageManagementAPI from "./languageManagementAPI";
 import {
   IAddLanguageManagementRequest,
+  IDeleteMultiLanguageRequest,
   ILanguageAddNewData,
   ILanguageManagementRequest,
-  TLanguageManagementData,
+  ILanguageManagementState,
 } from "@/app/shared/types/adminLanguage.type";
+import dayjs from "dayjs";
 
 export type TMenuManagementState = {
-  languageManagementList: TLanguageManagementData[];
+  languageManagementList: ILanguageManagementState[];
   languageAddNew: ILanguageAddNewData[];
+  loading: boolean;
 };
 
 const initialState: TMenuManagementState = {
   languageManagementList: [],
   languageAddNew: [],
+  loading: false,
 };
 
 const fetchLanguageManagement = createAsyncThunk("get/language-management", async () => {
@@ -43,48 +47,70 @@ const deleteLanguageManagement = createAsyncThunk(
   }
 );
 
+const deleteMultiLanguageManagement = createAsyncThunk(
+  "delete/multi-language-management",
+  async (params: IDeleteMultiLanguageRequest) => {
+    return await languageManagementAPI.deleteMultiLanguageManagement(params);
+  }
+);
+
 const _createNewLanguage: CaseReducer<TMenuManagementState, PayloadAction<ILanguageAddNewData>> = (
   state,
   action
 ) => {
-  state.languageAddNew.push({ ...action.payload, isEditing: true });
+  state.languageManagementList.push({ ...action.payload, action: "add" });
 };
 
 const _changeFieldOfLanguage: CaseReducer<
   TMenuManagementState,
   PayloadAction<{ id: number; fieldName: keyof ILanguageAddNewData; value: unknown }>
 > = (state, action) => {
-  state.languageAddNew = state.languageAddNew.map((item) => {
+  state.languageManagementList = state.languageManagementList.map((item) => {
     if (item.id === action.payload.id) {
-      return { ...item, [action.payload.fieldName]: action.payload.value };
+      return {
+        ...item,
+        [action.payload.fieldName]: action.payload.value,
+        action: item.action === "add" ? "add" : "edit",
+      };
     }
     return item;
   });
 };
 
-// const _resetMenuManagement: CaseReducer<TMenuManagementState> = (state) => {
-//   state.menuManagement = initialState.menuManagement;
-// };
+const _registerLanguage: CaseReducer<TMenuManagementState, PayloadAction<{ id: number }>> = (
+  state,
+  action
+) => {
+  state.languageManagementList = state.languageManagementList.map((item) => {
+    if (item.id === action.payload.id) {
+      return {
+        ...item,
+        action: "registered",
+        createdAt: dayjs().toString(),
+      };
+    }
+    return item;
+  });
+};
 
-// const _setAdminRole: CaseReducer<TMenuManagementState, PayloadAction<TAdminRole>> = (
-//   state,
-//   action
-// ) => {
-//   state.adminRole = action.payload;
-// };
-
-// const _setSelectAll: CaseReducer<TMenuManagementState, PayloadAction<boolean>> = (
-//   state,
-//   action
-// ) => {
-//   state.menuManagement.forEach((_item, index) => {
-//     state.menuManagement[index].status = action.payload ? "active" : "inactive";
-//   });
-// };
-
-// const _resetMenuAllowAdminAccess: CaseReducer<TMenuManagementState> = (state) => {
-//   state.menuAllowAdminAccess = initialState.menuAllowAdminAccess;
-// };
+const _deleteLocalLanguage: CaseReducer<TMenuManagementState, PayloadAction<{ id: number }>> = (
+  state,
+  action
+) => {
+  const indexLanguage = state.languageManagementList.findIndex(
+    (item) => item.id === action.payload.id
+  );
+  if (
+    indexLanguage !== -1 &&
+    state.languageManagementList[indexLanguage]?.action !== "registered"
+  ) {
+    state.languageManagementList[indexLanguage].action = "delete";
+  } else {
+    state.languageManagementList = state.languageManagementList.filter(
+      (item) => item.id !== action.payload.id
+    );
+  }
+};
 
 const languageManagementSlice = createSlice({
   name: "languageManagementSlice",
@@ -92,10 +118,8 @@ const languageManagementSlice = createSlice({
   reducers: {
     createNewLanguage: _createNewLanguage,
     changeFieldOfLanguage: _changeFieldOfLanguage,
-    // resetMenuManagement: _resetMenuManagement,
-    // setAdminRole: _setAdminRole,
-    // setSelectAll: _setSelectAll,
-    // resetMenuAllowAdminAccess: _resetMenuAllowAdminAccess,
+    registerLanguage: _registerLanguage,
+    deleteLocalLanguage: _deleteLocalLanguage,
   },
   extraReducers: (builder) => {
     builder
@@ -110,28 +134,34 @@ const languageManagementSlice = createSlice({
           };
         });
         state.languageManagementList = newState;
+        state.loading = false;
       })
-      .addCase(fetchLanguageManagement.pending, (state) => {})
-      .addCase(fetchLanguageManagement.rejected, (state) => {});
+      .addCase(fetchLanguageManagement.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchLanguageManagement.rejected, (_state) => {});
     builder
-      .addCase(createLanguageManagement.pending, (state) => {})
-      .addCase(createLanguageManagement.fulfilled, (state) => {})
-      .addCase(createLanguageManagement.rejected, (state) => {});
+      .addCase(createLanguageManagement.pending, (_state) => {})
+      .addCase(createLanguageManagement.fulfilled, (_state) => {})
+      .addCase(createLanguageManagement.rejected, (_state) => {});
     builder
-      .addCase(updateLanguageManagement.pending, (state) => {})
-      .addCase(updateLanguageManagement.fulfilled, (state) => {})
-      .addCase(updateLanguageManagement.rejected, (state) => {});
-    // builder.addCase(fetchMenuAllowAdminAccess.fulfilled, (state, action) => {
-    //   state.menuAllowAdminAccess = action.payload.data;
-    // });
+      .addCase(updateLanguageManagement.pending, (_state) => {})
+      .addCase(updateLanguageManagement.fulfilled, (_state) => {})
+      .addCase(updateLanguageManagement.rejected, (_state) => {});
+    builder
+      .addCase(deleteMultiLanguageManagement.pending, (_state) => {})
+      .addCase(deleteMultiLanguageManagement.fulfilled, (_state) => {})
+      .addCase(deleteMultiLanguageManagement.rejected, (_state) => {});
   },
 });
 
 export const languageManagementActions = languageManagementSlice.actions;
 export const languageManagementAsyncActions = {
   fetchLanguageManagement,
+  createLanguageManagement,
   updateLanguageManagement,
   deleteLanguageManagement,
+  deleteMultiLanguageManagement,
 };
 
 export default languageManagementSlice.reducer;

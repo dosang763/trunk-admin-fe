@@ -44,7 +44,7 @@ const SearchTerm = ({
       handleChangeInput(value.trimStart());
       setKeyword(value.trimStart());
     },
-    [handleChangeInput],
+    [handleChangeInput]
   );
 
   const handleSelectSearchKey = useCallback(
@@ -53,7 +53,7 @@ const SearchTerm = ({
       setKeyword(value.trimStart());
       setIsVisible(false);
     },
-    [handleChangeInput],
+    [handleChangeInput]
   );
 
   const handleKeyUp = useCallback(
@@ -63,7 +63,7 @@ const SearchTerm = ({
         handleEnterSearch && handleEnterSearch();
       }
     },
-    [handleSelectSearchKey, handleEnterSearch, keyword],
+    [handleSelectSearchKey, handleEnterSearch, keyword]
   );
 
   const handleFocusSearchKey = useCallback(() => {
@@ -111,7 +111,7 @@ const SearchTerm = ({
           className={classNames(
             "search-border py-[8px] px-11 text-sm",
             "placeholder:text-[14px] placeholder:leading-5 placeholder:text-[#171717]/30 placeholder:capitalize",
-            "max-w-[253px]",
+            "max-w-[253px]"
           )}
           placeholder={placeHolder || ""}
           value={keyword}
@@ -124,27 +124,27 @@ const SearchTerm = ({
         <div
           className={classNames(
             "btn rounded-none border-0 flex justify-center items-center absolute left-0 top-0",
-            "h-10 ml-[14px] mr-[10px] cursor-default",
+            "h-10 ml-[14px] mr-[10px] cursor-default"
           )}
         >
-          <div className="h-icon-sm grow-0 shrink-0 w-5">
-            <SearchIcon className="fill-icon-dark cursor-default" />
+          <div className="h-icon-sm grow-0 shrink-0 w-5 flex justify-center items-center">
+            <SearchIcon className="fill-icon-dark cursor-default w-full h-full" />
           </div>
         </div>
         <div
           className={classNames(
             "btn rounded-none border-0 flex justify-center items-center absolute right-0 top-0",
-            "h-10 mr-[14px] ml-[10px] cursor-default",
+            "h-10 mr-[14px] ml-[10px] cursor-default"
           )}
         >
           <div
-            className="h-icon-sm grow-0 shrink-0 w-5"
+            className="h-icon-sm grow-0 shrink-0 w-5 flex justify-center items-center"
             onClick={() => {
               if (!keyword) return;
               handleOnSearchChanged(undefined);
             }}
           >
-            <CloseSmallIcon className={cn("fill-icon-dark", { hidden: !keyword })} />
+            <CloseSmallIcon className={cn("fill-icon-dark w-full h-full", { hidden: !keyword })} />
           </div>
         </div>
       </div>
@@ -163,7 +163,7 @@ const SearchTerm = ({
                           className={classNames(
                             "mt-1 px-4 py-[10px] text-[14px] leading-5 text-[#171717]/90",
                             "hover:bg-[rgba(23,23,23,0.07)] cursor-pointer",
-                            "flex flex-row items-center justify-start gap-2",
+                            "flex flex-row items-center justify-start gap-2"
                           )}
                           onClick={() => handleSelectSearchKey(item.toString())}
                         >

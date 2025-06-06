@@ -7,7 +7,7 @@ import { refOverallActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable, { TTrTable } from "./commons/CustomTable";
+import CustomTable from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 
 const RefOverallDaily = () => {
@@ -17,7 +17,7 @@ const RefOverallDaily = () => {
   );
   const [errorMsg] = useState<string>("");
 
-  const [listBody, setListBody] = useState<TTrTable[]>([]);
+  const [listBody, setListBody] = useState<any[]>([]);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [heightThSecondLine, setHeightTh] = useState(0);
 
@@ -389,7 +389,7 @@ const RefOverallDaily = () => {
         ],
       };
     });
-    setListBody(listBody as TTrTable[]);
+    setListBody(listBody as any[]);
   }, [dailyList, calculateTotal, generateArrayDate, indexHovered, renderTd, currentRef]);
 
   useEffect(() => {
@@ -428,14 +428,14 @@ const RefOverallDaily = () => {
       </div>
 
       <div className="mt-5">
-        <CustomTable
+        {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}
           isStickyHeader={true}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable={true}
-        />
+        /> */}
       </div>
     </>
   );

@@ -1,10 +1,6 @@
 import { STATE_ON_OFF, STATUS } from "@/app/utils/enum";
 import { IMeta, IResponseData } from "./type";
 
-export type ILanguageAdminForm = Partial<TLanguageManagementData> & {
-  isEditing?: boolean;
-};
-
 export type TLanguageMetadata = {
   id: number;
   createdAt: string;
@@ -31,7 +27,15 @@ export type TLanguageManagementData = {
   currency: string;
 };
 
-export type ILanguageAddNewData = ILanguageAdminForm;
+export type ILanguageManagementState = Pick<
+  TLanguageManagementData,
+  "id" | "currency" | "status" | "coinsStatus" | "subscriptionStatus" | "createdAt" | "language"
+> & {
+  value?: string;
+  action?: "init" | "add" | "edit" | "delete" | "registered";
+};
+
+export type ILanguageAddNewData = ILanguageManagementState;
 
 export type ILanguageManagementRequest = {
   languages: ILanguageParams[];
@@ -52,6 +56,10 @@ export type IDeleteLanguageManagementReturn = IResponseData<{ message: string }>
 
 export type IAddLanguageManagementRequest = {
   languages: Omit<ILanguageParams, "id">[];
+};
+
+export type IDeleteMultiLanguageRequest = {
+  ids: number[];
 };
 
 export type IAddLanguageManagementReturn = IMeta;

@@ -1,6 +1,5 @@
 import { NextPage } from "next";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
-import Protector from "../../app/components/layouts/Protector";
 import RefOverallComponent from "../../app/components/RefOverallComponent";
 import { useAppDispatch } from "../../app/hooks/common";
 import { useEffect } from "react";
@@ -14,11 +13,9 @@ const RefOverall: NextPage = () => {
   }, [dispatch]);
 
   return (
-    <Protector>
-      <DefaultLayout title="Referral Stats" description="Referral Stats">
-        <RefOverallComponent />
-      </DefaultLayout>
-    </Protector>
+    <DefaultLayout title="Referral Stats" description="Referral Stats">
+      <RefOverallComponent />
+    </DefaultLayout>
   );
 };
 

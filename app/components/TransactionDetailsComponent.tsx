@@ -367,7 +367,7 @@ const TransactionDetailsComponent = () => {
   }, [dispatch, filters.page, filters.take]);
 
   return (
-    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3">
+    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Transaction {">"} Details
       </div>

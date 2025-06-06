@@ -21,14 +21,15 @@ const ClaimRequestSideBarSection = ({ handleClickTab }: Props) => {
     else setShowSection(false);
   }, [menuAllowAdminAccess]);
 
-  return bShowSection ? (
-    <SideBarSection
-      title="Claim Requests"
-      value="claim"
-      handleClickTab={handleClickTab}
-      firstRoute="/claim-requests"
-    />
-  ) : null;
+  return null;
+  // return bShowSection ? (
+  //   <SideBarSection
+  //     title="Claim Requests"
+  //     value="claim"
+  //     handleClickTab={handleClickTab}
+  //     firstRoute="/claim-requests"
+  //   />
+  // ) : null;
 };
 
 export default ClaimRequestSideBarSection;

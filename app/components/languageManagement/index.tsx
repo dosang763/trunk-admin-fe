@@ -3,7 +3,7 @@ import { Button } from "../bases/Button";
 import DefaultHeader from "../commons/DefaultHeader";
 import Table, { IColumn } from "../commons/Table";
 import PlusIcon from "../../../public/svg/plus-icon.svg";
-import { ILanguageAdminForm } from "@/app/shared/types/adminLanguage.type";
+import { ILanguageManagementState } from "@/app/shared/types/adminLanguage.type";
 import { STATE_ON_OFF, STATUS } from "@/app/utils/enum";
 import classNames from "classnames";
 import RadioButton from "../bases/RadioButton";
@@ -15,19 +15,19 @@ import {
   languageManagementActions,
   languageManagementAsyncActions,
 } from "@/app/features/admin/languageManagementSlice";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 
 const LanguageManagement = () => {
   const dispatch = useAppDispatch();
-  const { languageManagementList, languageAddNew } = useAppSelector(
-    (state) => state.languageManagement
-  );
-  const languageList = [...languageManagementList, ...languageAddNew];
-  const columns: IColumn<ILanguageAdminForm>[] = [
+  const { languageManagementList, loading } = useAppSelector((state) => state.languageManagement);
+  const languageList = languageManagementList.filter((item) => item.action !== "delete");
+
+  const columns: IColumn<ILanguageManagementState>[] = [
     {
       title: "Language",
       dataIndex: "value",
       render: (value, item) => {
-        return item?.isEditing ? (
+        return item?.action === "add" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -44,7 +44,7 @@ const LanguageManagement = () => {
       title: "Currency",
       dataIndex: "currency",
       render: (value, item) => {
-        return item?.isEditing ? (
+        return item?.action === "add" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -169,17 +169,21 @@ const LanguageManagement = () => {
       render: (_text, item) => {
         return (
           <>
-            {!item?.isEditing ? (
+            {!(item?.action === "add") ? (
               <Button
                 className="btn btn-md btn-primary"
-                onClick={handleOnOpenModalDeleteLanguage.bind(null, item)}
+                onClick={() => item?.id && handleOnOpenModalDeleteLanguage(item?.id)}
               >
                 Delete
               </Button>
             ) : (
               <Button
                 className="btn btn-md btn-third"
-                //   onClick={() => handleEditLanguage(item?.id)}
+                onClick={() => {
+                  if (item.id && item.value && item.currency) {
+                    handleRegisterLanguage(item?.id);
+                  }
+                }}
               >
                 Register
               </Button>
@@ -190,29 +194,43 @@ const LanguageManagement = () => {
     },
   ];
 
-  const onChangeValue = (id: number, value: unknown, fieldName: keyof ILanguageAdminForm) => {
+  const handleRegisterLanguage = (id: number) => {
+    dispatch(languageManagementActions.registerLanguage({ id }));
+  };
+
+  const onChangeValue = (id: number, value: unknown, fieldName: keyof ILanguageManagementState) => {
     dispatch(languageManagementActions.changeFieldOfLanguage({ id, fieldName, value }));
   };
 
   const handleAddLanguage = () => {
     dispatch(
       languageManagementActions.createNewLanguage({
-        id: (languageAddNew[languageAddNew.length - 1]?.id || 0) + 1,
+        id: (languageManagementList[languageManagementList.length - 1]?.id || 0) + 1,
         value: "",
+        language: "",
         currency: "",
         subscriptionStatus: STATE_ON_OFF.OFF,
         coinsStatus: STATE_ON_OFF.OFF,
         status: STATUS.INACTIVE,
+        createdAt: "",
       })
     );
   };
 
-  const handleOnOpenModalDeleteLanguage = (lang?: ILanguageAdminForm) => {
+  const handleOnDeleteBtnClicked = (id: number) => {
+    dispatch(languageManagementActions.deleteLocalLanguage({ id }));
+  };
+
+  const handleConfirmToInActive = (id: number) => {
+    onChangeValue(id, STATUS.INACTIVE, "status");
+  };
+
+  const handleOnOpenModalDeleteLanguage = (id: number) => {
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/confirm",
         title: "Are you sure you want to delete this record?",
-        // onActionHandler: () => handleOnDeleteBtnClicked(event),
+        onActionHandler: () => handleOnDeleteBtnClicked(id),
         confirmText: "Delete",
       })
     );
@@ -224,12 +242,62 @@ const LanguageManagement = () => {
       modalSliceActions.addToQueue({
         type: "popup/confirm",
         content: "Would you like to change the status to Inactive?",
-        // onActionHandler: () => handleChangeEpisodeStatus(id),
+        onActionHandler: () => handleConfirmToInActive(id),
         confirmText: "Confirm",
         cancelText: "Cancel",
         customClassnameContent: "font-bold text-[#171717]",
       })
     );
+  };
+
+  const handleSubmitUpdateLanguage = async () => {
+    try {
+      const listFinal = languageManagementList.filter((item) => item.action !== "add");
+      const listEdit = listFinal.filter((item) => item.action === "edit");
+      const listDelete = listFinal.filter((item) => item.action === "delete").map((i) => i.id);
+      const listRegister = listFinal
+        .filter((item) => item.action === "registered")
+        .map((i) => ({
+          ...i,
+          language: i.value || "",
+          status: STATUS.ACTIVE,
+        }));
+      const promises = [];
+      if (listEdit.length) {
+        promises.push(
+          dispatch(
+            languageManagementAsyncActions.updateLanguageManagement({ languages: listEdit })
+          ).unwrap()
+        );
+      }
+      if (listRegister.length) {
+        promises.push(
+          dispatch(
+            languageManagementAsyncActions.createLanguageManagement({ languages: listRegister })
+          ).unwrap()
+        );
+      }
+      if (listDelete.length) {
+        promises.push(
+          dispatch(
+            languageManagementAsyncActions.deleteMultiLanguageManagement({ ids: listDelete })
+          ).unwrap()
+        );
+      }
+
+      if (!promises.length) return;
+      await Promise.all(promises);
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "All your changes have been saved.",
+          type: "success",
+        })
+      );
+      dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+    } catch (err) {
+      console.error("Update Language Error:", err);
+    }
   };
 
   useEffect(() => {
@@ -238,21 +306,12 @@ const LanguageManagement = () => {
 
   return (
     <>
-      <DefaultHeader title="Admin > System Configuration > Language Management" />
+      <DefaultHeader title="Admin > System Configuration > Language Management" />
       <div className="px-8 py-8">
         <div className="flex flex-row items-center justify-between">
           <div className="text-[28px] font-bold">Language Management</div>
           <div className="flex flex-row items-center gap-2">
-            <Button
-              className="btn btn-primary btn-md"
-              // onClick={() =>
-              //   router.push(
-              //     `/user-management/member-list/member-details?email=${encodeURIComponent(
-              //       String(item?.email)
-              //     )}&id=${item?.id}`
-              //   )
-              // }
-            >
+            <Button className="btn btn-primary btn-md" onClick={handleSubmitUpdateLanguage}>
               Update
             </Button>
             <Button className="btn btn-secondary btn-md" onClick={handleAddLanguage}>
@@ -263,13 +322,9 @@ const LanguageManagement = () => {
         <Table
           columns={columns}
           data={languageList}
-          // textNoDataSearch="No user account found for this search"
-          // handleChangePage={handleChangePage}
-          // filter={memberListFilter}
-          // handleChangeItemPerPage={handleChangeItemPerPage}
-          // handleSort={handleSortTable}
           customDisplayData="flex flex-row items-center justify-start"
-          // loading={loading}
+          loading={loading}
+          showPagination={false}
         />
       </div>
     </>

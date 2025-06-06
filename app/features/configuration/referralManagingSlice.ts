@@ -62,7 +62,7 @@ const fetchRewardPaymentsConfig = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const updateRewardPaymentsConfig = createAsyncThunk(
@@ -76,19 +76,19 @@ const updateRewardPaymentsConfig = createAsyncThunk(
     thunkAPI.dispatch(toastMessageActions.addToastMessage(TOAST_MESSAGE.SUCCESS));
     await thunkAPI.dispatch(referralManagingAsyncActions.fetchRewardPaymentsConfig(undefined));
     return res.status;
-  },
+  }
 );
 
 const _setRefLinkLimit: CaseReducer<TReferralManagingState, PayloadAction<number | string>> = (
   state,
-  action,
+  action
 ) => {
   state.refLinkLimit = action.payload;
 };
 
 const _setRewardPayments: CaseReducer<TReferralManagingState, PayloadAction<IRewardPayments>> = (
   state,
-  action,
+  action
 ) => {
   if (action.payload.index === null || action.payload.index === undefined) return;
   state.rewardPayments[action.payload.index] = action.payload;
@@ -113,8 +113,8 @@ const referralManagingSlice = createSlice({
       });
     builder
       .addCase(otherStatAsyncActions.fetchOtherStat.fulfilled, (state, action) => {
-        state.refLinkLimit = action.payload.referralLinkLimit || 0;
-        state.originRefLinkLimit = action.payload.referralLinkLimit || 0;
+        // state.refLinkLimit = action.payload.referralLinkLimit || 0;
+        // state.originRefLinkLimit = action.payload.referralLinkLimit || 0;
       })
       .addCase(otherStatAsyncActions.fetchOtherStat.rejected, (state) => {
         state.refLinkLimit = initialState.refLinkLimit;

@@ -1,0 +1,160 @@
+import { useAppSelector } from "@/app/hooks/common";
+import React, { useMemo } from "react";
+import SelectBox from "../../bases/SelectBox";
+import { Input } from "../../bases/Input";
+import { Button } from "../../bases/Button";
+import { ComicFilter } from "../../../features/content/comic/comicSlice";
+import moment from "moment";
+import { TDatePicker } from "./type";
+import {
+  classificationOptions,
+  dateOptions,
+  dayOptions,
+  languageOptions,
+  searchOptions,
+  statusOptions,
+} from "./helper";
+import { paymentFormatOptions } from "./ComicsManagementComponent";
+
+interface ISearchFilter {
+  filter: ComicFilter;
+  onChangeFilters?: (value: string | number, keyToChange: keyof ComicFilter) => void;
+  onSearch?: () => void;
+}
+
+const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
+  const { genres } = useAppSelector((state) => state.genre);
+
+  const genreOptions = useMemo(() => {
+    return [
+      { label: "Genre", value: 0 },
+      ...genres.map((genre) => ({
+        label: genre.title,
+        value: genre.id,
+      })),
+    ];
+  }, [genres]);
+
+  const fromDatePicker: TDatePicker = useMemo(() => {
+    return {
+      minValue: moment("0000-01-01").valueOf(),
+      minDate: moment("0000-01-01").format("YYYY-MM-DD"),
+      maxValue: filter.toTime ? moment(filter.toTime).valueOf() : moment().valueOf(),
+      maxDate: filter.toTime
+        ? moment(filter.toTime).format("YYYY-MM-DD")
+        : moment().format("YYYY-MM-DD"),
+    };
+  }, [filter]);
+
+  const toDatePicker: TDatePicker = useMemo(() => {
+    return {
+      minValue: moment(filter.fromTime).valueOf(),
+      minDate: moment(filter.fromTime).format("YYYY-MM-DD"),
+      maxValue: moment().valueOf(),
+      maxDate: moment().format("YYYY-MM-DD"),
+    };
+  }, [filter]);
+
+  return (
+    <div className="flex w-2/3 flex-col justify-between">
+      <div className="flex items-center gap-4">
+        <div className="text-sm w-1/12">Filter</div>
+        <div className="flex gap-2">
+          <SelectBox
+            defaultValue={filter.language}
+            options={languageOptions}
+            onChange={(value) => onChangeFilters?.(value, "language")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Landing Site"
+          />
+          <SelectBox
+            defaultValue={filter.status}
+            options={statusOptions}
+            onChange={(value) => onChangeFilters?.(value, "status")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Status"
+          />
+          <SelectBox
+            defaultValue={filter.webtoonGenresId}
+            options={genreOptions}
+            onChange={(value) => onChangeFilters?.(value, "webtoonGenresId")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Genre"
+          />
+          <SelectBox
+            defaultValue={filter.classification}
+            options={classificationOptions}
+            onChange={(value) => onChangeFilters?.(value, "classification")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Classification"
+          />
+          <SelectBox
+            defaultValue={filter.day}
+            options={dayOptions}
+            onChange={(value) => onChangeFilters?.(value, "day")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Day"
+          />
+          <SelectBox
+            defaultValue={filter.paymentFormat}
+            options={paymentFormatOptions}
+            onChange={(value) => onChangeFilters?.(value, "paymentFormat")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Author Payment Format"
+          />
+        </div>
+      </div>
+      <div className="flex items-center gap-4 mt-4">
+        <div className="text-sm w-1/12">Date</div>
+        <div className="flex gap-2">
+          <SelectBox
+            defaultValue={filter.searchByDate}
+            options={dateOptions}
+            onChange={(value) => onChangeFilters?.(value, "searchByDate")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Date"
+          />
+          <Input
+            type="date"
+            className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[200px]"
+            value={filter.fromTime}
+            min={fromDatePicker.minDate}
+            max={fromDatePicker.maxDate}
+            onChange={(e) => onChangeFilters?.(e.target.value, "fromTime")}
+            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+          />
+          <Input
+            type="date"
+            className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[200px]"
+            value={filter.toTime}
+            min={toDatePicker.minDate}
+            max={toDatePicker.maxDate}
+            onChange={(e) => onChangeFilters?.(e.target.value, "toTime")}
+            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+          />
+        </div>
+      </div>
+      <div className="flex items-center gap-4 mt-4">
+        <div className="text-sm w-1/12">Search</div>
+        <div className="flex gap-2">
+          <SelectBox
+            defaultValue={filter.searchBy}
+            options={searchOptions}
+            onChange={(value) => onChangeFilters?.(value, "searchBy")}
+            customClassName="text-[14px] !min-w-[200px]"
+          />
+          <Input
+            className="input-sm input-border input-date text-[14px] min-w-[200px]"
+            value={filter.search}
+            onChange={(e) => onChangeFilters?.(e.target.value, "search")}
+          />
+          <Button className="btn btn-primary btn-md" onClick={onSearch}>
+            Search
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SearchFilter;

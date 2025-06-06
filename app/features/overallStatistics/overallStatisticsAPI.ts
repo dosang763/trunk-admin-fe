@@ -52,7 +52,7 @@ export type TOverallStatistics = {
   Date: string;
   createdAt: string;
   deleteAccountCount: string;
-  [key: string]: string;
+  // [key: string]: string;
 };
 
 type TOverallStatisticsReturn = {
@@ -71,11 +71,11 @@ const _fetchOverallStatistics: TRequest<TOverallStatisticsReturn, OverallStatist
       return new Promise((resolve) => {
         resolve(
           axios.get(
-            `${process.env.NEXT_PUBLIC_API_URL}/admin/get-stats?startDate=${startDate}&endDate=${endDate}&type=${type}`,
-          ),
+            `${process.env.NEXT_PUBLIC_API_URL}/admin/get-stats?startDate=${startDate}&endDate=${endDate}&type=${type}`
+          )
         );
       });
-    },
+    }
   );
 
 const fetchOverallStatistics = attachAbortController<

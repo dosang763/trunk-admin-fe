@@ -1,12 +1,12 @@
 import classNames from "classnames";
 import { BaseHTMLAttributes, useCallback, useEffect } from "react";
 import {
-  otherStatActions,
+  // otherStatActions,
   otherStatAsyncActions,
 } from "../../features/configuration/otherStatSlice";
 import { modalSliceActions } from "../../features/modal/modal";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
-import { deFormatCommaNumber } from "../../utils/number";
+// import { deFormatCommaNumber } from "../../utils/number";
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
 
@@ -20,9 +20,9 @@ const AutomatedReplyModal = ({ container }: IAutomatedReplyModalProps) => {
 
   const handleChangeAutoReplyContent = useCallback(
     (content: string) => {
-      dispatch(otherStatActions.setOtherStat({ ...otherStat, qaAutoReplyContent: content }));
+      // dispatch(otherStatActions.setOtherStat({ ...otherStat, qaAutoReplyContent: content }));
     },
-    [dispatch, otherStat],
+    [dispatch, otherStat]
   );
 
   const handleClickCancel = useCallback(() => {
@@ -30,27 +30,27 @@ const AutomatedReplyModal = ({ container }: IAutomatedReplyModalProps) => {
   }, [dispatch]);
 
   const handleClickConfirm = useCallback(async () => {
-    await dispatch(
-      otherStatAsyncActions.updateOtherStat({
-        defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
-        reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-        // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-        refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
-        increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
-        intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
-        refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
-        tokenRefillHp: otherStat.tokenRefillHp,
-        fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
-        rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
-        rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
-        rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
-        enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
-        defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
-        pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
-        qaAutoReplyContent: otherStat.qaAutoReplyContent,
-        qaAutoReplyStatus: "active",
-      }),
-    );
+    // await dispatch(
+    //   otherStatAsyncActions.updateOtherStat({
+    //     defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
+    //     reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //     // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //     refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
+    //     increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
+    //     intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
+    //     refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
+    //     tokenRefillHp: otherStat.tokenRefillHp,
+    //     fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
+    //     rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
+    //     rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
+    //     rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
+    //     enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
+    //     defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
+    //     pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
+    //     qaAutoReplyContent: otherStat.qaAutoReplyContent,
+    //     qaAutoReplyStatus: "active",
+    //   })
+    // );
     await dispatch(otherStatAsyncActions.fetchOtherStat());
     dispatch(modalSliceActions.shiftFromQueue());
   }, [dispatch, otherStat]);
@@ -63,7 +63,7 @@ const AutomatedReplyModal = ({ container }: IAutomatedReplyModalProps) => {
     <Modal container={container} className="min-w-[800px]">
       <div
         className={classNames(
-          "mt-5 mb-8 text-[21px] leading-[22px] text-center font-semibold w-full flex items-center justify-start",
+          "mt-5 mb-8 text-[21px] leading-[22px] text-center font-semibold w-full flex items-center justify-start"
         )}
       >
         Automated Reply Script
@@ -78,7 +78,7 @@ const AutomatedReplyModal = ({ container }: IAutomatedReplyModalProps) => {
         <Button
           className="btn btn-primary font-input px-3 py-[10px] rounded-lg"
           onClick={handleClickConfirm}
-          disabled={!otherStat.qaAutoReplyContent ? true : false}
+          // disabled={!otherStat.qaAutoReplyContent ? true : false}
         >
           Confirm
         </Button>

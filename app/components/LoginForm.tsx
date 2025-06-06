@@ -247,7 +247,7 @@ const LoginForm = () => {
     showPassword,
   ]);
 
-  if (token) return;
+  if (token) return null;
 
   return (
     <div className="flex flex-col items-center justify-center w-screen h-screen p-5">

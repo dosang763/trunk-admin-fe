@@ -4,6 +4,13 @@ import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
 import { INftTransOrSalesHistory, IPlayer, ISocial, IUserStatistic } from "./userSlice";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
+import {
+  DateLoginType,
+  PlatformType,
+  TUserType,
+} from "@/app/components/pages/user-management/helper";
+import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
+import { STATUS } from "@/app/utils/enum";
 
 interface ICharacterOfNft {
   id: number | string;
@@ -60,17 +67,36 @@ export type TNftOfSaleHistory = {
   data: INftTransOrSalesHistory[];
 };
 
-export type TPlayerResponse = {
-  data: TResponse;
+export type TUserManagement = {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  email: string;
+  password: string;
+  status: STATUS;
+  forgotPasswordToken: null;
+  forgotPasswordTokenExpiresAt: null;
+  signUpIp: null;
+  verificationIp: null;
+  signInIp: null;
+  lastSignInDate: null;
+  restrictedDate: null;
+  totalPurchases: number;
+  platform: PlatformType;
+  ref: null;
+  refreshToken: null;
+  refreshTokenExpiresAt: null;
+  sanctions: [];
 };
+
+export type TPlayerResponse = IResponseData<IDataWithPage<TUserManagement[]>>;
 
 export type TUserListResponse = {
   data: number[];
 };
 
-export type TBasicInfoMemberDetailResponse = {
-  data: IPlayer;
-};
+export type TBasicInfoMemberDetailResponse = IResponseData<IPlayer>;
 
 export type TNftOrSaleTransHistoryResponse = {
   data: TNftOfSaleHistory;
@@ -92,17 +118,25 @@ export type TParams = {
 };
 
 export type TUserListOption = {
-  is_verify?: "yes" | "no";
-  keyword?: string;
+  userType?: TUserType;
+  platform?: PlatformType;
+  dateFieldFilter?: DateLoginType;
+  dateFieldFilterStart?: string;
+  dateFieldFilterEnd?: string;
+  search?: string;
   page?: number;
-  take?: number;
-  sortBy?: TUserSortBy;
-  direction?: "ASC" | "DESC";
-  filter_type?: "all" | "sgt" | "srt" | "sanctions" | "deleted";
-  date_type?: "Signup" | "Login" | "Deleted";
-  start_date?: string;
-  end_date?: string;
-  search_by?: string;
+  limit?: number;
+  // is_verify?: "yes" | "no";
+  // keyword?: string;
+  // page?: number;
+  // take?: number;
+  // sortBy?: TUserSortBy;
+  // direction?: "ASC" | "DESC";
+  // filter_type?: "all" | "sgt" | "srt" | "sanctions" | "deleted";
+  // date_type?: "Signup" | "Login" | "Deleted";
+  // start_date?: string;
+  // end_date?: string;
+  // search_by?: string;
 };
 
 export type TPathID = { id: string | number | string[] };
@@ -137,8 +171,8 @@ export type TStaminaHpHistoryParams = {
 };
 
 export type TChangePasswordUserOptions = {
-  id: string;
-  newPassword: string;
+  userId: number;
+  password: string;
 };
 
 export type TDescribeStaminaHpHistory = {
@@ -358,13 +392,11 @@ const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
 const _getUserList: TRequest<TPlayerResponse, TUserListOption> = requestCreator<
   TPlayerResponse,
   TUserListOption
->((options) => {
+>((params) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
-        params: {
-          ...options,
-        },
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management`, {
+        params,
       })
     );
   });
@@ -400,9 +432,9 @@ const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCr
 const _getBasicInfoMemberDetail: TRequest<TBasicInfoMemberDetailResponse, TPathID> = requestCreator<
   TBasicInfoMemberDetailResponse,
   TPathID
->((options) => {
+>(({ id }) => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/${options.id}`));
+    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${id}`));
   });
 });
 
@@ -436,8 +468,8 @@ const _adminChangePasswordUser: TRequest<boolean, TChangePasswordUserOptions> = 
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(
-        `${process.env.NEXT_PUBLIC_API_URL}/user/change-password-for-user/${options.id}`,
+      axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/user-management/change-password-by-admin`,
         options
       )
     );

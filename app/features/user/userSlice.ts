@@ -11,7 +11,6 @@ import {
   TUserWalletActivity,
   userActivityAsyncActions,
 } from "../activityTracking/userTrackingSlice";
-import { IUserSanctions } from "../memberSanctions/memberSanctionsAPI";
 import qaCustomerServiceAPI, {
   TQaByUserIdData,
   TQaByUserIdRequest,
@@ -29,12 +28,20 @@ import userAPI, {
   TStaminaHpHistoryParams,
   TStatisticResponse,
   TTotalNftTypesByUser,
+  TUserManagement,
   TUserSortBy,
 } from "./userAPI";
 import { convertClassification } from "../../utils/utils";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
 import { TStatusQA } from "../customerService/questionAndAnswerSlice";
 import { EEventPartnerSite } from "../event/eventListSlice";
+import {
+  DateLoginType,
+  PlatformType,
+  SearchByType,
+} from "@/app/components/pages/user-management/helper";
+import { TMemberSanctionsInfo } from "../memberSanctions/memberSanctionsSlice";
+import { STATUS } from "@/app/utils/enum";
 
 export interface IWalletResponse {
   id: number | string;
@@ -58,40 +65,41 @@ export interface IUserToomics {
   updatedAt: string;
 }
 
-export interface IPlayer {
-  id: string;
-  method: string;
-  email: string;
-  wallets?: IWalletResponse[] | null;
-  RTAvailable: string;
-  GTAvailable: string;
-  RTEarned: string;
-  GTEarned: string;
-  RTSpending: string;
-  GTSpending: string;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string;
-  lastestLogin: string;
-  publisherId: string;
-  ipSignup: string | null;
-  ipLastestLogin: string | null;
-  countNftByUser: number;
-  countLoginByUser: number;
-  stamina: string;
-  hp: string;
-  verifyStatus: "verified" | "unverified";
-  verifiedAt: string;
-  duplicatePidNumber: number;
-  walletNewest?: IWalletResponse | null;
-  social: ISocial | null;
-  userSanctions?: IUserSanctions | null;
-  userToomics?: IUserToomics | null;
-  type?: EUserLoginWithSocial;
-  userId?: number;
-  social_id?: string;
-  comment?: string;
-}
+export type IPlayer = TUserManagement;
+// export interface IPlayer {
+//   id: string;
+//   method: string;
+//   email: string;
+//   wallets?: IWalletResponse[] | null;
+//   RTAvailable: string;
+//   GTAvailable: string;
+//   RTEarned: string;
+//   GTEarned: string;
+//   RTSpending: string;
+//   GTSpending: string;
+//   createdAt: string;
+//   updatedAt: string;
+//   deletedAt: string;
+//   lastestLogin: string;
+//   publisherId: string;
+//   ipSignup: string | null;
+//   ipLastestLogin: string | null;
+//   countNftByUser: number;
+//   countLoginByUser: number;
+//   stamina: string;
+//   hp: string;
+//   verifyStatus: "verified" | "unverified";
+//   verifiedAt: string;
+//   duplicatePidNumber: number;
+//   walletNewest?: IWalletResponse | null;
+//   social: ISocial | null;
+//   userSanctions?: IUserSanctions | null;
+//   userToomics?: IUserToomics | null;
+//   type?: EUserLoginWithSocial;
+//   userId?: number;
+//   social_id?: string;
+//   comment?: string;
+// }
 
 export interface ISocial {
   id: number;
@@ -155,7 +163,8 @@ export interface IStatisticFilterParams {
 
 export interface IMemberListFilterParams {
   user: "all" | "sgt" | "srt" | "sanctions";
-  date_type: "Signup" | "Login";
+  platform: PlatformType;
+  date_type: DateLoginType;
   fromDate: string;
   toDate: string;
   search: string;
@@ -165,7 +174,7 @@ export interface IMemberListFilterParams {
   totalPage: number;
   sortBy: TUserSortBy;
   direction: "ASC" | "DESC";
-  searchBy: "id" | "pid" | "ip" | "ref" | "duplicate-pid";
+  searchBy: SearchByType;
 }
 
 export interface INftTransOrSalesHistory extends IDataNftHistory {
@@ -364,6 +373,8 @@ type UserState = {
   listResponseQA: TListResponseQA;
   staminaHpHistoryFilters: TStaminaHpFilters;
   listStaminaHpHistory: TStaminaHpHistory[];
+
+  memberSanctionsInfo: TMemberSanctionsInfo[];
 };
 
 const initialState: UserState = {
@@ -384,7 +395,8 @@ const initialState: UserState = {
   },
   memberListFilter: {
     user: "all",
-    date_type: "Signup",
+    platform: "all",
+    date_type: "all",
     fromDate: "",
     toDate: "",
     search: "",
@@ -397,32 +409,26 @@ const initialState: UserState = {
     searchBy: "id",
   },
   memberDetail: {
-    id: "",
-    method: "",
-    email: "",
-    wallets: null,
-    RTAvailable: "",
-    GTAvailable: "",
-    RTEarned: "",
-    GTEarned: "",
-    RTSpending: "",
-    GTSpending: "",
+    id: 0,
     createdAt: "",
     updatedAt: "",
-    lastestLogin: "",
-    publisherId: "",
-    ipSignup: null,
-    ipLastestLogin: null,
-    countNftByUser: 0,
-    countLoginByUser: 0,
-    stamina: "",
-    hp: "",
-    walletNewest: null,
-    social: null,
-    deletedAt: "",
-    verifyStatus: "unverified",
-    verifiedAt: "",
-    duplicatePidNumber: 0,
+    deletedAt: null,
+    email: "",
+    password: "",
+    status: STATUS.INACTIVE,
+    forgotPasswordToken: null,
+    forgotPasswordTokenExpiresAt: null,
+    signUpIp: null,
+    verificationIp: null,
+    signInIp: null,
+    lastSignInDate: null,
+    restrictedDate: null,
+    totalPurchases: 0,
+    platform: "all",
+    ref: null,
+    refreshToken: null,
+    refreshTokenExpiresAt: null,
+    sanctions: [],
   },
   nftHistory: [],
   nftHistoryFilter: {
@@ -614,6 +620,8 @@ const initialState: UserState = {
     total: 0,
   },
   listStaminaHpHistory: [],
+
+  memberSanctionsInfo: [],
 };
 
 const _setUserFilter: CaseReducer<UserState, PayloadAction<IUserFilterParams>> = (
@@ -916,6 +924,7 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
+    resetState: () => initialState,
     setUserFilter: _setUserFilter,
     setStatisticFilter: _setStatisticFilter,
     setMemberListFilter: _setMemberListFilter,
@@ -939,8 +948,8 @@ const userSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getTopPlayers.fulfilled, (state, action) => {
-        state.topPlayers = action.payload.users;
-        state.userFilter.total = Number(action.payload.totalRow);
+        // state.topPlayers = action.payload.users;
+        // state.userFilter.total = Number(action.payload.totalRow);
       })
       .addCase(getTopPlayers.rejected, (state) => {
         state.topPlayers = [];
@@ -954,7 +963,8 @@ const userSlice = createSlice({
       });
     builder
       .addCase(getBasicInfoMemberDetail.fulfilled, (state, action) => {
-        state.memberDetail = action.payload;
+        state.memberDetail = action.payload.data;
+        state.memberSanctionsInfo = action.payload.data.sanctions;
       })
       .addCase(getBasicInfoMemberDetail.rejected, (state) => {
         state.memberDetail = initialState.memberDetail;

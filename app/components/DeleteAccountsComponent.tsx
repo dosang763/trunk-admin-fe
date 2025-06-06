@@ -1,8 +1,8 @@
-import classNames from "classnames";
+// import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo } from "react";
-import { listLoginSNS } from "../constants/social";
+// import { listLoginSNS } from "../constants/social";
 import {
   deleteAccountActions,
   deleteAccountAsyncActions,
@@ -14,7 +14,7 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { removeEmptyElementFromObj } from "../utils/utils";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
-import Tooltip from "./bases/Tooltip";
+// import Tooltip from "./bases/Tooltip";
 
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
@@ -25,86 +25,87 @@ const DeleteAccountsComponent = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const columns: IColumn<IPlayer>[] = [
-    {
-      title: "Submitted Date",
-      dataIndex: "deletedAt",
-      sortable: false,
-      customClassTd: "text-center",
+  const columns: IColumn<IPlayer>[] = [];
+  // const columns: IColumn<IPlayer>[] = [
+  //   {
+  //     title: "Submitted Date",
+  //     dataIndex: "deletedAt",
+  //     sortable: false,
+  //     customClassTd: "text-center",
 
-      render: (text) => {
-        return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
-      },
-    },
-    {
-      title: "Comment",
-      dataIndex: "comment",
-      sortable: false,
-      customClassTd: "text-center",
-      customWrapper: "flex justify-center",
-      render: (text, item) => {
-        return (
-          <div
-            className="text-ellipsis overflow-hidden whitespace-nowrap max-w-[18vw]"
-            title={item?.comment}
-          >
-            {item?.comment || "-"}
-          </div>
-        );
-      },
-    },
-    {
-      title: "ID",
-      dataIndex: "email",
-      sortable: false,
-      customClassTd: "text-center",
-      width: "16vw",
-      render: (text, item) => {
-        return (
-          <div className="flex flex-row justify-start items-center gap-2">
-            <div className="w-[27px] h-[27px]">
-              {item?.social && (
-                <div className={listLoginSNS.find((ele) => ele.type === item.social?.type)?.class}>
-                  {listLoginSNS.find((ele) => ele.type === item.social?.type)?.icon}
-                </div>
-              )}
-            </div>
-            <Tooltip
-              message={(text as string) || (item?.social?.socialId as string)}
-              position="left"
-            >
-              <div
-                className={classNames({
-                  "text-red-600": item?.userSanctions?.status === "banned",
-                })}
-              >
-                {(text as string) || (item?.social?.socialId as string)}
-              </div>
-            </Tooltip>
-          </div>
-        );
-      },
-    },
-    {
-      title: "User Information",
-      render: (text, item) => {
-        return (
-          <div className="flex justify-center">
-            <Button
-              className="btn btn-primary btn-md"
-              onClick={() =>
-                router.push(
-                  `/user-management/member-list/member-details?email=${item?.email}&id=${item?.id}`
-                )
-              }
-            >
-              View
-            </Button>
-          </div>
-        );
-      },
-    },
-  ];
+  //     render: (text) => {
+  //       return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
+  //     },
+  //   },
+  //   {
+  //     title: "Comment",
+  //     dataIndex: "comment",
+  //     sortable: false,
+  //     customClassTd: "text-center",
+  //     customWrapper: "flex justify-center",
+  //     render: (text, item) => {
+  //       return (
+  //         <div
+  //           className="text-ellipsis overflow-hidden whitespace-nowrap max-w-[18vw]"
+  //           title={item?.comment}
+  //         >
+  //           {item?.comment || "-"}
+  //         </div>
+  //       );
+  //     },
+  //   },
+  //   {
+  //     title: "ID",
+  //     dataIndex: "email",
+  //     sortable: false,
+  //     customClassTd: "text-center",
+  //     width: "16vw",
+  //     render: (text, item) => {
+  //       return (
+  //         <div className="flex flex-row justify-start items-center gap-2">
+  //           <div className="w-[27px] h-[27px]">
+  //             {item?.social && (
+  //               <div className={listLoginSNS.find((ele) => ele.type === item.social?.type)?.class}>
+  //                 {listLoginSNS.find((ele) => ele.type === item.social?.type)?.icon}
+  //               </div>
+  //             )}
+  //           </div>
+  //           <Tooltip
+  //             message={(text as string) || (item?.social?.socialId as string)}
+  //             position="left"
+  //           >
+  //             <div
+  //               className={classNames({
+  //                 "text-red-600": item?.userSanctions?.status === "banned",
+  //               })}
+  //             >
+  //               {(text as string) || (item?.social?.socialId as string)}
+  //             </div>
+  //           </Tooltip>
+  //         </div>
+  //       );
+  //     },
+  //   },
+  //   {
+  //     title: "User Information",
+  //     render: (text, item) => {
+  //       return (
+  //         <div className="flex justify-center">
+  //           <Button
+  //             className="btn btn-primary btn-md"
+  //             onClick={() =>
+  //               router.push(
+  //                 `/user-management/member-list/member-details?email=${item?.email}&id=${item?.id}`
+  //               )
+  //             }
+  //           >
+  //             View
+  //           </Button>
+  //         </div>
+  //       );
+  //     },
+  //   },
+  // ];
 
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
@@ -196,11 +197,13 @@ const DeleteAccountsComponent = () => {
 
       const res = await userAPI.getUserList({ ...params });
       return {
-        total: Number(res.data.totalRow),
-        data: res.data.users.map((item) => {
-          return item.email || item.social?.socialId || null;
+        total: Number(res.data.data.total),
+        data: res.data.data.data.map((item) => {
+          return item.email;
+          // return item.email || item.social?.socialId || null;
         }),
-        social: filters.searchBy === "id" && res.data.users.map((item) => item.social),
+        social: [],
+        // social: filters.searchBy === "id" && res.data.users.map((item) => item.social),
       };
     } catch {
       return null;

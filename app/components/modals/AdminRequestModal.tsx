@@ -26,59 +26,59 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
   const [disableApply, setDisableApply] = useState<boolean>(true);
   const [updating, setUpdating] = useState<boolean>(false);
 
-  const handleChangeStats = useCallback(
-    (value: string | number | null | undefined, keyToChange: keyof TAdminRequestOptions) => {
-      dispatch(adminActions.setAdminRequestStats({ ...requestStats, [keyToChange]: value }));
-      switch (requestStats.payment) {
-        case "sgt":
-          if (
-            requestStats.category === "deduct" &&
-            Number(value) > Number(memberDetail.GTAvailable)
-          )
-            setMessage("User's current balance is insufficient.");
-          else setMessage("");
-          break;
-        case "srt":
-          if (
-            requestStats.category === "deduct" &&
-            Number(value) > Number(memberDetail.RTAvailable)
-          )
-            setMessage("User's current balance is insufficient.");
-          else setMessage("");
-          break;
-        case "stamina":
-          if (
-            requestStats.category === "payment" &&
-            Number(value) > 100 - Number(memberDetail.stamina)
-          )
-            setMessage("Total Stamina should be less than or equal to 100.");
-          else if (
-            requestStats.category === "deduct" &&
-            Number(value) > Number(memberDetail.stamina)
-          )
-            setMessage("User's current Stamina is insufficient.");
-          else setMessage("");
-          break;
-        case "hp":
-          if (requestStats.category === "payment" && Number(value) > 100 - Number(memberDetail.hp))
-            setMessage("Total HP should be less than or equal to 100.");
-          else if (requestStats.category === "deduct" && Number(value) > Number(memberDetail.hp))
-            setMessage("User's current HP is insufficient.");
-          else setMessage("");
-          break;
-        default:
-          break;
-      }
-    },
-    [
-      dispatch,
-      requestStats,
-      memberDetail.GTAvailable,
-      memberDetail.RTAvailable,
-      memberDetail.hp,
-      memberDetail.stamina,
-    ],
-  );
+  // const handleChangeStats = useCallback(
+  //   (value: string | number | null | undefined, keyToChange: keyof TAdminRequestOptions) => {
+  //     dispatch(adminActions.setAdminRequestStats({ ...requestStats, [keyToChange]: value }));
+  //     switch (requestStats.payment) {
+  //       case "sgt":
+  //         if (
+  //           requestStats.category === "deduct" &&
+  //           Number(value) > Number(memberDetail.GTAvailable)
+  //         )
+  //           setMessage("User's current balance is insufficient.");
+  //         else setMessage("");
+  //         break;
+  //       case "srt":
+  //         if (
+  //           requestStats.category === "deduct" &&
+  //           Number(value) > Number(memberDetail.RTAvailable)
+  //         )
+  //           setMessage("User's current balance is insufficient.");
+  //         else setMessage("");
+  //         break;
+  //       case "stamina":
+  //         if (
+  //           requestStats.category === "payment" &&
+  //           Number(value) > 100 - Number(memberDetail.stamina)
+  //         )
+  //           setMessage("Total Stamina should be less than or equal to 100.");
+  //         else if (
+  //           requestStats.category === "deduct" &&
+  //           Number(value) > Number(memberDetail.stamina)
+  //         )
+  //           setMessage("User's current Stamina is insufficient.");
+  //         else setMessage("");
+  //         break;
+  //       case "hp":
+  //         if (requestStats.category === "payment" && Number(value) > 100 - Number(memberDetail.hp))
+  //           setMessage("Total HP should be less than or equal to 100.");
+  //         else if (requestStats.category === "deduct" && Number(value) > Number(memberDetail.hp))
+  //           setMessage("User's current HP is insufficient.");
+  //         else setMessage("");
+  //         break;
+  //       default:
+  //         break;
+  //     }
+  //   },
+  //   [
+  //     dispatch,
+  //     requestStats,
+  //     memberDetail.GTAvailable,
+  //     memberDetail.RTAvailable,
+  //     memberDetail.hp,
+  //     memberDetail.stamina,
+  //   ],
+  // );
 
   const handleClickCancel = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
@@ -91,7 +91,7 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
           title: "Admin Request",
           description: "Can not recognize user's information",
           type: "danger",
-        }),
+        })
       );
       dispatch(modalSliceActions.shiftFromQueue());
       return;
@@ -107,7 +107,7 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
         title: "Admin Request",
         description: "Post request successfully",
         type: "success",
-      }),
+      })
     );
     setUpdating(false);
     dispatch(modalSliceActions.shiftFromQueue());
@@ -135,11 +135,11 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
       <div className="relative mt-9 text-base w-full flex flex-col gap-6 overflow-hidden">
         <div className="grid grid-cols-[1fr_3fr]">
           <div className="self-center text-left text-[#171717]/50 font-semibold">Coins Owned</div>
-          <div className="self-center text-left pl-6">
+          {/* <div className="self-center text-left pl-6">
             FLKZ {formatIntBalance(memberDetail.GTAvailable, 4)} / EP{" "}
             {formatIntBalance(memberDetail.RTAvailable, 4)} / ST {memberDetail.stamina}% / HP{" "}
             {memberDetail.hp}%
-          </div>
+          </div> */}
         </div>
         <div className="grid grid-cols-[1fr_3fr]">
           <div className="self-center text-left text-[#171717]/50 font-semibold">Category</div>
@@ -147,18 +147,18 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
             <RadioButton
               checked={requestStats?.category === "payment"}
               data-value="payment"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "category")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "category")
+              // }
             >
               Payment
             </RadioButton>
             <RadioButton
               checked={requestStats?.category === "deduct"}
               data-value="deduct"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "category")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "category")
+              // }
             >
               Deduct
             </RadioButton>
@@ -172,36 +172,36 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
             <RadioButton
               checked={requestStats?.payment === "sgt"}
               data-value="sgt"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
+              // }
             >
               FLKZ
             </RadioButton>
             <RadioButton
               checked={requestStats?.payment === "srt"}
               data-value="srt"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
+              // }
             >
               EP
             </RadioButton>
             <RadioButton
               checked={requestStats?.payment === "stamina"}
               data-value="stamina"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
+              // }
             >
               Stamina
             </RadioButton>
             <RadioButton
               checked={requestStats?.payment === "hp"}
               data-value="hp"
-              onClick={(e) =>
-                handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
-              }
+              // onClick={(e) =>
+              //   handleChangeStats(e.currentTarget.getAttribute("data-value") || "", "payment")
+              // }
             >
               HP
             </RadioButton>
@@ -213,7 +213,7 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
             <Input
               className="input-border input-sm text-center w-3/4"
               value={requestStats?.number}
-              onChange={(e) => handleChangeStats(e.target.value, "number")}
+              // onChange={(e) => handleChangeStats(e.target.value, "number")}
               onKeyPress={(e) => !/[0-9.]/.test(e.key) && e.preventDefault()}
               placeholder="Input Number"
             />
@@ -225,7 +225,7 @@ const AdminRequestModal = ({ container, userId }: IAdminRequestModalProps) => {
             <Input
               className="input-border input-sm text-center w-3/4"
               value={requestStats?.memo}
-              onChange={(e) => handleChangeStats(e.target.value, "memo")}
+              // onChange={(e) => handleChangeStats(e.target.value, "memo")}
             />
           </div>
         </div>

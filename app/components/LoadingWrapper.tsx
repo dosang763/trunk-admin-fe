@@ -28,18 +28,16 @@ function LoadingWrapper({ children }: Props) {
     };
   }, [router.events, turnOffLoading, turnOnLoading]);
 
-  return (
-    <>
-      {isLoading && (
-        <div className={cn("h-screen justify-center items-center flex")}>
-          <div className="w-[54px] h-[57px] animate-spin ">
-            <LoadingIcon />
-          </div>
+  if (isLoading)
+    return (
+      <div className={cn("h-screen justify-center items-center flex")}>
+        <div className="w-[54px] h-[57px] animate-spin ">
+          <LoadingIcon />
         </div>
-      )}
-      {children}
-    </>
-  );
+      </div>
+    );
+
+  return <>{children}</>;
 }
 
 export default LoadingWrapper;

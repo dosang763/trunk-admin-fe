@@ -160,18 +160,19 @@ const UnverifiedMembersComponent = () => {
       });
       const res = await userAPI.getUserList({ ...params });
       return {
-        total: Number(res.data.totalRow),
-        data: res.data.users.map((item) => {
-          switch (filters.searchBy) {
-            case "id":
-              return item.email || item.social?.socialId || null;
-            case "pid":
-              return item.publisherId;
-            case "ip":
-              return item.ipSignup;
-            default:
-              return null;
-          }
+        total: Number(res.data.data.total),
+        data: res.data.data.data.map((item) => {
+          // switch (filters.searchBy) {
+          //   case "id":
+          //     return item.email || item.social?.socialId || null;
+          //   case "pid":
+          //     return item.publisherId;
+          //   case "ip":
+          //     return item.ipSignup;
+          //   default:
+          //     return null;
+          // }
+          return item.email;
         }),
       };
     } catch {
@@ -216,7 +217,7 @@ const UnverifiedMembersComponent = () => {
   }, [dispatch, filters.page, filters.size]);
 
   return (
-    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3">
+    <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} User Management {">"} Unverified Members
       </div>

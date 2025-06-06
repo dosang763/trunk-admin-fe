@@ -2,6 +2,7 @@ import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@redu
 import { ComicItem, ComicParams, EpisodeInfo, EpisodeParams } from "./comicType";
 import comicApi from "./comicApi";
 import { TError } from "../../../classes/API";
+import { TLanguage } from "@/app/components/pages/comics-management/helper";
 
 export enum EWebtoonComicsClassificationFilter {
   ALL = "all",
@@ -43,7 +44,8 @@ export enum EWebtoonLandingSiteFilter {
 export type ComicFilter = {
   page: number;
   take: number;
-  landingSite: EWebtoonLandingSiteFilter;
+  language: TLanguage;
+  // landingSite: EWebtoonLandingSiteFilter;
   status: EWebtoonComicsStatusFilter;
   webtoonGenresId?: number;
   classification: EWebtoonComicsClassificationFilter;
@@ -80,7 +82,8 @@ const initialState: ComicState = {
   searchFilter: {
     page: 1,
     take: 10,
-    landingSite: EWebtoonLandingSiteFilter.ALL,
+    language: "all",
+    // landingSite: EWebtoonLandingSiteFilter.ALL,
     status: EWebtoonComicsStatusFilter.ALL,
     webtoonGenresId: 0,
     classification: EWebtoonComicsClassificationFilter.ALL,
@@ -126,7 +129,7 @@ const _setSearchFilter: CaseReducer<ComicState, PayloadAction<ComicFilter>> = (s
 
 const _setEpisodeFilter: CaseReducer<ComicState, PayloadAction<EpisodeFilter>> = (
   state,
-  action,
+  action
 ) => {
   state.episodeFilter = action.payload;
 };
@@ -163,7 +166,7 @@ export const getComics = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getComicDetail = createAsyncThunk(
@@ -181,7 +184,7 @@ export const getComicDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getEpisodes = createAsyncThunk(
@@ -199,7 +202,7 @@ export const getEpisodes = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getEpisodeDetail = createAsyncThunk(
@@ -217,7 +220,7 @@ export const getEpisodeDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getNextEpisode = createAsyncThunk(
@@ -235,7 +238,7 @@ export const getNextEpisode = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const comicSlice = createSlice({

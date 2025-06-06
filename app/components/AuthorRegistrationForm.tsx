@@ -113,37 +113,38 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
 
       const res = await userAPI.getUserList({ ...params });
       return {
-        total: Number(res.data.totalRow),
-        data: res.data.users.map((item) => {
-          switch (memberListFilter.searchBy) {
-            case "id":
-              return {
-                value: item.id,
-                label: item.email || item.social?.socialId || null,
-              };
-            case "ref":
-              return {
-                value: item.id,
-                label: item.publisherId,
-              };
-            case "ip":
-              return {
-                value: item.id,
-                label: item.ipSignup,
-              };
-            case "pid":
-              return {
-                value: item.id,
-                label: (item.userToomics?.userToomicsId || "").toString() || null,
-              };
-            default:
-              return {
-                value: item.id,
-                label: item.email,
-              };
-          }
+        total: Number(res.data.data.total),
+        data: res.data.data.data.map((item) => {
+          // switch (memberListFilter.searchBy) {
+          //   case "id":
+          //     return {
+          //       value: item.id,
+          //       label: item.email || item.social?.socialId || null,
+          //     };
+          //   case "ref":
+          //     return {
+          //       value: item.id,
+          //       label: item.publisherId,
+          //     };
+          //   case "ip":
+          //     return {
+          //       value: item.id,
+          //       label: item.ipSignup,
+          //     };
+          //   case "pid":
+          //     return {
+          //       value: item.id,
+          //       label: (item.userToomics?.userToomicsId || "").toString() || null,
+          //     };
+          //   default:
+          //     return {
+          //       value: item.id,
+          //       label: item.email,
+          //     };
+          // }
         }),
-        social: memberListFilter.searchBy === "id" && res.data.users.map((item) => item.social),
+        social: [],
+        // social: memberListFilter.searchBy === "id" && res.data.users.map((item) => item.social),
       };
     } catch {
       return null;
@@ -175,12 +176,12 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
   const handleSearchtoothreeLinkedId = useCallback(async () => {
     setIsVisible(true);
     const dataCallback = await fetchUserList();
-    if (!dataCallback || !dataCallback.data) return;
-    if (!memberListFilter || memberListFilter.searchBy !== "id")
-      setSuggestList([...new Set(dataCallback.data)]);
-    else setSuggestList(dataCallback.data);
-    if (!dataCallback.social) return;
-    setSocialList(dataCallback.social);
+    // if (!dataCallback || !dataCallback.data) return;
+    // if (!memberListFilter || memberListFilter.searchBy !== "id")
+    //   setSuggestList([...new Set(dataCallback.data)]);
+    // else setSuggestList(dataCallback.data);
+    // if (!dataCallback.social) return;
+    // setSocialList(dataCallback.social);
   }, [fetchUserList, memberListFilter]);
 
   const handleSelectToothreeLinkedId = useCallback(
@@ -194,13 +195,13 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
 
   useEffect(() => {
     (async () => {
-      const dataCallback = await fetchUserList();
-      if (!dataCallback || !dataCallback.data) return;
-      if (!memberListFilter || memberListFilter.searchBy !== "id")
-        setSuggestList([...new Set(dataCallback.data)]);
-      else setSuggestList(dataCallback.data);
-      if (!dataCallback.social) return;
-      setSocialList(dataCallback.social);
+      // const dataCallback = await fetchUserList();
+      // if (!dataCallback || !dataCallback.data) return;
+      // if (!memberListFilter || memberListFilter.searchBy !== "id")
+      //   setSuggestList([...new Set(dataCallback.data)]);
+      // else setSuggestList(dataCallback.data);
+      // if (!dataCallback.social) return;
+      // setSocialList(dataCallback.social);
     })();
   }, [fetchUserList, memberListFilter, toothreeLinkedId]);
 

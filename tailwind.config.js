@@ -2,9 +2,10 @@
 /* eslint-disable no-undef */
 /* eslint-disable @typescript-eslint/no-var-requires */
 const plugin = require("tailwindcss/plugin");
+const flowbite = require("flowbite-react/tailwind");
 
 module.exports = {
-  content: ["./pages/**/*.{js,ts,jsx,tsx}", "./app/**/*.{js,ts,jsx,tsx}"],
+  content: ["./pages/**/*.{js,ts,jsx,tsx}", "./app/**/*.{js,ts,jsx,tsx}", flowbite.content()],
   theme: {
     screens: {
       xs: "360px",
@@ -370,6 +371,9 @@ module.exports = {
             maxHeight: "65px",
             alignItems: "center",
           },
+        },
+        ".wrap-anywhere": {
+          overflowWrap: "anywhere",
         },
       });
       addUtilities({

@@ -31,7 +31,7 @@ const CustomerSideBarSection = ({ handleClickTab }: Props) => {
           break;
       }
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleOnTabClicked = useCallback(
@@ -49,7 +49,7 @@ const CustomerSideBarSection = ({ handleClickTab }: Props) => {
       dispatch(routeActions.setRoute(route));
       router.push(route);
     },
-    [dispatch, router, handleClickTab, handleResetState],
+    [dispatch, router, handleClickTab, handleResetState]
   );
 
   const routeArr: TRouteSideBar[] = useMemo(() => {
@@ -146,67 +146,68 @@ const CustomerSideBarSection = ({ handleClickTab }: Props) => {
     return routes;
   }, [routeArr, menuAllowAdminAccess]);
 
-  return routeAllowAccess.length ? (
-    <SideBarSection
-      title="Customer Service"
-      value="customer"
-      showRedDot={!!+statisticsQA.countIsRead}
-      handleClickTab={handleClickTab}
-      firstRoute={routeAllowAccess[0].route}
-    >
-      <div className="flex flex-col">
-        {routeArr.map((item, i) => {
-          const isAllowAcess = checkAllowAccess(item.route, menuAllowAdminAccess);
-          return (
-            isAllowAcess && (
-              <a
-                onClick={(e) => handleOnTabClicked(e, item, item.route)}
-                key={i}
-                className={cn("flex justify-between relative items-center px-6 py-3 min-h-[20px]", {
-                  "!bg-[#363636]":
-                    routeHere.includes(item.route) ||
-                    (routeHere === "/customer-service" &&
-                      item.route === "/customer-service/question-answer"),
-                  "justify-center": !accessibilityState.bSidebarOn,
-                })}
-                href={item.route}
-              >
-                {(routeHere.includes(item.route) ||
-                  (routeHere === "/customer-service" &&
-                    item.route === "/customer-service/question-answer")) && (
-                  <div className="active-route"></div>
-                )}
-                <div className="flex">
-                  <div className={cn("ml-3 mr-4 last:mr-0 ")}>{item.icon}</div>
-                  {accessibilityState.bSidebarOn && (
-                    <div
-                      className={cn(
-                        "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
-                        {
-                          "!text-white":
-                            routeHere.includes(item.route) ||
-                            (routeHere === "/customer-service" &&
-                              item.route === "/customer-service/question-answer"),
-                        },
-                      )}
-                    >
-                      <div>{item.title}</div>
-                    </div>
-                  )}
-                </div>
-                {item.route === "/customer-service/question-answer" &&
-                  !!+statisticsQA.countStatusPending && (
-                    <div className="w-[15px] h-[15px] bg-[#dc413a] rounded-lg text-[10px] text-white flex justify-center items-center">
-                      {statisticsQA.countStatusPending}
-                    </div>
-                  )}
-              </a>
-            )
-          );
-        })}
-      </div>
-    </SideBarSection>
-  ) : null;
+  return null;
+  // return routeAllowAccess.length ? (
+  //   <SideBarSection
+  //     title="Customer Service"
+  //     value="customer"
+  //     showRedDot={!!+statisticsQA.countIsRead}
+  //     handleClickTab={handleClickTab}
+  //     firstRoute={routeAllowAccess[0].route}
+  //   >
+  //     <div className="flex flex-col">
+  //       {routeArr.map((item, i) => {
+  //         const isAllowAcess = checkAllowAccess(item.route, menuAllowAdminAccess);
+  //         return (
+  //           isAllowAcess && (
+  //             <a
+  //               onClick={(e) => handleOnTabClicked(e, item, item.route)}
+  //               key={i}
+  //               className={cn("flex justify-between relative items-center px-6 py-3 min-h-[20px]", {
+  //                 "!bg-[#363636]":
+  //                   routeHere.includes(item.route) ||
+  //                   (routeHere === "/customer-service" &&
+  //                     item.route === "/customer-service/question-answer"),
+  //                 "justify-center": !accessibilityState.bSidebarOn,
+  //               })}
+  //               href={item.route}
+  //             >
+  //               {(routeHere.includes(item.route) ||
+  //                 (routeHere === "/customer-service" &&
+  //                   item.route === "/customer-service/question-answer")) && (
+  //                 <div className="active-route"></div>
+  //               )}
+  //               <div className="flex">
+  //                 <div className={cn("ml-3 mr-4 last:mr-0 ")}>{item.icon}</div>
+  //                 {accessibilityState.bSidebarOn && (
+  //                   <div
+  //                     className={cn(
+  //                       "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
+  //                       {
+  //                         "!text-white":
+  //                           routeHere.includes(item.route) ||
+  //                           (routeHere === "/customer-service" &&
+  //                             item.route === "/customer-service/question-answer"),
+  //                       }
+  //                     )}
+  //                   >
+  //                     <div>{item.title}</div>
+  //                   </div>
+  //                 )}
+  //               </div>
+  //               {item.route === "/customer-service/question-answer" &&
+  //                 !!+statisticsQA.countStatusPending && (
+  //                   <div className="w-[15px] h-[15px] bg-[#dc413a] rounded-lg text-[10px] text-white flex justify-center items-center">
+  //                     {statisticsQA.countStatusPending}
+  //                   </div>
+  //                 )}
+  //             </a>
+  //           )
+  //         );
+  //       })}
+  //     </div>
+  //   </SideBarSection>
+  // ) : null;
 };
 
 export default CustomerSideBarSection;
