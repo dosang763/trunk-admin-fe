@@ -37,7 +37,8 @@ const searchOptions = [
 const _filterDefault: ComicFilter = {
   page: 1,
   take: 5,
-  landingSite: EWebtoonLandingSiteFilter.ALL,
+  language: "all",
+  // landingSite: EWebtoonLandingSiteFilter.ALL,
   status: EWebtoonComicsStatusFilter.ALL,
   classification: EWebtoonComicsClassificationFilter.ALL,
   day: EWebtoonComicsDayFilter.ALL,
