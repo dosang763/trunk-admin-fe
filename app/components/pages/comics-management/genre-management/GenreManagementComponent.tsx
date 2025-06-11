@@ -2,16 +2,16 @@ import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import cn from "classnames";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useState } from "react";
-import genreApi from "../features/content/genre/genreApi";
-import { genreActions, getGenres } from "../features/content/genre/genreSlice";
-import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { Button } from "./bases/Button";
-import { Input } from "./bases/Input";
-import FormGrid from "./commons/FormGrid";
-import DeleteIcon from "./icons/DeleteIcon";
-import PlusIcon from "./icons/PlusIcon";
+import genreApi from "../../../../features/content/genre/genreApi";
+import { genreActions, getGenres } from "../../../../features/content/genre/genreSlice";
+import { modalSliceActions } from "../../../../features/modal/modal";
+import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
+import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
+import { Button } from "../../../bases/Button";
+import { Input } from "../../../bases/Input";
+import FormGrid from "../../../commons/FormGrid";
+import DeleteIcon from "../../../icons/DeleteIcon";
+import PlusIcon from "../../../icons/PlusIcon";
 
 // a little function to help us with reordering the result
 const reorder = <T,>(list: T[], startIndex: number, endIndex: number) => {
@@ -52,16 +52,15 @@ const GenreManagementComponent = () => {
         setGenreError("The field is required");
         return;
       }
-
       const checkName = genres.find(
-        (genre: any) => genre.title.toLowerCase() === genreNewName.toLowerCase()
+        (genre: any) => genre.name.toLowerCase() === genreNewName.toLowerCase()
       );
+
       if (checkName) {
         setGenreError(`This genre is the same as the one in line ${genres.indexOf(checkName) + 1}`);
         return;
       }
-
-      const res = await genreApi.createGenre({ title: genreNewName });
+      const res = await genreApi.createGenre({ name: genreNewName });
       if (res.status === 201) {
         dispatch(
           toastMessageActions.addToastMessage({
@@ -84,30 +83,37 @@ const GenreManagementComponent = () => {
   }, [dispatch, genreName]);
 
   const handleUpdateGenres = useCallback(async () => {
-    try {
-      const ids = genres.map((genre) => genre.id);
-      const res = await genreApi.updateGenres({ ids });
-      if (res.status === 200) {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Update Genres Sucessfully!",
-            type: "success",
-          })
-        );
-        router.push("/contents/comics-management");
-      }
-    } catch {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Something went wrong",
-          type: "danger",
-        })
-      );
-    }
+    await dispatch(
+      toastMessageActions.addToastMessage({
+        title: "Update Genres Sucessfully!",
+        type: "success",
+      })
+    );
+    router.push("/contents/comics-management");
+    // try {
+    //   const ids = genres.map((genre) => genre.id);
+    //   const res = await genreApi.updateGenres({ ids });
+    //   if (res.status === 200) {
+    //     dispatch(
+    //       toastMessageActions.addToastMessage({
+    //         title: "Update Genres Sucessfully!",
+    //         type: "success",
+    //       })
+    //     );
+    //     router.push("/contents/comics-management");
+    //   }
+    // } catch {
+    //   dispatch(
+    //     toastMessageActions.addToastMessage({
+    //       title: "Something went wrong",
+    //       type: "danger",
+    //     })
+    //   );
+    // }
   }, [dispatch, genres]);
 
   const handleDeleteGenre = useCallback(
-    async (genreId: number) => {
+    async (genreId: string) => {
       try {
         const res = await genreApi.deleteGenres(genreId);
         if (res.status === 200) {
@@ -135,7 +141,7 @@ const GenreManagementComponent = () => {
   );
 
   const handleOpenDeleteGenreConfirmModal = useCallback(
-    (genreId: number) => {
+    (genreId: string) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
@@ -194,12 +200,12 @@ const GenreManagementComponent = () => {
                                 "flex-1"
                               )}
                             >
-                              {index + 1}. {item.title}
+                              {index + 1}. {item.name}
                             </div>
                             <div className="opacity-30">
                               <div
                                 className="w-5 cursor-pointer"
-                                onClick={() => handleOpenDeleteGenreConfirmModal(item.id)}
+                                onClick={() => handleOpenDeleteGenreConfirmModal(`${item.id}`)}
                               >
                                 <DeleteIcon className="fill-[#171717] !w-auto" />
                               </div>

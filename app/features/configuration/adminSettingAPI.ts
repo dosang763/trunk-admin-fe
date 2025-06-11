@@ -7,6 +7,7 @@ import { TAdminSetting, TAdminSettingRequest } from "@/app/shared/types/adminSet
 
 export type TSettingAccessPageReturn = IResponseData<TAdminSetting>;
 export type TAdminUIMenuReturn = IResponseData<TAdminSetting[]>;
+export type TAdminSettingByGroupReturn = IResponseData<TAdminSetting[]>;
 export type TUploadImageAccessPageReturn = IResponseData<string>;
 
 export type TUpdateOtherStatReturn = {
@@ -38,6 +39,17 @@ const _fetchAdminUIMenu: TRequest<TAdminUIMenuReturn, TAdminSettingGroup> = requ
     );
   });
 });
+
+const _fetchAdminSettingByGroup: TRequest<TAdminSettingByGroupReturn, TAdminSettingGroup> =
+  requestCreator<TAdminSettingByGroupReturn, TAdminSettingGroup>((params) => {
+    return new Promise((resolve) => {
+      resolve(
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
+          params,
+        })
+      );
+    });
+  });
 
 const _updateAdminSetting: TRequest<{}, TAdminSettingRequest> = requestCreator<
   {},
@@ -75,6 +87,10 @@ const fetchSettingByGroup = attachAbortController<TSettingAccessPageReturn, TAdm
 const fetchAdminUIMenu = attachAbortController<TAdminUIMenuReturn, TAdminSettingGroup>(
   _fetchAdminUIMenu
 );
+const fetchAdminSettingByGroup = attachAbortController<
+  TAdminSettingByGroupReturn,
+  TAdminSettingGroup
+>(_fetchAdminSettingByGroup);
 const updateAdminSetting = attachAbortController<{}, TAdminSettingRequest>(_updateAdminSetting);
 const updateImageAccessPage = attachAbortController<TUploadImageAccessPageReturn, FormData>(
   _updateImageAccessPage
@@ -87,6 +103,7 @@ const adminSettingAPI = {
   updateAdminSetting,
   updateImageAccessPage,
   deleteImageAccessPage,
+  fetchAdminSettingByGroup,
 };
 
 export default adminSettingAPI;

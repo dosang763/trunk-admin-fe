@@ -4,7 +4,7 @@ export type TAdminSetting = {
   createdAt: string;
   deletedAt: string | null;
   group: string;
-  id: number | null;
+  id: number;
   key: string;
   metadata: [];
   order: number;

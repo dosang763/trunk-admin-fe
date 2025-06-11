@@ -1,35 +1,27 @@
 import cn from "classnames";
-import React, { useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect } from "react";
 import { Button } from "../../bases/Button";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import {
   ComicFilter,
-  EWebtoonComicsClassificationFilter,
-  EWebtoonComicsDayFilter,
   EWebtoonComicsPaymentFormatFilter,
-  EWebtoonComicsStatusFilter,
-  EWebtoonLandingSiteFilter,
   comicActions,
+  comicAsyncActions,
   getComics,
 } from "../../../features/content/comic/comicSlice";
-import {
-  ComicItem,
-  ComicParams,
-  EWebtoonComicsPaymentFormat,
-} from "../../../features/content/comic/comicType";
-import { capitalizeFirstLetter, removeEmptyElementFromObj } from "../../../utils/utils";
+import { ComicItem, ComicParams } from "../../../features/content/comic/comicType";
+import { removeEmptyElementFromObj } from "../../../utils/utils";
 import Table, { IColumn } from "../../commons/Table";
 import moment from "moment";
-import { formatIntBalance, shortenString } from "../../../utils/format";
+import { shortenString } from "../../../utils/format";
 import { useRouter } from "next/router";
 import { getGenres } from "../../../features/content/genre/genreSlice";
 import { toastMessageActions } from "../../../features/toastMessage/toastMessageSlice";
 import comicApi from "../../../features/content/comic/comicApi";
 import { modalSliceActions } from "../../../features/modal/modal";
-import { TOKEN_TYPE } from "../../../classes/Character";
-import { EEventPartnerSite } from "../../../features/event/eventListSlice";
 import SearchFilter from "./SearchFilter";
-import { TDatePicker } from "./type";
+import { languageManagementAsyncActions } from "@/app/features/admin/languageManagementSlice";
+import { STATUS } from "@/app/utils/enum";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -43,37 +35,8 @@ const ComicsManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { searchFilter, comics, comicTotal } = useAppSelector((state) => state.comic);
+
   const { genres } = useAppSelector((state) => state.genre);
-
-  const genreOptions = useMemo(() => {
-    return [
-      { label: "Genre", value: 0 },
-      ...genres.map((genre) => ({
-        label: genre.title,
-        value: genre.id,
-      })),
-    ];
-  }, [genres]);
-
-  const fromDatePicker: TDatePicker = useMemo(() => {
-    return {
-      minValue: moment("0000-01-01").valueOf(),
-      minDate: moment("0000-01-01").format("YYYY-MM-DD"),
-      maxValue: searchFilter.toTime ? moment(searchFilter.toTime).valueOf() : moment().valueOf(),
-      maxDate: searchFilter.toTime
-        ? moment(searchFilter.toTime).format("YYYY-MM-DD")
-        : moment().format("YYYY-MM-DD"),
-    };
-  }, [searchFilter]);
-
-  const toDatePicker: TDatePicker = useMemo(() => {
-    return {
-      minValue: moment(searchFilter.fromTime).valueOf(),
-      minDate: moment(searchFilter.fromTime).format("YYYY-MM-DD"),
-      maxValue: moment().valueOf(),
-      maxDate: moment().format("YYYY-MM-DD"),
-    };
-  }, [searchFilter]);
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
@@ -125,24 +88,27 @@ const ComicsManagementComponent = () => {
 
   const transformSearchFilter = useCallback(() => {
     const transformFilter: ComicParams = {
-      ...searchFilter,
+      title: searchFilter.searchBy === "title" ? searchFilter.search : undefined,
+      author: searchFilter.searchBy === "author" ? searchFilter.search : undefined,
+      dateFeildStart: searchFilter.fromTime,
+      dateFeildEnd: searchFilter.toTime,
+      dateFeildFilter: searchFilter.searchByDate,
+      limit: searchFilter.limit,
+      page: searchFilter.page,
+      classification: searchFilter.classification,
+      status: searchFilter.status,
+      genre: searchFilter.genre,
+      languageId: searchFilter.languageId,
+      authorPaymentFormat: searchFilter.authorPaymentFormat,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
     return removeEmtptyObject;
   }, [searchFilter]);
 
   const handleSearch = useCallback(() => {
-    handleChangePage(1);
+    // handleChangePage(1);
     const transformFilter = transformSearchFilter();
-    if (searchFilter.status === undefined) {
-      dispatch(getComics(transformFilter));
-    } else {
-      dispatch(
-        getComics({
-          ...transformFilter,
-        })
-      );
-    }
+    dispatch(comicAsyncActions.getComics({ ...transformFilter, page: 1 }));
   }, [dispatch, searchFilter.status, transformSearchFilter]);
 
   const handleChangePage = useCallback(
@@ -171,7 +137,7 @@ const ComicsManagementComponent = () => {
         comicActions.setSearchFilter({
           ...searchFilter,
           isSearchAbsolute: false,
-          take: size,
+          limit: size,
         })
       );
       const transformFilter = transformSearchFilter();
@@ -193,33 +159,6 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
-
-  const renderPaymentFormat = (item?: ComicItem) => {
-    if (!item) return "";
-    switch (item.paymentFormat) {
-      case EWebtoonComicsPaymentFormat.RS:
-        return <div>RS({Number(item.rs)}%)</div>;
-      case EWebtoonComicsPaymentFormat.MG:
-        return (
-          <div>
-            MG({Number(item.mg)} {item.paymentType === TOKEN_TYPE.FLKZ ? "FLKZ" : "EP"})
-          </div>
-        );
-      case EWebtoonComicsPaymentFormat.RS_MG:
-        return (
-          <div>
-            <div>
-              MG({Number(item.mg)} {item.paymentType === TOKEN_TYPE.FLKZ ? "FLKZ" : "EP"})
-            </div>
-            <div>RS({Number(item.rs)}%)</div>
-          </div>
-        );
-      case EWebtoonComicsPaymentFormat.NONE:
-        return "None";
-      default:
-        return "-";
-    }
-  };
 
   const handleChangeComicStatus = useCallback(
     async (id: number) => {
@@ -265,14 +204,14 @@ const ComicsManagementComponent = () => {
 
   const columns: Array<IColumn<ComicItem>> = [
     {
-      title: "Landing Site",
-      dataIndex: "landingSite",
+      title: "Language",
+      dataIndex: "settingLanguage.setting.value",
       width: "150px",
-      render: (_, item) => (
-        <div className="line-clamp-2 text-ellipsis">
-          {capitalizeFirstLetter(item?.landingSite || "")}
-        </div>
-      ),
+      // render: (_, item) => (
+      //   <div className="line-clamp-2 text-ellipsis">
+      //     {capitalizeFirstLetter(item?.landingSite || "")}
+      //   </div>
+      // ),
     },
     {
       title: "Image",
@@ -328,85 +267,41 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Author",
+      dataIndex: "author.name",
       width: "150px",
-      render: (_, item) => (
-        <div
-          className={`${item?.webtoonAuthor && "cursor-pointer"}`}
-          onClick={() => {
-            if (item?.webtoonAuthor) {
-              router.push(
-                {
-                  pathname: "/contents/author-management",
-                  query: {
-                    author: item?.webtoonAuthor?.name,
-                  },
-                },
-                "/contents/author-management"
-              );
-            }
-          }}
-        >
-          {item?.webtoonAuthor?.name || item?.authorName}
-        </div>
-      ),
     },
     {
       title: "Genre",
+      dataIndex: "genre.name",
       width: "150px",
-      render: (_, item) => <>{item?.webtoonGenre.title}</>,
     },
     {
       title: "Classification",
+      dataIndex: "settingClassification.setting.value",
       width: "150px",
-      render: (_, item) => (
-        <div className="capitalize">{item?.classification.toString().replaceAll(",", ", ")}</div>
-      ),
     },
     {
       title: "Day",
-      dataIndex: "day",
+      dataIndex: "settingDate.setting.value",
       width: "100px",
-      render: (_, item) => (
-        <div className="capitalize">{item?.day.toString().replaceAll(",", ", ")}</div>
-      ),
     },
     {
       title: "Episode",
-      render: (_, item) => <>{item?.dataStatistic.count}</>,
+      render: (_, item) => <>{item?.episodes.length || 0}</>,
     },
     {
       title: "Views",
-      render: (_, item) => <>{Number(item?.views) + Number(item?.dataStatistic.views || 0)}</>,
+      render: (_, item) => <>{item?.episodes.length || 0}</>,
     },
     {
       title: "Purchases",
-      render: (_, item) => <>{item?.dataStatistic.purchases || 0}</>,
-    },
-    {
-      title: "Revenue",
-      width: "150px",
-      render: (_, item) => (
-        <div>
-          <div>{formatIntBalance(item?.dataStatistic?.revenueGT || 0)} FLKZ</div>
-          <div>{formatIntBalance(item?.dataStatistic?.revenueRT || 0)} EP</div>
-        </div>
-      ),
+      render: (_, item) => <>{item?.episodes.length || 0}</>,
     },
     {
       title: "Author Payment Format",
       dataIndex: "paymentFormat",
       width: "150px",
-      render: (_, item) => <>{renderPaymentFormat(item)}</>,
-    },
-    {
-      title: "Author Earnings",
-      width: "150px",
-      render: (_, item) => (
-        <div>
-          <div>{formatIntBalance(item?.dataStatistic?.authorGT || 0)} FLKZ</div>
-          <div>{formatIntBalance(item?.dataStatistic?.authorRT || 0)} EP</div>
-        </div>
-      ),
+      render: (_, item) => <>0 KRW</>,
     },
     {
       title: "Episode List",
@@ -415,7 +310,6 @@ const ComicsManagementComponent = () => {
         <Button
           className="btn btn-md btn-third w-full"
           onClick={() => handleNavigateToEpisodeList(item?.id as number)}
-          disabled={item?.landingSite === EEventPartnerSite.TOOMICS}
         >
           Episode List
         </Button>
@@ -439,9 +333,9 @@ const ComicsManagementComponent = () => {
       render: (_, item) => (
         <Button
           className={cn("btn btn-md w-full", item?.status ? "btn-green-primary" : "btn-primary")}
-          onClick={() => handleOpenConfirmChangeStatusComicModal(item?.id as number)}
+          // onClick={() => handleOpenConfirmChangeStatusComicModal(item?.id as number)}
         >
-          {item?.status ? "Show" : "Hide"}
+          {item?.status === STATUS.ACTIVE ? "Show" : "Hide"}
         </Button>
       ),
     },
@@ -479,6 +373,7 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     dispatch(getGenres());
+    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 
   // useEffect(() => {
@@ -515,7 +410,11 @@ const ComicsManagementComponent = () => {
       </div>
       <div className="relative pt-5 flex flex-col border-t gap-5">
         <div className="flex gap-8 justify-between">
-          <SearchFilter filter={searchFilter} onChangeFilters={handleChangeFilters} />
+          <SearchFilter
+            filter={searchFilter}
+            onChangeFilters={handleChangeFilters}
+            onSearch={handleSearch}
+          />
           <div className="flex gap-4 self-end">
             <Button
               className="btn btn-green-primary btn-md"
@@ -544,7 +443,7 @@ const ComicsManagementComponent = () => {
             data={comics}
             filter={{
               page: searchFilter.page,
-              size: searchFilter.take,
+              size: searchFilter.limit,
               total: comicTotal,
             }}
             handleChangePage={handleChangePage}

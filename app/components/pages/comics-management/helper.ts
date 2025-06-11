@@ -1,19 +1,23 @@
 import {
   EWebtoonComicsClassificationFilter,
   EWebtoonComicsDayFilter,
-  EWebtoonComicsStatusFilter,
 } from "@/app/features/content/comic/comicSlice";
+import {
+  EWebtoonComicsClassification,
+  EWebtoonComicsDay,
+} from "@/app/features/content/comic/comicType";
+import { STATUS } from "@/app/utils/enum";
 import { capitalizeFirstLetter } from "@/app/utils/utils";
 
 export const statusOptions = [
-  { label: "Status", value: EWebtoonComicsStatusFilter.ALL },
+  { label: "Status", value: "all" },
   {
-    label: capitalizeFirstLetter(EWebtoonComicsStatusFilter.SHOW),
-    value: EWebtoonComicsStatusFilter.SHOW,
+    label: "Show",
+    value: STATUS.ACTIVE,
   },
   {
-    label: capitalizeFirstLetter(EWebtoonComicsStatusFilter.HIDDEN),
-    value: EWebtoonComicsStatusFilter.HIDDEN,
+    label: "Hidden",
+    value: STATUS.INACTIVE,
   },
 ];
 
@@ -82,4 +86,23 @@ export const languageOptions: Array<{ label: string; value: TLanguage }> = [
   { label: "All", value: "all" },
   { label: "English", value: "en" },
   { label: "Korean", value: "kr" },
+];
+
+//Comics upload form
+export const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
+
+export const classificationOptionsComics = [
+  { label: "Daily", value: EWebtoonComicsClassification.DAILY },
+  { label: "New", value: EWebtoonComicsClassification.NEW },
+  { label: "Popular", value: EWebtoonComicsClassification.POPULAR },
+  { label: "Completed", value: EWebtoonComicsClassification.COMPLETED },
+];
+export const dayOptionsComics = [
+  { label: "Mon", value: EWebtoonComicsDay.MON },
+  { label: "Tue", value: EWebtoonComicsDay.TUE },
+  { label: "Wed", value: EWebtoonComicsDay.WED },
+  { label: "Thu", value: EWebtoonComicsDay.THU },
+  { label: "Fri", value: EWebtoonComicsDay.FRI },
+  { label: "Sat", value: EWebtoonComicsDay.SAT },
+  { label: "Sun", value: EWebtoonComicsDay.SUN },
 ];

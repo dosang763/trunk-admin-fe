@@ -1,4 +1,5 @@
 import axios, { AxiosResponse } from "axios";
+import { IResponseData } from "../shared/types/type";
 
 export type UploadFolder =
   | "badge"
@@ -9,7 +10,7 @@ export type UploadFolder =
   | "webtoon"
   | "ai_webtoon";
 
-export type TReturnUploadImage = AxiosResponse<{ path: string; thumbnailPath: string }>;
+export type TReturnUploadImage = IResponseData<string>;
 export type TReturnMultiUploadImage = AxiosResponse<{
   listPath: string[];
   listPathThumbnail: string[];
@@ -24,7 +25,6 @@ export type TReturnGenerateUploadSignature = AxiosResponse<{
 }>;
 
 export type TUploadOptions = {
-  folder: UploadFolder;
   file: File;
 };
 
@@ -44,7 +44,7 @@ export const FileService = {
       const formData = new FormData();
       formData.append("image", options.file);
       axios
-        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/image/${options.folder}`, formData)
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/upload-image`, formData)
         .then((data) => {
           resolve(data);
         })
@@ -83,7 +83,7 @@ export const FileService = {
     });
   },
   generateUploadSignature: (
-    options: TGenerateUploadSignatureOptions,
+    options: TGenerateUploadSignatureOptions
   ): Promise<TReturnGenerateUploadSignature> => {
     return new Promise((resolve, reject) => {
       if (options.keys.some((key) => /\s/.test(key))) {

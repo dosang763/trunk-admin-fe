@@ -1,5 +1,5 @@
 import React from "react";
-import ComicUploadForm from "./ComicUploadForm";
+import ComicUpload from "./ComicsUpload";
 
 const ComicUploadComponent = () => {
   return (
@@ -7,7 +7,7 @@ const ComicUploadComponent = () => {
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Contents {">"} Comics Managements {">"} Upload
       </div>
-      <ComicUploadForm />
+      <ComicUpload />
     </div>
   );
 };

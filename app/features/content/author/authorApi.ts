@@ -1,4 +1,3 @@
-import axios from "axios";
 import { TRequest, requestCreator } from "../../../classes/API";
 import { attachAbortController } from "../../../classes/AbortSignal";
 import {
@@ -12,6 +11,7 @@ import {
   TAuthorEditLogsResponse,
   TAuthorResponse,
 } from "./authorType";
+import axiosInstance from "../../configuration/AxiosSetup";
 
 const _getAuthors: TRequest<TAuthorResponse, AuthorParams> = requestCreator<
   TAuthorResponse,
@@ -19,9 +19,9 @@ const _getAuthors: TRequest<TAuthorResponse, AuthorParams> = requestCreator<
 >((params) => {
   return new Promise<TAuthorResponse>((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/authors-filter`, {
         params,
-      }),
+      })
     );
   });
 });
@@ -32,9 +32,9 @@ const _getAllAuthors: TRequest<TAuthorAllResponse, unknown> = requestCreator<
 >((params) => {
   return new Promise<TAuthorAllResponse>((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/list-all-authors`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/authors`, {
         params,
-      }),
+      })
     );
   });
 });
@@ -45,7 +45,9 @@ const _getAuthorEditLogs: TRequest<TAuthorEditLogsResponse, number> = requestCre
 >((authorId) => {
   return new Promise<TAuthorEditLogsResponse>((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/author-edit-logs/${authorId}`),
+      axiosInstance.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/author-edit-logs/${authorId}`
+      )
     );
   });
 });
@@ -55,14 +57,21 @@ const _getAuthorDetail: TRequest<AuthorDetailResponse, number> = requestCreator<
   number
 >((authorId) => {
   return new Promise<AuthorDetailResponse>((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/${authorId}`));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/author/${authorId}`)
+    );
   });
 });
 
 const _createAuthor: TRequest<AuthorRegistrationResponse, AuthorRegistrationRequest> =
   requestCreator<AuthorRegistrationResponse, AuthorRegistrationRequest>((params) => {
     return new Promise((resolve) => {
-      resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors`, { ...params }));
+      resolve(
+        axiosInstance.post(
+          `${process.env.NEXT_PUBLIC_API_URL}/content-management/create-author`,
+          params
+        )
+      );
     });
   });
 
@@ -70,15 +79,13 @@ const _updateAuthor: TRequest<AuthorRegistrationResponse, AuthorUpdateRequest> =
   AuthorRegistrationResponse,
   AuthorUpdateRequest
 >((params) => {
-  const { name, userId, address, memo } = params;
+  const { id, ...rest } = params;
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/${params.id}`, {
-        name,
-        userId,
-        address,
-        memo,
-      }),
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/content-management/update-author/${id}`,
+        rest
+      )
     );
   });
 });
@@ -88,7 +95,12 @@ const _checkAuthorNameDidExist: TRequest<AuthorNameCheckResponse, string> = requ
   string
 >((name) => {
   return new Promise<AuthorNameCheckResponse>((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-authors/search-by-name/${name}`));
+    resolve(
+      axiosInstance.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/content-management/check-author-exist`,
+        { name }
+      )
+    );
   });
 });
 
@@ -96,18 +108,18 @@ const getAuthors = attachAbortController<TAuthorResponse, AuthorParams>(_getAuth
 const getAllAuthors = attachAbortController<TAuthorAllResponse>(_getAllAuthors);
 
 const getAuthorEditLogs = attachAbortController<TAuthorEditLogsResponse, number>(
-  _getAuthorEditLogs,
+  _getAuthorEditLogs
 );
 
 const getAuthorDetail = attachAbortController<AuthorDetailResponse, number>(_getAuthorDetail);
 const createAuthor = attachAbortController<AuthorRegistrationResponse, AuthorRegistrationRequest>(
-  _createAuthor,
+  _createAuthor
 );
 const updateAuthor = attachAbortController<AuthorRegistrationResponse, AuthorUpdateRequest>(
-  _updateAuthor,
+  _updateAuthor
 );
 const checkAuthorNameDidExist = attachAbortController<AuthorNameCheckResponse, string>(
-  _checkAuthorNameDidExist,
+  _checkAuthorNameDidExist
 );
 
 const authorApi = {

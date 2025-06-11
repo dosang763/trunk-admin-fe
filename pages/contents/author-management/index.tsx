@@ -1,7 +1,7 @@
 import { NextPage } from "next";
 import React from "react";
 import DefaultLayout from "../../../app/components/layouts/DefaultLayout";
-import AuthorManagementComponent from "../../../app/components/AuthorManagementComponent";
+import AuthorManagementComponent from "../../../app/components/pages/author-management/AuthorManagementComponent";
 
 const AuthorManagement: NextPage = () => {
   return (

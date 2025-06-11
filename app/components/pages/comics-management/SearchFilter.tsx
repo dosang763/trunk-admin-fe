@@ -10,7 +10,6 @@ import {
   classificationOptions,
   dateOptions,
   dayOptions,
-  languageOptions,
   searchOptions,
   statusOptions,
 } from "./helper";
@@ -24,12 +23,13 @@ interface ISearchFilter {
 
 const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
+  const { languageManagementList } = useAppSelector((state) => state.languageManagement);
 
   const genreOptions = useMemo(() => {
     return [
       { label: "Genre", value: 0 },
       ...genres.map((genre) => ({
-        label: genre.title,
+        label: genre.name,
         value: genre.id,
       })),
     ];
@@ -61,11 +61,11 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
         <div className="text-sm w-1/12">Filter</div>
         <div className="flex gap-2">
           <SelectBox
-            defaultValue={filter.language}
-            options={languageOptions}
-            onChange={(value) => onChangeFilters?.(value, "language")}
+            defaultValue={filter.languageId}
+            options={languageManagementList.map((i) => ({ label: i.value, value: i.id }))}
+            onChange={(value) => onChangeFilters?.(value, "languageId")}
             customClassName="text-[14px] w-[200px]"
-            placeholder="Landing Site"
+            placeholder="Language"
           />
           <SelectBox
             defaultValue={filter.status}
@@ -75,9 +75,9 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
             placeholder="Status"
           />
           <SelectBox
-            defaultValue={filter.webtoonGenresId}
+            defaultValue={filter.genre}
             options={genreOptions}
-            onChange={(value) => onChangeFilters?.(value, "webtoonGenresId")}
+            onChange={(value) => onChangeFilters?.(value, "genre")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Genre"
           />
@@ -96,9 +96,9 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
             placeholder="Day"
           />
           <SelectBox
-            defaultValue={filter.paymentFormat}
+            defaultValue={filter.authorPaymentFormat}
             options={paymentFormatOptions}
-            onChange={(value) => onChangeFilters?.(value, "paymentFormat")}
+            onChange={(value) => onChangeFilters?.(value, "authorPaymentFormat")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Author Payment Format"
           />

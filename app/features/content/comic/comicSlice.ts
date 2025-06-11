@@ -1,8 +1,14 @@
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { ComicItem, ComicParams, EpisodeInfo, EpisodeParams } from "./comicType";
+import {
+  ComicItem,
+  ComicParams,
+  ContentSettingType,
+  EpisodeInfo,
+  EpisodeParams,
+} from "./comicType";
 import comicApi from "./comicApi";
 import { TError } from "../../../classes/API";
-import { TLanguage } from "@/app/components/pages/comics-management/helper";
+import { STATUS } from "@/app/utils/enum";
 
 export enum EWebtoonComicsClassificationFilter {
   ALL = "all",
@@ -41,19 +47,27 @@ export enum EWebtoonLandingSiteFilter {
   TOOMICS = "toomics",
 }
 
+export enum DateFeildFilter {
+  CREATED_AT = "createdAt",
+  EXPECTED_RELEASE_DATE = "expectedReleaseDate",
+}
+
 export type ComicFilter = {
   page: number;
-  take: number;
-  language: TLanguage;
-  // landingSite: EWebtoonLandingSiteFilter;
-  status: EWebtoonComicsStatusFilter;
-  webtoonGenresId?: number;
-  classification: EWebtoonComicsClassificationFilter;
-  day: EWebtoonComicsDayFilter;
-  paymentFormat: EWebtoonComicsPaymentFormatFilter;
-  searchByDate?: string;
+  limit: number;
+
+  languageId?: number;
+  status?: "" | STATUS;
+  genre?: number;
+  classification?: number;
+  authorPaymentFormat?: string;
+  searchByDate?: "" | DateFeildFilter;
+  author?: string;
+  title?: string;
+  day?: number;
   fromTime?: string;
   toTime?: string;
+
   searchBy?: "author" | "title";
   search?: string;
   isSearchAbsolute?: boolean;
@@ -76,20 +90,22 @@ type ComicState = {
   episode: EpisodeInfo | undefined;
   episodeTotal: number;
   nextEpisode: number | undefined;
+  isUploadingImagePC: boolean;
+  isUploadingImageMobile: boolean;
 };
 
 const initialState: ComicState = {
   searchFilter: {
     page: 1,
-    take: 10,
-    language: "all",
+    limit: 10,
+    languageId: undefined,
     // landingSite: EWebtoonLandingSiteFilter.ALL,
-    status: EWebtoonComicsStatusFilter.ALL,
-    webtoonGenresId: 0,
-    classification: EWebtoonComicsClassificationFilter.ALL,
-    day: EWebtoonComicsDayFilter.ALL,
-    paymentFormat: EWebtoonComicsPaymentFormatFilter.ALL,
-    searchByDate: "registered_date",
+    status: "",
+    genre: undefined,
+    classification: undefined,
+    day: undefined,
+    authorPaymentFormat: "",
+    searchByDate: "",
     fromTime: "",
     toTime: "",
     searchBy: "author",
@@ -108,6 +124,8 @@ const initialState: ComicState = {
   episode: undefined,
   episodeTotal: 0,
   nextEpisode: undefined,
+  isUploadingImagePC: false,
+  isUploadingImageMobile: false,
 };
 
 const _resetState: CaseReducer<ComicState> = (state) => {
@@ -125,6 +143,16 @@ const _resetState: CaseReducer<ComicState> = (state) => {
 
 const _setSearchFilter: CaseReducer<ComicState, PayloadAction<ComicFilter>> = (state, action) => {
   state.searchFilter = action.payload;
+};
+
+const _setIsUploadingImagePC: CaseReducer<ComicState, PayloadAction<boolean>> = (state, action) => {
+  state.isUploadingImagePC = action.payload;
+};
+const _setIsUploadingImageMobile: CaseReducer<ComicState, PayloadAction<boolean>> = (
+  state,
+  action
+) => {
+  state.isUploadingImageMobile = action.payload;
 };
 
 const _setEpisodeFilter: CaseReducer<ComicState, PayloadAction<EpisodeFilter>> = (
@@ -246,6 +274,8 @@ const comicSlice = createSlice({
   initialState,
   reducers: {
     setSearchFilter: _setSearchFilter,
+    setIsUploadingImagePC: _setIsUploadingImagePC,
+    setIsUploadingImageMobile: _setIsUploadingImageMobile,
     setEpisodeFilter: _setEpisodeFilter,
     clearComic: _clearComic,
     clearEpisodes: _clearEpisodes,
@@ -256,15 +286,25 @@ const comicSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getComics.fulfilled, (state, action) => {
-        state.comics = action.payload.data;
-        state.comicTotal = action.payload.total;
+        state.comics = action.payload.data.contents;
+        state.comicTotal = action.payload.data.total;
       })
       .addCase(getComics.rejected, (state) => {
         state.comics = [];
         state.comicTotal = 0;
       })
       .addCase(getComicDetail.fulfilled, (state, action) => {
-        state.comic = action.payload;
+        const { contentSettings } = action.payload.data;
+        state.comic = action.payload.data;
+        state.comic.settingLanguage = contentSettings.filter(
+          (item) => item.type === ContentSettingType.LANGUAGE
+        )[0];
+        state.comic.settingClassification = contentSettings.filter(
+          (item) => item.type === ContentSettingType.CLASSIFICATION
+        );
+        state.comic.settingDate = contentSettings.filter(
+          (item) => item.type === ContentSettingType.DATE
+        );
       })
       .addCase(getComicDetail.rejected, (state) => {
         state.comic = undefined;

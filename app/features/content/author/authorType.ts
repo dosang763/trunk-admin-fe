@@ -1,3 +1,5 @@
+import { IResponseData, IResponsePage } from "@/app/shared/types/type";
+
 interface RSData {
   webtoonAuthorId: number;
   rs: string;
@@ -80,22 +82,13 @@ interface PaymentStatus {
 
 export interface AuthorInfo {
   id: number;
-  name: string;
-  address: string;
-  memo: string;
-  pendingGT: string;
-  pendingRT: string;
-  earningsGT: string;
-  earningsRT: string;
-  earnedGT: string;
-  earnedRT: string;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
-  dataStatistic: DataStatistic;
-  user: UserInfo;
-  userId: number | null;
-  paymentStatus: PaymentStatus;
+  name: string;
+  email: string;
+  bankNumber: string;
+  memo: string;
 }
 
 export enum EWebtoonAuthorsEditLogsCategory {
@@ -122,23 +115,15 @@ export interface AuthorEditLogs {
   };
 }
 
-export interface AuthorRespones {
-  page: number;
-  size: number;
-  totalPage: number;
-  total: number;
-  data: AuthorInfo[];
+export interface AuthorRespones extends IResponsePage {
+  authors: AuthorInfo[];
 }
 
-export type TAuthorResponse = {
-  data: AuthorRespones;
-};
+export type TAuthorResponse = IResponseData<AuthorRespones>;
 
 export type AuthorInfoSelect = Omit<AuthorInfo, "dataStatistic" | "user" | "paymentStatus">;
 
-export type TAuthorAllResponse = {
-  data: AuthorInfoSelect[];
-};
+export type TAuthorAllResponse = IResponseData<AuthorInfoSelect[]>;
 
 export type TAuthorEditLogsResponse = {
   data: AuthorEditLogs[];
@@ -146,38 +131,34 @@ export type TAuthorEditLogsResponse = {
 
 export interface AuthorParams {
   page: number;
-  take: number;
-  paymentFormat?: string;
-  fromTime?: string;
-  toTime?: string;
-  searchBy?: string;
-  search?: string;
+  limit: number;
+  dateFilterStart?: string;
+  dateFilterEnd?: string;
+  // searchBy?: string;
+  name?: string;
 }
 
 export interface AuthorRegistrationRequest {
   name: string;
-  userId: number;
-  address: string;
+  email: number;
+  bankNumber: string;
   memo: string;
 }
 
-export interface AuthorRegistrationResponse {
-  status: number;
-  data: boolean;
-}
+export type AuthorRegistrationResponse = IResponseData<AuthorInfo>;
 
-export interface AuthorNameCheckResponse {
-  data: boolean;
-}
+export type AuthorNameCheckResponse = IResponseData<boolean>;
 
-export interface AuthorDetailResponse {
-  data: AuthorInfo;
-}
+export type AuthorDetailResponse = IResponseData<
+  AuthorInfo & {
+    contents: any[];
+  }
+>;
 
 export interface AuthorUpdateRequest {
   id: number;
   name: string;
-  userId: number;
-  address: string;
+  email: number;
+  bankNumber: string;
   memo: string;
 }

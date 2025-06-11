@@ -9,22 +9,27 @@ import {
   GenresUpdateResponse,
   TGenreResponse,
 } from "./genreType";
+import axiosInstance from "../../configuration/AxiosSetup";
 
 const _getGenres: TRequest<TGenreResponse, unknown> = requestCreator<TGenreResponse, unknown>(
   () => {
     return new Promise<TGenreResponse>((resolve) => {
-      resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-genres`));
+      resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/genres`));
     });
-  },
+  }
 );
 
 const _createGenre: TRequest<GenresCreateResponse, GenreCreateRequest> = requestCreator<
   GenresCreateResponse,
   GenreCreateRequest
 >((params) => {
-  const { title } = params;
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-genres`, { title }));
+    resolve(
+      axiosInstance.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/content-management/create-genre`,
+        params
+      )
+    );
   });
 });
 
@@ -38,19 +43,23 @@ const _updateGenres: TRequest<GenresUpdateResponse, GenresOrderRequest> = reques
   });
 });
 
-const _deleteGenre: TRequest<GenresDeleteResponse, number> = requestCreator<
+const _deleteGenre: TRequest<GenresDeleteResponse, string> = requestCreator<
   GenresDeleteResponse,
-  number
+  string
 >((id) => {
   return new Promise((resolve) => {
-    resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-genres/${id}`));
+    resolve(
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/content-management/delete-genre`, {
+        data: { id },
+      })
+    );
   });
 });
 
 const getGenres = attachAbortController<TGenreResponse, unknown>(_getGenres);
 const createGenre = attachAbortController<GenresCreateResponse, GenreCreateRequest>(_createGenre);
 const updateGenres = attachAbortController<GenresUpdateResponse, GenresOrderRequest>(_updateGenres);
-const deleteGenres = attachAbortController<GenresDeleteResponse, number>(_deleteGenre);
+const deleteGenres = attachAbortController<GenresDeleteResponse, string>(_deleteGenre);
 
 const genreApi = {
   getGenres,

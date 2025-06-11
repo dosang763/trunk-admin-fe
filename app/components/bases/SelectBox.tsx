@@ -120,7 +120,12 @@ function SelectBox({
       // useOutsideClick={handleCollapse}
       id={`selection-box-${generatedId}`}
     >
-      <div className={cn("mr-6 text-[#171717]/90  leading-[22px] whitespace-nowrap", customLabel)}>
+      <div
+        className={cn(
+          "mr-6 text-[#171717]/90 leading-[22px] whitespace-nowrap select-none",
+          customLabel
+        )}
+      >
         {selected ? selected.label : children}
       </div>
 

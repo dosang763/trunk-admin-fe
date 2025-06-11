@@ -11,10 +11,11 @@ import SortASCIcon from "../icons/SortASC";
 import SortDESCIcon from "../icons/SortDESC";
 import SortIcon from "../icons/SortIcon";
 import Pagination from "./Pagination";
+import { get } from "@/app/utils/utils";
 
 export interface IColumn<Item> {
   title: string;
-  dataIndex?: keyof Item;
+  dataIndex?: string;
   render?: (
     text?: Item[keyof Item],
     item?: Item,
@@ -409,7 +410,7 @@ export default function Table<Item>({
                         >
                           {column.dataIndex
                             ? column.render(
-                                item[column.dataIndex],
+                                item[column.dataIndex as keyof Item],
                                 item,
                                 rowIndex,
                                 onClickPreviewImage
@@ -417,7 +418,9 @@ export default function Table<Item>({
                             : column.render(undefined, item, rowIndex, onClickPreviewImage)}
                         </div>
                       ) : (
-                        <>{column.dataIndex ? item[column.dataIndex] : ""}</>
+                        <div className={customDisplayData}>
+                          {column.dataIndex ? get(item, column.dataIndex, "") : ""}
+                        </div>
                       )}
                     </td>
                   ))}

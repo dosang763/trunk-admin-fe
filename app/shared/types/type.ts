@@ -21,13 +21,20 @@ export type IDataWithPage<Data> = {
   limit: number;
 };
 
+export type IResponsePage = {
+  total: number;
+  totalPages: number;
+  currentPage: number;
+  limit: number;
+};
+
 export type IErrorResponse = {
   error: string;
   message: string;
   statusCode: number;
 };
 
-export type TMetaPage = {
+export type TRequestPage = {
   page: number;
   limit: number;
 };

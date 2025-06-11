@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import NotAllowAccessWithSideBar from "../NotAllowAccessWithSideBar";
 import { useAllowAdminAccess } from "@/app/hooks/useAllowAdminAccess";
-import { authActions } from "@/app/features/auth/authSlice";
+// import { authActions } from "@/app/features/auth/authSlice";
 
 interface PrivateRouterProps {
   children: React.ReactNode;
@@ -18,13 +18,13 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   const [bShowNotAllowAccessPage, setShowNotAllowAccessPage] = useState<boolean>(false);
   const bAllowAdminAccess = useAllowAdminAccess();
 
-  useEffect(() => {
-    if (!token) {
-      dispatch(authActions.logout());
-      router.push("/login");
-      return;
-    }
-  }, [dispatch, token]);
+  // useEffect(() => {
+  //   if (!token) {
+  //     dispatch(authActions.logout());
+  //     router.push("/login");
+  //     return;
+  //   }
+  // }, [dispatch, token]);
 
   useEffect(() => {
     const routeForLogin = findRouteAllowAccessForLogin(menuAllowAdminAccess);

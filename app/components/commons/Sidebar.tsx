@@ -71,8 +71,6 @@ export default function Sidebar(): React.ReactElement {
     rSideBar.current?.scrollTo(0, Number(initPositionSideBar));
   }, []);
 
-  console.log(menuAllowAdminAccess);
-
   const renderContent = useCallback((): React.ReactElement => {
     return (
       <div

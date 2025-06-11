@@ -1,29 +1,24 @@
-import { TOKEN_TYPE } from "../../../classes/Character";
-import { EEventPartnerSite } from "../../event/eventListSlice";
+import { STATUS } from "@/app/utils/enum";
 import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
-import {
-  EWebtoonComicsClassificationFilter,
-  EWebtoonComicsDayFilter,
-  EWebtoonComicsPaymentFormatFilter,
-  EWebtoonComicsStatusFilter,
-} from "./comicSlice";
+import { DateFeildFilter } from "./comicSlice";
+import { IResponseData, IResponsePage, TRequestPage } from "@/app/shared/types/type";
 
 export enum EWebtoonComicsClassification {
-  DAILY = "daily",
-  NEW = "new",
-  POPULAR = "popular",
-  COMPLETED = "completed",
+  DAILY = 1,
+  NEW = 2,
+  POPULAR = 3,
+  COMPLETED = 4,
 }
 
 export enum EWebtoonComicsDay {
-  MON = "mon",
-  TUE = "tue",
-  WED = "wed",
-  THU = "thu",
-  FRI = "fri",
-  SAT = "sat",
-  SUN = "sun",
+  MON = 1,
+  TUE = 2,
+  WED = 3,
+  THU = 4,
+  FRI = 5,
+  SAT = 6,
+  SUN = 7,
 }
 
 export enum EWebtoonComicsPaymentFormat {
@@ -39,6 +34,12 @@ export enum EWebtoonEpisodePaymentType {
   GT = "1",
 }
 
+export enum ContentSettingType {
+  DATE = "date",
+  CLASSIFICATION = "classification",
+  LANGUAGE = "language",
+}
+
 export interface DataStatistic {
   webtoonComicsId: number;
   count: string;
@@ -50,36 +51,76 @@ export interface DataStatistic {
   authorRT: string | null;
 }
 
-export interface ComicItem {
+export interface ContentSettings {
   id: number;
-  landingSite: EEventPartnerSite;
-  authorName?: string;
-  contentsCode?: string;
-  link?: string;
-  title: string;
-  description?: string;
-  views: number;
-  webtoonGenresId: number;
-  webtoonAuthorsId?: number;
-  classification: EWebtoonComicsClassification[];
-  day: EWebtoonComicsDay[];
-  expectedReleaseDate?: string;
-  paymentType?: TOKEN_TYPE;
-  paymentFormat?: EWebtoonComicsPaymentFormat;
-  rs?: string;
-  mg?: string;
-  status: boolean;
-  imagePc: string;
-  imageMobile: string;
-  imagePcThumbnail: string;
-  imageMobileThumbnail: string;
-  isEpisodeUploaded: boolean;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
-  webtoonAuthor?: AuthorInfo;
-  webtoonGenre: GenreInfo;
-  dataStatistic: DataStatistic;
+  setting: SettingClass;
+  status: STATUS;
+  type: ContentSettingType;
+}
+
+export interface Setting {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  setting: SettingClass;
+  status: string;
+  type: string;
+}
+
+export interface SettingClass {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  key: string;
+  value: string;
+  group: string;
+  order: number;
+  status: string;
+}
+
+export interface ComicItem {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  author: AuthorInfo;
+  genre: GenreInfo;
+  status: string;
+  contentSettings: ContentSettings[];
+  episodes: any[];
+  settingLanguage: Setting;
+  settingClassification: Setting[];
+  settingDate: Setting[];
+}
+
+export interface ComicTableItem {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  author: AuthorInfo;
+  genre: GenreInfo;
+  status: string;
+  contentSettings: any[];
+  episodes: any[];
+  settingLanguage: Setting;
+  settingClassification: Setting[];
+  settingDate: Setting[];
 }
 
 export interface ComicResponse<T> {
@@ -90,41 +131,37 @@ export interface ComicResponse<T> {
   data: T[];
 }
 
-export type TComicResponse = {
-  data: ComicResponse<ComicItem>;
-};
+export type TComicResponse = IResponseData<
+  IResponsePage & {
+    contents: ComicItem[];
+  }
+>;
 
-export interface ComicParams {
-  page: number;
-  take: number;
-  status: EWebtoonComicsStatusFilter;
-  webtoonGenresId?: number;
-  classification: EWebtoonComicsClassificationFilter;
-  day: EWebtoonComicsDayFilter;
-  paymentFormat: EWebtoonComicsPaymentFormatFilter;
-  searchByDate?: string;
-  fromTime?: string;
-  toTime?: string;
-  searchBy?: "author" | "title";
-  search?: string;
+export interface ComicParams extends TRequestPage {
+  languageId?: number;
+  status?: "" | STATUS;
+  genre?: number;
+  classification?: number;
+  authorPaymentFormat?: string;
+  dateFeildFilter?: "" | DateFeildFilter;
+  dateFeildStart?: string;
+  dateFeildEnd?: string;
+  author?: string;
+  title?: string;
 }
 
 export interface ComicUploadRequest {
+  languageId: number | null;
   title: string;
   description: string;
-  webtoonGenresId: number;
-  webtoonAuthorsId: number;
-  classification: string[];
-  day: string[];
+  genreId: number | null;
+  authorId: number | null;
+  classificationIds: number[];
+  dateIds: number[];
   expectedReleaseDate: string;
-  paymentType: string;
-  paymentFormat: string;
-  rs: number;
-  mg: number;
+  authorPaymentFormatId: number | null;
   imagePc: string;
   imageMobile: string;
-  imagePcThumbnail: string;
-  imageMobileThumbnail: string;
 }
 
 export interface ComicEditRequest {
@@ -137,9 +174,7 @@ export interface ComicUploadResponse {
   data: boolean;
 }
 
-export interface ComicDetailResponse {
-  data: ComicItem;
-}
+export type ComicDetailResponse = IResponseData<ComicItem>;
 
 export interface EpisodeInfo {
   id: number;

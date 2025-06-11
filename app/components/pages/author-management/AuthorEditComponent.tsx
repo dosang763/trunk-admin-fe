@@ -1,48 +1,41 @@
 import React, { useCallback, useEffect } from "react";
-import AuthorRegistrationForm, { RegistrationForm } from "./AuthorRegistrationForm";
-import authorApi from "../features/content/author/authorApi";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
+import AuthorRegistrationForm, { RegistrationForm } from "../../AuthorRegistrationForm";
+import authorApi from "../../../features/content/author/authorApi";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import {
   AuthorEditLogs,
-  AuthorRegistrationRequest,
   EWebtoonAuthorsEditLogsCategory,
-} from "../features/content/author/authorType";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+} from "../../../features/content/author/authorType";
 import { useRouter } from "next/router";
-import { authorActions, authorAsyncActions } from "../features/content/author/authorSlice";
-import { removeEmptyElementFromObj } from "../utils/utils";
-import Table, { IColumn } from "./commons/Table";
-import Tooltip from "./bases/Tooltip";
+import { authorActions, authorAsyncActions } from "../../../features/content/author/authorSlice";
+import { removeEmptyElementFromObj } from "../../../utils/utils";
+import { IColumn } from "../../commons/Table";
+import Tooltip from "../../bases/Tooltip";
 import moment from "moment";
-import { listLoginSNS } from "../constants/social";
-import { shortenString } from "../utils/format";
+import { listLoginSNS } from "../../../constants/social";
+import { shortenString } from "../../../utils/format";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 
 const AuthorEditComponent = () => {
   const router = useRouter();
   const { authorId } = router.query;
   const dispatch = useAppDispatch();
-  const { author, authorEditLogs } = useAppSelector((state) => state.author);
+  const { author } = useAppSelector((state) => state.author);
   const onSubmit = useCallback(
-    async (data: RegistrationForm) => {
+    async (params: RegistrationForm) => {
       try {
-        const params: AuthorRegistrationRequest = {
-          ...data,
-          userId: Number(data.userId),
-        };
         const transformFilter = removeEmptyElementFromObj(params);
-        const res = await authorApi.updateAuthor({
+        await authorApi.updateAuthor({
           id: Number(authorId),
           ...transformFilter,
         });
-        if (res.status === 200) {
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Update Author Successfully!",
-              type: "success",
-            }),
-          );
-          router.back();
-        }
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Update Author Successfully!",
+            type: "success",
+          })
+        );
+        router.back();
       } catch (err: any) {
         dispatch(
           toastMessageActions.addToastMessage({
@@ -50,21 +43,21 @@ const AuthorEditComponent = () => {
               err?.response?.data?.type === "webtoon-author/existed"
                 ? "The name is exist. Please take another name"
                 : err?.response?.data?.type ===
-                    "webtoon-author/user-is-already-registered-with-another-author"
-                  ? "User is already registered with another author"
-                  : "Create Author Failed",
+                  "webtoon-author/user-is-already-registered-with-another-author"
+                ? "User is already registered with another author"
+                : "Create Author Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [authorId, dispatch, router],
+    [authorId, dispatch, router]
   );
 
   useEffect(() => {
     if (authorId) {
       dispatch(authorAsyncActions.getAuthorDetail(Number(authorId)));
-      dispatch(authorAsyncActions.getAuthorEditLogs(Number(authorId)));
+      // dispatch(authorAsyncActions.getAuthorEditLogs(Number(authorId)));
     }
     return () => {
       dispatch(authorActions.clearAuthor());
@@ -145,7 +138,7 @@ const AuthorEditComponent = () => {
         Admin {">"} Contents {">"} Genre Managements {">"} Edit Authors Info
       </div>
       <AuthorRegistrationForm onSubmit={onSubmit} author={author} />
-      {authorEditLogs.length > 0 && (
+      {/* {authorEditLogs.length > 0 && (
         <div className="mt-20">
           <div className="text-[20px] font-bold ml-4">Revise Log</div>
           <Table
@@ -158,7 +151,7 @@ const AuthorEditComponent = () => {
             showPagination={false}
           />
         </div>
-      )}
+      )} */}
     </div>
   );
 };

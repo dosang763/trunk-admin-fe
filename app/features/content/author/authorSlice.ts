@@ -31,7 +31,7 @@ type AuthorState = {
   searchFilter: AuthorFilter;
   authors: AuthorInfo[];
   authorEditLogs: AuthorEditLogs[];
-  author: AuthorInfo | undefined;
+  author: AuthorInfo | null;
   authorTotal: number;
 };
 
@@ -49,7 +49,7 @@ const initialState: AuthorState = {
   },
   authors: [],
   authorEditLogs: [],
-  author: undefined,
+  author: null,
   authorTotal: 0,
 };
 
@@ -58,7 +58,7 @@ const _setSearchFilter: CaseReducer<AuthorState, PayloadAction<AuthorFilter>> = 
 };
 
 const _clearAuthor: CaseReducer<AuthorState> = (state) => {
-  state.author = undefined;
+  state.author = null;
 };
 
 const _resetState: CaseReducer<AuthorState> = (state) => {
@@ -68,6 +68,21 @@ const _resetState: CaseReducer<AuthorState> = (state) => {
   state.authorTotal = initialState.authorTotal;
   state.authorEditLogs = initialState.authorEditLogs;
 };
+
+export const getAllAuthors = createAsyncThunk("content/getAllAuthors", (_, { rejectWithValue }) => {
+  const res = authorApi
+    .getAllAuthors({})
+    .then((response) => {
+      return response.data.data;
+    })
+    .catch((err) => {
+      const error: TError = {
+        status: err.response?.status,
+      };
+      return rejectWithValue({ error });
+    });
+  return res;
+});
 
 export const getAuthors = createAsyncThunk(
   "content/getAuthors",
@@ -84,7 +99,7 @@ export const getAuthors = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getAuthorEditLogs = createAsyncThunk(
@@ -102,7 +117,7 @@ export const getAuthorEditLogs = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const getAuthorDetail = createAsyncThunk(
@@ -120,7 +135,7 @@ export const getAuthorDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 export const createAuthor = createAsyncThunk(
@@ -128,7 +143,7 @@ export const createAuthor = createAsyncThunk(
   async (params: AuthorRegistrationRequest) => {
     const res = await authorApi.createAuthor(params);
     return res;
-  },
+  }
 );
 
 const authorSlice = createSlice({
@@ -142,10 +157,17 @@ const authorSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getAuthors.fulfilled, (state, action) => {
-        state.authors = action.payload.data;
-        state.authorTotal = action.payload.total;
+        state.authors = action.payload.data.authors;
+        state.authorTotal = action.payload.data.total;
       })
       .addCase(getAuthors.rejected, (state) => {
+        state.authors = [];
+        state.authorTotal = 0;
+      })
+      .addCase(getAllAuthors.fulfilled, (state, action) => {
+        state.authors = action.payload;
+      })
+      .addCase(getAllAuthors.rejected, (state) => {
         state.authors = [];
         state.authorTotal = 0;
       })
@@ -153,16 +175,17 @@ const authorSlice = createSlice({
         state.authorEditLogs = action.payload;
       })
       .addCase(getAuthorDetail.fulfilled, (state, action) => {
-        state.author = action.payload;
+        state.author = action.payload.data;
       })
       .addCase(getAuthorDetail.rejected, (state) => {
-        state.author = undefined;
+        state.author = null;
       });
   },
 });
 
 export const authorActions = authorSlice.actions;
 export const authorAsyncActions = {
+  getAllAuthors,
   getAuthors,
   createAuthor,
   getAuthorDetail,

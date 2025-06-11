@@ -1,11 +1,10 @@
 import React, { useCallback } from "react";
-import AuthorRegistrationForm, { RegistrationForm } from "./AuthorRegistrationForm";
-import authorApi from "../features/content/author/authorApi";
-import { useAppDispatch } from "../hooks/common";
-import { AuthorRegistrationRequest } from "../features/content/author/authorType";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import AuthorRegistrationForm, { RegistrationForm } from "../../AuthorRegistrationForm";
+import authorApi from "../../../features/content/author/authorApi";
+import { useAppDispatch } from "../../../hooks/common";
+import { toastMessageActions } from "../../../features/toastMessage/toastMessageSlice";
 import { useRouter } from "next/router";
-import { removeEmptyElementFromObj } from "../utils/utils";
+import { removeEmptyElementFromObj } from "../../../utils/utils";
 
 const AuthorRegistrationComponent = () => {
   const router = useRouter();
@@ -13,10 +12,7 @@ const AuthorRegistrationComponent = () => {
   const onSubmit = useCallback(
     async (data: RegistrationForm) => {
       try {
-        const params: AuthorRegistrationRequest = {
-          ...data,
-          userId: Number(data.userId),
-        };
+        const params = data;
         const transformFilter = removeEmptyElementFromObj(params);
         const res = await authorApi.createAuthor(transformFilter);
         if (res.status === 201) {
@@ -24,7 +20,7 @@ const AuthorRegistrationComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Create Author Successfully!",
               type: "success",
-            }),
+            })
           );
           router.back();
         }
@@ -35,15 +31,15 @@ const AuthorRegistrationComponent = () => {
               err?.response?.data?.type === "webtoon-author/existed"
                 ? "The name is exist. Please take another name"
                 : err?.response?.data?.type ===
-                    "webtoon-author/user-is-already-registered-with-another-author"
-                  ? "User is already registered with another author"
-                  : "Create Author Failed",
+                  "webtoon-author/user-is-already-registered-with-another-author"
+                ? "User is already registered with another author"
+                : "Create Author Failed",
             type: "danger",
-          }),
+          })
         );
       }
     },
-    [dispatch, router],
+    [dispatch, router]
   );
 
   return (

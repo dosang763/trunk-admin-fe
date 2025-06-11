@@ -4,6 +4,8 @@ export enum SettingGroup {
   IMAGE_ACCESS_PAGE = "image_access_page",
   LINK_TREE = "link_tree",
   LINK_TREE_WHITEPAPER = "link_tree_whitepaper",
+  CONTENT_CLASSIFICATION = "content_classification",
+  CONTENT_DATE = "content_date",
 }
 
 export enum STATUS {

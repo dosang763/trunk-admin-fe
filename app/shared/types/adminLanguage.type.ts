@@ -31,7 +31,7 @@ export type ILanguageManagementState = Pick<
   TLanguageManagementData,
   "id" | "currency" | "status" | "coinsStatus" | "subscriptionStatus" | "createdAt" | "language"
 > & {
-  value?: string;
+  value: string;
   action?: "init" | "add" | "edit" | "delete" | "registered";
 };
 

@@ -1,18 +1,17 @@
+import { IResponseData } from "@/app/shared/types/type";
+
 export interface GenreInfo {
-  id: number;
-  title: string;
-  priority: number;
   createdAt: string;
+  deletedAt: null;
+  id: number;
+  name: string;
   updatedAt: string;
-  deletedAt: string | null;
 }
 
-export type TGenreResponse = {
-  data: GenreInfo[];
-};
+export type TGenreResponse = IResponseData<GenreInfo[]>;
 
 export type GenreCreateRequest = {
-  title: string;
+  name: string;
 };
 
 export type GenresCreateResponse = {

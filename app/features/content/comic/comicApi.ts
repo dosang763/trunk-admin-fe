@@ -1,4 +1,3 @@
-import axios from "axios";
 import { TRequest, requestCreator } from "../../../classes/API";
 import {
   ComicDetailResponse,
@@ -15,6 +14,7 @@ import {
   TNextEpisode,
 } from "./comicType";
 import { attachAbortController } from "../../../classes/AbortSignal";
+import axiosInstance from "../../configuration/AxiosSetup";
 
 const _getComics: TRequest<TComicResponse, ComicParams> = requestCreator<
   TComicResponse,
@@ -22,9 +22,9 @@ const _getComics: TRequest<TComicResponse, ComicParams> = requestCreator<
 >((params) => {
   return new Promise<TComicResponse>((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/contents`, {
         params,
-      }),
+      })
     );
   });
 });
@@ -34,7 +34,9 @@ const _getComicDetail: TRequest<ComicDetailResponse, number> = requestCreator<
   number
 >((comicId) => {
   return new Promise<ComicDetailResponse>((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/${comicId}`));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/content/${comicId}`)
+    );
   });
 });
 
@@ -43,7 +45,11 @@ const _createComic: TRequest<ComicUploadResponse, ComicUploadRequest> = requestC
   ComicUploadRequest
 >((params) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics`, { ...params }));
+    resolve(
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/create-content`, {
+        ...params,
+      })
+    );
   });
 });
 
@@ -53,7 +59,12 @@ const _updateComic: TRequest<ComicUploadResponse, ComicEditRequest> = requestCre
 >((params) => {
   const { id, body } = params;
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/${id}`, body));
+    resolve(
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/content-management/update-content/${id}`,
+        body
+      )
+    );
   });
 });
 
@@ -63,7 +74,9 @@ const _changeStatusComic: TRequest<ComicUploadResponse, number> = requestCreator
 >((comicId) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/change-status/${comicId}`),
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/change-status/${comicId}`
+      )
     );
   });
 });
@@ -75,12 +88,12 @@ const _getEpisodes: TRequest<TEpisodeResponse, EpisodeParams> = requestCreator<
   const { webtoonComicsId, page, take } = params;
   return new Promise<TEpisodeResponse>((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${webtoonComicsId}`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${webtoonComicsId}`, {
         params: {
           page,
           take,
         },
-      }),
+      })
     );
   });
 });
@@ -90,7 +103,9 @@ const _getEpisodeDetail: TRequest<EpisodeDetailResponse, number> = requestCreato
   number
 >((episodeId) => {
   return new Promise<EpisodeDetailResponse>((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/detail/${episodeId}`));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/detail/${episodeId}`)
+    );
   });
 });
 
@@ -101,9 +116,9 @@ const _createEpisode: TRequest<ComicUploadResponse, TEpisodeRequest> = requestCr
   const { webtoonComicsId, body } = params;
   return new Promise((resolve) => {
     resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${webtoonComicsId}`, {
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${webtoonComicsId}`, {
         ...body,
-      }),
+      })
     );
   });
 });
@@ -114,7 +129,7 @@ const _updateEpisode: TRequest<ComicUploadResponse, TEpisodeEditRequest> = reque
 >((params) => {
   const { id, body } = params;
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${id}`, body));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${id}`, body));
   });
 });
 
@@ -124,7 +139,9 @@ const _changeStatusEpisode: TRequest<ComicUploadResponse, number> = requestCreat
 >((episodeId) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/change-status/${episodeId}`),
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/change-status/${episodeId}`
+      )
     );
   });
 });
@@ -133,12 +150,12 @@ const _getNextEpisode: TRequest<TNextEpisode, number> = requestCreator<TNextEpis
   (comicId) => {
     return new Promise<TNextEpisode>((resolve) => {
       resolve(
-        axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/suggest-next-episodes-number/${comicId}`,
-        ),
+        axiosInstance.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/suggest-next-episodes-number/${comicId}`
+        )
       );
     });
-  },
+  }
 );
 
 const getComics = attachAbortController<TComicResponse, ComicParams>(_getComics);
@@ -150,10 +167,10 @@ const getEpisodes = attachAbortController<TEpisodeResponse, EpisodeParams>(_getE
 const getEpisodeDetail = attachAbortController<EpisodeDetailResponse, number>(_getEpisodeDetail);
 const createEpisode = attachAbortController<ComicUploadResponse, TEpisodeRequest>(_createEpisode);
 const updateEpisode = attachAbortController<ComicUploadResponse, TEpisodeEditRequest>(
-  _updateEpisode,
+  _updateEpisode
 );
 const changeStatusEpisode = attachAbortController<ComicUploadResponse, number>(
-  _changeStatusEpisode,
+  _changeStatusEpisode
 );
 const getNextEpisode = attachAbortController<TNextEpisode, number>(_getNextEpisode);
 
