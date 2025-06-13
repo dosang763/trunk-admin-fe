@@ -17,7 +17,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { isUuid, uuid } from "uuidv4";
+import { uuid } from "uuidv4";
 import { WebtoonComicsService } from "../../API/WebtoonComicsService";
 import { getGenres } from "../../features/content/genre/genreSlice";
 import { modalSliceActions } from "../../features/modal/modal";
@@ -32,6 +32,7 @@ import ConfigurationSection from "../commons/ConfigurationSection";
 import TooltipWrapper from "../TooltipWrapper";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
+import { DISPLAY_TYPE } from "@/app/utils/enum";
 
 const scrollToError = () => {
   setTimeout(() => {
@@ -59,7 +60,6 @@ export const GenreDisplay = () => {
   const [idsGenre, setIdsGenre] = useState<number[]>([2]);
   const [comicsById, setComicsById] = useState<TComicsById>({});
   const [errsById, setErrsById] = useState<TErrorById>({});
-  //
   const { genres } = useAppSelector((state) => state.genre);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export const GenreDisplay = () => {
     return [
       { label: "Genre", value: 0 },
       ...genres.map((genre) => ({
-        label: genre.title,
+        label: genre.name,
         value: genre.id,
       })),
     ];
@@ -78,25 +78,23 @@ export const GenreDisplay = () => {
 
   useEffect(() => {
     setLoading(true);
-
     WebtoonComicsService.getDisplayWithGenres()
       .then((d) => {
-        const ids: number[] = [];
+        const data = d.data.data.genres.map((i) => {
+          return {
+            ...i,
+            displays: autoFill(i.displays),
+          };
+        });
+        setIdsGenre(data.map((v) => v.id));
+        setComicsById((preV) => {
+          const comicsById = data.reduce((acc, current) => {
+            acc[current.id] = current.displays;
+            return acc;
+          }, {} as TComicsById);
 
-        const data = d.data.reduce((r, item) => {
-          ids.push(item.webtoonGenre.id);
-          //
-          r[item.webtoonGenre.id] = autoFill(
-            item.arrangeWebtoonComics.map((i) => ({
-              ...i,
-              webtoonGenre: item.webtoonGenre,
-            }))
-          );
-          return r;
-        }, {} as TComicsById);
-
-        setIdsGenre(ids);
-        setComicsById((preV) => ({ ...preV, ...data }));
+          return { ...preV, ...comicsById };
+        });
       })
       .finally(() => {
         setLoading(false);
@@ -104,15 +102,8 @@ export const GenreDisplay = () => {
   }, []);
 
   const existGenre0 = useCallback(() => {
-    let isRequire = false;
-    //
-    Object.keys(comicsById).forEach((k) => {
-      if (isRequire) return;
-      if (Number(k) === 0) isRequire = true; // No check genre `0` = blank
-    });
-
-    return isRequire;
-  }, [comicsById]);
+    return idsGenre.includes(0);
+  }, [idsGenre]);
 
   const checkGenreEmptyItem = useCallback(() => {
     const checkBlank: {
@@ -125,7 +116,7 @@ export const GenreDisplay = () => {
       if (checkBlank.isBlank) return;
 
       checkBlank.id = Number(k);
-      checkBlank.isBlank = comicsById[Number(k)].every((i) => i.itemNew);
+      // checkBlank.isBlank = comicsById[Number(k)].every((i) => i.itemNew);
     });
 
     return checkBlank;
@@ -152,24 +143,21 @@ export const GenreDisplay = () => {
     }
     // Loading
     setUpdating(true);
-    //
-    const webtoonComicIdsArr = idsGenre.map((k) => {
-      return comicsById[k].filter((o) => !isUuid(String(o.id))).map((o) => o.id);
-    });
-    WebtoonComicsService.putDisplayWithGenres({
-      webtoonComicIdsArr,
-      webtoonGenresIds: idsGenre,
+    const merged = Object.values(comicsById).flatMap((arr) =>
+      arr.filter((item) => !item.itemNew).map((v, index) => ({ contentId: v.id, order: index + 1 }))
+    );
+    WebtoonComicsService.putDisplay({
+      displays: merged,
+      type: DISPLAY_TYPE.GENRE_DISPLAY,
     })
       .then((d) => {
-        if (d.data === true)
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Changes saved",
-              description: "All your changes have been saved",
-              type: "success",
-            })
-          );
-        else throw new Error();
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Changes saved",
+            description: "All your changes have been saved",
+            type: "success",
+          })
+        );
       })
       .catch(() => {
         toastMessageActions.addToastMessage({
@@ -181,7 +169,7 @@ export const GenreDisplay = () => {
       .finally(() => {
         setUpdating(false);
       });
-  }, [checkGenreEmptyItem, comicsById, dispatch, errsById, existGenre0, idsGenre]);
+  }, [checkGenreEmptyItem, comicsById, dispatch, errsById, existGenre0]);
 
   const handleRemoveGenre = (idGenre: number) => {
     // Remove ids
@@ -211,17 +199,12 @@ export const GenreDisplay = () => {
         type: "popup/search-comics",
         idsSelected: comicsById[idGenre].map((i) => i.id),
         filterDefault: {
-          webtoonGenresId: idGenre,
+          genre: idGenre,
         },
         onActionHandler: (data: IComicsDisplay[]) => {
-          setComicsById((preV) => {
-            let indexDataSearch = 0;
-            preV[idGenre] = preV[idGenre].map((i) => {
-              const item =
-                isUuid(String(i.id)) && data[indexDataSearch] ? data[indexDataSearch++] : i;
-              return item;
-            });
-            return { ...preV };
+          setComicsById((prev) => {
+            prev[idGenre] = autoFill([...prev[idGenre].filter((i) => !i.itemNew), ...data]);
+            return { ...prev };
           });
         },
       })
@@ -237,7 +220,7 @@ export const GenreDisplay = () => {
 
   const handleSwapItem = (id: number, newArr: IComicsDisplay[]) => {
     setComicsById((data) => {
-      return { ...data, [id]: newArr };
+      return { ...data, [id]: autoFill(newArr.filter((i) => !i.itemNew)) };
     });
   };
 
@@ -251,7 +234,6 @@ export const GenreDisplay = () => {
     }
     // Add new box genre
     setIdsGenre((ids) => [...ids, 0]);
-    //
     setComicsById((preV) => {
       preV[0] = autoFill([]);
       return { ...preV };
@@ -266,7 +248,6 @@ export const GenreDisplay = () => {
     } else {
       setErrsById((err) => ({ ...err, [idOld]: "" }));
     }
-
     setIdsGenre((idsGenre) => {
       idsGenre[index] = Number(idNew);
       return [...idsGenre];
@@ -337,29 +318,23 @@ export const GenreDisplay = () => {
   };
 
   return (
-    <>
-      <ConfigurationSection
-        title="Genre Display Management"
-        isLoading={loading}
-        isUpdating={updating}
-        isButtonUpdate={true}
-        onUpdateBtnClickedHandler={handleUpdate}
-        additionalActionNode={
-          <>
-            <ButtonAddNew onClick={handleAddNew}>Add new Genres</ButtonAddNew>
-          </>
-        }
-        contentProps={{
-          className: "bg-[#f2f2f2]",
-        }}
-      >
-        {idsGenre.length > 0 ? (
-          idsGenre.map((v, index) => <GenreItem key={v} id={v} index={index} />)
-        ) : (
-          <NoData />
-        )}
-      </ConfigurationSection>
-    </>
+    <ConfigurationSection
+      title="Genre Display Management"
+      isLoading={loading}
+      isUpdating={updating}
+      isButtonUpdate={true}
+      onUpdateBtnClickedHandler={handleUpdate}
+      additionalActionNode={<ButtonAddNew onClick={handleAddNew}>Add new Genres</ButtonAddNew>}
+      contentProps={{
+        className: "bg-[#f2f2f2]",
+      }}
+    >
+      {idsGenre.length > 0 ? (
+        idsGenre.map((v, index) => <GenreItem key={v} id={v} index={index} />)
+      ) : (
+        <NoData />
+      )}
+    </ConfigurationSection>
   );
 };
 
@@ -373,15 +348,12 @@ interface BoxOrderProps {
 
 const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
-
   function handleDragStart(_event: DragStartEvent) {
     // setActiveId(Number(event.active.id));
   }
-
   function handleDragCancel() {
     // setActiveId(null);
   }
-
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
 
@@ -424,11 +396,9 @@ export function Grid({ children, columns }: PropsWithChildren & { columns: numbe
   return (
     <div
       style={{
-        // Grid
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 228px)`,
         gridGap: 15,
-        //
         justifyContent: "center",
         padding: 10,
       }}

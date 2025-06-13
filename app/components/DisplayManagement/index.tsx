@@ -1,7 +1,6 @@
 import { BannerDisplay } from "./BannerDisplay";
 import { GenreDisplay } from "./GenreDisplay";
 import { PopularDisplay } from "./PopularDisplay";
-import { ToomicsPartnerDisplay } from "./ToomicsPartnerDisplay";
 
 const DisplayManagementComponent = () => {
   return (
@@ -14,7 +13,6 @@ const DisplayManagementComponent = () => {
           <BannerDisplay />
           <GenreDisplay />
           <PopularDisplay />
-          <ToomicsPartnerDisplay />
         </div>
       </div>
     </>

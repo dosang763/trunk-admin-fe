@@ -1,8 +1,15 @@
-import { IComicsDisplay } from "../shared/types/comics";
+import { GenreWithDisplay, IComicsDisplay, PopularWithDisplay } from "../shared/types/comics";
+import { IData } from "../shared/types/type";
+import { DISPLAY_TYPE } from "../utils/enum";
 
 export interface IReqPutDisplay {
-  webtoonComicIds: number[];
-  type: "main_menu" | "genre" | "popular" | "toomics";
+  displays: IReqDisplay[];
+  type: DISPLAY_TYPE;
+}
+
+export interface IReqDisplay {
+  contentId: number;
+  order: number;
 }
 
 export interface IReqPutDisplayWithGenres {
@@ -10,13 +17,12 @@ export interface IReqPutDisplayWithGenres {
   webtoonGenresIds: number[];
 }
 
-export interface IResGetDisplayWithGenres {
-  id: number;
-  webtoonGenre: IWebtoonGenre;
-  arrangeWebtoonComics: IComicsDisplay[];
-}
+export type IResGetDisplayWithGenres = IData<{ genres: GenreWithDisplay[] }>;
+export type IResGetDisplayWithPopular = IData<PopularWithDisplay>;
 
 export interface IWebtoonGenre {
   id: number;
   title: string;
 }
+
+export type IComicsDisplayResponse = IData<{ displays: IComicsDisplay[] }>;

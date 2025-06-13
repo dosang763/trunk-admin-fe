@@ -22,3 +22,9 @@ export enum STATE_ON_OFF {
   ON = "on",
   OFF = "off",
 }
+
+export enum DISPLAY_TYPE {
+  MAIN_BANNER = "main_banner",
+  GENRE_DISPLAY = "genre_display",
+  POPULAR_DISPLAY = "popular_display",
+}

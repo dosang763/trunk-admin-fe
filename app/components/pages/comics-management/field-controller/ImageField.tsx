@@ -38,11 +38,12 @@ const ImageField = ({
       img.src = url;
 
       img.onload = () => {
-        const isValid = img.width >= minWidth && img.height >= minHeight;
-        URL.revokeObjectURL(url);
-        isValid
-          ? resolve(true)
-          : reject({ message: `The image must be at least ${minWidth}x${minHeight} pixels` });
+        // const isValid = img.width >= minWidth && img.height >= minHeight;
+        // URL.revokeObjectURL(url);
+        // isValid
+        //   ? resolve(true)
+        //   : reject({ message: `The image must be at least ${minWidth}x${minHeight} pixels` });
+        resolve(true);
       };
 
       img.onerror = () => {

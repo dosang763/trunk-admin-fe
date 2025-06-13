@@ -17,6 +17,7 @@ import { IComicsDisplay } from "../../shared/types/comics";
 import ConfigurationSection from "../commons/ConfigurationSection";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
+import { DISPLAY_TYPE } from "@/app/utils/enum";
 
 export const PopularDisplay = () => {
   const dispatch = useAppDispatch();
@@ -28,7 +29,7 @@ export const PopularDisplay = () => {
     setLoading(true);
     WebtoonComicsService.getDisplayPopular()
       .then((d) => {
-        setComics(d.data);
+        setComics(d.data.data.displays);
       })
       .catch(() => {
         toastMessageActions.addToastMessage({
@@ -45,19 +46,19 @@ export const PopularDisplay = () => {
   const handleUpdate = () => {
     setUpdating(true);
     WebtoonComicsService.putDisplay({
-      type: "popular",
-      webtoonComicIds: comics.slice(0, 10).map((v) => v.id), // Update only 10 item first
+      type: DISPLAY_TYPE.POPULAR_DISPLAY,
+      displays: comics
+        .slice(0, 10)
+        .map((v, index) => ({ contentId: v.content.id, order: index + 1 })), // Update only 10 item first
     })
       .then((d) => {
-        if (d.data === true)
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Changes saved",
-              description: "All your changes have been saved",
-              type: "success",
-            })
-          );
-        else throw new Error();
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Changes saved",
+            description: "All your changes have been saved",
+            type: "success",
+          })
+        );
       })
       .catch(() => {
         toastMessageActions.addToastMessage({

@@ -44,7 +44,7 @@ function ConfigurationSection({
       e.stopPropagation();
       onUpdateBtnClickedHandler && onUpdateBtnClickedHandler(e);
     },
-    [onUpdateBtnClickedHandler],
+    [onUpdateBtnClickedHandler]
   );
 
   useEffect(() => {
@@ -110,14 +110,14 @@ function ConfigurationSection({
           {
             " !block": bIsOpen,
           },
-          contentProps?.className,
+          contentProps?.className
         )}
       >
         {isLoading ? (
           <>
             <div className="flex justify-center items-center min-h-[30vh]">
               <div className="w-[34px] h-[37px] animate-spin ">
-                <LoadingIcon />
+                <LoadingIcon className="w-full h-full" />
               </div>
             </div>
           </>

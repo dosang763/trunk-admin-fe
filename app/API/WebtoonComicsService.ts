@@ -1,56 +1,72 @@
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig } from "axios";
 import { IComicsDisplay } from "../shared/types/comics";
 import {
+  IComicsDisplayResponse,
   IReqPutDisplay,
-  IReqPutDisplayWithGenres,
   IResGetDisplayWithGenres,
+  IResGetDisplayWithPopular,
 } from "./WebtoonComicsService.types";
+import axiosInstance from "../features/configuration/AxiosSetup";
+import { DISPLAY_TYPE } from "../utils/enum";
 
 export const WebtoonComicsService = {
-  getDisplayMenuBanner: (config?: AxiosRequestConfig) => {
-    return axios.get<IComicsDisplay[]>(
-      process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display-menu-banner",
+  getDisplayMainBanner: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<IComicsDisplayResponse>(
+      process.env.NEXT_PUBLIC_API_URL + "/display-management/get-display",
       {
         ...config,
-      },
+        params: {
+          type: DISPLAY_TYPE.MAIN_BANNER,
+          ...config?.params,
+        },
+      }
+    );
+  },
+  getDisplayMenuBanner: (config?: AxiosRequestConfig) => {
+    return axiosInstance.get<IComicsDisplay[]>(
+      process.env.NEXT_PUBLIC_API_URL + "/display-management/get-display",
+      {
+        ...config,
+      }
     );
   },
   getDisplayWithGenres: (config?: AxiosRequestConfig) => {
-    return axios.get<IResGetDisplayWithGenres[]>(
-      process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display-with-genres",
+    return axiosInstance.get<IResGetDisplayWithGenres>(
+      process.env.NEXT_PUBLIC_API_URL + "/display-management/get-display",
       {
         ...config,
-      },
+        params: {
+          type: DISPLAY_TYPE.GENRE_DISPLAY,
+          ...config?.params,
+        },
+      }
     );
   },
   getDisplayPopular: (config?: AxiosRequestConfig) => {
-    return axios.get<IComicsDisplay[]>(
-      process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display-popular",
+    return axiosInstance.get<IResGetDisplayWithPopular>(
+      process.env.NEXT_PUBLIC_API_URL + "/display-management/get-display",
       {
         ...config,
-      },
+        params: {
+          type: DISPLAY_TYPE.POPULAR_DISPLAY,
+          ...config?.params,
+        },
+      }
     );
   },
   getDisplayToomicsPartner: (config?: AxiosRequestConfig) => {
-    return axios.get<IComicsDisplay[]>(
+    return axiosInstance.get<IComicsDisplay[]>(
       process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display-toomics-partner",
       {
         ...config,
-      },
+      }
     );
   },
   putDisplay: (data: IReqPutDisplay, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display",
+    return axiosInstance.post<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/display-management/create-display",
       data,
-      config,
-    );
-  },
-  putDisplayWithGenres: (data: IReqPutDisplayWithGenres, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + "/webtoon-comics/display-with-genres",
-      data,
-      config,
+      config
     );
   },
 };

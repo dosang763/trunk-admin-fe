@@ -27,7 +27,10 @@ export interface ComicsItemProps extends IComicsDisplay {
 
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
-  const { imagePcThumbnail, title, dataStatistic, webtoonGenre, itemNew } = item;
+  const {
+    content: { imageMobile, imagePc, title } = { imageMobile: "", imagePc: "", title: "" },
+    itemNew,
+  } = item;
   if (itemNew)
     return (
       <div className="relative bg-white rounded-[10px] overflow-hidden w-[228px] h-[415px] flex items-center justify-center shadow-md">
@@ -52,7 +55,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
-      <img src={imagePcThumbnail} alt={title} className={"w-[228px] h-[324px]"} {...listeners} />
+      <img
+        src={imagePc || imageMobile}
+        alt={title}
+        className={"w-[228px] h-[324px]"}
+        {...listeners}
+      />
       {/* Icon close */}
       {onRemove && (
         <div
@@ -72,20 +80,18 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
         <div className="flex justify-between items-start self-stretch relative w-full bg-transparent">
           <div className="flex gap-2.5 items-start relative bg-transparent">
             <small
-              className={
-                "font-medium leading-[18px] text-sm " + ComicUtils.getColorGenre(webtoonGenre.title)
-              }
+              className={"font-medium leading-[18px] text-sm " + ComicUtils.getColorGenre(title)}
             >
-              {webtoonGenre.title}
+              {title}
             </small>
           </div>
-          {dataStatistic && (
+          {/* {dataStatistic && (
             <div className="rounded-[10px] px-2.5 flex gap-2.5 justify-center items-center relative h-[18px] bg-black/[0.06]">
               <small className="font-medium leading-[11px] text-[11px] text-black/50">
                 {dataStatistic.count}
               </small>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>
@@ -94,7 +100,11 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
 
 export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
-  const { imagePcThumbnail, title, dataStatistic, webtoonGenre } = item;
+  const {
+    content: { imagePc, imageMobile, title } = { imagePc: "", imageMobile: "", title: "" },
+    genre: { name },
+  } = item;
+
   const size = sizesCard["l"];
   return (
     <div
@@ -102,7 +112,12 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       {...attributes}
     >
       {/* Cover */}
-      <img src={imagePcThumbnail} alt={title} className={"w-[228px] h-[324px]"} {...listeners} />
+      <img
+        src={imagePc || imageMobile}
+        alt={title}
+        className={"w-[228px] h-[324px]"}
+        {...listeners}
+      />
       {/* Overlay */}
       <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}
@@ -127,13 +142,11 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
             <div className="px-3 flex justify-between items-center self-stretch relative w-full bg-transparent">
               <div className="flex gap-2.5 items-start relative bg-transparent">
                 <p className="font-medium text-[14px] leading-[21px] text-base text-white/70">
-                  {webtoonGenre?.title}
+                  {name}
                 </p>
               </div>
               <div className="rounded-[10px] px-2.5 flex gap-2.5 justify-center items-center relative h-[18px] bg-black/70">
-                <small className="font-medium leading-[10px] text-[10px] text-white/70">
-                  {dataStatistic?.count}
-                </small>
+                <small className="font-medium leading-[10px] text-[10px] text-white/70">{0}</small>
               </div>
             </div>
           </div>

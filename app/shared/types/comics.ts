@@ -1,28 +1,43 @@
-// Comics display
 export interface IComicsDisplay {
   id: number;
-  title: string;
-  views: string | number;
-  imagePcThumbnail: string;
-  imageMobileThumbnail: string;
-  webtoonGenre: {
-    id: number;
-    title: string;
-  };
-  webtoonComicsDisplay: {
-    id?: number;
-  };
-  dataStatistic: Partial<{
-    webtoonComicsId: number;
-    count: string;
-    views: string | null;
-    purchases: string | null;
-    revenueGT: string | null;
-    revenueRT: string | null;
-    authorGT: string | null;
-    authorRT: string | null;
-  }>;
-  //
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  type: string;
+  status: string;
+  order: number;
+  content: Content;
+  genre: Genre;
+  // New
   itemNew?: true;
   error?: string;
+}
+
+export interface Content {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  expectedReleaseDate: string;
+  status: string;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  name: string;
+}
+
+export interface GenreWithDisplay extends Genre {
+  displays: IComicsDisplay[];
+}
+
+export interface PopularWithDisplay {
+  displays: IComicsDisplay[];
 }

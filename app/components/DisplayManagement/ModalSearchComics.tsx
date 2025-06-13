@@ -1,32 +1,29 @@
 import moment from "moment";
 import React, { BaseHTMLAttributes, useCallback, useEffect, useState } from "react";
 import comicApi from "../../features/content/comic/comicApi";
-import {
-  ComicFilter,
-  EWebtoonComicsClassificationFilter,
-  EWebtoonComicsDayFilter,
-  EWebtoonComicsPaymentFormatFilter,
-  EWebtoonComicsStatusFilter,
-  EWebtoonLandingSiteFilter,
-} from "../../features/content/comic/comicSlice";
+import { ComicFilter } from "../../features/content/comic/comicSlice";
 import { ComicItem } from "../../features/content/comic/comicType";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../hooks/common";
-import { IComicsDisplay } from "../../shared/types/comics";
 import { shortenString } from "../../utils/format";
 import { Button } from "../bases/Button";
 import { Input } from "../bases/Input";
 import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
-import { EEventPartnerSite } from "../../features/event/eventListSlice";
+import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 
+type IComicsDisplayWith = {
+  id: number;
+  content: { imagePc: string; imageMobile: string; title: string };
+  genre: { name: string };
+};
 export interface ModalSearchComicsProps extends BaseHTMLAttributes<HTMLDivElement> {
   container: HTMLElement;
   idsSelected: number[];
   filterDefault: Partial<ComicFilter>;
-  onSave?: (data: IComicsDisplay[]) => void;
+  onSave?: (data: IComicsDisplayWith[]) => void;
 }
 
 const searchOptions = [
@@ -36,13 +33,9 @@ const searchOptions = [
 
 const _filterDefault: ComicFilter = {
   page: 1,
-  take: 5,
-  language: "all",
-  // landingSite: EWebtoonLandingSiteFilter.ALL,
-  status: EWebtoonComicsStatusFilter.ALL,
-  classification: EWebtoonComicsClassificationFilter.ALL,
-  day: EWebtoonComicsDayFilter.ALL,
-  paymentFormat: EWebtoonComicsPaymentFormatFilter.ALL,
+  limit: 5,
+  title: "",
+  author: "",
   searchBy: "title",
   isComicRelease: true,
 };
@@ -71,16 +64,8 @@ export default function ModalSearchComics({
     onSave?.(
       comicsSelected.map((v) => ({
         id: v.id,
-        title: v.title,
-        views: v.views,
-        imagePcThumbnail: v.imagePcThumbnail,
-        imageMobileThumbnail: v.imageMobileThumbnail,
-        webtoonGenre: {
-          id: v.webtoonGenre.id,
-          title: v.webtoonGenre.title,
-        },
-        webtoonComicsDisplay: {},
-        dataStatistic: v.dataStatistic,
+        content: { imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
+        genre: { name: v.genre.name },
       }))
     );
     dispatch(modalSliceActions.shiftFromQueue());
@@ -95,17 +80,8 @@ export default function ModalSearchComics({
       title: "Image",
       render: (_, item) => (
         <div
-          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
+          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${item?.imagePc})` }}
-          onClick={() => {
-            if (item?.imagePc)
-              dispatch(
-                modalSliceActions.addToQueue({
-                  type: "popup/preview-image-modal",
-                  propsState: item.imagePc,
-                })
-              );
-          }}
         ></div>
       ),
     },
@@ -150,29 +126,22 @@ export default function ModalSearchComics({
     {
       title: "Author",
       width: "150px",
-      render: (_, item) => (
-        <div>
-          {item?.landingSite === EEventPartnerSite.TOOTHREE
-            ? item?.webtoonAuthor?.name
-            : item?.authorName}
-        </div>
-      ),
+      render: (_, item) => <div>{item?.author.name}</div>,
     },
     {
       title: "Genre",
       width: "150px",
-      render: (_, item) => <>{item?.webtoonGenre.title}</>,
+      render: (_, item) => <>{item?.genre.name}</>,
     },
     {
       title: "Classification",
       width: "150px",
       render: (_, item) => (
-        <div
-          className="capitalize line-clamp-1 text-ellipsis"
-          title={item?.classification.toString().replaceAll(",", ", ")}
+        <AppTextWithTooltip
+          text={item?.settingClassification.map((v) => v.setting.value).join(", ")}
         >
-          {item?.classification.toString().replaceAll(",", ", ")}
-        </div>
+          {item?.settingClassification.map((v) => v.setting.value).join(", ")}
+        </AppTextWithTooltip>
       ),
     },
     {
@@ -180,12 +149,9 @@ export default function ModalSearchComics({
       dataIndex: "day",
       width: "100px",
       render: (_, item) => (
-        <div
-          className="capitalize line-clamp-1 text-ellipsis"
-          title={item?.day.toString().replaceAll(",", ", ")}
-        >
-          {item?.day.toString().replaceAll(",", ", ")}
-        </div>
+        <AppTextWithTooltip text={item?.settingDate.map((v) => v.setting.value).join(", ")}>
+          {item?.settingDate.map((v) => v.setting.value).join(", ")}
+        </AppTextWithTooltip>
       ),
     },
   ];
@@ -204,8 +170,8 @@ export default function ModalSearchComics({
     const res = comicApi
       .getComics(searchFilter)
       .then((response) => {
-        setComics(response.data.data);
-        setComicTotal(response.data.total);
+        setComics(response.data.data.contents);
+        setComicTotal(response.data.data.total);
       })
       .catch(() => {
         dispatch(
@@ -263,7 +229,7 @@ export default function ModalSearchComics({
           data={comics}
           filter={{
             page: searchFilter.page,
-            size: searchFilter.take,
+            size: searchFilter.limit,
             total: comicTotal,
           }}
           handleChangePage={handleChangePage}

@@ -20,6 +20,7 @@ import { ComicsItemProps } from "../commons/ComicItem";
 import ConfigurationSection from "../commons/ConfigurationSection";
 import { DnDGridSortableBanner } from "./DnD";
 import { NoData } from "./NoData";
+import { DISPLAY_TYPE } from "@/app/utils/enum";
 
 export const BannerDisplay = () => {
   const dispatch = useAppDispatch();
@@ -29,9 +30,9 @@ export const BannerDisplay = () => {
 
   useEffect(() => {
     setLoading(true);
-    WebtoonComicsService.getDisplayMenuBanner()
+    WebtoonComicsService.getDisplayMainBanner()
       .then((d) => {
-        setComics(d.data);
+        setComics(d.data.data.displays);
       })
       .finally(() => {
         setLoading(false);
@@ -40,21 +41,18 @@ export const BannerDisplay = () => {
 
   const handleUpdate = () => {
     setUpdating(true);
-    //
     WebtoonComicsService.putDisplay({
-      type: "main_menu",
-      webtoonComicIds: comics.map((v) => v.id),
+      type: DISPLAY_TYPE.MAIN_BANNER,
+      displays: comics.map((v, index) => ({ contentId: v.id, order: index + 1 })),
     })
-      .then((d) => {
-        if (d.data === true)
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Changes saved",
-              description: "All your changes have been saved",
-              type: "success",
-            })
-          );
-        else throw new Error();
+      .then(() => {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Changes saved",
+            description: "All your changes have been saved",
+            type: "success",
+          })
+        );
       })
       .catch(() => {
         toastMessageActions.addToastMessage({
@@ -85,7 +83,6 @@ export const BannerDisplay = () => {
             <ButtonAddNew
               onClick={(e) => {
                 e.stopPropagation();
-                //
                 dispatch(
                   modalSliceActions.addToQueue({
                     type: "popup/search-comics",
@@ -166,11 +163,9 @@ export function Grid({ children, columns }: PropsWithChildren & { columns: numbe
   return (
     <div
       style={{
-        // Grid
         display: "grid",
         gridTemplateColumns: `repeat(${columns}, 228px)`,
         gridGap: 15,
-        //
         justifyContent: "center",
         padding: 10,
       }}

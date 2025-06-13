@@ -49,7 +49,7 @@ export const useAuthentication = (): boolean => {
       dispatch(authActions.setPreviousRoute(asPath as TRoute));
     else dispatch(authActions.clearPreviousRoute());
 
-    router.push("/login");
+    // router.push("/login");
   }, [dispatch, authState, authState.token, router]);
 
   return bAuthenticated;
