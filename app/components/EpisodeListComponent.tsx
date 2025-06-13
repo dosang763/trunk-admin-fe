@@ -3,11 +3,7 @@ import { useRouter } from "next/router";
 import React, { useCallback, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { comicActions, comicAsyncActions } from "../features/content/comic/comicSlice";
-import {
-  EWebtoonComicsPaymentFormat,
-  EWebtoonEpisodePaymentType,
-  EpisodeInfo,
-} from "../features/content/comic/comicType";
+import { EWebtoonEpisodePaymentType, EpisodeInfo } from "../features/content/comic/comicType";
 import Table, { IColumn } from "./commons/Table";
 import moment from "moment";
 import { Button } from "./bases/Button";
@@ -16,7 +12,6 @@ import { toastMessageActions } from "../features/toastMessage/toastMessageSlice"
 import { modalSliceActions } from "../features/modal/modal";
 import { PreviewEpisode } from "./modals/PreviewEpisodeModal";
 import { formatIntBalance } from "../utils/format";
-import { TOKEN_TYPE } from "../classes/Character";
 
 const EpisodeListComponent = () => {
   const router = useRouter();
@@ -58,37 +53,6 @@ const EpisodeListComponent = () => {
       return `${Number(item.amount)} EP`;
     } else {
       return `${Number(item.amount)} FLKZ`;
-    }
-  };
-
-  const renderPaymentFormat = (item?: EpisodeInfo) => {
-    if (!item) return "";
-    switch (item.webtoonComic.paymentFormat) {
-      case EWebtoonComicsPaymentFormat.RS:
-        return <div>RS({Number(item.webtoonComic.rs)}%)</div>;
-      case EWebtoonComicsPaymentFormat.MG:
-        return item.id === firstEpisodeId ? (
-          <div>
-            MG({Number(item.webtoonComic.mg)}
-            {item.webtoonComic.paymentType === TOKEN_TYPE.EP ? "EP" : "FLKZ"})
-          </div>
-        ) : (
-          <div>-</div>
-        );
-      case EWebtoonComicsPaymentFormat.RS_MG:
-        return item.id === firstEpisodeId ? (
-          <div>
-            <div>RS({Number(item.webtoonComic.rs)}%)</div>
-            <div>
-              MG({Number(item.webtoonComic.mg)}
-              {item.webtoonComic.paymentType === TOKEN_TYPE.EP ? "EP" : "FLKZ"})
-            </div>
-          </div>
-        ) : (
-          <div>RS({Number(item.webtoonComic.rs)}%)</div>
-        );
-      default:
-        return "None";
     }
   };
 
@@ -247,7 +211,7 @@ const EpisodeListComponent = () => {
     {
       title: "Author Payment Format",
       width: "200px",
-      render: (_, item) => <>{renderPaymentFormat(item)}</>,
+      render: (_, item) => <>{item?.id}</>,
     },
     {
       title: "Author Earning",
@@ -306,8 +270,8 @@ const EpisodeListComponent = () => {
   ];
 
   return (
-    <div className="grid grid-cols-none grid-rows-[80px_40px_1fr] h-full pb-7 px-9 mt-3">
-      <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
+    <div className="grid grid-cols-none grid-rows-[80px_40px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center">
         Admin {">"} Contents {">"} Comics Managements {">"} Episode List
       </div>
       <div className="relative pt-5 flex flex-col border-t gap-5">

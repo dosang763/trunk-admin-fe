@@ -81,14 +81,14 @@ const _changeStatusComic: TRequest<ComicUploadResponse, number> = requestCreator
   });
 });
 
-const _getEpisodes: TRequest<TEpisodeResponse, EpisodeParams> = requestCreator<
+const x_getEpisodes: TRequest<TEpisodeResponse, EpisodeParams> = requestCreator<
   TEpisodeResponse,
   EpisodeParams
 >((params) => {
   const { webtoonComicsId, page, take } = params;
   return new Promise<TEpisodeResponse>((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/${webtoonComicsId}`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/episode/${id}`, {
         params: {
           page,
           take,
