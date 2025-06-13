@@ -49,8 +49,10 @@ echo "🔧 Đang giải nén và triển khai trên server..."
 ssh -p "$SERVER_PORT" "$SERVER_USER@$SERVER_IP" << EOF
     cd "$REMOTE_DIR" || exit 1
 
+    rm -rf /home/sotatek/trunk/fe-admin/app
+
     echo "📦 Giải nén file $ARCHIVE_NAME..."
-    tar -xzf "$ARCHIVE_NAME"
+    tar --overwrite --remove-files -xzf "$ARCHIVE_NAME"
 
     echo "🐳 Khởi chạy Docker Compose..."
     docker compose up --build -d

@@ -52,18 +52,18 @@ export const ToomicsPartnerDisplay = () => {
   }, []);
 
   const handleUpdate = () => {
-    setUpdating(true);
-    WebtoonComicsService.putDisplay({
-      type: "toomics",
-      webtoonComicIds: comics.map((v) => v.id),
-    }).finally(() => {
-      setUpdating(false);
-    });
-    dispatch(
-      otherStatAsyncActions.updateOtherStat({
-        isShowToomicsComics: !!isShowToomicsComics,
-      })
-    );
+    // setUpdating(true);
+    // WebtoonComicsService.putDisplay({
+    //   type: "toomics",
+    //   webtoonComicIds: comics.map((v) => v.id),
+    // }).finally(() => {
+    //   setUpdating(false);
+    // });
+    // dispatch(
+    //   otherStatAsyncActions.updateOtherStat({
+    //     isShowToomicsComics: !!isShowToomicsComics,
+    //   })
+    // );
   };
 
   return (
