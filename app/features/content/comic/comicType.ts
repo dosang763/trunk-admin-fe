@@ -3,6 +3,7 @@ import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
 import { DateFeildFilter } from "./comicSlice";
 import { IResponseData, IResponsePage, TRequestPage } from "@/app/shared/types/type";
+import { Content } from "@/app/shared/types/comics";
 
 export enum EWebtoonComicsClassification {
   DAILY = 1,
@@ -178,86 +179,87 @@ export type ComicDetailResponse = IResponseData<ComicItem>;
 
 export interface EpisodeInfo {
   id: number;
-  title: string;
-  webtoonComicsId: number;
-  episodeNumber: string;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  episodeNumber: null;
   episodeString: string;
-  expectedReleaseDate: string;
-  paymentType: EWebtoonEpisodePaymentType;
-  status: boolean;
-  amount: string;
-  avatar: string;
-  images: string[];
-  imagesThumbnail: string[];
-  views: string;
-  purchases: string;
-  revenueGT: string;
-  revenueRT: string;
-  authorGT: string;
-  authorRT: string;
-  isDarkMode: boolean;
-  isNonUserViewing: boolean;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string | null;
-  webtoonComic: ComicItem;
+  title: string;
+  expectedReleaseDate: Date;
+  thumbnail: string;
+  nonUserViewing: boolean;
+  bgColor: string;
+  content: Content;
+  images: Image[];
+}
+
+export interface Image {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  path: string;
 }
 
 export interface EpisodeResponse {
-  firstEpisodeId: number;
+  episodes: EpisodeInfo[];
+  total: number;
   page: number;
-  size: number;
-  totalPage: number;
-  totalRow: number;
-  data: EpisodeInfo[];
+  limit: number;
+  totalPages: number;
 }
 
-export type TEpisodeResponse = {
-  data: EpisodeResponse;
-};
+export type TEpisodeResponse = IResponseData<EpisodeResponse>;
 
 export interface EpisodeParams {
-  webtoonComicsId: number;
+  id: number;
   page: number;
-  take: number;
+  limit: number;
 }
 
 export interface EpisodeForm {
   title: string;
-  episodeNumber: string;
+  episodeNumber: number | null;
   episodeString: string;
   expectedReleaseDate: string;
-  paymentType: EWebtoonEpisodePaymentType;
-  amount: string;
-  avatar: string;
+  bgColor: string;
+  thumbnail: string;
+  noneUserViewing: boolean;
   images: string[];
-  imagesThumbnail: string[];
-  isDarkMode: string;
-  isNonUserViewing: boolean;
+  isEnableEpisodeString: boolean;
 }
-
 export interface EpisodeRequest {
   title: string;
-  episodeNumber: number;
+  episodeNumber: number | null;
   episodeString: string;
   expectedReleaseDate: string;
-  paymentType: EWebtoonEpisodePaymentType;
-  amount?: number;
-  avatar: string;
+  bgColor: string;
+  thumbnail: string;
+  noneUserViewing: boolean;
   images: string[];
-  imagesThumbnail: string[];
-  isDarkMode: boolean;
-  isNonUserViewing: boolean;
+  contentId: number;
 }
+
+// export interface EpisodeRequest {
+//   title: string;
+//   episodeNumber: number;
+//   episodeString: string;
+//   expectedReleaseDate: string;
+//   paymentType: EWebtoonEpisodePaymentType;
+//   amount?: number;
+//   avatar: string;
+//   images: string[];
+//   imagesThumbnail: string[];
+//   isDarkMode: boolean;
+//   isNonUserViewing: boolean;
+// }
 
 export type TEpisodeRequest = {
   webtoonComicsId: number;
   body: EpisodeRequest;
 };
 
-export interface EpisodeDetailResponse {
-  data: EpisodeInfo;
-}
+export type EpisodeDetailResponse = IResponseData<EpisodeInfo>;
 
 export type TEpisodeEditRequest = {
   id: number;
@@ -268,6 +270,4 @@ export interface NextEpisode {
   nextEpisodeNumber: number;
 }
 
-export type TNextEpisode = {
-  data: NextEpisode;
-};
+export type TNextEpisode = IResponseData<NextEpisode>;

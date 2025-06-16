@@ -14,16 +14,14 @@ const AuthorRegistrationComponent = () => {
       try {
         const params = data;
         const transformFilter = removeEmptyElementFromObj(params);
-        const res = await authorApi.createAuthor(transformFilter);
-        if (res.status === 201) {
-          dispatch(
-            toastMessageActions.addToastMessage({
-              title: "Create Author Successfully!",
-              type: "success",
-            })
-          );
-          router.back();
-        }
+        await authorApi.createAuthor(transformFilter);
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Create Author Successfully!",
+            type: "success",
+          })
+        );
+        router.back();
       } catch (err: any) {
         dispatch(
           toastMessageActions.addToastMessage({

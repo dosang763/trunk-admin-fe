@@ -80,7 +80,10 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
                 }}
                 type="radio"
                 value={EWebtoonComicsPaymentFormat.NONE}
-                checked={field.value === EWebtoonComicsPaymentFormat.NONE}
+                checked={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.NONE
+                }
                 className="w-5 h-5 cursor-pointer"
               />
               <label htmlFor={EWebtoonComicsPaymentFormat.NONE} className="cursor-pointer">
@@ -98,7 +101,10 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
                 }}
                 type="radio"
                 value={EWebtoonComicsPaymentFormat.RS}
-                checked={field.value === EWebtoonComicsPaymentFormat.RS}
+                checked={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.RS
+                }
                 className="w-5 h-5 cursor-pointer"
               />
               <label htmlFor={EWebtoonComicsPaymentFormat.RS} className="cursor-pointer">
@@ -106,8 +112,16 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
               </label>
               <Input
                 className="input-border rounded w-12 px-2"
-                disabled={field.value !== EWebtoonComicsPaymentFormat.RS}
-                value={field.value === EWebtoonComicsPaymentFormat.RS ? rsStat : ""}
+                disabled={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) !==
+                  EWebtoonComicsPaymentFormat.RS
+                }
+                value={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.RS
+                    ? ""
+                    : ""
+                }
                 onChange={(e) => handleChangePaymentFormatStat(e, EWebtoonComicsPaymentFormat.RS)}
                 onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
               />
@@ -123,7 +137,10 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
                 }}
                 type="radio"
                 value={EWebtoonComicsPaymentFormat.MG}
-                checked={field.value === EWebtoonComicsPaymentFormat.MG}
+                checked={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.MG
+                }
                 className="w-5 h-5 cursor-pointer"
               />
               <label htmlFor={EWebtoonComicsPaymentFormat.MG} className="cursor-pointer">
@@ -131,8 +148,16 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
               </label>
               <Input
                 className="input-border rounded w-12 px-2"
-                disabled={field.value !== EWebtoonComicsPaymentFormat.MG}
-                value={field.value === EWebtoonComicsPaymentFormat.MG ? mgStat : ""}
+                disabled={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) !==
+                  EWebtoonComicsPaymentFormat.MG
+                }
+                value={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.MG
+                    ? ""
+                    : ""
+                }
                 onChange={(e) => handleChangePaymentFormatStat(e, EWebtoonComicsPaymentFormat.MG)}
                 onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
               />
@@ -147,7 +172,10 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
                 }}
                 type="radio"
                 value={EWebtoonComicsPaymentFormat.RS_MG}
-                checked={field.value === EWebtoonComicsPaymentFormat.RS_MG}
+                checked={
+                  (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                  EWebtoonComicsPaymentFormat.RS_MG
+                }
                 className="w-5 h-5 cursor-pointer"
               />
               <label htmlFor={EWebtoonComicsPaymentFormat.RS_MG} className="cursor-pointer">
@@ -156,16 +184,32 @@ const PaymentFormatField = ({ control, getValues }: PaymentFormatFieldProps) => 
               <div className="flex items-center gap-1">
                 <Input
                   className="input-border rounded w-12 px-2"
-                  disabled={field.value !== EWebtoonComicsPaymentFormat.RS_MG}
-                  value={field.value === EWebtoonComicsPaymentFormat.RS_MG ? mgStat : ""}
+                  disabled={
+                    (field.value as unknown as EWebtoonComicsPaymentFormat) !==
+                    EWebtoonComicsPaymentFormat.RS_MG
+                  }
+                  value={
+                    (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                    EWebtoonComicsPaymentFormat.RS_MG
+                      ? ""
+                      : ""
+                  }
                   onChange={(e) => handleChangePaymentFormatStat(e, EWebtoonComicsPaymentFormat.MG)}
                   onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
                 />
                 .
                 <Input
                   className="input-border rounded w-12 px-2"
-                  disabled={field.value !== EWebtoonComicsPaymentFormat.RS_MG}
-                  value={field.value === EWebtoonComicsPaymentFormat.RS_MG ? rsStat : ""}
+                  disabled={
+                    (field.value as unknown as EWebtoonComicsPaymentFormat) !==
+                    EWebtoonComicsPaymentFormat.RS_MG
+                  }
+                  value={
+                    (field.value as unknown as EWebtoonComicsPaymentFormat) ===
+                    EWebtoonComicsPaymentFormat.RS_MG
+                      ? ""
+                      : ""
+                  }
                   onChange={(e) => handleChangePaymentFormatStat(e, EWebtoonComicsPaymentFormat.RS)}
                   onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
                 />

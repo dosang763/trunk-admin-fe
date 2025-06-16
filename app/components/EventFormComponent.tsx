@@ -269,7 +269,6 @@ const EventFormComponent = ({ type }: { type: string }) => {
 
     if (eventData.imageUrl && !eventData?.imageUrl.includes("/event/")) {
       await FileService.uploadImage({
-        folder: "event",
         file: base64ToFile(eventData.imageUrl, eventData.imageName),
       }).then((res: any) => {
         data = {

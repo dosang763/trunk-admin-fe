@@ -1,25 +1,23 @@
 import cn from "classnames";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { comicActions, comicAsyncActions } from "../features/content/comic/comicSlice";
-import { EWebtoonEpisodePaymentType, EpisodeInfo } from "../features/content/comic/comicType";
-import Table, { IColumn } from "./commons/Table";
+import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
+import { comicActions, comicAsyncActions } from "../../../../features/content/comic/comicSlice";
+import { EpisodeInfo } from "../../../../features/content/comic/comicType";
+import Table, { IColumn } from "../../../commons/Table";
 import moment from "moment";
-import { Button } from "./bases/Button";
-import comicApi from "../features/content/comic/comicApi";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { modalSliceActions } from "../features/modal/modal";
-import { PreviewEpisode } from "./modals/PreviewEpisodeModal";
-import { formatIntBalance } from "../utils/format";
+import { Button } from "../../../bases/Button";
+import comicApi from "../../../../features/content/comic/comicApi";
+import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
+import { modalSliceActions } from "../../../../features/modal/modal";
+import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
+import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
   const router = useRouter();
   const { comicId } = router.query;
   const dispatch = useAppDispatch();
-  const { episodes, episodeFilter, firstEpisodeId, episodeTotal, comic } = useAppSelector(
-    (state) => state.comic
-  );
+  const { episodes, episodeFilter, episodeTotal, comic } = useAppSelector((state) => state.comic);
 
   const handleChangePage = useCallback(
     (page: number) => {
@@ -38,23 +36,23 @@ const EpisodeListComponent = () => {
       dispatch(
         comicActions.setEpisodeFilter({
           ...episodeFilter,
-          take: size,
+          limit: size,
         })
       );
     },
     [dispatch, episodeFilter]
   );
 
-  const renderUserPaymentType = (item?: EpisodeInfo) => {
-    if (!item) return "";
-    if (item.paymentType === EWebtoonEpisodePaymentType.FREE) {
-      return "Free";
-    } else if (item.paymentType === EWebtoonEpisodePaymentType.RT) {
-      return `${Number(item.amount)} EP`;
-    } else {
-      return `${Number(item.amount)} FLKZ`;
-    }
-  };
+  // const renderUserPaymentType = (item?: EpisodeInfo) => {
+  //   if (!item) return "";
+  //   if (item.paymentType === EWebtoonEpisodePaymentType.FREE) {
+  //     return "Free";
+  //   } else if (item.paymentType === EWebtoonEpisodePaymentType.RT) {
+  //     return `${Number(item.amount)} EP`;
+  //   } else {
+  //     return `${Number(item.amount)} FLKZ`;
+  //   }
+  // };
 
   const handleChangeEpisodeStatus = useCallback(
     async (id: number) => {
@@ -69,7 +67,7 @@ const EpisodeListComponent = () => {
           );
           dispatch(
             comicAsyncActions.getEpisodes({
-              webtoonComicsId: Number(comicId),
+              id: Number(comicId),
               ...episodeFilter,
             })
           );
@@ -128,7 +126,7 @@ const EpisodeListComponent = () => {
   useEffect(() => {
     dispatch(
       comicAsyncActions.getEpisodes({
-        webtoonComicsId: Number(comicId),
+        id: Number(comicId),
         ...episodeFilter,
       })
     );
@@ -158,7 +156,7 @@ const EpisodeListComponent = () => {
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${item?.avatar})` }}
+          style={{ backgroundImage: `url(${item?.thumbnail})` }}
         ></div>
       ),
     },
@@ -183,28 +181,28 @@ const EpisodeListComponent = () => {
     {
       title: "User Payment Type",
       width: "200px",
-      render: (_, item) => <>{renderUserPaymentType(item)}</>,
+      render: (_, item) => <>{item?.id}</>,
     },
     {
       title: "Non-User Viewing",
       width: "200px",
-      render: (_, item) => <>{item?.isNonUserViewing ? "◯" : "-"}</>,
+      render: (_, item) => <>{item?.nonUserViewing ? "◯" : "-"}</>,
     },
     {
       title: "Views",
-      render: (_, item) => <>{item?.views}</>,
+      render: (_, item) => <>{item?.id}</>,
     },
     {
       title: "Purchases",
-      render: (_, item) => <>{item?.purchases}</>,
+      render: (_, item) => <>{item?.id}</>,
     },
     {
       title: "Revenue",
       width: "150px",
       render: (_, item) => (
         <>
-          <div>{formatIntBalance(item?.revenueGT || 0)} FLKZ</div>
-          <div>{formatIntBalance(item?.revenueRT || 0)} EP</div>
+          <div>{formatIntBalance(0)} FLKZ</div>
+          <div>{formatIntBalance(0)} EP</div>
         </>
       ),
     },
@@ -218,8 +216,8 @@ const EpisodeListComponent = () => {
       width: "150px",
       render: (_, item) => (
         <>
-          <div>{formatIntBalance(item?.authorGT || 0)} FLKZ</div>
-          <div>{formatIntBalance(item?.authorRT || 0)} EP</div>
+          <div>{formatIntBalance(0)} FLKZ</div>
+          <div>{formatIntBalance(0)} EP</div>
         </>
       ),
     },
@@ -247,7 +245,7 @@ const EpisodeListComponent = () => {
               episodeNumber: item?.episodeNumber
                 ? String(Number(item.episodeNumber))
                 : (item?.episodeString as string),
-              episodeImages: item?.images as string[],
+              episodeImages: item?.images.map((image) => image.path) as string[],
             })
           }
         >
@@ -260,10 +258,10 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => (
         <Button
-          className={cn("btn btn-md w-full", item?.status ? "btn-green-primary" : "btn-primary")}
+          className={cn("btn btn-md w-full", item?.id ? "btn-green-primary" : "btn-primary")}
           onClick={() => handleOpenConfirmChangeStatusEpisodeModal(item?.id as number)}
         >
-          {item?.status ? "Show" : "Hide"}
+          {item?.id ? "Show" : "Hide"}
         </Button>
       ),
     },
@@ -291,7 +289,7 @@ const EpisodeListComponent = () => {
             data={episodes}
             filter={{
               page: episodeFilter.page,
-              size: episodeFilter.take,
+              size: episodeFilter.limit,
               total: episodeTotal,
             }}
             isRevertIndexNumber

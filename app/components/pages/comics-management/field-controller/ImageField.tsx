@@ -1,5 +1,4 @@
-import { Control, Controller, useFormContext } from "react-hook-form";
-import { ComicForm } from "../ComicUploadForm";
+import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
 import { useCallback, useEffect, useState } from "react";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
 import { UploadInput } from "@/app/components/bases/UploadInput";
@@ -10,24 +9,24 @@ import { FileService } from "@/app/API/FileService";
 import { baseURL } from "@/app/constants/env";
 import { AxiosError } from "axios";
 
-interface ImageFieldProps {
-  name: keyof ComicForm;
-  control: Control<ComicForm>;
+interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
+  name: Path<TFieldValues>;
+  control: Control<TFieldValues>;
   minWidth?: number;
   minHeight?: number;
   initImage?: string;
   onProgressUploading?: (isState: boolean) => void;
 }
 
-const ImageField = ({
+const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   control,
   name,
   initImage = "",
   minWidth = 300,
   minHeight = 300,
   onProgressUploading,
-}: ImageFieldProps) => {
-  const { setError, clearErrors, setValue } = useFormContext<ComicForm>();
+}: ImageFieldProps<TFieldValues>) => {
+  const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>("");
 
@@ -74,7 +73,7 @@ const ImageField = ({
 
   const handleDeleteImage = useCallback(() => {
     setImageUrl("");
-    setValue(name, "");
+    setValue(name, "" as PathValue<TFieldValues, Path<TFieldValues>>);
   }, []);
 
   useEffect(() => {

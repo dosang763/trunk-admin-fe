@@ -16,6 +16,7 @@ import ErrorIcon from "./icons/ErrorIcon";
 import EyeIcon from "./icons/EyeIcon";
 import LoadingIcon from "./icons/LoadingIcon";
 import HelperText from "./commons/HelperText";
+import { accessTokenStorage } from "../utils/storageManager";
 
 const rules: TRule[] = [
   {
@@ -69,6 +70,7 @@ const LoginForm = () => {
   }, [username, password, dispatch, validator]);
 
   useLayoutEffect(() => {
+    const token = accessTokenStorage.get()?.toString();
     (async () => {
       if (token) {
         if (previousRoute) {

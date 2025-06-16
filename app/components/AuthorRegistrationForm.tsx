@@ -20,7 +20,7 @@ export interface RegistrationForm {
 
 interface Props {
   onSubmit: (data: RegistrationForm) => Promise<void>;
-  author: AuthorInfo | null;
+  author?: AuthorInfo | null;
 }
 
 const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {

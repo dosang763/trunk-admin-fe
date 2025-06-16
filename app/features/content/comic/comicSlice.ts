@@ -76,7 +76,7 @@ export type ComicFilter = {
 
 export type EpisodeFilter = {
   page: number;
-  take: number;
+  limit: number;
 };
 
 type ComicState = {
@@ -117,7 +117,7 @@ const initialState: ComicState = {
   comicTotal: 0,
   episodeFilter: {
     page: 1,
-    take: 10,
+    limit: 10,
   },
   episodes: [],
   firstEpisodeId: 0,
@@ -310,9 +310,9 @@ const comicSlice = createSlice({
         state.comic = undefined;
       })
       .addCase(getEpisodes.fulfilled, (state, action) => {
-        state.episodes = action.payload.data;
-        state.episodeTotal = action.payload.totalRow;
-        state.firstEpisodeId = action.payload.firstEpisodeId;
+        state.episodes = action.payload.data.episodes;
+        state.episodeTotal = action.payload.data.total;
+        // state.firstEpisodeId = action.payload.firstEpisodeId;
       })
       .addCase(getEpisodes.rejected, (state) => {
         state.episodes = [];
@@ -320,13 +320,13 @@ const comicSlice = createSlice({
         state.firstEpisodeId = 0;
       })
       .addCase(getEpisodeDetail.fulfilled, (state, action) => {
-        state.episode = action.payload;
+        state.episode = action.payload.data;
       })
       .addCase(getEpisodeDetail.rejected, (state) => {
         state.episode = undefined;
       })
       .addCase(getNextEpisode.fulfilled, (state, action) => {
-        state.nextEpisode = action.payload.nextEpisodeNumber;
+        state.nextEpisode = action.payload.data.nextEpisodeNumber;
       })
       .addCase(getNextEpisode.rejected, (state) => {
         state.nextEpisode = undefined;

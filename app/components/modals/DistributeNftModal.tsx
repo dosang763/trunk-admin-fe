@@ -106,7 +106,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
     async (value: string | number | null | undefined, keyToChange: keyof IDistributeNftStats) => {
       dispatch(distributeNftActions.setFilter({ ...distributeStats, [keyToChange]: value }));
     },
-    [dispatch, distributeStats],
+    [dispatch, distributeStats]
   );
 
   const handleClickCancel = useCallback(() => {
@@ -137,7 +137,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please fill character's level to payment",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -152,7 +152,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please select items to deduct",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -175,7 +175,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please fill equipment's level to payment",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -190,7 +190,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please select items to deduct",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -207,7 +207,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "There is no image upload",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -219,7 +219,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please fill bonus to payment",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -227,11 +227,10 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
           }
           params = await FileService.uploadImage({
             file: fileImageLocal,
-            folder: "badge",
           })
             .then((res) => {
-              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.path}`;
-              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.thumbnailPath}`;
+              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
+              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
               const response = {
                 ...params,
                 benefitType: distributeStats.benefitType,
@@ -248,7 +247,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                   title: "Request failed",
                   description: err,
                   type: "danger",
-                }),
+                })
               );
               throw new Error(err);
             });
@@ -261,7 +260,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 title: "Request failed",
                 description: "Please select items to deduct",
                 type: "danger",
-              }),
+              })
             );
             setUpdating(false);
             setLoading(false);
@@ -281,7 +280,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
         distributeNftAsyncActions.fetchNftByUser({
           userId,
           collection: distributeStats.collection,
-        }),
+        })
       );
     } else {
       dispatch(modalSliceActions.shiftFromQueue());
@@ -294,7 +293,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
       cloneArr[index] = !cloneArr[index];
       setListActiveCheckbox(cloneArr);
     },
-    [listActiveCheckbox],
+    [listActiveCheckbox]
   );
 
   useEffect(() => {
@@ -314,7 +313,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
           distributeNftAsyncActions.fetchNftByUser({
             userId,
             collection: distributeStats.collection,
-          }),
+          })
         );
       }
       setLoading(false);
@@ -376,7 +375,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
             distributeStats.collection
           } successfully`,
           type: "success",
-        }),
+        })
       );
       dispatch(distributeNftActions.resetBSuccess());
     } else if (bSuccess === "rejected") {
@@ -387,7 +386,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
             distributeStats.collection
           } unsuccessfully`,
           type: "danger",
-        }),
+        })
       );
       dispatch(distributeNftActions.resetBSuccess());
     }
@@ -464,7 +463,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 onClick={(e) =>
                   handleChangeStats(
                     e.currentTarget.getAttribute("data-value") || "",
-                    "differentiation",
+                    "differentiation"
                   )
                 }
               >
@@ -476,7 +475,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                 onClick={(e) =>
                   handleChangeStats(
                     e.currentTarget.getAttribute("data-value") || "",
-                    "differentiation",
+                    "differentiation"
                   )
                 }
               >
@@ -498,7 +497,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                       onClick={(e) =>
                         handleChangeStats(
                           e.currentTarget.getAttribute("data-value") || "",
-                          "rarity",
+                          "rarity"
                         )
                       }
                     >
@@ -510,7 +509,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                       onClick={(e) =>
                         handleChangeStats(
                           e.currentTarget.getAttribute("data-value") || "",
-                          "rarity",
+                          "rarity"
                         )
                       }
                     >
@@ -522,7 +521,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                       onClick={(e) =>
                         handleChangeStats(
                           e.currentTarget.getAttribute("data-value") || "",
-                          "rarity",
+                          "rarity"
                         )
                       }
                     >
@@ -534,7 +533,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                       onClick={(e) =>
                         handleChangeStats(
                           e.currentTarget.getAttribute("data-value") || "",
-                          "rarity",
+                          "rarity"
                         )
                       }
                     >
@@ -546,7 +545,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                       onClick={(e) =>
                         handleChangeStats(
                           e.currentTarget.getAttribute("data-value") || "",
-                          "rarity",
+                          "rarity"
                         )
                       }
                     >
@@ -666,7 +665,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                     onClick={(e) =>
                       handleChangeStats(
                         e.currentTarget.getAttribute("data-value") || "",
-                        "benefitType",
+                        "benefitType"
                       )
                     }
                   >
@@ -678,7 +677,7 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
                     onClick={(e) =>
                       handleChangeStats(
                         e.currentTarget.getAttribute("data-value") || "",
-                        "benefitType",
+                        "benefitType"
                       )
                     }
                   >

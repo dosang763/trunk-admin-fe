@@ -1,17 +1,19 @@
-import { Control, Controller } from "react-hook-form";
-import { ComicForm } from "../ComicUploadForm";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 import { Input } from "@/app/components/bases/Input";
 import classNames from "classnames";
 
-interface TitleFieldProps {
-  name: keyof ComicForm;
-  control: Control<ComicForm>;
+interface TitleFieldProps<TFieldValues extends FieldValues = FieldValues> {
+  name: Path<TFieldValues>;
+  control: Control<TFieldValues>;
 }
 
-const TitleField = ({ control }: TitleFieldProps) => {
+const TitleField = <TFieldValues extends FieldValues = FieldValues>({
+  name,
+  control,
+}: TitleFieldProps<TFieldValues>) => {
   return (
     <Controller
-      name="title"
+      name={name}
       control={control}
       rules={{ required: "The field is required" }}
       render={({ field, fieldState: { error } }) => (

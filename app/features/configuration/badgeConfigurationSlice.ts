@@ -150,20 +150,20 @@ const badgeConfigurationSlice = createSlice({
       state.list = convertFloatValue.map((value) => mapBadgeListData(value));
     });
     builder.addCase(uploadBadgeImage.fulfilled, (state, action) => {
-      const { id, path: newImgURL, thumbnailPath } = action.payload;
-      if (id === state.error.id && state.error.field === "imageUrl") {
-        state.error = {
-          id: undefined,
-          field: "",
-          message: "",
-        };
-      }
-      const indexOfObj = state.list.findIndex((item) => item.id === id);
-      if (indexOfObj === -1) return;
-      state.list[indexOfObj].imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${newImgURL}`;
-      state.list[
-        indexOfObj
-      ].thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${thumbnailPath}`;
+      // const { id, path: newImgURL, thumbnailPath } = action.payload;
+      // if (id === state.error.id && state.error.field === "imageUrl") {
+      //   state.error = {
+      //     id: undefined,
+      //     field: "",
+      //     message: "",
+      //   };
+      // }
+      // const indexOfObj = state.list.findIndex((item) => item.id === id);
+      // if (indexOfObj === -1) return;
+      // state.list[indexOfObj].imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${newImgURL}`;
+      // state.list[
+      //   indexOfObj
+      // ].thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${thumbnailPath}`;
     });
     builder.addCase(updateBadgeList.fulfilled, (_state, _action) => {
       return;

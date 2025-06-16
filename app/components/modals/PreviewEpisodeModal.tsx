@@ -33,12 +33,12 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
       <div className="absolute left-1/2 -translate-x-1/2 block-size-fit-content text-center overflow-y-scroll scrollbar-none h-full mt-[64px]">
         {episodeImages.map((image, index) => (
           <div>
-            <img key={index} src={image} alt="" className="z-[10000]" />
+            <img key={index} src={image} alt="" className="z-[10000] w-full" />
           </div>
         ))}
       </div>
     </div>,
-    container,
+    container
   );
 };
 

@@ -32,7 +32,6 @@ function SingleUploadImage({
       const response = await Promise.all(
         listFile.map(async (file) => {
           const params: TUploadOptions = {
-            folder: "common",
             file: file.file,
           };
 
@@ -40,7 +39,7 @@ function SingleUploadImage({
         })
       );
       if (response && response.length > 0) {
-        const cloneArr: string[] = response.map((ele) => ele.data?.path);
+        const cloneArr: string[] = response.map((ele) => ele.data.data);
         onUpload && onUpload([...cloneArr]);
       }
     }
