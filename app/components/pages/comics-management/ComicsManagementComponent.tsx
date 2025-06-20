@@ -287,15 +287,15 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Episode",
-      render: (_, item) => <>{item?.episodes.length || 0}</>,
+      render: (_, item) => <>{item?.episodes?.length || 0}</>,
     },
     {
       title: "Views",
-      render: (_, item) => <>{item?.episodes.length || 0}</>,
+      render: (_, item) => <>{item?.episodes?.length || 0}</>,
     },
     {
       title: "Purchases",
-      render: (_, item) => <>{item?.episodes.length || 0}</>,
+      render: (_, item) => <>{item?.episodes?.length || 0}</>,
     },
     {
       title: "Author Payment Format",

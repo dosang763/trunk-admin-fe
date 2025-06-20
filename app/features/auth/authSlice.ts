@@ -161,7 +161,7 @@ const fetchProfile = createAsyncThunk(
   "auth/profile",
   async (options: unknown, { rejectWithValue }) => {
     const res = await authAPI
-      .fetchProfile({})
+      .fetchProfile()
       .then((response) => {
         return response.data;
       })

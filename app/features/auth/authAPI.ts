@@ -42,7 +42,7 @@ export type TSetPasswordOption = {
 const _login: TRequest<TLoginReturn, TLoginOption> = requestCreator<TLoginReturn, TLoginOption>(
   (options) => {
     return new Promise((resolve, reject) => {
-      const { username, password } = options;
+      const { username, password } = options || {};
       axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/login`, {
           username,
