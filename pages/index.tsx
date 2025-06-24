@@ -8,9 +8,14 @@ import Protector from "../app/components/layouts/Protector";
 // import { useAppSelector } from "../app/hooks/common";
 // import { findRouteAllowAccessForLogin } from "../app/utils/validate";
 import ProtectedRoute from "@/app/components/layouts/PrivateRouter";
+import { useAppSelector } from "@/app/hooks/common";
 // import LoadingFullScreen from "../app/components/LoadingFullScreen";
 
 const Home: NextPage = () => {
+  const { user } = useAppSelector((state) => state.auth);
+
+  console.log(user);
+
   // const router = useRouter();
   // const { menuAllowAdminAccess } = useAppSelector((state) => state.menuManagement);
   // const [bShowNotAllowAccessPage, setShowNotAllowAccessPage] = useState<boolean>(false);

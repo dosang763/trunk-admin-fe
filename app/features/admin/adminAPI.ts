@@ -54,7 +54,6 @@ export type TResponseApiSettingBody = {
 export type TRegisterOption = {
   username: string;
   email: string;
-  password: string;
   role: string;
   delay?: number;
 };

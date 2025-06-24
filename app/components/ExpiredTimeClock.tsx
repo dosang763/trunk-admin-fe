@@ -1,4 +1,3 @@
-import jwt from "jsonwebtoken";
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { LOCAL_STORAGE_KEYS } from "../classes/Storage";
 import { TIME_START_CHECK_EXPIRED } from "../constants/constant";
@@ -10,16 +9,13 @@ import { toastMessageActions } from "../features/toastMessage/toastMessageSlice"
 
 function ExpiredTimeClock() {
   const dispatch = useAppDispatch();
-  const { token, bAdminAct, bFiveMinutesLeft, refreshToken, bLoadingRefreshToken } = useAppSelector(
-    (state) => state.auth,
-  );
+  const { token, bAdminAct, bFiveMinutesLeft, refreshToken, bLoadingRefreshToken, user } =
+    useAppSelector((state) => state.auth);
   const [expiredTime, setExpiredTime] = useState<string | undefined>();
 
   const decodeTime = useCallback(() => {
-    if (!token) return;
-    const decodeTime = jwt.decode(token) as jwt.JwtPayload;
-    if (!decodeTime.exp) return;
-    return decodeTime.exp - Date.now() / 1000;
+    if (!token || !user?.exp) return;
+    return user.exp - Date.now() / 1000;
   }, [token]);
 
   const convertRemainingTime = useCallback(() => {
@@ -35,7 +31,7 @@ function ExpiredTimeClock() {
         toastMessageActions.addToastMessage({
           title: "Refresh token invalid",
           type: "danger",
-        }),
+        })
       );
       dispatch(modalSliceActions.shiftFromQueue());
       return;
@@ -44,13 +40,14 @@ function ExpiredTimeClock() {
   }, [dispatch, refreshToken]);
 
   const logoutWhenExpiredTime = useCallback(async () => {
-    if (!bAdminAct) {
-      dispatch(authActions.logout());
-    } else {
-      dispatch(authActions.setAccessTokenExpired(true));
-      await handleExpiredToken();
-    }
-  }, [dispatch, bAdminAct, handleExpiredToken]);
+    // if (!bAdminAct) {
+    //   dispatch(authActions.logout());
+    // } else {
+    //   dispatch(authActions.setAccessTokenExpired(true));
+    //   await handleExpiredToken();
+    // }
+    dispatch(authActions.logout());
+  }, [dispatch]);
 
   const checkAdminAct = useCallback(() => {
     dispatch(authActions.checkAdminAct(true));
@@ -128,7 +125,7 @@ function ExpiredTimeClock() {
             title: "Login failed",
             description: "Refresh token expired, please login again",
             type: "danger",
-          }),
+          })
         );
         dispatch(authActions.setLoadingRefreshToken());
         break;

@@ -26,7 +26,6 @@ export interface ICreateAdminAccountModalProps extends BaseHTMLAttributes<HTMLDi
 interface ICreateAdminForm {
   username: string;
   email: string;
-  password: string;
   role: string;
 }
 
@@ -59,7 +58,6 @@ export default function CreateAdminAccountModal({
     defaultValues: {
       username: "",
       email: "",
-      password: "",
       role: "0",
     },
   });
@@ -74,7 +72,6 @@ export default function CreateAdminAccountModal({
         data = {
           email: data.email.trim(),
           username: data.username.trim(),
-          password: data.password.trim(),
           role: data.role,
         };
 
@@ -178,27 +175,6 @@ export default function CreateAdminAccountModal({
               })}
             />
             <HelperText>{errors.username?.message}</HelperText>
-          </div>
-          <div className="flex flex-col mt-[10px]">
-            <div>
-              <label className="text-[14px] leading-[20px] text-[#171717]/70 font-bold">
-                Password{" "}
-              </label>
-              <span className="text-[#E36761] mb-5">*</span>
-            </div>
-            <Input
-              placeholder="Enter password"
-              maxLength={20}
-              className={cn("input-md input-border mt-1", errors.password?.message && "border-err")}
-              {...register("password", {
-                ...VALIDATOR.password,
-                onChange: (event) => {
-                  setError("password", {});
-                  setValue("password", event.target.value);
-                },
-              })}
-            />
-            <HelperText>{errors.password?.message}</HelperText>
           </div>
           <div className="flex flex-col mt-[10px]">
             <div>

@@ -18,7 +18,13 @@ export const SGT: TDenom = {
   tokenType: "1",
 };
 
-export const publicRoute = ["/login", "/forgot-password", "/reset-password"];
+export const publicRoute = [
+  "/login",
+  "/forgot-password",
+  "/reset-password",
+  "/resend-password",
+  "/set-password",
+];
 
 export const TOAST_MESSAGE = {
   SUCCESS: {

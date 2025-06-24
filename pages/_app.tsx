@@ -56,7 +56,7 @@ function App({ children }: { children: React.ReactElement }) {
   }, [dispatch, router]);
 
   useEffect(() => {
-    if (!publicRoute.includes(pathname)) {
+    if (!publicRoute.some((route) => pathname.startsWith(route))) {
       dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());

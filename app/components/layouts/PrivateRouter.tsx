@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import NotAllowAccessWithSideBar from "../NotAllowAccessWithSideBar";
 import { useAllowAdminAccess } from "@/app/hooks/useAllowAdminAccess";
-// import { authActions } from "@/app/features/auth/authSlice";
 
 interface PrivateRouterProps {
   children: React.ReactNode;

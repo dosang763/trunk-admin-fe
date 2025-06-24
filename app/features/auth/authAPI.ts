@@ -70,7 +70,7 @@ const _forgotPassword: TRequest<TForgotPasswordReturn, string> = requestCreator<
 >((email: string) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${process.env.NEXT_PUBLIC_API_URL}/auth/forgot-password`, { email })
+      .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/forgot-password`, { email })
       .then((response) => {
         resolve(response);
       })
@@ -86,9 +86,7 @@ const _resetPassword: TRequest<unknown, TResetPasswordOption> = requestCreator<
 >((options: TResetPasswordOption) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/auth/reset-password/${options.token}`, {
-        password: options.password,
-      })
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/reset-password`, options)
     );
   });
 });
@@ -98,11 +96,7 @@ const _setPassword: TRequest<unknown, TSetPasswordOption> = requestCreator<
   TSetPasswordOption
 >((options: TSetPasswordOption) => {
   return new Promise((resolve) => {
-    resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/auth/set-password/${options.token}`, {
-        password: options.password,
-      })
-    );
+    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/reset-password`, options));
   });
 });
 

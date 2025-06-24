@@ -7,7 +7,6 @@ import ResetPasswordComponent from "../../app/components/ResetPassword";
 const ResetPassword: NextPage = () => {
   const router = useRouter();
   const { token } = router.query;
-
   return (
     <div className="flex flex-col items-center justify-center w-screen h-screen p-5">
       <Head>

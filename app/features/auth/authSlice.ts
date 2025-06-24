@@ -2,21 +2,16 @@ import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@redu
 import { TActionStage, TError } from "../../classes/API";
 import { LOCAL_STORAGE_KEYS } from "../../classes/Storage";
 import { TRoute } from "../route/routeSlice";
-import { ISocial } from "../user/userSlice";
 import authAPI, { TLoginOption, TResetPasswordOption, TSetPasswordOption } from "./authAPI";
+import jwt from "jsonwebtoken";
 
 export type TUser = {
-  id?: number;
-  username?: string;
-  email?: string;
-  role?: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-  password?: string | null;
-  iat?: number;
-  exp?: number;
-  activated?: boolean;
-  social?: ISocial;
+  email: string;
+  exp: number;
+  iat: number;
+  id: number;
+  role: string;
+  username: string;
 };
 
 type Error = {
@@ -64,7 +59,9 @@ export type TAuthState = {
   bFiveMinutesLeft?: boolean;
 };
 
-const initialState: TAuthState = {};
+const initialState: TAuthState = {
+  bResetPasswordTokenExpired: false,
+};
 
 const _setToken: CaseReducer<TAuthState, PayloadAction<string | undefined>> = (state, action) => {
   state.token = action.payload;
@@ -103,6 +100,7 @@ const _setProfile: CaseReducer<TAuthState, PayloadAction<TUser | undefined>> = (
 
 const _logout: CaseReducer<TAuthState> = (state) => {
   state.token = undefined;
+  state.user = undefined;
   window && window.localStorage.clear();
   state.bAccessTokenExpired = false;
   state.bAdminAct = false;
@@ -115,6 +113,18 @@ const _resetLoadingResetPassword: CaseReducer<TAuthState> = (state) => {
 
 const _resetPasswordTokenExprired: CaseReducer<TAuthState> = (state) => {
   state.bResetPasswordTokenExpired = undefined;
+};
+
+const _setResetPasswordTokenExprired: CaseReducer<TAuthState, PayloadAction<string>> = (
+  state,
+  action
+) => {
+  const tokenDecode = jwt.decode(action.payload) as jwt.JwtPayload;
+  if (tokenDecode && tokenDecode.exp && tokenDecode.exp < Date.now() / 1000) {
+    state.bResetPasswordTokenExpired = true;
+  } else {
+    state.bResetPasswordTokenExpired = false;
+  }
 };
 
 const _setLoadingSetPassword: CaseReducer<TAuthState> = (state) => {
@@ -260,6 +270,8 @@ const authSlice = createSlice({
     setAccessTokenExpired: _setAccessTokenExpired,
     checkAdminAct: _checkAdminAct,
     checkFiveMinutesLeft: _checkFiveMinutesLeft,
+
+    checkTokenResetPasswordExprired: _setResetPasswordTokenExprired,
   },
   extraReducers: (builder) => {
     builder.addCase(login.pending, (state) => {
@@ -275,6 +287,11 @@ const authSlice = createSlice({
       if (state.user) {
         state.user.username = action.payload.username;
       }
+      if (accessToken) {
+        const userDecode = jwt.decode(accessToken) as jwt.JwtPayload;
+        state.user = userDecode as TUser;
+      }
+
       window && window.localStorage.setItem(LOCAL_STORAGE_KEYS.accessToken, accessToken || "");
       window && window.localStorage.setItem(LOCAL_STORAGE_KEYS.refreshToken, refreshToken || "");
     });
@@ -305,14 +322,13 @@ const authSlice = createSlice({
       //     password,
       // };
     });
-
-    builder.addCase(fetchProfile.fulfilled, (state, action) => {
-      const profile = action.payload;
-      state.user = profile;
-    });
-    builder.addCase(fetchProfile.rejected, (state) => {
-      state.user = undefined;
-    });
+    // builder.addCase(fetchProfile.fulfilled, (state, action) => {
+    //   const profile = action.payload;
+    //   state.user = profile;
+    // });
+    // builder.addCase(fetchProfile.rejected, (state) => {
+    //   state.user = undefined;
+    // });
 
     builder.addCase(forgotPassword.pending, (state) => {
       state.bLoadingForgotPassword = "pending";
@@ -350,12 +366,6 @@ const authSlice = createSlice({
       state.bLoadingSetPassword = "rejected";
     });
 
-    builder.addCase(fetchResetPasswordToken.fulfilled, (state) => {
-      state.bResetPasswordTokenExpired = false;
-    });
-    builder.addCase(fetchResetPasswordToken.rejected, (state) => {
-      state.bResetPasswordTokenExpired = true;
-    });
     builder.addCase(fetchSetPasswordToken.fulfilled, (state) => {
       state.bSetPasswordTokenExpired = false;
     });

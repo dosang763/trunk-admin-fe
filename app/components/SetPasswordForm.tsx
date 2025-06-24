@@ -89,7 +89,7 @@ const SetPasswordForm = (props: Props) => {
       authAsyncActions.setPassword({
         token: props.token as string,
         password: newPassword,
-      }),
+      })
     );
   }, [newPassword, confirmPassword, dispatch, validator, props.token]);
 
@@ -101,7 +101,7 @@ const SetPasswordForm = (props: Props) => {
           title: "Password created",
           description: "Your password has been set successfully.",
           type: "success",
-        }),
+        })
       );
     } else if (authState.bLoadingSetPassword === "rejected") {
       dispatch(
@@ -109,12 +109,16 @@ const SetPasswordForm = (props: Props) => {
           title: "Password set failed",
           description: "The password link was invalid.",
           type: "danger",
-        }),
+        })
       );
       setTimeout(() => {
         router.push("/exprired");
       }, 2500);
     }
+
+    return () => {
+      dispatch(authActions.resetLoadingResetPassword());
+    };
   }, [authState.bLoadingSetPassword, dispatch, router]);
 
   const handleOnPasswordErrorBtnClicked = useCallback(() => {
@@ -138,7 +142,7 @@ const SetPasswordForm = (props: Props) => {
       handleOnPasswordErrorBtnClicked();
       setNewPassword(event.target.value);
     },
-    [handleOnPasswordErrorBtnClicked],
+    [handleOnPasswordErrorBtnClicked]
   );
 
   const handleOnChangeConfirmPassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
@@ -146,7 +150,7 @@ const SetPasswordForm = (props: Props) => {
       handleOnConfirmPasswordErrorBtnClicked();
       setConfirmPassword(event.target.value);
     },
-    [handleOnConfirmPasswordErrorBtnClicked],
+    [handleOnConfirmPasswordErrorBtnClicked]
   );
 
   const handleTogglePasswordRule = useCallback(() => {
@@ -178,7 +182,7 @@ const SetPasswordForm = (props: Props) => {
               "input-md w-full mt-1 placeholder:text-[#171717]/30 pr-10",
               errors.requirePassword || errors.securityNewPassword
                 ? "input-error pr-20"
-                : "input-border",
+                : "input-border"
             )}
             maxLength={100}
             value={newPassword}
@@ -247,7 +251,7 @@ const SetPasswordForm = (props: Props) => {
               "input-md w-full mt-1 placeholder:text-[#171717]/30 pr-10",
               errors.requireConfirmPassword || errors.confirmPasswordNotMatch
                 ? "input-error pr-20"
-                : "input-border",
+                : "input-border"
             )}
             maxLength={100}
             value={confirmPassword}
@@ -306,7 +310,7 @@ const SetPasswordForm = (props: Props) => {
         <div
           className={classNames(
             "text-[14px] leading-[22px] font-semibold w-full flex flex-rows items-center justify-between",
-            "cursor-pointer",
+            "cursor-pointer"
           )}
           onClick={handleTogglePasswordRule}
         >
@@ -314,8 +318,8 @@ const SetPasswordForm = (props: Props) => {
           <button type="button" className="w-3">
             <HalfArrowLeftIcon
               className={classNames(
-                "transition-all duration-500",
-                hidePasswordRule ? "rotate-180" : "rotate-[270deg]",
+                "transition-all duration-500 w-full",
+                hidePasswordRule ? "rotate-180" : "rotate-[270deg]"
               )}
             />
           </button>
@@ -323,7 +327,7 @@ const SetPasswordForm = (props: Props) => {
         <div
           className={classNames(
             "text-[14px] leading-5 text-[#171717]/80 transition-all duration-500 overflow-hidden",
-            hidePasswordRule ? "h-0 pt-0" : "h-25 pt-4",
+            hidePasswordRule ? "h-0 pt-0" : "h-25 pt-4"
           )}
         >
           <p>
@@ -374,13 +378,14 @@ const SetPasswordForm = (props: Props) => {
   }, [renderConfirmationPasswordInput, renderNewPasswordInput, renderPasswordRules]);
 
   useEffect(() => {
-    dispatch(authActions.setLoadingSetPassword());
-    dispatch(authActions.setPasswordTokenExprired());
-    dispatch(authAsyncActions.fetchSetPasswordToken(props.token as string));
-  }, [dispatch, props.token]);
+    return () => {
+      dispatch(authActions.setLoadingSetPassword());
+      dispatch(authActions.setPasswordTokenExprired());
+      dispatch(authActions.resetPasswordTokenExprired());
+    };
+  }, [dispatch]);
 
   const renderMain = useCallback((): React.ReactElement => {
-    if (authState.bSetPasswordTokenExpired == undefined) return <div></div>;
     if (authState.bSetPasswordTokenExpired) return <SetPasswordTokenAnnouncement />;
 
     return (

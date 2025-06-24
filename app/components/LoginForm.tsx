@@ -17,6 +17,7 @@ import EyeIcon from "./icons/EyeIcon";
 import LoadingIcon from "./icons/LoadingIcon";
 import HelperText from "./commons/HelperText";
 import { accessTokenStorage } from "../utils/storageManager";
+import Link from "next/link";
 
 const rules: TRule[] = [
   {
@@ -283,12 +284,11 @@ const LoginForm = () => {
             <span>Log in</span>
           </Button>
         </div>
-        {/* <Link
-          href="/forgot-password"
-          className="self-end mt-4 text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer"
-        >
-          Forgot password?
-        </Link> */}
+        <Link href="/forgot-password" passHref>
+          <div className="text-right mt-4 text-[16px] leading-[22px] text-[#5796EA] font-bold cursor-pointer">
+            Forgot password?
+          </div>
+        </Link>
       </form>
     </div>
   );
