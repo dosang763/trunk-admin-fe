@@ -138,7 +138,7 @@ const fetchClaimRequestList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchClaimRequestWebtoonAuthorList = createAsyncThunk(
@@ -158,7 +158,7 @@ const fetchClaimRequestWebtoonAuthorList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const countClaimRequest = createAsyncThunk(
@@ -176,7 +176,7 @@ const countClaimRequest = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _changeTabHeader: CaseReducer<
@@ -193,7 +193,7 @@ const _changeTabHeader: CaseReducer<
 
 const _handleChangeFilter: CaseReducer<TClaimState, PayloadAction<TRequestOption>> = (
   state,
-  action,
+  action
 ) => {
   state.filters.email = action.payload.email;
   state.filters.page = action.payload.page;
@@ -234,7 +234,7 @@ const claimSlice = createSlice({
                 .replaceAll(",", ", "),
             },
           },
-          email: item.user?.email || item.user.social?.socialId,
+          // email: item.user?.email || item.user.social?.socialId,
           id: item.id,
           time: state.headerTab === TAB_KEY.PENDING ? item.createdAt : item.updatedAt,
           status: item.status,

@@ -3,10 +3,10 @@ import { authAsyncActions, TUser } from "../features/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "./common";
 import { claimRequestsAsyncActions } from "../features/claim/claimSlice";
 
-export const useProfileUser = (): TUser => {
+export const useProfileUser = (): Partial<TUser> => {
   const dispatch = useAppDispatch();
 
-  const [profileUser, setProfileUser] = useState<TUser>({});
+  const [profileUser, setProfileUser] = useState<Partial<TUser>>({});
   const { token, user } = useAppSelector((state) => state.auth);
 
   useLayoutEffect(() => {

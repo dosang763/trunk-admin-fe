@@ -55,7 +55,6 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     reset,
   } = methods;
 
-  const [isEnableEpisodeString, setIsEnableEpisodeString] = useState(false);
   const [episodeImages, setEpisodeImages] = useState<string[]>([]);
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
   const [isUploadingEpisodeImage, setUploadingEpisodeImage] = useState<boolean>(false);
@@ -104,8 +103,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         thumbnail: episode.thumbnail,
         isEnableEpisodeString: !!episode.episodeString,
       });
-      setIsEnableEpisodeString(!!episode.episodeString);
-    } else if (nextEpisode) reset({ episodeNumber: nextEpisode });
+    } else if (nextEpisode) reset({ ...defaultValues, episodeNumber: nextEpisode });
   }, [nextEpisode, episode]);
 
   const rows = [

@@ -25,8 +25,8 @@ const EpisodeUploadComponent = () => {
           title: data.title.trim(),
           episodeNumber: Number(data.episodeNumber),
           images: transformFilter.images.map((item: string) => ({ path: item })),
+          noneUserViewing: data.noneUserViewing,
         };
-
         const res = await comicApi.createEpisode(params);
         if (res.status === 201) {
           dispatch(
