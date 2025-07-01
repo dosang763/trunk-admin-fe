@@ -28,3 +28,8 @@ export enum DISPLAY_TYPE {
   GENRE_DISPLAY = "genre_display",
   POPULAR_DISPLAY = "popular_display",
 }
+
+export enum PAYMENT_TYPE {
+  FREE = "free",
+  PAID = "paid",
+}

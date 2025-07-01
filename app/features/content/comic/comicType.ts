@@ -1,4 +1,4 @@
-import { STATUS } from "@/app/utils/enum";
+import { PAYMENT_TYPE, STATUS } from "@/app/utils/enum";
 import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
 import { DateFeildFilter } from "./comicSlice";
@@ -191,6 +191,10 @@ export interface EpisodeInfo {
   bgColor: string;
   content: Content;
   images: Image[];
+
+  paymentAmount: number | null;
+  paymentType: string;
+  paymentUnit: string;
 }
 
 export interface Image {
@@ -227,6 +231,10 @@ export interface EpisodeForm {
   noneUserViewing: boolean;
   images: string[];
   isEnableEpisodeString: boolean;
+
+  paymentType: PAYMENT_TYPE;
+  paymentUnit: string;
+  paymentAmount: number | null;
 }
 export interface EpisodeRequest {
   title: string;
@@ -238,6 +246,10 @@ export interface EpisodeRequest {
   noneUserViewing: boolean;
   images: string[];
   contentId: number;
+
+  paymentType: PAYMENT_TYPE;
+  paymentUnit: string;
+  paymentAmount: number | null;
 }
 
 // export interface EpisodeRequest {

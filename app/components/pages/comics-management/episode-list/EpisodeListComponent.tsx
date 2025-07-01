@@ -11,7 +11,7 @@ import comicApi from "../../../../features/content/comic/comicApi";
 import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
 import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
-import { formatIntBalance } from "../../../../utils/format";
+// import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
   const router = useRouter();
@@ -181,7 +181,7 @@ const EpisodeListComponent = () => {
     {
       title: "User Payment Type",
       width: "200px",
-      render: (_, item) => <>{item?.id}</>,
+      render: (_, item) => <div className="capitalize">{item?.paymentType}</div>,
     },
     {
       title: "Non-User Viewing",
@@ -194,32 +194,12 @@ const EpisodeListComponent = () => {
     },
     {
       title: "Purchases",
-      render: (_, item) => <>{item?.id}</>,
-    },
-    {
-      title: "Revenue",
-      width: "150px",
-      render: (_, item) => (
-        <>
-          <div>{formatIntBalance(0)} FLKZ</div>
-          <div>{formatIntBalance(0)} EP</div>
-        </>
-      ),
+      render: (_, item) => <>-</>,
     },
     {
       title: "Author Payment Format",
       width: "200px",
-      render: (_, item) => <>{item?.id}</>,
-    },
-    {
-      title: "Author Earning",
-      width: "150px",
-      render: (_, item) => (
-        <>
-          <div>{formatIntBalance(0)} FLKZ</div>
-          <div>{formatIntBalance(0)} EP</div>
-        </>
-      ),
+      render: (_, item) => <>-</>,
     },
     {
       title: "Edit",

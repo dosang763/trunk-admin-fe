@@ -8,6 +8,7 @@ import { TEpisodeEditRequest } from "@/app/features/content/comic/comicType";
 import moment from "moment";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
+import { PAYMENT_TYPE } from "@/app/utils/enum";
 
 const EpisodeEditComponent = () => {
   const router = useRouter();
@@ -30,6 +31,9 @@ const EpisodeEditComponent = () => {
           episodeNumber: !transformFilter.isEnableEpisodeString ? Number(data.episodeNumber) : null,
           images: transformFilter.images.map((item: string) => ({ path: item })),
           episodeString: transformFilter.isEnableEpisodeString ? data.episodeString : "",
+          noneUserViewing: data.noneUserViewing,
+          paymentAmount:
+            transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         },
       };
 

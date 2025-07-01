@@ -15,6 +15,9 @@ import ImageUploadMultiField from "../field-controller/ImageUploadMultiField";
 import TitleField from "../field-controller/TitleField";
 import EpisodeNumberField from "../field-controller/EpisodeNumberField";
 import ExpectedReleaseDateField from "../field-controller/ExpectedReleaseDateField";
+import UserPaymentType from "../field-controller/UserPaymentType";
+import PaymentAmount from "../field-controller/PaymentAmount";
+import { PAYMENT_TYPE } from "@/app/utils/enum";
 
 interface Props {
   isEdit?: boolean;
@@ -32,6 +35,9 @@ const defaultValues: EpisodeForm = {
   noneUserViewing: false,
   images: [],
   isEnableEpisodeString: false,
+  paymentType: PAYMENT_TYPE.FREE,
+  paymentUnit: "krw",
+  paymentAmount: null,
 };
 
 const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
@@ -95,8 +101,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         episodeNumber: episode.episodeString ? null : episode.episodeNumber,
         episodeString: episode.episodeString,
         expectedReleaseDate: moment(episode.expectedReleaseDate).format("YYYY-MM-DD HH:mm"),
-        // paymentType: episode.paymentType,
-        // amount: String(Number(episode.amount) || ""),
+        paymentType: episode.paymentType as PAYMENT_TYPE,
+        paymentAmount: episode.paymentAmount,
+        paymentUnit: episode.paymentUnit,
         bgColor: episode.bgColor,
         noneUserViewing: episode.nonUserViewing,
         images: episode.images.map((image) => image.path),
@@ -105,6 +112,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       });
     } else if (nextEpisode) reset({ ...defaultValues, episodeNumber: nextEpisode });
   }, [nextEpisode, episode]);
+
+  const a = watch();
+  console.log(a);
 
   const rows = [
     <FormGrid.Column
@@ -122,99 +132,16 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       title={isExpiredRelease ? "Release Date" : "Expected Release Date"}
       item={<ExpectedReleaseDateField name="expectedReleaseDate" control={control} withDay />}
     />,
-    // <FormGrid.Column
-    //   key="User Payment Type"
-    //   title="User Payment Type"
-    //   item={
-    //     <Controller
-    //       name="paymentType"
-    //       control={control}
-    //       render={({ field }) => (
-    //         <div className="flex items-center gap-10">
-    //           <div className="flex items-center gap-2">
-    //             <Input
-    //               id="Free"
-    //               {...field}
-    //               type="radio"
-    //               value={EWebtoonEpisodePaymentType.FREE}
-    //               checked={field.value === EWebtoonEpisodePaymentType.FREE}
-    //               onClick={() => handleClickPaymentType(EWebtoonEpisodePaymentType.FREE)}
-    //               className="w-5 h-5 cursor-pointer"
-    //             />
-    //             <label htmlFor="Free" className="cursor-pointer">
-    //               Free
-    //             </label>
-    //           </div>
-    //           <div className="flex items-center gap-2">
-    //             <Input
-    //               id={"FLKZ"}
-    //               {...field}
-    //               type="radio"
-    //               value={EWebtoonEpisodePaymentType.GT}
-    //               checked={field.value === EWebtoonEpisodePaymentType.GT}
-    //               onClick={() => handleClickPaymentType(EWebtoonEpisodePaymentType.GT)}
-    //               className="w-5 h-5 cursor-pointer"
-    //             />
-    //             <label htmlFor="FLKZ" className="cursor-pointer">
-    //               FLKZ
-    //             </label>
-    //           </div>
-    //           <div className="flex items-center gap-2">
-    //             <Input
-    //               id={"EP"}
-    //               {...field}
-    //               type="radio"
-    //               value={EWebtoonEpisodePaymentType.RT}
-    //               checked={field.value === EWebtoonEpisodePaymentType.RT}
-    //               onClick={() => handleClickPaymentType(EWebtoonEpisodePaymentType.RT)}
-    //               className="w-5 h-5 cursor-pointer"
-    //             />
-    //             <label htmlFor="EP" className="cursor-pointer">
-    //               EP
-    //             </label>
-    //           </div>
-    //         </div>
-    //       )}
-    //     />
-    //   }
-    // />,
-    // <FormGrid.Column
-    //   key="Amount"
-    //   title="Amount"
-    //   item={
-    //     <Controller
-    //       name="amount"
-    //       control={control}
-    //       rules={{
-    //         required:
-    //           watch("paymentType") !== EWebtoonEpisodePaymentType.FREE && "The field is required",
-    //         validate: {
-    //           greaterThan0: (value) => {
-    //             if (watch("paymentType") === EWebtoonEpisodePaymentType.FREE) return;
-
-    //             return value.length && !Number(value) ? "Amount must be greater than 0" : undefined;
-    //           },
-    //         },
-    //       }}
-    //       render={({ field: { onChange, ...field } }) => (
-    //         <>
-    //           <Input
-    //             {...field}
-    //             onChange={(e) => {
-    //               const value = e.target.value;
-    //               if (!REG_EXP.DECIMAL_NUMBER.test(value)) return;
-
-    //               onChange(value);
-    //             }}
-    //             className={cn("input-border input-sm w-1/2", errors.amount && "!border-red-400")}
-    //             disabled={getValues("paymentType") === EWebtoonEpisodePaymentType.FREE}
-    //           />
-    //           {errors.amount && <p className="text-red-400">{errors.amount.message}</p>}
-    //         </>
-    //       )}
-    //     />
-    //   }
-    // />,
+    <FormGrid.Column
+      key="User Payment Type"
+      title="User Payment Type"
+      item={<UserPaymentType name="paymentType" control={control} />}
+    />,
+    <FormGrid.Column
+      key="Amount"
+      title="Amount"
+      item={<PaymentAmount name="paymentAmount" control={control} />}
+    />,
     <FormGrid.Column
       key="Image"
       title="Image (200 x 120)"
