@@ -1,6 +1,8 @@
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import menuManagementAPI, {
+  IMenu,
   TAdminInfo,
+  TMenuAllowAdminAccessData,
   TMenuManagementRequest,
   TStatusMenu,
   TStatusMenuRequest,
@@ -24,10 +26,10 @@ export type TSectionsPage =
 export type TDataMenu = {
   sections: TSectionsPage;
   labelDetailPage: string;
-  valueActiveDetailPage: keyof IMenu;
+  valueActiveDetailPage: keyof IMenuState;
 };
 
-export interface IMenu {
+export interface IMenuState {
   id: number;
   createdAt: string;
   updatedAt: string;
@@ -39,20 +41,18 @@ export interface IMenu {
   order: number;
   status: string;
   parentId: number;
-  children: ISubMenu[];
+  children?: ISubMenu[];
 }
-
-export type ISubMenu = Omit<IMenu, "children">;
-
-export type ImenuManagement = Omit<IMenu, "children"> & { parentLabel: string };
-
+export type ISubMenu = Omit<IMenuState, "children">;
+export type ImenuManagement = Omit<IMenuState, "children"> & { parentLabel: string };
 export type TMenuManagementState = {
   menuManagement: ImenuManagement[];
   statusMenu: TStatusMenu[];
-  menuAllowAdminAccess: IMenu[];
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[];
   adminInfo: TAdminInfo | null;
   adminRole: ROLE_ADMIN;
   bMenuUpdating?: TActionStage;
+  isLoadingMenu?: TActionStage;
 };
 
 const initialState: TMenuManagementState = {
@@ -108,10 +108,13 @@ const updateMenuManagement = createAsyncThunk(
   }
 );
 
-const fetchMenuAllowAdminAccess = createAsyncThunk("get/menu-allow-admin-access", async () => {
-  const res = await menuManagementAPI.fetMenuAllowAdminAccess({});
-  return res.data;
-});
+const fetchMenuAllowAdminAccess = createAsyncThunk(
+  "get/menu-allow-admin-access",
+  async (adminId: string) => {
+    const res = await menuManagementAPI.fetMenuAllowAdminAccess(adminId);
+    return res.data;
+  }
+);
 
 const _setStatusMenu: CaseReducer<TMenuManagementState, PayloadAction<number>> = (
   state,
@@ -232,9 +235,24 @@ const menuManagementSlice = createSlice({
       .addCase(updateMenuManagement.rejected, (state) => {
         state.bMenuUpdating = "rejected";
       });
-    builder.addCase(fetchMenuAllowAdminAccess.fulfilled, (state, action) => {
-      state.menuAllowAdminAccess = action.payload.data;
-    });
+    builder
+      .addCase(fetchMenuAllowAdminAccess.pending, (state) => {
+        state.isLoadingMenu = "pending";
+      })
+      .addCase(fetchMenuAllowAdminAccess.fulfilled, (state, action) => {
+        const menuMap = action.payload.data.map((i) => {
+          if (i.children && i.children?.some((item) => item.status === STATUS.ACTIVE)) {
+            return { ...i, status: STATUS.ACTIVE };
+          }
+
+          return { ...i, status: STATUS.INACTIVE };
+        });
+        state.menuAllowAdminAccess = menuMap;
+        state.isLoadingMenu = "fulfilled";
+      })
+      .addCase(fetchMenuAllowAdminAccess.rejected, (state) => {
+        state.isLoadingMenu = "rejected";
+      });
   },
 });
 

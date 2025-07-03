@@ -8,7 +8,7 @@ import { DEFAULT_PAGE_LIMIT } from "../constants/constant";
 import adminAPI, { REQUEST_STATUS } from "../features/admin/adminAPI";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { useAppDispatch } from "../hooks/common";
 import { shortenString } from "../utils/format";
 import { removeEmptyElementFromObj } from "../utils/utils";
 import { MSG_ERROR } from "../utils/validation";
@@ -21,6 +21,7 @@ import PlusIconWhite from "./icons/PlusIconWhite";
 import { rolesOption } from "./modals/CreateAdminAccountModal";
 import { TAdmin } from "../shared/types/adminManagement.type";
 import { STATUS } from "../utils/enum";
+import useAuth from "../features/auth/hooks/useAuth";
 
 const searchField = [
   {
@@ -39,7 +40,7 @@ const AdminList = () => {
 
   const [admins, setAdmins] = useState<TAdmin[]>([]);
   const [search, setSearch] = useState<string>("");
-  const { user } = useAppSelector((state) => state.auth);
+  const { isSupperAdmin } = useAuth();
 
   const [filters, setFilters] = useState({
     page: 1,
@@ -107,25 +108,25 @@ const AdminList = () => {
     },
     {
       title: "",
-      render: (text, item) => {
-        if (!Number(user?.role))
-          return (
-            <div className="flex items-center gap-3">
-              <Button
-                className="btn btn-primary px-3 py-[10px] rounded-lg min-h-[40px] text-sm"
-                onClick={() => handleClickMenuManagement(item?.id, item?.role)}
-              >
-                Menu Management
-              </Button>
-              <button
-                type="button"
-                onClick={() => handleOnOpenModalDeleteAdmin(item as TAdmin)}
-                className="w-5 h-5 opacity-30"
-              >
-                <DeleteIcon className="icon-fill-dard" />
-              </button>
-            </div>
-          );
+      render: (_, item) => {
+        if (!isSupperAdmin) return null;
+        return (
+          <div className="flex items-center gap-3">
+            <Button
+              className="btn btn-primary px-3 py-[10px] rounded-lg min-h-[40px] text-sm"
+              onClick={() => handleClickMenuManagement(item?.id, item?.role)}
+            >
+              Menu Management
+            </Button>
+            <button
+              type="button"
+              onClick={() => handleOnOpenModalDeleteAdmin(item as TAdmin)}
+              className="w-5 h-5 opacity-30"
+            >
+              <DeleteIcon className="icon-fill-dard" />
+            </button>
+          </div>
+        );
       },
     },
   ];
@@ -297,7 +298,7 @@ const AdminList = () => {
         <Table
           displayTotal
           additionalFilterComponent={
-            !Number(user?.role) ? (
+            isSupperAdmin ? (
               <Button
                 onClick={handleOnOpenModalCreateAdminAccount}
                 className="btn btn-primary px-3 py-[10px] rounded-lg"

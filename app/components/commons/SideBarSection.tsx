@@ -4,15 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { TRoute, routeActions } from "../../features/route/routeSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { useIsExpand } from "../../hooks/useIsSideBarSectionActive";
-// import { ClaimIcon } from "../icons/ClaimIcon";
-// import DiagramIcon from "../icons/DiagramIcon";
 import DropDownIcon from "../icons/DropDownIcon";
-// import SettingIcon from "../icons/SettingIcon";
-// import UserBusinessIcon from "../icons/UserBusinessIcon";
-// import UserIcon from "../icons/UserIcon";
-import { ISubMenu } from "@/app/features/admin/menuManagementSlice";
 import { useIsActive } from "@/app/hooks/useIsActive";
 import Link from "next/link";
+import { IChild } from "@/app/features/admin/menuManagementAPI";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   title: string;
@@ -20,7 +15,7 @@ interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   route: TRoute | string;
   icon?: React.ReactNode;
   showRedDot?: boolean;
-  subMenu?: ISubMenu[];
+  subMenu?: IChild[];
   handleClickTab: () => void;
 }
 
@@ -51,8 +46,8 @@ const SideBarSection = ({
       e.stopPropagation();
       e.preventDefault();
       handleClickTab && handleClickTab();
-      dispatch(routeActions.setRoute(isSubMenu ? subMenu[0].route : route));
-      router.push(isSubMenu ? subMenu[0].route : route);
+      dispatch(routeActions.setRoute(isSubMenu ? subMenu[0].menu.route : route));
+      router.push(isSubMenu ? subMenu[0].menu.route : route);
     },
     [handleClickTab, keyRoute, routeHere, dispatch, router, route]
   );
@@ -123,30 +118,30 @@ const SideBarSection = ({
             <div className="flex flex-col">
               {subMenu.map((item, i) => {
                 return (
-                  <Link passHref key={i} href={item.route}>
+                  <Link passHref key={i} href={item.menu.route}>
                     <div
                       className={cn(
                         "flex justify-start relative items-center px-6 py-3 min-h-[20px]",
                         {
                           "!bg-[#363636]":
-                            routeHere.includes(item.route) &&
-                            item.route === "/statistics/overall-stats",
+                            routeHere.includes(item.menu.route) &&
+                            item.menu.route === "/statistics/overall-stats",
                           "justify-center": !accessibilityState.bSidebarOn,
                         }
                       )}
                     >
-                      {routeHere.includes(item.route) && <div className="active-route"></div>}
+                      {routeHere.includes(item.menu.route) && <div className="active-route"></div>}
                       <div className={cn("ml-3 mr-4 last:mr-0 ")}>•</div>
                       {accessibilityState.bSidebarOn && (
                         <div
                           className={cn(
                             "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
                             {
-                              "!text-white": routeHere.includes(item.route),
+                              "!text-white": routeHere.includes(item.menu.route),
                             }
                           )}
                         >
-                          {item.label}
+                          {item.menu.label}
                         </div>
                       )}
                     </div>

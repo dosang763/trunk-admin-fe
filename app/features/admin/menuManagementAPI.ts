@@ -15,7 +15,7 @@ type TMenuManagementData = {
   updatedAt: string;
 };
 
-type TMenuAllowAdminAccessData = {
+export type TMenuAdminData = {
   id: number;
   createdAt: string;
   updatedAt: string;
@@ -27,8 +27,46 @@ type TMenuAllowAdminAccessData = {
   order: number;
   status: string;
   parentId: number;
-  children: Omit<TMenuAllowAdminAccessData, "children">[];
+  children: Omit<TMenuAdminData, "children">[];
 };
+
+export type TMenuAllowAdminAccessData = {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  key: string;
+  label: string;
+  icon: string;
+  route: string;
+  order: number;
+  status: STATUS;
+  parentId: number;
+  children?: IChild[];
+};
+
+export interface IChild {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  menu: TMenuAllowAdminAccessData;
+  status: STATUS;
+}
+
+export interface IMenu {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
+  key: string;
+  label: string;
+  icon: string;
+  route: string;
+  order: number;
+  status: string;
+  parentId: number;
+}
 
 export type TStatusMenuData = {
   id: number;
@@ -51,6 +89,7 @@ type TUpdateMenuManagementReturn = {
 };
 
 export type TMenuAllowAdminAccessReturn = IResponseData<TMenuAllowAdminAccessData[]>;
+export type TMenuAdminReturn = IResponseData<TMenuAdminData[]>;
 export type TStatusMenuReturn = IResponseData<TStatusMenuData[]>;
 export type TStatusMenuRequest = {
   adminId: number;
@@ -80,8 +119,8 @@ export type TMenuManagementRequest = {
   actionMenuActive: TStatus[];
 };
 
-const _fetchMenuManagement: TRequest<TMenuAllowAdminAccessReturn, unknown> = requestCreator<
-  TMenuAllowAdminAccessReturn,
+const _fetchMenuManagement: TRequest<TMenuAdminReturn, unknown> = requestCreator<
+  TMenuAdminReturn,
   unknown
 >(() => {
   return new Promise((resolve) => {
@@ -147,13 +186,11 @@ const _fetMenuAllowAdminAccess: TRequest<TMenuAllowAdminAccessReturn, unknown> =
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/menu`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/menu/my-menu`));
   });
 });
 
-const fetchMenuManagement = attachAbortController<TMenuAllowAdminAccessReturn, unknown>(
-  _fetchMenuManagement
-);
+const fetchMenuManagement = attachAbortController<TMenuAdminReturn, unknown>(_fetchMenuManagement);
 
 const fetchStatusMenuById = attachAbortController<TStatusMenuReturn, number>(_fetchStatusMenuById);
 const fetchAdminInfoById = attachAbortController<TAdminInfoReturn, number>(_fetchAdminInfoById);
@@ -169,7 +206,7 @@ const updateMenuManagement = attachAbortController<
   TMenuManagementRequest
 >(_updateMenuManagement);
 
-const fetMenuAllowAdminAccess = attachAbortController<TMenuAllowAdminAccessReturn, unknown>(
+const fetMenuAllowAdminAccess = attachAbortController<TMenuAllowAdminAccessReturn, string>(
   _fetMenuAllowAdminAccess
 );
 

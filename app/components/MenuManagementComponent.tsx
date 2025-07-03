@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { NUMBER_OF_ROWS } from "../config/decentralize";
 import {
   menuManagementActions,
@@ -18,7 +18,10 @@ const MenuManagementComponent = () => {
   const { menuManagement, statusMenu, adminRole, adminInfo, bMenuUpdating } = useAppSelector(
     (state) => state.menuManagement
   );
-  const [selectAll, setSelectAll] = useState<boolean>(false);
+  const selectAll = useMemo(
+    () => statusMenu.filter((i) => i.status === STATUS.ACTIVE).length === statusMenu.length,
+    [statusMenu]
+  );
 
   const { adminId, role } = router.query;
 
@@ -59,7 +62,6 @@ const MenuManagementComponent = () => {
   );
 
   const handleClickSelectAll = useCallback(() => {
-    setSelectAll(selectAll ? false : true);
     dispatch(menuManagementActions.setSelectAll(selectAll ? false : true));
   }, [dispatch, selectAll]);
 

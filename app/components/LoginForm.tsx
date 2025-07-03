@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import methods from "validator";
 import { TObject, TRule } from "../classes/Validator";
 import { authActions, authAsyncActions } from "../features/auth/authSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
+import { useAppDispatch } from "../hooks/common";
 import { useValidator } from "../hooks/useValidator";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
@@ -18,6 +18,7 @@ import LoadingIcon from "./icons/LoadingIcon";
 import HelperText from "./commons/HelperText";
 import { accessTokenStorage } from "../utils/storageManager";
 import Link from "next/link";
+import useAuth from "../features/auth/hooks/useAuth";
 
 const rules: TRule[] = [
   {
@@ -42,9 +43,7 @@ const LoginForm = () => {
   const rfForm = useRef<HTMLFormElement>(null);
   const validator = useValidator(rules);
 
-  const { token, bLogging, loginError, loginErrorMessage, previousRoute } = useAppSelector(
-    (state) => state.auth
-  );
+  const { token, bLogging, loginError, loginErrorMessage, previousRoute, user } = useAuth();
 
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -81,7 +80,7 @@ const LoginForm = () => {
         }
       }
     })();
-  }, [dispatch, token, router]);
+  }, [dispatch, user, router]);
 
   useEffect(() => {
     if (bLogging == "rejected" && loginError) {

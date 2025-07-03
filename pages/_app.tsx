@@ -17,15 +17,13 @@ import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
 import { menuManagementAsyncActions } from "../app/features/admin/menuManagementSlice";
 import { PersistGate } from "redux-persist/integration/react";
-import { publicRoute } from "@/app/constants/constant";
 import "../styles/globals.css";
 
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);
+  const { user } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
-  const pathname = router.pathname;
-  // App context
   const [langSelected, setLangSelected] = useState<TLanguage>("en");
 
   const appContextValue: IAppContext = {
@@ -56,12 +54,12 @@ function App({ children }: { children: React.ReactElement }) {
   }, [dispatch, router]);
 
   useEffect(() => {
-    if (!publicRoute.some((route) => pathname.startsWith(route))) {
+    if (user?.id) {
       dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
-      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess());
+      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
     }
-  }, [dispatch, pathname]);
+  }, [user]);
 
   useEffect(() => {
     // get old token from local storage
