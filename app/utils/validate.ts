@@ -2,11 +2,11 @@ import isURL from "validator/lib/isURL";
 import { TErrorBadge } from "../features/configuration/badgeConfigurationSlice";
 import { convertArrayToEmpty } from "./array";
 import { ROUTES, TRoute } from "../features/route/routeSlice";
-import { IMenu } from "../features/admin/menuManagementSlice";
 import { TSystemConfigurationTab } from "../features/configuration/systemConfigurationSlice";
 import { TClaimHeaderTabs } from "../features/claim/claimSlice";
 import { TShortName } from "../hooks/useIsSideBarSectionActive";
 import { DECENTRALIZE_ID, TITLE_SIDEBAR_SECTION } from "../config/decentralize";
+import { TMenuAllowAdminAccessData } from "../features/admin/menuManagementAPI";
 
 export const DECIMAL_REGEX = /^(\d{0,4})(\.\d{0,2})?$/;
 export const INTEGER_REGEX = /^\d{0,4}$/;
@@ -95,8 +95,11 @@ export const isValueInObjectEmpty = <TObject extends { id?: string | number | un
   return result;
 };
 
-export const checkAllowAccess = (route: TRoute, menuAllowAdminAccess: IMenu[]): boolean => {
-  let data: IMenu | undefined;
+export const checkAllowAccess = (
+  route: TRoute,
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[]
+): boolean => {
+  let data: TMenuAllowAdminAccessData | undefined;
   if (!menuAllowAdminAccess.length) return false;
   switch (route) {
     case "/":
@@ -208,8 +211,11 @@ export const checkAllowAccess = (route: TRoute, menuAllowAdminAccess: IMenu[]): 
   else return true;
 };
 
-export const checkTabAllowAccess = (tab: string, menuAllowAdminAccess: IMenu[]): boolean => {
-  let data: IMenu | undefined;
+export const checkTabAllowAccess = (
+  tab: string,
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[]
+): boolean => {
+  let data: TMenuAllowAdminAccessData | undefined;
   if (!menuAllowAdminAccess.length) return false;
   switch (tab) {
     case "tab/character":
@@ -258,7 +264,9 @@ export const checkTabAllowAccess = (tab: string, menuAllowAdminAccess: IMenu[]):
   else return true;
 };
 
-export const findRouteAllowAccessForLogin = (menuAllowAdminAccess: IMenu[]): TRoute | null => {
+export const findRouteAllowAccessForLogin = (
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[]
+): TRoute | null => {
   if (!menuAllowAdminAccess.length) return null;
   const routeForLogin = ROUTES.find((route) => {
     const isAllowAccess = checkAllowAccess(route, menuAllowAdminAccess);
@@ -270,9 +278,9 @@ export const findRouteAllowAccessForLogin = (menuAllowAdminAccess: IMenu[]): TRo
 
 export const findFirstTab = (
   section: "system" | "claim",
-  menuAllowAdminAccess: IMenu[]
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[]
 ): TSystemConfigurationTab | TClaimHeaderTabs | null => {
-  let data: IMenu | undefined;
+  let data: TMenuAllowAdminAccessData | undefined;
   if (!menuAllowAdminAccess.length) return null;
   switch (section) {
     case "system":
@@ -319,9 +327,9 @@ const convertTabNameToValue = (id: number): TSystemConfigurationTab | TClaimHead
 
 export const findFirstRouteChild = (
   section: TShortName,
-  menuAllowAdminAccess: IMenu[]
+  menuAllowAdminAccess: TMenuAllowAdminAccessData[]
 ): TRoute | null => {
-  let data: IMenu | undefined;
+  let data: TMenuAllowAdminAccessData | undefined;
   if (!menuAllowAdminAccess.length) return null;
   switch (section) {
     case "stats":

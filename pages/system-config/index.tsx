@@ -24,7 +24,6 @@ import ConfigurationSection from "../../app/components/commons/ConfigurationSect
 import SystemHeader from "../../app/components/commons/PageHeader";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
 import Protector from "../../app/components/layouts/Protector";
-import { IMenu } from "../../app/features/admin/menuManagementSlice";
 import { TSystemConfigurationTab } from "../../app/features/configuration/systemConfigurationSlice";
 import { useAppSelector } from "../../app/hooks/common";
 import NotAllowAccess from "../../app/components/NotAllowAccess";
@@ -33,6 +32,7 @@ import ReferralLinkLimit from "../../app/components/ReferralLinkLimitSection";
 import RewardPayments from "../../app/components/RewardPaymentsSection";
 import { DECENTRALIZE_ID } from "../../app/config/decentralize";
 import LoadingFullScreen from "../../app/components/LoadingFullScreen";
+import { TMenuAllowAdminAccessData } from "@/app/features/admin/menuManagementAPI";
 
 export const tabSystemOptions = [
   {
@@ -151,42 +151,42 @@ const SystemConfiguration: NextPage = () => {
   }, [tab]);
 
   useEffect(() => {
-    let data: IMenu | undefined;
+    let data: TMenuAllowAdminAccessData | undefined;
     if (!menuAllowAdminAccess.length) return;
     switch (tab) {
       case "tab/character":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_CHARACTER_PROPERTIES,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_CHARACTER_PROPERTIES
         );
         break;
       case "tab/reward":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_REWARD_CONFIGURATION,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_REWARD_CONFIGURATION
         );
         break;
       case "tab/swap":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_SWAP_CONFIGURATION,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_SWAP_CONFIGURATION
         );
         break;
       case "tab/api-setup":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_API_SETUP_FOR_TOOMICS,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_API_SETUP_FOR_TOOMICS
         );
         break;
       case "tab/access-setting":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_ACCESS_SETTING,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_ACCESS_SETTING
         );
         break;
       case "tab/managing-categories":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGING_CATEGORIES,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGING_CATEGORIES
         );
         break;
       case "tab/managing-refLinks":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGIN_REFERRAL_LINKS,
+          (item) => item.id === DECENTRALIZE_ID.SYSTEM_MANAGIN_REFERRAL_LINKS
         );
         break;
       default:

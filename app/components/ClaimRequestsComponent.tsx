@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { DECENTRALIZE_ID } from "../config/decentralize";
 import { NETWORK_DETAILS } from "../constants/networks";
 import { listLoginSNS } from "../constants/social";
-import { IMenu } from "../features/admin/menuManagementSlice";
 import claimAPI from "../features/claim/claimAPI";
 import {
   TAsset,
@@ -26,6 +25,7 @@ import SearchBar from "./commons/SearchBar";
 import Table, { IColumn } from "./commons/Table";
 import LoadingFullScreen from "./LoadingFullScreen";
 import NotAllowAccess from "./NotAllowAccess";
+import { TMenuAllowAdminAccessData } from "../features/admin/menuManagementAPI";
 
 export const tabClaimOptions = [
   {
@@ -310,7 +310,7 @@ const ClaimRequestsComponent = () => {
   // }, [network]);
 
   useEffect(() => {
-    let data: IMenu | undefined;
+    let data: TMenuAllowAdminAccessData | undefined;
     if (!menuAllowAdminAccess.length) return;
     switch (headerTab) {
       case "0":

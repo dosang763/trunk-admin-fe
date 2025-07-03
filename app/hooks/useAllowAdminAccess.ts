@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DECENTRALIZE_ID } from "../config/decentralize";
-import { IMenu } from "../features/admin/menuManagementSlice";
 import { useAppSelector } from "./common";
+import { TMenuAllowAdminAccessData } from "../features/admin/menuManagementAPI";
 
 export const useAllowAdminAccess = (): boolean => {
   const { here: routeHere } = useAppSelector((state) => state.route);
@@ -9,19 +9,19 @@ export const useAllowAdminAccess = (): boolean => {
   const [bAllowAdminAccess, setAllowAdminAccess] = useState<boolean>(false);
 
   useEffect(() => {
-    let data: IMenu | undefined;
+    let data: TMenuAllowAdminAccessData | undefined;
     if (!menuAllowAdminAccess.length) return;
     switch (routeHere) {
       case "/":
       case "/statistics":
       case "/statistics/overall-stats":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.STATS_OVERALL_STATISTICS,
+          (item) => item.id === DECENTRALIZE_ID.STATS_OVERALL_STATISTICS
         );
         break;
       case "/statistics/platform-overview":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.STATS_PLATFORM_OVERVIEW,
+          (item) => item.id === DECENTRALIZE_ID.STATS_PLATFORM_OVERVIEW
         );
         break;
       case "/statistics/referral-stats":
@@ -35,12 +35,12 @@ export const useAllowAdminAccess = (): boolean => {
         break;
       case "/user-management/unverified-members":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.USER_UNVERIFIED_MEMBERS,
+          (item) => item.id === DECENTRALIZE_ID.USER_UNVERIFIED_MEMBERS
         );
         break;
       case "/user-management/user-activity":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.USER_ACTIVITY_TRACKING,
+          (item) => item.id === DECENTRALIZE_ID.USER_ACTIVITY_TRACKING
         );
         break;
       case "/transaction":
@@ -96,7 +96,7 @@ export const useAllowAdminAccess = (): boolean => {
         break;
       case "/admin-management/admin-activity":
         data = menuAllowAdminAccess.find(
-          (item) => item.id === DECENTRALIZE_ID.ADMIN_ACTIVITY_TRACKING,
+          (item) => item.id === DECENTRALIZE_ID.ADMIN_ACTIVITY_TRACKING
         );
         break;
       case "/event":
