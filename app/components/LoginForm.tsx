@@ -44,9 +44,6 @@ const LoginForm = () => {
   const validator = useValidator(rules);
 
   const { token, bLogging, loginError, loginErrorMessage, previousRoute } = useAuth();
-
-  console.log(token);
-
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});

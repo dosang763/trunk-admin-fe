@@ -58,6 +58,9 @@ function App({ children }: { children: React.ReactElement }) {
       dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+    } else {
+      dispatch(authActions.logout());
+      router.push("/login");
     }
   }, [user, token]);
 
