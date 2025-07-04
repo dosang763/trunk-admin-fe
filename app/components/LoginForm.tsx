@@ -43,7 +43,9 @@ const LoginForm = () => {
   const rfForm = useRef<HTMLFormElement>(null);
   const validator = useValidator(rules);
 
-  const { token, bLogging, loginError, loginErrorMessage, previousRoute, user } = useAuth();
+  const { token, bLogging, loginError, loginErrorMessage, previousRoute } = useAuth();
+
+  console.log(token);
 
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -80,7 +82,7 @@ const LoginForm = () => {
         }
       }
     })();
-  }, [dispatch, user, router]);
+  }, [dispatch, token, router]);
 
   useEffect(() => {
     if (bLogging == "rejected" && loginError) {

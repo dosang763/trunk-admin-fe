@@ -22,7 +22,7 @@ import "../styles/globals.css";
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);
-  const { user } = useAppSelector((state) => state.auth);
+  const { user, token } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
   const [langSelected, setLangSelected] = useState<TLanguage>("en");
 
@@ -54,12 +54,12 @@ function App({ children }: { children: React.ReactElement }) {
   }, [dispatch, router]);
 
   useEffect(() => {
-    if (user?.id) {
+    if (user?.id && token) {
       dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
     }
-  }, [user]);
+  }, [user, token]);
 
   useEffect(() => {
     // get old token from local storage
