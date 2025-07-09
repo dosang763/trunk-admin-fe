@@ -1,5 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { combineReducers } from "redux";
+import { createTransform, persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 import accessibilityReducer, {
   accessibilityActions,
 } from "./features/accessibility/accessibilitySlice";
@@ -62,8 +64,7 @@ import eventDetailListReducer from "./features/event/eventDetailListSlice";
 import comicReducer from "./features/content/comic/comicSlice";
 import genreReducer from "./features/content/genre/genreSlice";
 import authorReducer from "./features/content/author/authorSlice";
-import { createTransform, persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+import subscriptionReducer from "./features/SubscriptionManagement/subscriptionSlice";
 
 const rootReducer = combineReducers({
   route: routeReducer,
@@ -122,6 +123,7 @@ const rootReducer = combineReducers({
   genre: genreReducer,
   author: authorReducer,
   languageManagement: languageManagementReducer,
+  subscription: subscriptionReducer,
 });
 
 const authTransform = createTransform<TAuthState, TAuthState>(

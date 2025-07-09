@@ -84,3 +84,8 @@ export const get: any = (object: Record<string | number, any>, path: string, def
     .split(/[\.\[\]\'\"]/)
     .filter((p) => p)
     .reduce((o, p) => (o ? o[p] : defaultValue), object);
+
+export const isValidIntegerNumber = (value: string) => {
+  if (value === "") return true;
+  return /^\d+$/.test(value);
+};
