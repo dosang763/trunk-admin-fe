@@ -96,12 +96,12 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
       dataIndex: "description",
       render: (value, item) => {
         return item?.action === "add" ? (
-          <Input
+          <textarea
             value={value as string}
             onChange={(e) => {
               if (item?.id) onChangeValue(item?.id, e.target.value, "description");
             }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
+            className="border-2 h-[36px] px-2 py-1 min-w-0 w-full"
           />
         ) : (
           (value as string)
