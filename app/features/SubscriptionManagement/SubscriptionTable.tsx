@@ -73,7 +73,17 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             onChange={(e) => {
               if (item?.id) onChangeValue(item?.id, e.target.value, "price");
             }}
-            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            inputMode="decimal"
+            onKeyPress={(e) => {
+              const isNumber = /[0-9]/.test(e.key);
+              const isDot = e.key === ".";
+              const value = e.currentTarget.value;
+              const alreadyHasDot = value.includes(".");
+              const isDotAtStart = value === "";
+              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
+                e.preventDefault();
+              }
+            }}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (

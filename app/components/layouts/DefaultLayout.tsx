@@ -5,7 +5,9 @@ import React, { useCallback } from "react";
 import Footer from "../commons/Footer";
 import LoadingWrapper from "../LoadingWrapper";
 import PrivateRouter from "./PrivateRouter";
-const DynamicSidebar = dynamic(() => import("../commons/Sidebar"));
+const DynamicSidebar = dynamic(() => import("../commons/Sidebar"), {
+  ssr: false,
+});
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   title?: string;

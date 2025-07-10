@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic";
 import Head from "next/head";
-const DynamicSidebar = dynamic(() => import("./commons/Sidebar"));
+const DynamicSidebar = dynamic(() => import("./commons/Sidebar"), {
+  ssr: false,
+});
 
 const NotAllowAccessWithSideBar = () => {
   return (
