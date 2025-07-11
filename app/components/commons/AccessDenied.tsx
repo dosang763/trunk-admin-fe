@@ -17,7 +17,7 @@ const AccessDenied = ({ description, title }: AccessDeniedProps) => {
   };
 
   return (
-    <div className="container px-5 mx-auto flex flex-col justify-center items-center gap-3">
+    <div className="container px-5 mx-auto flex flex-col justify-center items-center gap-3 h-screen">
       <div className="text-2xl font-bold text-center">
         {title ?? (
           <>

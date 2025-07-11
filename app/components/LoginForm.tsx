@@ -14,7 +14,6 @@ import { Input } from "./bases/Input";
 import CloseEyeIcon from "./icons/CloseEyeIcon";
 import ErrorIcon from "./icons/ErrorIcon";
 import EyeIcon from "./icons/EyeIcon";
-import LoadingIcon from "./icons/LoadingIcon";
 import HelperText from "./commons/HelperText";
 import { accessTokenStorage } from "../utils/storageManager";
 import Link from "next/link";
@@ -44,7 +43,7 @@ const LoginForm = () => {
   const rfForm = useRef<HTMLFormElement>(null);
   const validator = useValidator(rules);
 
-  const { token, bLogging, loginError, previousRoute } = useAuth();
+  const { token, bLogging, previousRoute } = useAuth();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});
@@ -86,18 +85,6 @@ const LoginForm = () => {
       }
     })();
   }, [dispatch, token, router]);
-
-  // useEffect(() => {
-  //   if (bLogging == "rejected" && loginError) {
-  //     setErrors({
-  //       usernameNotMatch: loginError.username || "",
-  //       passwordNotMatch: loginError.password || "",
-  //     });
-  //   }
-  //   return () => {
-  //     setErrors({});
-  //   };
-  // }, [bLogging, loginError]);
 
   const handleOnUsernameErrorBtnClicked = useCallback(() => {
     const e = { ...errors };
@@ -277,15 +264,11 @@ const LoginForm = () => {
         <div>
           <Button
             onClick={handleOnLogInBtnClicked}
+            disabled={bLogging === "pending"}
             type="button"
             className="btn btn-primary btn-lg w-full font-bold leading-[22px]"
           >
-            {bLogging === "pending" && (
-              <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
-                <LoadingIcon className="fill-icon-dark animate-spin" />
-              </div>
-            )}
-            <span>Log in</span>
+            Log in
           </Button>
         </div>
         <Link href="/forgot-password" passHref>

@@ -276,7 +276,7 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(login.pending, (state) => {
-      // state.bLogging = "pending";
+      state.bLogging = "pending";
       state.loginError = undefined;
     });
     builder.addCase(login.fulfilled, (state, action) => {
@@ -298,39 +298,9 @@ const authSlice = createSlice({
     });
     builder.addCase(login.rejected, (state, action) => {
       state.bLogging = "rejected";
-      // const type = (action.payload as Error)?.type;
-      const message = (action.payload as Error)?.message;
-      state.loginErrorMessage = message;
-
-      // switch (type) {
-      //   case "auth/validate/username/exist":
-      //     {
-      //       state.loginError = {
-      //         username: message[0],
-      //       };
-      //     }
-      //     break;
-      //   case "auth/validate/password/incorrect":
-      //     state.loginError = {
-      //       password: message[0],
-      //     };
-      // }
-
       state.token = undefined;
       state.refreshToken = undefined;
-      // state.loginError = {
-      //     username,
-      //     password,
-      // };
     });
-    // builder.addCase(fetchProfile.fulfilled, (state, action) => {
-    //   const profile = action.payload;
-    //   state.user = profile;
-    // });
-    // builder.addCase(fetchProfile.rejected, (state) => {
-    //   state.user = undefined;
-    // });
-
     builder.addCase(forgotPassword.pending, (state) => {
       state.bLoadingForgotPassword = "pending";
       state.forgotPasswordErrors = undefined;
