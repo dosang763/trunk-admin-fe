@@ -41,6 +41,6 @@ export type IAddSubscriptionRequest = {
   status: STATUS;
 };
 
-export type IUpdateSubscriptionRequest = IAddSubscriptionRequest & {
+export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
   id: number;
 };

@@ -13,6 +13,7 @@ import classNames from "classnames";
 import useSubscription from "./useSubscription";
 import { toastMessageActions } from "../toastMessage/toastMessageSlice";
 import { languageManagementAsyncActions } from "../admin/languageManagementSlice";
+import { validateRequiredFields } from "@/app/utils/utils";
 
 interface SubscriptionTableProps {
   title: string;
@@ -151,7 +152,15 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
               <Button
                 className="btn btn-md btn-third"
                 onClick={() => {
-                  if (item.id) {
+                  if (
+                    validateRequiredFields({
+                      id: item?.id,
+                      name: item?.name,
+                      description: item?.description,
+                      price: item?.price,
+                      durationDays: item?.durationDays,
+                    })
+                  ) {
                     handleRegister(item?.id);
                   }
                 }}
@@ -197,6 +206,9 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
   const handleConfirmToInActive = (id: number) => {
     onChangeValue(id, STATUS.INACTIVE, "status");
   };
+  const handleConfirmToActive = (id: number) => {
+    onChangeValue(id, STATUS.ACTIVE, "status");
+  };
   const handleOnOpenModalDeleteLanguage = (id: number) => {
     dispatch(
       modalSliceActions.addToQueue({
@@ -208,7 +220,10 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
     );
   };
   const handleOpenConfirmChangeStatus = (id: number, status: STATUS) => {
-    if (status === STATUS.INACTIVE) return;
+    if (status === STATUS.INACTIVE) {
+      handleConfirmToActive(id);
+      return;
+    }
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/confirm",

@@ -89,3 +89,10 @@ export const isValidIntegerNumber = (value: string) => {
   if (value === "") return true;
   return /^\d+$/.test(value);
 };
+
+export function validateRequiredFields(obj: Record<string, any>): boolean {
+  return Object.values(obj).every(
+    (value) =>
+      value !== undefined && value !== null && !(typeof value === "string" && value.trim() === "")
+  );
+}
