@@ -45,14 +45,14 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
     },
     {
       title: "usagePeriod",
-      dataIndex: "duration_day",
+      dataIndex: "durationDays",
       render: (value, item) => {
         return item?.action === "add" ? (
           <Input
             value={value as string}
             onChange={(e) => {
               if (item?.id) {
-                onChangeValue(item?.id, e.target.value, "duration_day");
+                onChangeValue(item?.id, e.target.value, "durationDays");
               }
             }}
             onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
@@ -176,9 +176,11 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         name: "",
         description: "",
         price: "",
-        duration_day: undefined,
+        durationDays: undefined,
         currency,
         status: STATUS.INACTIVE,
+        discountPrice: 0,
+        isPopular: false,
       })
     );
   };
@@ -241,7 +243,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 currency: i.currency.toUpperCase(),
                 status: i.status,
                 price: Number(i.price),
-                duration_day: Number(i.duration_day),
+                durationDays: Number(i.durationDays),
               })
             ).unwrap()
           );
@@ -254,7 +256,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
               subscriptionAsyncActions.createSubscription({
                 ...i,
                 price: Number(i.price),
-                duration_day: Number(i.duration_day),
+                durationDays: Number(i.durationDays),
               })
             ).unwrap()
           );

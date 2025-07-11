@@ -16,25 +16,22 @@ const Home: NextPage = () => {
     }
   }, [isAccessPage, pathnameForFirstLogin]);
 
-  return <PrivateRouter>123</PrivateRouter>;
-
-  return isLoadingMenu === "fulfilled" && !pathnameForFirstLogin ? (
-    <div
-      className={classNames(
-        "relative w-full min-h-screen font-primary",
-        "flex justify-start items-stretch"
+  return (
+    <PrivateRouter>
+      {isLoadingMenu === "fulfilled" && !pathnameForFirstLogin ? (
+        <div
+          className={classNames(
+            "relative w-full min-h-screen font-primary",
+            "flex justify-start items-stretch"
+          )}
+        >
+          <AccessDenied />
+        </div>
+      ) : (
+        <LoadingFullScreen />
       )}
-    >
-      <AccessDenied />
-    </div>
-  ) : (
-    <LoadingFullScreen />
+    </PrivateRouter>
   );
-  // return (
-  //   <DefaultLayout title="TOO3" description="TOO3 Admin Home Page">
-  //     <AdminOverStatisticsComponent />
-  //   </DefaultLayout>
-  // );
 };
 
 export default Home;

@@ -8,10 +8,13 @@ export interface ISubscription {
   name: string;
   description: string;
   price: string;
-  duration_day: number;
   currency: string;
   status: STATUS;
   subscriptions: any[];
+
+  discountPrice: number;
+  isPopular: boolean;
+  durationDays: number;
 }
 
 export type ISubscriptionManagementState = {
@@ -19,9 +22,11 @@ export type ISubscriptionManagementState = {
   name: string;
   description: string;
   price: string;
-  duration_day: number | undefined;
+  durationDays: number | undefined;
   currency: string;
   status: STATUS;
+  isPopular: boolean;
+  discountPrice: number;
   action?: "init" | "add" | "edit" | "delete" | "registered";
 };
 
@@ -31,7 +36,7 @@ export type IAddSubscriptionRequest = {
   name: string;
   description: string;
   price: number;
-  duration_day: number;
+  durationDays: number;
   currency: string;
   status: STATUS;
 };

@@ -9,8 +9,7 @@ import { subscriptionAsyncActions } from "./subscriptionSlice";
 
 const SubscriptionManagement = () => {
   const dispatch = useAppDispatch();
-  const { loading, languageManagementList, languageSelected, setLanguageSelected } =
-    useSubscription();
+  const { languageManagementList, languageSelected, setLanguageSelected } = useSubscription();
   const languageDisplay = useMemo(() => {
     if (languageSelected === defaultLanguageSelected) return languageManagementList;
     return languageManagementList.filter((i) => i.id === languageSelected);
