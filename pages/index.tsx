@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import AccessDenied from "@/app/components/commons/AccessDenied";
 import classNames from "classnames";
 import LoadingFullScreen from "@/app/components/LoadingFullScreen";
+import PrivateRouter from "@/app/components/layouts/PrivateRouter";
 
 const Home: NextPage = () => {
   const router = useRouter();
@@ -14,6 +15,9 @@ const Home: NextPage = () => {
       router.push(pathnameForFirstLogin);
     }
   }, [isAccessPage, pathnameForFirstLogin]);
+
+  return <PrivateRouter>123</PrivateRouter>;
+
   return isLoadingMenu === "fulfilled" && !pathnameForFirstLogin ? (
     <div
       className={classNames(

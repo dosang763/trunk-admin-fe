@@ -4,6 +4,7 @@ import { LOCAL_STORAGE_KEYS } from "../../classes/Storage";
 import { TRoute } from "../route/routeSlice";
 import authAPI, { TLoginOption, TResetPasswordOption, TSetPasswordOption } from "./authAPI";
 import jwt from "jsonwebtoken";
+import { AxiosError } from "axios";
 
 export type TUser = {
   email: string;
@@ -47,7 +48,7 @@ export type TAuthState = {
   forgotPasswordErrors?: ForgotPasswordErrors;
 
   bLoadingResetPassword?: TActionStage;
-  bResetPasswordTokenExpired?: boolean;
+  bResetPasswordTokenExpired: boolean;
 
   bLoadingSetPassword?: TActionStage;
   bSetPasswordTokenExpired?: boolean;
@@ -112,19 +113,7 @@ const _resetLoadingResetPassword: CaseReducer<TAuthState> = (state) => {
 };
 
 const _resetPasswordTokenExprired: CaseReducer<TAuthState> = (state) => {
-  state.bResetPasswordTokenExpired = undefined;
-};
-
-const _setResetPasswordTokenExprired: CaseReducer<TAuthState, PayloadAction<string>> = (
-  state,
-  action
-) => {
-  const tokenDecode = jwt.decode(action.payload) as jwt.JwtPayload;
-  if (tokenDecode && tokenDecode.exp && tokenDecode.exp < Date.now() / 1000) {
-    state.bResetPasswordTokenExpired = true;
-  } else {
-    state.bResetPasswordTokenExpired = false;
-  }
+  state.bResetPasswordTokenExpired = false;
 };
 
 const _setLoadingSetPassword: CaseReducer<TAuthState> = (state) => {
@@ -210,6 +199,20 @@ const resetPassword = createAsyncThunk(
     return res;
   }
 );
+const checkResetPasswordToken = createAsyncThunk(
+  "auth/checkResetPasswordToken",
+  async (token: string, { rejectWithValue }) => {
+    try {
+      const response = await authAPI.checkResetPasswordToken(token);
+      return response;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 
 const setPassword = createAsyncThunk("auth/set-password", async (options: TSetPasswordOption) => {
   const res = await authAPI.setPassword(options);
@@ -270,12 +273,10 @@ const authSlice = createSlice({
     setAccessTokenExpired: _setAccessTokenExpired,
     checkAdminAct: _checkAdminAct,
     checkFiveMinutesLeft: _checkFiveMinutesLeft,
-
-    checkTokenResetPasswordExprired: _setResetPasswordTokenExprired,
   },
   extraReducers: (builder) => {
     builder.addCase(login.pending, (state) => {
-      state.bLogging = "pending";
+      // state.bLogging = "pending";
       state.loginError = undefined;
     });
     builder.addCase(login.fulfilled, (state, action) => {
@@ -398,6 +399,14 @@ const authSlice = createSlice({
         state.bAdminAct = false;
         state.bFiveMinutesLeft = false;
       });
+    builder
+      .addCase(checkResetPasswordToken.pending, () => {})
+      .addCase(checkResetPasswordToken.fulfilled, (state) => {
+        state.bResetPasswordTokenExpired = false;
+      })
+      .addCase(checkResetPasswordToken.rejected, (state) => {
+        state.bResetPasswordTokenExpired = true;
+      });
   },
 });
 
@@ -411,6 +420,7 @@ export const authAsyncActions = {
   fetchResetPasswordToken,
   fetchSetPasswordToken,
   refreshToken,
+  checkResetPasswordToken,
 };
 
 export default authSlice.reducer;

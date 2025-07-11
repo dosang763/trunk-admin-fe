@@ -19,6 +19,7 @@ import HelperText from "./commons/HelperText";
 import { accessTokenStorage } from "../utils/storageManager";
 import Link from "next/link";
 import useAuth from "../features/auth/hooks/useAuth";
+import { AxiosError } from "axios";
 
 const rules: TRule[] = [
   {
@@ -43,11 +44,12 @@ const LoginForm = () => {
   const rfForm = useRef<HTMLFormElement>(null);
   const validator = useValidator(rules);
 
-  const { token, bLogging, loginError, loginErrorMessage, previousRoute } = useAuth();
+  const { token, bLogging, loginError, previousRoute } = useAuth();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});
   const [showPassword, setShowPassword] = useState(false);
+  const [loginErrorMessage, setLoginErrorMessage] = useState<string>("");
 
   const handleOnLogInBtnClicked = useCallback(async () => {
     validator.validate({
@@ -59,13 +61,17 @@ const LoginForm = () => {
       setErrors(validator.errors);
       return;
     }
-
     await dispatch(
       authAsyncActions.login({
         username: username.trim(),
         password: password,
       })
-    );
+    )
+      .unwrap()
+      .catch((err) => {
+        const message = (err as AxiosError).message;
+        setLoginErrorMessage(message);
+      });
   }, [username, password, dispatch, validator]);
 
   useLayoutEffect(() => {
@@ -81,17 +87,17 @@ const LoginForm = () => {
     })();
   }, [dispatch, token, router]);
 
-  useEffect(() => {
-    if (bLogging == "rejected" && loginError) {
-      setErrors({
-        usernameNotMatch: loginError.username || "",
-        passwordNotMatch: loginError.password || "",
-      });
-    }
-    return () => {
-      setErrors({});
-    };
-  }, [bLogging, loginError]);
+  // useEffect(() => {
+  //   if (bLogging == "rejected" && loginError) {
+  //     setErrors({
+  //       usernameNotMatch: loginError.username || "",
+  //       passwordNotMatch: loginError.password || "",
+  //     });
+  //   }
+  //   return () => {
+  //     setErrors({});
+  //   };
+  // }, [bLogging, loginError]);
 
   const handleOnUsernameErrorBtnClicked = useCallback(() => {
     const e = { ...errors };
@@ -111,7 +117,7 @@ const LoginForm = () => {
 
   const handleOnChangeUsername: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      dispatch(authActions.resetLoginErrorMessage());
+      setLoginErrorMessage("");
 
       handleOnUsernameErrorBtnClicked();
       setUsername(event.target.value);
@@ -121,7 +127,7 @@ const LoginForm = () => {
 
   const handleOnChangePassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      dispatch(authActions.resetLoginErrorMessage());
+      setLoginErrorMessage("");
 
       handleOnPasswordErrorBtnClicked();
       setPassword(event.target.value);

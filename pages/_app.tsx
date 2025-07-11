@@ -7,22 +7,18 @@ import ToastMessage from "../app/components/commons/ToastMessage";
 import AppContext, { IAppContext } from "../app/contexts/AppContext";
 import { accessibilityActions } from "../app/features/accessibility/accessibilitySlice";
 import { authActions } from "../app/features/auth/authSlice";
-import { mintingPolicyConfigurationAsyncActions } from "../app/features/configuration/mintingPolicyConfigurationSlice";
-import { adminQuestionAndAnswerAsyncActions } from "../app/features/customerService/questionAndAnswerSlice";
 import { modalSliceActions } from "../app/features/modal/modal";
 import { isRoute, routeActions } from "../app/features/route/routeSlice";
 import { useAppDispatch, useAppSelector, useModalQueue, useMouseClick } from "../app/hooks/common";
 import store, { persistor } from "../app/store";
 import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
-import { menuManagementAsyncActions } from "../app/features/admin/menuManagementSlice";
 import { PersistGate } from "redux-persist/integration/react";
 import "../styles/globals.css";
 
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);
-  const { user, token } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
   const [langSelected, setLangSelected] = useState<TLanguage>("en");
 
@@ -52,17 +48,6 @@ function App({ children }: { children: React.ReactElement }) {
     if (!isRoute(route)) return;
     dispatch(routeActions.setRoute(route));
   }, [dispatch, router]);
-
-  useEffect(() => {
-    if (user?.id && token) {
-      dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
-      dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
-      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
-    } else {
-      dispatch(authActions.logout());
-      router.push("/login");
-    }
-  }, [user, token]);
 
   useEffect(() => {
     // get old token from local storage

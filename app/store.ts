@@ -2,9 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { combineReducers } from "redux";
 import { createTransform, persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import accessibilityReducer, {
-  accessibilityActions,
-} from "./features/accessibility/accessibilitySlice";
+import accessibilityReducer from "./features/accessibility/accessibilitySlice";
 import userActivityTracingReducer from "./features/activityTracking/userTrackingSlice";
 import adminActivityTrackingReducer from "./features/activityTracking/adminTrackingSlice";
 import authReducer, { TAuthState } from "./features/auth/authSlice";
@@ -152,16 +150,17 @@ const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: {
-        ignoredActions: [
-          "modalSlice/addToQueue",
-          accessibilityActions.turnOffAllMenu.name,
-          "persist/PERSIST",
-          "persist/REHYDRATE",
-        ],
-        ignoredPaths: ["register", "rehydrate"], // optional
-        ignoreState: true,
-      },
+      serializableCheck: false,
+      // serializableCheck: {
+      //   ignoredActions: [
+      //     "modalSlice/addToQueue",
+      //     accessibilityActions.turnOffAllMenu.name,
+      //     "persist/PERSIST",
+      //     "persist/REHYDRATE",
+      //   ],
+      //   ignoredPaths: ["register", "rehydrate"], // optional
+      //   ignoreState: true,
+      // },
     })
       .concat(netMiddleware)
       .concat(authMiddleware)

@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import methods from "validator";
 import { TObject, TRule } from "../classes/Validator";
 import { authActions, authAsyncActions } from "../features/auth/authSlice";
@@ -17,6 +17,7 @@ import ErrorIcon from "./icons/ErrorIcon";
 import EyeIcon from "./icons/EyeIcon";
 import HalfArrowLeftIcon from "./icons/HalfArrowLeftIcon";
 import LoadingIcon from "./icons/LoadingIcon";
+import LoadingFullScreen from "./LoadingFullScreen";
 
 const PASSWORD_REGEX = /^(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[#!@$%^&*()]).{8,}$/;
 
@@ -72,12 +73,36 @@ const ResetPassword = (props: Props) => {
     (state) => state.auth
   );
 
+  const [isLoadingCheckToken, setIsLoadingCheckToken] = useState(true);
   const [newPassword, setNewPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [errors, setErrors] = useState<TObject>({});
   const [hidePasswordRule, setHidePasswordRule] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!props.token) return;
+    dispatch(authAsyncActions.checkResetPasswordToken(props.token as string))
+      .unwrap()
+      .finally(() => {
+        setIsLoadingCheckToken(false);
+      });
+  }, [dispatch, props.token]);
+
+  useEffect(() => {
+    if (bLoadingResetPassword === "fulfilled") {
+      router.push("/reset-password/success");
+    } else if (bLoadingResetPassword === "rejected") {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Password reset failed",
+          description: "The password link was invalid.",
+          type: "danger",
+        })
+      );
+    }
+  }, [bLoadingResetPassword, dispatch, router]);
 
   const handleOnResetPasswordBtnClicked = useCallback(() => {
     const e = validator.validate({
@@ -94,21 +119,6 @@ const ResetPassword = (props: Props) => {
       })
     );
   }, [newPassword, confirmPassword, dispatch, validator, props.token]);
-
-  useEffect(() => {
-    if (bLoadingResetPassword === "fulfilled") {
-      router.push("/reset-password/success");
-    } else if (bLoadingResetPassword === "rejected") {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Password reset failed",
-          description: "The password link was invalid.",
-          type: "danger",
-        })
-      );
-    }
-  }, [bLoadingResetPassword, dispatch, router]);
-
   const handleOnPasswordErrorBtnClicked = useCallback(() => {
     const e = { ...errors };
     delete e["requireNewPassword"];
@@ -116,7 +126,6 @@ const ResetPassword = (props: Props) => {
     setErrors(e);
     setNewPassword("");
   }, [errors]);
-
   const handleOnConfirmPasswordErrorBtnClicked = useCallback(() => {
     const e = { ...errors };
     delete e["requireConfirmPassword"];
@@ -124,7 +133,6 @@ const ResetPassword = (props: Props) => {
     setErrors(e);
     setConfirmPassword("");
   }, [errors]);
-
   const handleOnChangeNewPassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       handleOnPasswordErrorBtnClicked();
@@ -132,7 +140,6 @@ const ResetPassword = (props: Props) => {
     },
     [handleOnPasswordErrorBtnClicked]
   );
-
   const handleOnChangeConfirmPassword: React.ChangeEventHandler<HTMLInputElement> = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       handleOnConfirmPasswordErrorBtnClicked();
@@ -140,19 +147,15 @@ const ResetPassword = (props: Props) => {
     },
     [handleOnConfirmPasswordErrorBtnClicked]
   );
-
   const handleTogglePasswordRule = useCallback(() => {
     setHidePasswordRule(!hidePasswordRule);
   }, [hidePasswordRule]);
-
   const handleOnPasswordTypeBtnClicked = useCallback(() => {
     setShowPassword(!showPassword);
   }, [showPassword]);
-
   const handleOnConfirmPasswordTypeBtnClicked = useCallback(() => {
     setShowConfirmPassword(!showConfirmPassword);
   }, [showConfirmPassword]);
-
   const renderNewPasswordInput = useCallback(() => {
     return (
       <div className="flex flex-col">
@@ -221,7 +224,6 @@ const ResetPassword = (props: Props) => {
     newPassword,
     showPassword,
   ]);
-
   const renderConfirmationPasswordInput = useCallback(() => {
     return (
       <div className="flex flex-col mt-5">
@@ -291,7 +293,6 @@ const ResetPassword = (props: Props) => {
     handleOnResetPasswordBtnClicked,
     showConfirmPassword,
   ]);
-
   const renderPasswordRules = useCallback(() => {
     return (
       <div className="flex flex-col mt-5 bg-[#171717]/[0.07] rounded-lg p-4">
@@ -332,7 +333,6 @@ const ResetPassword = (props: Props) => {
       </div>
     );
   }, [handleTogglePasswordRule, hidePasswordRule]);
-
   const renderSubmitButton = useCallback(() => {
     return (
       <div>
@@ -351,7 +351,6 @@ const ResetPassword = (props: Props) => {
       </div>
     );
   }, [bLoadingResetPassword, handleOnResetPasswordBtnClicked]);
-
   const renderInputs = useCallback(() => {
     return (
       <React.Fragment>
@@ -364,7 +363,6 @@ const ResetPassword = (props: Props) => {
       </React.Fragment>
     );
   }, [renderConfirmationPasswordInput, renderNewPasswordInput, renderPasswordRules]);
-
   useEffect(() => {
     return () => {
       dispatch(authActions.resetLoadingResetPassword());
@@ -372,9 +370,10 @@ const ResetPassword = (props: Props) => {
       dispatch(authActions.resetPasswordTokenExprired());
     };
   }, [dispatch, props.token]);
-
   const renderMain = useCallback((): React.ReactElement => {
-    if (bResetPasswordTokenExpired) return <ResetPasswordTokenAnnouncement />;
+    if (isLoadingCheckToken) return <LoadingFullScreen />;
+    if (!isLoadingCheckToken && bResetPasswordTokenExpired)
+      return <ResetPasswordTokenAnnouncement />;
 
     return (
       <React.Fragment>
@@ -393,8 +392,7 @@ const ResetPassword = (props: Props) => {
         </form>
       </React.Fragment>
     );
-  }, [bResetPasswordTokenExpired, renderInputs, renderSubmitButton]);
-
+  }, [bResetPasswordTokenExpired, isLoadingCheckToken, renderInputs, renderSubmitButton]);
   return renderMain();
 };
 

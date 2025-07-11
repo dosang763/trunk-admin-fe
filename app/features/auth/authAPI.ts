@@ -90,6 +90,18 @@ const _resetPassword: TRequest<unknown, TResetPasswordOption> = requestCreator<
     );
   });
 });
+const _checkResetPasswordToken: TRequest<any, string> = requestCreator<any, string>((token) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/auth/check-forgot-password-token`,
+        {
+          params: { token },
+        }
+      )
+    );
+  });
+});
 
 const _setPassword: TRequest<unknown, TSetPasswordOption> = requestCreator<
   unknown,
@@ -145,6 +157,7 @@ const login = attachAbortController<TLoginReturn, TLoginOption>(_login);
 const fetchProfile = attachAbortController<TProfileReturn>(_fetchProfile);
 const forgotPassword = attachAbortController<TForgotPasswordReturn, string>(_forgotPassword);
 const resetPassword = attachAbortController<unknown, TResetPasswordOption>(_resetPassword);
+const checkResetPasswordToken = attachAbortController<any, string>(_checkResetPasswordToken);
 const setPassword = attachAbortController<unknown, TSetPasswordOption>(_setPassword);
 const fetchResetPasswordToken = attachAbortController<unknown, string>(_fetchResetPasswordToken);
 const fetchSetPasswordToken = attachAbortController<unknown, string>(_fetchSetPasswordToken);
@@ -155,6 +168,7 @@ const authAPI = {
   fetchProfile,
   forgotPassword,
   resetPassword,
+  checkResetPasswordToken,
   setPassword,
   fetchResetPasswordToken,
   fetchSetPasswordToken,

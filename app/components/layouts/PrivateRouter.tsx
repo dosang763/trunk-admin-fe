@@ -2,12 +2,21 @@ import AccessDenied from "../commons/AccessDenied";
 import LoadingFullScreen from "../LoadingFullScreen";
 import useMenuManagement from "@/app/features/auth/hooks/useMenuManagement";
 import useAuth from "@/app/features/auth/hooks/useAuth";
+import { useEffect } from "react";
+import { useAppDispatch } from "@/app/hooks/common";
+import { mintingPolicyConfigurationAsyncActions } from "@/app/features/configuration/mintingPolicyConfigurationSlice";
+import { adminQuestionAndAnswerAsyncActions } from "@/app/features/customerService/questionAndAnswerSlice";
+import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
+import { authActions } from "@/app/features/auth/authSlice";
+import { useRouter } from "next/router";
 
 interface PrivateRouterProps {
   children: React.ReactNode;
 }
 const PrivateRouter = ({ children }: PrivateRouterProps) => {
-  const { token } = useAuth();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const { token, user } = useAuth();
   const { menuAllowAdminAccess, isLoadingMenu, isAccessPage, pathnameForFirstLogin } =
     useMenuManagement();
   // useEffect(() => {
@@ -17,6 +26,22 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   //     return;
   //   }
   // }, [dispatch, token]);
+
+  useEffect(() => {
+    if (user?.id && token) {
+      dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
+      dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
+    } else {
+      dispatch(authActions.logout());
+      router.push("/login");
+    }
+  }, [user, token]);
+
+  useEffect(() => {
+    if (user?.id && token && menuAllowAdminAccess && menuAllowAdminAccess.length === 0) {
+      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+    }
+  }, [user, token]);
 
   if (isLoadingMenu === "pending" || !token) {
     return <LoadingFullScreen />;
