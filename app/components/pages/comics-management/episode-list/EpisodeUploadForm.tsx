@@ -61,7 +61,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     reset,
   } = methods;
 
-  const [episodeImages, setEpisodeImages] = useState<string[]>([]);
+  const [episodeImages, setEpisodeImages] = useState<{ path: string; order: number }[]>([]);
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
   const [isUploadingEpisodeImage, setUploadingEpisodeImage] = useState<boolean>(false);
 
@@ -87,14 +87,17 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   }, [comicId, dispatch]);
 
   const initImages = useMemo(() => {
-    if (episode && episode.images.length) return episode.images.map((image) => image.path);
+    if (episode && episode.images.length)
+      return episode.images.map((image, index) => ({ path: image.path, order: index }));
     return [];
   }, [episode]);
 
   useEffect(() => {
     if (episode) {
       setEpisodeImages(
-        episode && episode.images.length ? episode.images.map((image) => image.path) : []
+        episode.images.length
+          ? episode.images.map((image) => ({ path: image.path, order: image.order }))
+          : []
       );
       reset({
         title: episode.title,
@@ -106,7 +109,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         paymentUnit: episode.paymentUnit,
         bgColor: episode.bgColor,
         noneUserViewing: episode.nonUserViewing,
-        images: episode.images.map((image) => image.path),
+        images: episode.images.map((image) => ({ path: image.path, order: image.order })),
         thumbnail: episode.thumbnail,
         isEnableEpisodeString: !!episode.episodeString,
       });
@@ -178,7 +181,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           name="images"
           control={control}
           initImages={initImages}
-          onUploadComplete={(images) => setEpisodeImages((prev) => [...prev, images])}
+          onUploadComplete={(images) =>
+            setEpisodeImages((prev) => [...prev, { path: images, order: prev.length + 1 }])
+          }
           onReset={(newImages) => setEpisodeImages(newImages)}
           onProgressUploading={(state) => setUploadingEpisodeImage(state)}
         />

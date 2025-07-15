@@ -10,15 +10,19 @@ import { baseURL } from "@/app/constants/env";
 import { AxiosError } from "axios";
 import { Input } from "@/app/components/bases/Input";
 
+export interface IImage {
+  path: string;
+  order: number;
+}
 interface ImageUploadMultiFieldProps<TFieldValues extends FieldValues = FieldValues> {
   name: Path<TFieldValues>;
   control: Control<TFieldValues>;
   minWidth?: number;
   minHeight?: number;
-  initImages?: string[];
+  initImages?: IImage[];
   onProgressUploading?: (isState: boolean) => void;
   onUploadComplete?: (images: string) => void;
-  onReset?: (images: string[]) => void;
+  onReset?: (images: IImage[]) => void;
 }
 
 const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
@@ -33,7 +37,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
 }: ImageUploadMultiFieldProps<TFieldValues>) => {
   const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
-  const [episodeImages, setEpisodeImages] = useState<string[]>([]);
+  const [episodeImages, setEpisodeImages] = useState<IImage[]>([]);
 
   const validateImageSize = (file: File): Promise<boolean> => {
     return new Promise((resolve, reject) => {
@@ -79,8 +83,9 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
       const uploadedUrls: string[] = [];
       for (const file of Array.from(files)) {
         const url = await uploadSingleImage(file);
+        // const data = { path: url, order: episodeImages.length + 1 };
         uploadedUrls.push(url);
-        setEpisodeImages((prev) => [...prev, url]);
+        setEpisodeImages((prev) => [...prev, { path: url, order: prev.length + 1 }]);
         onUploadComplete?.(url);
       }
       clearErrors(name);
@@ -102,8 +107,9 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
     return `${baseURL}/${res.data?.data}`;
   };
 
-  const handleDeleteEpisodeImages = (value: string[]) => {
-    const newImages = episodeImages.filter((item) => !value.includes(item));
+  const handleDeleteEpisodeImages = (value: IImage[]) => {
+    const pathsToDelete = value.map((v) => v.path);
+    const newImages = episodeImages.filter((item) => !pathsToDelete.includes(item.path));
     setValue(name, [] as PathValue<TFieldValues, Path<TFieldValues>>);
     setEpisodeImages(newImages);
     onReset?.(newImages);
@@ -121,82 +127,87 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
       rules={{
         required: "The field is required",
       }}
-      render={({ field: { onChange, value, ...rest }, fieldState: { error } }) => (
-        <>
-          <div className="flex items-center gap-2 flex-wrap justify-between">
-            {episodeImages.length > 0 && (
-              <div className="flex flex-row gap-4 flex-wrap">
-                {episodeImages.map((image, index) => (
-                  <div key={`${image}${index}`}>
-                    <div
-                      className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
-                      style={{
-                        backgroundImage: `url(${image})`,
-                      }}
-                      onClick={() => {
-                        if (value.length > 0 && value.includes(image)) {
-                          onChange(value.filter((item: string) => item !== image));
-                        } else {
-                          onChange([...value, image]);
-                        }
-                      }}
-                    >
-                      <Input
-                        type="checkbox"
-                        {...rest}
-                        value={image}
-                        checked={value.includes(image)}
-                        className="w-5 h-5 cursor-pointer absolute top-[-10px] left-[-10px] z-10"
-                      />
+      render={({ field: { onChange, value, ...rest }, fieldState: { error } }) => {
+        const listCheck = (value as IImage[]).map((v) => v.path);
+        return (
+          <>
+            <div className="flex items-center gap-2 flex-wrap justify-between">
+              {episodeImages.length > 0 && (
+                <div className="flex flex-row gap-4 flex-wrap">
+                  {episodeImages.map((image, index) => (
+                    <div key={`${image}${index}`}>
+                      <div
+                        className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
+                        style={{
+                          backgroundImage: `url(${image.path})`,
+                        }}
+                        onClick={() => {
+                          if (value.length > 0 && listCheck.includes(image.path)) {
+                            onChange(
+                              (value as IImage[]).filter((item) => item.path !== image.path)
+                            );
+                          } else {
+                            onChange([...value, image]);
+                          }
+                        }}
+                      >
+                        <Input
+                          type="checkbox"
+                          {...rest}
+                          value={image.path}
+                          checked={listCheck.includes(image.path)}
+                          className="w-5 h-5 cursor-pointer absolute top-[-10px] left-[-10px] z-10"
+                        />
+                      </div>
+                      <div className="text-center">{index + 1}</div>
                     </div>
-                    <div className="text-center">{index + 1}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="w-[20px] h-[20px] flex-shrink-0">
-                <label htmlFor="Episode Images">
-                  <OpenFolderIcon
-                    className={classNames("fill-[#171717]", isUploadingImage && "cursor-default")}
-                  />
-                </label>
-                <UploadInput
-                  multiple
-                  disabled={isUploadingImage}
-                  onChange={async (event: React.ChangeEvent<HTMLInputElement>) => {
-                    const files = event.target.files;
-                    if (!files) return;
-                    await uploadImages(files);
-                    event.target.value = "";
-                  }}
-                  className="hidden cursor-default"
-                  id="Episode Images"
-                />
-              </div>
-              <label className="flex-shrink-0">Choose file</label>
-              {isUploadingImage && (
-                <div className="flex justify-center items-center h-full">
-                  <div className="w-[20px] h-[20px] animate-spin ">
-                    <LoadingIcon className="w-full h-full" />
-                  </div>
+                  ))}
                 </div>
               )}
-              {episodeImages.length > 0 && (
-                <Button
-                  type="button"
-                  className="btn btn-md btn-primary"
-                  onClick={() => handleDeleteEpisodeImages(value)}
-                  disabled={episodeImages.length <= 0}
-                >
-                  Delete
-                </Button>
-              )}
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="w-[20px] h-[20px] flex-shrink-0">
+                  <label htmlFor="Episode Images">
+                    <OpenFolderIcon
+                      className={classNames("fill-[#171717]", isUploadingImage && "cursor-default")}
+                    />
+                  </label>
+                  <UploadInput
+                    multiple
+                    disabled={isUploadingImage}
+                    onChange={async (event: React.ChangeEvent<HTMLInputElement>) => {
+                      const files = event.target.files;
+                      if (!files) return;
+                      await uploadImages(files);
+                      event.target.value = "";
+                    }}
+                    className="hidden cursor-default"
+                    id="Episode Images"
+                  />
+                </div>
+                <label className="flex-shrink-0">Choose file</label>
+                {isUploadingImage && (
+                  <div className="flex justify-center items-center h-full">
+                    <div className="w-[20px] h-[20px] animate-spin ">
+                      <LoadingIcon className="w-full h-full" />
+                    </div>
+                  </div>
+                )}
+                {episodeImages.length > 0 && (
+                  <Button
+                    type="button"
+                    className="btn btn-md btn-primary"
+                    onClick={() => handleDeleteEpisodeImages(value)}
+                    disabled={episodeImages.length <= 0}
+                  >
+                    Delete
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
-          {error && <p className="text-red-400">{error.message}</p>}
-        </>
-      )}
+            {error && <p className="text-red-400">{error.message}</p>}
+          </>
+        );
+      }}
     />
   );
 };
