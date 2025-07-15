@@ -44,9 +44,9 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
         page: 1,
         limit: filter.size,
 
-        userType: filter.user === "all" ? "" : filter.user,
-        platform: filter.platform === "all" ? "" : filter.platform,
-        dateFieldFilter: filter.date_type === "all" ? "" : filter.date_type,
+        // userType: filter.user === "all" ? "" : filter.user,
+        // platform: filter.platform === "all" ? "" : filter.platform,
+        // dateFieldFilter: filter.date_type === "all" ? "" : filter.date_type,
         dateFieldFilterStart: filter.fromDate,
         dateFieldFilterEnd: filter.toDate,
       });
@@ -58,12 +58,12 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           switch (filter.searchBy) {
             case "id":
               return item.email || null;
-            case "ref":
-              return item.ref;
-            case "signUpIp":
-              return item.signUpIp;
-            case "recentIp":
-              return item.lastSignInDate || null;
+            // case "ref":
+            //   return item.ref;
+            // case "signUpIp":
+            //   return item.signUpIp;
+            // case "recentIp":
+            //   return item.lastSignInDate || null;
             default:
               return null;
           }
@@ -150,7 +150,7 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           customClassName="text-[14px] w-auto"
           placeholder="Platform"
         />
-        <SelectBox
+        {/* <SelectBox
           defaultValue={filter.paymentType}
           options={[]}
           onChange={(value) => onChangeFilters?.(value, "paymentType")}
@@ -173,11 +173,11 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           options={[]}
           onChange={(value) => onChangeFilters?.(value, "searchBy")}
           customClassName="text-[14px] w-auto"
-        />
+        /> */}
       </div>
       <div className="flex flex-row flex-wrap items-center gap-4">
         <SearchTerm
-          handleChangeInput={(value) => onChangeFilters?.(value, "search")}
+          handleChangeInput={(value) => onChangeFilters?.({ search: value })}
           filters={filter}
           callbackApi={fetchUserList}
           placeHolder={filter.searchBy.toUpperCase()}

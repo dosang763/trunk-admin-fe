@@ -179,7 +179,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           control={control}
           initImages={initImages}
           onUploadComplete={(images) => setEpisodeImages((prev) => [...prev, images])}
-          onReset={() => setEpisodeImages([])}
+          onReset={(newImages) => setEpisodeImages(newImages)}
           onProgressUploading={(state) => setUploadingEpisodeImage(state)}
         />
       }

@@ -168,11 +168,11 @@ const RankingStats = () => {
             hasArrow={true}
             handleChangeDate={handleChangeDate}
             handleBlurDate={handleChangeDate}
-            from={usageStatsFilter.fromDate}
-            to={usageStatsFilter.toDate}
+            from={usageStatsFilter.from}
+            to={usageStatsFilter.to}
             customClass={"justify-start"}
             noValidateToCurrent={true}
-            arrowForDate={usageStatsFilter.fromDate === usageStatsFilter.toDate}
+            arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
           />
           <Button
             onClick={handleSearch}
