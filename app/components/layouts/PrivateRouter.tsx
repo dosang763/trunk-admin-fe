@@ -7,8 +7,8 @@ import { useAppDispatch } from "@/app/hooks/common";
 import { mintingPolicyConfigurationAsyncActions } from "@/app/features/configuration/mintingPolicyConfigurationSlice";
 import { adminQuestionAndAnswerAsyncActions } from "@/app/features/customerService/questionAndAnswerSlice";
 import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
-import { authActions } from "@/app/features/auth/authSlice";
 import { useRouter } from "next/router";
+import { authActions } from "@/app/features/auth/authSlice";
 
 interface PrivateRouterProps {
   children: React.ReactNode;

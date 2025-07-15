@@ -36,7 +36,6 @@ const EpisodeEditComponent = () => {
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         },
       };
-
       await comicApi.updateEpisode(params);
       dispatch(
         toastMessageActions.addToastMessage({

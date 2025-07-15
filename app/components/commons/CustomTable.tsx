@@ -19,7 +19,7 @@ export interface Column<TData> {
   headerName: string;
   width?: number;
   align?: "right" | "center";
-  format?: (value: string | number) => string;
+  format?: (value: string | number) => React.ReactNode;
   colSpan?: number;
   rowSpan?: number;
 }
@@ -28,13 +28,18 @@ export type TableCellAlign = "center" | "inherit" | "right" | "left" | "justify"
 
 export type CustomTableColumnDef<TData> = {
   children?: React.ReactNode;
-  field: "" | keyof TData;
-  lineRow: number;
+  field: "" | Path<TData>;
+  lineRow?: number;
   bodyAlign?: "left" | "center" | "right" | undefined;
   render?: (rowItem: TData) => React.ReactNode;
 } & Omit<Column<TData>, "field">;
 
 type RowDef<TData> = { id: number | string } & TData;
+type Path<T> = T extends object
+  ? {
+      [K in keyof T & string]: T[K] extends object ? `${K}` | `${K}.${Path<T[K]>}` : `${K}`;
+    }[keyof T & string]
+  : never;
 
 type CustomTableProps<TData> = {
   columns: CustomTableColumnDef<TData>[];
@@ -51,6 +56,7 @@ type CustomTableProps<TData> = {
   loading?: boolean;
   customClass?: string;
   customClassTable?: string;
+  rowEndDecorator?: (((data: TData[], index: number) => React.ReactNode) | null)[];
 };
 
 const CustomTable = <TData,>({
@@ -65,15 +71,16 @@ const CustomTable = <TData,>({
   loading = false,
   customClass,
   customClassTable,
+  rowEndDecorator,
 }: CustomTableProps<TData>) => {
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const isRowExist = useMemo(() => rows.length !== 0, [rows]);
   const tHeadList = useMemo(() => {
     return columns.reduce((prev, current) => {
-      if (prev[current.lineRow]) {
-        prev[current.lineRow].push(current);
+      if (prev[current.lineRow || 1]) {
+        prev[current.lineRow || 1].push(current);
       } else {
-        prev[current.lineRow] = [current];
+        prev[current.lineRow || 1] = [current];
       }
       return prev;
     }, {} as Record<number, CustomTableColumnDef<TData>[]>);
@@ -133,7 +140,7 @@ const CustomTable = <TData,>({
                         key={i}
                         align={col.bodyAlign || "left"}
                         style={{
-                          backgroundColor: i === indexHovered ? "#f5f5f5" : "",
+                          backgroundColor: i === indexHovered && hoverLineTable ? "#f5f5f5" : "",
                         }}
                         onMouseEnter={() => setIndexHovered(i)}
                         onMouseLeave={() => setIndexHovered(-1)}
@@ -166,7 +173,20 @@ const CustomTable = <TData,>({
                 </td>
               </tr>
             )}
-            {}
+            {rowEndDecorator?.some(Boolean) && rows && rows.length > 0 && (
+              <tr>
+                {columnsByName.map((_column, colIndex) => (
+                  <td
+                    key={colIndex}
+                    className={classNames(
+                      "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0"
+                    )}
+                  >
+                    {rowEndDecorator[colIndex]?.(rows, colIndex)}
+                  </td>
+                ))}
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

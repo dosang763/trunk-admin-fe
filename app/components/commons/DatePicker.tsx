@@ -19,8 +19,8 @@ interface Props {
   noValidateToCurrent?: boolean;
   customClassForInput?: string;
   hadNoValue?: boolean;
-  handleChangeDate: (value: string, key: string, isArrow?: boolean) => void;
-  handleBlurDate: (value: string, key: string) => void;
+  handleChangeDate?: (value: string, key: string, isArrow?: boolean) => void;
+  handleBlurDate?: (value: string, key: string) => void;
   customClassBetweenDate?: string;
   customStringBetweenDateInput?: string;
   hadBothMonthAndDate?: boolean;
@@ -52,10 +52,10 @@ const DatePicker = ({
   hadBothMonthAndDate,
 }: Props) => {
   const [fromDate, setFromDate] = useState(
-    hadNoValue ? "" : moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"),
+    hadNoValue ? "" : moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD")
   );
   const [toDate, setToDate] = useState(
-    hadNoValue ? "" : moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"),
+    hadNoValue ? "" : moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD")
   );
 
   useEffect(() => {
@@ -72,13 +72,13 @@ const DatePicker = ({
     return {
       minValue: moment(onlyMonth ? "0000-01" : "0000-01-01").valueOf(),
       minDate: moment(onlyMonth ? "0000-01" : "0000-01-01").format(
-        onlyMonth ? "YYYY-MM" : "YYYY-MM-DD",
+        onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"
       ),
       maxValue: moment(
-        toDate ? toDate : hadNoValue ? moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") : "",
+        toDate ? toDate : hadNoValue ? moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") : ""
       ).valueOf(),
       maxDate: moment(
-        toDate ? toDate : hadNoValue ? moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") : "",
+        toDate ? toDate : hadNoValue ? moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") : ""
       ).format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"),
     };
   }, [toDate, onlyMonth, hadNoValue]);
@@ -99,7 +99,7 @@ const DatePicker = ({
   const handleChangeInputDate = useCallback(
     (
       e: React.ChangeEvent<HTMLInputElement>,
-      key: keyof TAdminActivityFilters | keyof IRefOverallFilters,
+      key: keyof TAdminActivityFilters | keyof IRefOverallFilters
     ) => {
       const { value } = e.target;
       if (
@@ -112,16 +112,16 @@ const DatePicker = ({
       } else {
         handleSetStateDate(value, key);
       }
-      handleChangeDate(value, key);
+      handleChangeDate?.(value, key);
     },
-    [handleChangeDate, handleSetStateDate, toDate, fromDate],
+    [handleChangeDate, handleSetStateDate, toDate, fromDate]
   );
 
   const handleBlurInputDate = useCallback(
     (
       e: React.ChangeEvent<HTMLInputElement>,
       key: keyof TAdminActivityFilters,
-      picker: TDatePicker,
+      picker: TDatePicker
     ) => {
       if (isNaN(moment(e.target.value).valueOf())) {
         if (hadNoValue) {
@@ -129,7 +129,7 @@ const DatePicker = ({
           return;
         }
         handleSetStateDate(moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"), key);
-        handleBlurDate(moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"), key);
+        handleBlurDate?.(moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"), key);
 
         return;
       }
@@ -139,20 +139,20 @@ const DatePicker = ({
       }
       if (moment(e.target.value).valueOf() > picker.maxValue) {
         handleSetStateDate(picker.maxDate, key);
-        handleBlurDate(picker.maxDate, key);
+        handleBlurDate?.(picker.maxDate, key);
         return;
       }
 
       if (moment(e.target.value).valueOf() < picker.minValue) {
         handleSetStateDate(picker.minDate, key);
-        handleBlurDate(picker.minDate, key);
+        handleBlurDate?.(picker.minDate, key);
         return;
       }
 
       handleSetStateDate(moment().format(e.target.value), key);
-      handleBlurDate(e.target.value, key);
+      handleBlurDate?.(e.target.value, key);
     },
-    [handleBlurDate, handleSetStateDate, onlyMonth, noValidateToCurrent, hadNoValue],
+    [handleBlurDate, handleSetStateDate, onlyMonth, noValidateToCurrent, hadNoValue]
   );
 
   const handleFocusInputDate = useCallback(
@@ -161,7 +161,7 @@ const DatePicker = ({
         e.target.classList.add("has-value");
       }
     },
-    [hadNoValue],
+    [hadNoValue]
   );
 
   const renderStringOfDate = useCallback((date: number) => {
@@ -192,10 +192,10 @@ const DatePicker = ({
       return isFromDate
         ? "01"
         : month === +currentMonth
-          ? moment().format("DD")
-          : renderStringOfDate(maxDate);
+        ? moment().format("DD")
+        : renderStringOfDate(maxDate);
     },
-    [renderStringOfDate],
+    [renderStringOfDate]
   );
 
   const handleStringOfDate = useCallback(
@@ -210,8 +210,8 @@ const DatePicker = ({
             ? renderStringOfDate(getMaxDateOfMonth(+month > 1 ? +month - 1 : 12))
             : renderStringOfDate(+day - 1)
           : +day < getMaxDateOfMonth(+month)
-            ? renderStringOfDate(+day + 1)
-            : "01";
+          ? renderStringOfDate(+day + 1)
+          : "01";
         const newMonth = isPrev
           ? renderStringOfDate(+newDay > +day ? (+month > 1 ? +month - 1 : 12) : +month)
           : renderStringOfDate(+newDay < +day ? (+month < 12 ? +month + 1 : 1) : +month);
@@ -220,8 +220,8 @@ const DatePicker = ({
             ? +year - 1
             : +year
           : +newMonth === 1 && +month === 12
-            ? +year + 1
-            : +year;
+          ? +year + 1
+          : +year;
         return `${newYear}-${newMonth}-${newDay}`;
       }
       const newMonth = isPrev
@@ -229,20 +229,20 @@ const DatePicker = ({
           ? 12
           : renderStringOfDate(+month - 1)
         : +month === 12
-          ? "01"
-          : renderStringOfDate(+month + 1);
+        ? "01"
+        : renderStringOfDate(+month + 1);
       const newYear = isPrev
         ? +newMonth === 12 && +month === 1
           ? +year - 1
           : +year
         : +newMonth === 1 && +month === 12
-          ? +year + 1
-          : +year;
+        ? +year + 1
+        : +year;
       const newDay = checkValidateDateOfMonth(`${newYear}-${newMonth}`, +newMonth, isFromDate);
       const stringOfDate = `${newYear}-${newMonth}-${newDay}`;
       return stringOfDate;
     },
-    [checkValidateDateOfMonth, renderStringOfDate, arrowForDate, getMaxDateOfMonth, onlyMonth],
+    [checkValidateDateOfMonth, renderStringOfDate, arrowForDate, getMaxDateOfMonth, onlyMonth]
   );
 
   const handleInputDate = useCallback(
@@ -250,7 +250,7 @@ const DatePicker = ({
       isPrev = false,
       overCurrentDate = false,
       isArrow = false,
-      overwriteArrowDefaultFnc = false,
+      overwriteArrowDefaultFnc = false
     ) => {
       if (overCurrentDate) {
         return;
@@ -258,10 +258,10 @@ const DatePicker = ({
       const fromDateString = handleStringOfDate(fromDate, isPrev, true, overwriteArrowDefaultFnc);
       const toDateString = handleStringOfDate(toDate, isPrev, false, overwriteArrowDefaultFnc);
       handleSetStateDate(fromDateString, DATEPICKER_FROM);
-      handleChangeDate(fromDateString, DATEPICKER_FROM, isArrow);
+      handleChangeDate?.(fromDateString, DATEPICKER_FROM, isArrow);
       if (hasFromTo || hadBothMonthAndDate) {
         handleSetStateDate(toDateString, DATEPICKER_TO);
-        handleChangeDate(toDateString, DATEPICKER_TO, isArrow);
+        handleChangeDate?.(toDateString, DATEPICKER_TO, isArrow);
       }
     },
     [
@@ -272,7 +272,7 @@ const DatePicker = ({
       toDate,
       hasFromTo,
       hadBothMonthAndDate,
-    ],
+    ]
   );
 
   return (
@@ -281,7 +281,7 @@ const DatePicker = ({
         <div
           className={classNames(
             "flex gap-x-2 text-right",
-            customClassBetweenDate ? customClassBetweenDate : "",
+            customClassBetweenDate ? customClassBetweenDate : ""
           )}
         >
           <div className="relative flex items-center gap-x-2">
@@ -307,7 +307,7 @@ const DatePicker = ({
               type={onlyMonth ? "month" : "date"}
               className={cn(
                 "input-sm input-border cursor-pointer input-date",
-                customClassForInput ? customClassForInput : "",
+                customClassForInput ? customClassForInput : ""
               )}
               value={fromDate}
               onChange={(e) => handleChangeInputDate(e, DATEPICKER_FROM)}
@@ -329,7 +329,7 @@ const DatePicker = ({
                 type={onlyMonth ? "month" : "date"}
                 className={cn(
                   "input-sm input-border cursor-pointer input-date",
-                  customClassForInput ? customClassForInput : "",
+                  customClassForInput ? customClassForInput : ""
                 )}
                 value={toDate}
                 onChange={(e) => handleChangeInputDate(e, DATEPICKER_TO)}
@@ -349,7 +349,7 @@ const DatePicker = ({
                 !hasFromTo &&
                   !noValidateToCurrent &&
                   moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf() &&
-                  "bg-[#17171738] cursor-not-allowed",
+                  "bg-[#17171738] cursor-not-allowed"
               )}
               onClick={() =>
                 handleInputDate(
@@ -357,7 +357,7 @@ const DatePicker = ({
                   !hasFromTo &&
                     !noValidateToCurrent &&
                     moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf(),
-                  true,
+                  true
                 )
               }
             >
@@ -371,7 +371,7 @@ const DatePicker = ({
                 !hasFromTo &&
                   !noValidateToCurrent &&
                   moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf() &&
-                  "bg-[#17171738] cursor-not-allowed",
+                  "bg-[#17171738] cursor-not-allowed"
               )}
               onClick={() =>
                 handleInputDate(
@@ -380,7 +380,7 @@ const DatePicker = ({
                     !noValidateToCurrent &&
                     moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf(),
                   true,
-                  true,
+                  true
                 )
               }
             >

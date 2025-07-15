@@ -11,10 +11,15 @@ import CheckBox from "./bases/CheckBox";
 import RadioButton from "./bases/RadioButton";
 import LoadingIcon from "./icons/LoadingIcon";
 import { ROLE_ADMIN, STATUS } from "../utils/enum";
+import useAuth from "../features/auth/hooks/useAuth";
 
 const MenuManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { user } = useAuth();
+
+  console.log(user);
+
   const { menuManagement, statusMenu, adminRole, adminInfo, bMenuUpdating } = useAppSelector(
     (state) => state.menuManagement
   );
@@ -51,6 +56,9 @@ const MenuManagementComponent = () => {
     dispatch(menuManagementAsyncActions.fetchMenuManagement());
     dispatch(menuManagementAsyncActions.fetchStatusMenuById(Number(adminId)));
     dispatch(menuManagementAsyncActions.fetchAdminInfoById(Number(adminId)));
+
+    if (user?.id && Number(adminId) === user?.id)
+      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
   }, [dispatch, menuManagement, adminId, statusMenu, adminInfo, adminRole]);
 
   const handleChangeAdminRole = useCallback(

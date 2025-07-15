@@ -45,7 +45,7 @@ const SideBarSection = ({
     (e: React.MouseEvent<HTMLElement>) => {
       e.stopPropagation();
       e.preventDefault();
-      handleClickTab && handleClickTab();
+      handleClickTab?.();
       dispatch(routeActions.setRoute(isSubMenu ? subMenu[0].menu.route : route));
       router.push(isSubMenu ? subMenu[0].menu.route : route);
     },
@@ -90,7 +90,7 @@ const SideBarSection = ({
             </div>
           )}
         </div>
-        {subMenu?.length && (
+        {subMenu?.length ? (
           <div className="flex flex-row justify-end items-center gap-2 mr-3">
             <div
               className={cn("transition-transform duration-300 rotate-0", {
@@ -101,7 +101,7 @@ const SideBarSection = ({
               <DropDownIcon className="w-[21px] h-[21px]" />
             </div>
           </div>
-        )}
+        ) : null}
         {keyRoute === "claim" && countWithdrawPending !== 0 && (
           <div className="w-[18px] h-[15px] bg-[#dc413a] rounded-lg text-[10px] text-white flex justify-center items-center mr-6">
             {countWithdrawPending}

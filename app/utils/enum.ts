@@ -33,3 +33,29 @@ export enum PAYMENT_TYPE {
   FREE = "free",
   PAID = "paid",
 }
+
+export enum CONTENT_STATS_TAB {
+  CONTENT_USAGE_STATS = "content_usage_stats",
+  CONTENT_RANKING = "content_ranking",
+}
+
+export enum PURCHASE_TYPE {
+  FIRST_PURCHASE = "firstPurchase",
+  RE_PURCHASE = "rePurchase",
+}
+export enum PRODUCT_TYPE {
+  SUBSCRIPTION = "Subscription",
+  COIN = "Coin",
+}
+export enum PLATFORM {
+  MOBILE = "Mobile",
+  PC = "PC",
+}
+export enum PAYMENT_TYPE {
+  CREDIT_CARD = "creditCard",
+  PAYPAL = "Paypal",
+}
+export enum PAYMENT_STATUS {
+  NORMAL = "Normal",
+  CANCELLED = "Cancelled",
+}

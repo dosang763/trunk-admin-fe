@@ -113,9 +113,6 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     } else if (nextEpisode) reset({ ...defaultValues, episodeNumber: nextEpisode });
   }, [nextEpisode, episode]);
 
-  const a = watch();
-  console.log(a);
-
   const rows = [
     <FormGrid.Column
       key="Episode"
@@ -181,7 +178,8 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           name="images"
           control={control}
           initImages={initImages}
-          onUploadComplete={(images) => setEpisodeImages(images)}
+          onUploadComplete={(images) => setEpisodeImages((prev) => [...prev, images])}
+          onReset={() => setEpisodeImages([])}
           onProgressUploading={(state) => setUploadingEpisodeImage(state)}
         />
       }

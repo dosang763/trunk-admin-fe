@@ -15,7 +15,9 @@ import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
 import { PersistGate } from "redux-persist/integration/react";
 import "../styles/globals.css";
+import { injectStore } from "@/app/features/configuration/AxiosSetup";
 
+injectStore(store);
 function App({ children }: { children: React.ReactElement }) {
   const router = useRouter();
   const modalState = useAppSelector((state) => state.modal);

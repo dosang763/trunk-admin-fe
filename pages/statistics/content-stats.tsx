@@ -1,5 +1,12 @@
-const ContentStats = () => {
-  return null;
+import DefaultLayout from "@/app/components/layouts/DefaultLayout";
+import ContentStatistics from "@/app/features/statistics/ContentStatistics";
+
+const ContentStatsPage = () => {
+  return (
+    <DefaultLayout title="Content Stats" description="Content Stats">
+      <ContentStatistics />
+    </DefaultLayout>
+  );
 };
 
-export default ContentStats;
+export default ContentStatsPage;

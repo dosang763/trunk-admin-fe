@@ -17,7 +17,8 @@ interface ImageUploadMultiFieldProps<TFieldValues extends FieldValues = FieldVal
   minHeight?: number;
   initImages?: string[];
   onProgressUploading?: (isState: boolean) => void;
-  onUploadComplete?: (images: string[]) => void;
+  onUploadComplete?: (images: string) => void;
+  onReset?: (images: string[]) => void;
 }
 
 const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
@@ -28,6 +29,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
   minHeight = 300,
   onProgressUploading,
   onUploadComplete,
+  onReset,
 }: ImageUploadMultiFieldProps<TFieldValues>) => {
   const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
@@ -38,7 +40,6 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
       const img = new Image();
       const url = URL.createObjectURL(file);
       img.src = url;
-
       img.onload = () => {
         // const isValid = img.width >= minWidth && img.height >= minHeight;
         // URL.revokeObjectURL(url);
@@ -47,7 +48,6 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
         //   : reject({ message: `The image must be at least ${minWidth}x${minHeight} pixels` });
         resolve(true);
       };
-
       img.onerror = () => {
         URL.revokeObjectURL(url);
         reject({ message: "Failed to load image" });
@@ -55,18 +55,41 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
     });
   };
 
+  // const uploadImages = async (files: FileList) => {
+  //   try {
+  //     onProgressUploading?.(true);
+  //     setUploadingImage(true);
+  //     const urls = await Promise.all(Array.from(files).map(uploadSingleImage));
+  //     setEpisodeImages((prev) => [...prev, ...urls]);
+  //     clearErrors(name);
+  //     onUploadComplete?.([...episodeImages, ...urls]);
+  //     return urls;
+  //   } catch (error) {
+  //     const errorData = (error as AxiosError).message;
+  //     setError(name, { message: errorData });
+  //   } finally {
+  //     setUploadingImage(false);
+  //     onProgressUploading?.(false);
+  //   }
+  // };
   const uploadImages = async (files: FileList) => {
     try {
       onProgressUploading?.(true);
       setUploadingImage(true);
-      const urls = await Promise.all(Array.from(files).map(uploadSingleImage));
-      setEpisodeImages((prev) => [...prev, ...urls]);
+      const uploadedUrls: string[] = [];
+      for (const file of Array.from(files)) {
+        const url = await uploadSingleImage(file);
+        uploadedUrls.push(url);
+        setEpisodeImages((prev) => [...prev, url]);
+        onUploadComplete?.(url);
+      }
       clearErrors(name);
-      onUploadComplete?.([...episodeImages, ...urls]);
-      return urls;
+      // onUploadComplete?.([...episodeImages, ...uploadedUrls]);
+      return uploadedUrls;
     } catch (error) {
       const errorData = (error as AxiosError).message;
       setError(name, { message: errorData });
+      // onUploadComplete?.([...episodeImages]);
     } finally {
       setUploadingImage(false);
       onProgressUploading?.(false);
@@ -83,7 +106,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
     const newImages = episodeImages.filter((item) => !value.includes(item));
     setValue(name, [] as PathValue<TFieldValues, Path<TFieldValues>>);
     setEpisodeImages(newImages);
-    onUploadComplete?.(newImages);
+    onReset?.(newImages);
   };
 
   useEffect(() => {
@@ -145,6 +168,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
                     const files = event.target.files;
                     if (!files) return;
                     await uploadImages(files);
+                    event.target.value = "";
                   }}
                   className="hidden cursor-default"
                   id="Episode Images"

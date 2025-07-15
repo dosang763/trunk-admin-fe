@@ -63,6 +63,8 @@ import comicReducer from "./features/content/comic/comicSlice";
 import genreReducer from "./features/content/genre/genreSlice";
 import authorReducer from "./features/content/author/authorSlice";
 import subscriptionReducer from "./features/SubscriptionManagement/subscriptionSlice";
+import transactionReducer from "./features/Transaction/transactionSlice";
+import statisticsReducer from "./features/statistics/statisticsSlice";
 
 const rootReducer = combineReducers({
   route: routeReducer,
@@ -122,6 +124,8 @@ const rootReducer = combineReducers({
   author: authorReducer,
   languageManagement: languageManagementReducer,
   subscription: subscriptionReducer,
+  transaction: transactionReducer,
+  statistics: statisticsReducer,
 });
 
 const authTransform = createTransform<TAuthState, TAuthState>(

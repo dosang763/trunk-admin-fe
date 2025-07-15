@@ -180,8 +180,8 @@ const menuManagementSlice = createSlice({
     builder
       .addCase(fetchMenuManagement.fulfilled, (state, action) => {
         const newMenu = action.payload.reduce((acc, current) => {
-          if (current.children.length) {
-            current.children.forEach((item) => {
+          if (current?.children?.length) {
+            current?.children?.forEach((item) => {
               acc.push({ ...item, parentLabel: `[${current.label}]` });
             });
           } else {
@@ -243,9 +243,10 @@ const menuManagementSlice = createSlice({
         const menuMap = action.payload.data.map((i) => {
           if (i.children && i.children?.some((item) => item.status === STATUS.ACTIVE)) {
             return { ...i, status: STATUS.ACTIVE };
+          } else if (i.children?.length) {
+            return { ...i, status: STATUS.INACTIVE };
           }
-
-          return { ...i, status: STATUS.INACTIVE };
+          return i;
         });
         state.menuAllowAdminAccess = menuMap;
         state.isLoadingMenu = "fulfilled";

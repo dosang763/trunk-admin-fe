@@ -8,12 +8,17 @@ import _ from "lodash";
 import { baseURL } from "@/app/constants/env";
 // import authAPI from "../auth/authAPI";
 import { accessTokenStorage, refreshTokenStorage } from "@/app/utils/storageManager";
+import store from "@/app/store";
+import { authActions } from "../auth/authSlice";
 // let refreshingFn: ReturnType<typeof authAPI.refreshToken> | undefined = undefined;
 
+let storeInstance: typeof store;
+export const injectStore = (_store: typeof store) => {
+  storeInstance = _store;
+};
 function isUnauthorizedError(error: AxiosError<unknown>) {
   return error.response?.status === 401 && !error.response.config.url?.includes("refresh-token");
 }
-
 const axiosInstance = axios.create({
   baseURL,
   withCredentials: false, //chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
@@ -98,9 +103,7 @@ axiosInstance.interceptors.response.use(
 );
 
 const logout = () => {
-  // useAuthStore.getState().logout();
-  // refreshingFn = undefined;
-
+  storeInstance.dispatch(authActions.logout());
   accessTokenStorage.delete();
   refreshTokenStorage.delete();
   delete axiosInstance.defaults.headers.common["Authorization"];

@@ -7,10 +7,16 @@ import { Input } from "../bases/Input";
 import CloseSmallIcon from "../icons/CloseSmallIcon";
 import FolderIcon from "../icons/FolderIcon";
 import SearchIcon from "../icons/SearchIcon";
+import { IPaymentHistoryFilterParams } from "@/app/features/Transaction/transactionSlice";
+import { IRankingStatsFilter } from "@/app/features/statistics/statisticsSlice";
 
 interface Props {
   handleChangeInput: (key: string) => void;
-  filters?: IMemberListFilterParams | IUnverifiedMembersFilter;
+  filters?:
+    | IMemberListFilterParams
+    | IUnverifiedMembersFilter
+    | IPaymentHistoryFilterParams
+    | IRankingStatsFilter;
   placeHolder?: string;
   defaultValue?: string;
   showSuggestion?: boolean;
