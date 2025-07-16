@@ -20,7 +20,7 @@ interface Props {
   placeHolder?: string;
   defaultValue?: string;
   showSuggestion?: boolean;
-  callbackApi?: () => Promise<{
+  callbackApi?: (text: string) => Promise<{
     total: number;
     data: Array<string | null>;
     social?: Array<ISocial | null> | false;
@@ -83,7 +83,6 @@ const SearchTerm = ({
       }
     };
     document.addEventListener("click", handleClickOutside, true);
-
     return () => {
       document.removeEventListener("click", handleClickOutside, true);
     };
@@ -93,7 +92,7 @@ const SearchTerm = ({
     (async () => {
       if (keyword.length > 0) {
         if (!callbackApi || (filters?.searchBy === "id" && keyword.length < 3)) return;
-        const dataCallback = await callbackApi();
+        const dataCallback = await callbackApi(keyword);
         if (!dataCallback || !dataCallback.data) return;
         if (!filters || filters.searchBy !== "id") setSuggestList([...new Set(dataCallback.data)]);
         else setSuggestList(dataCallback.data);

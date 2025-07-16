@@ -9,7 +9,6 @@ import moment from "moment";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
-import { IImage } from "../field-controller/ImageUploadMultiField";
 
 const EpisodeEditComponent = () => {
   const router = useRouter();
@@ -30,13 +29,16 @@ const EpisodeEditComponent = () => {
           contentId: Number(comicId),
           title: data.title.trim(),
           episodeNumber: !transformFilter.isEnableEpisodeString ? Number(data.episodeNumber) : null,
-          images: (transformFilter.images as IImage[]).sort((a, b) => a.order - b.order),
+          images: (transformFilter.images as string[])
+            .sort()
+            .map((item: string) => ({ path: item })),
           episodeString: transformFilter.isEnableEpisodeString ? data.episodeString : "",
           noneUserViewing: data.noneUserViewing,
           paymentAmount:
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         },
       };
+
       await comicApi.updateEpisode(params);
       dispatch(
         toastMessageActions.addToastMessage({

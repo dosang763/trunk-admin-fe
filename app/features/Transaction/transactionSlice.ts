@@ -1,61 +1,61 @@
-import { PLATFORM, PRODUCT_TYPE, PURCHASE_TYPE } from "@/app/utils/enum";
+import { PAYMENT_TYPE, PLATFORM, PRODUCT_TYPE, PURCHASE_TYPE, SEARCH_BY } from "@/app/utils/enum";
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
+import transactionAPI from "./transactionAPI";
+import { IPaymentData, TPaymentHistoryListRequest } from "./types";
 
 export interface IPaymentHistoryFilterParams {
-  // platform: PlatformType;
-  // date_type: DateLoginType;
-  fromDate: string;
-  toDate: string;
+  startDate: string;
+  endDate: string;
   purchaseType: PURCHASE_TYPE | "All";
   productType: PRODUCT_TYPE | "All";
   platform: PLATFORM | "All";
-  paymentType: "all" | "payment" | "deduction";
-  language: string;
-  search: string;
+  paymentType: PAYMENT_TYPE | "All";
+  language: "All" | "Korean" | "English";
+  paymentStatus: "All" | "Normal" | "Cancelled";
   page: number;
-  size: number;
+  limit: number;
   total: number;
   totalPage: number;
-  // sortBy: TUserSortBy;
-  // direction: "ASC" | "DESC";
-  searchBy: "id";
+  search: string;
+  searchBy: SEARCH_BY;
 }
 
 export type TTransactionState = {
-  // subscriptionList: ISubscriptionManagementState[];
-  // subscriptionAddNew: ISubscriptionAddNewData[];
+  paymentHistoryList: IPaymentData[];
   paymentHistoryFilter: IPaymentHistoryFilterParams;
   loading: boolean;
+  totalAmount?: number;
 };
 
 const initialState: TTransactionState = {
-  // subscriptionList: [],
-  // subscriptionAddNew: [],
+  paymentHistoryList: [],
   paymentHistoryFilter: {
-    fromDate: "",
-    toDate: "",
+    startDate: "",
+    endDate: "",
     purchaseType: "All",
     productType: "All",
     platform: "All",
-    paymentType: "all",
-    language: "",
+    paymentType: "All",
+    language: "All",
+    paymentStatus: "All",
     search: "",
-    searchBy: "id",
+    searchBy: SEARCH_BY.ID,
     page: 1,
-    size: 10,
-    total: 0,
+    limit: 10,
+    total: 10,
     totalPage: 0,
   },
   loading: false,
+  totalAmount: undefined,
 };
 
-const getSubscriptionList = createAsyncThunk(
-  "content/getSubscriptionList",
-  async (_, { rejectWithValue }) => {
+const fetchPaymentHistory = createAsyncThunk(
+  "content/fetchPaymentHistory",
+  async (params: TPaymentHistoryListRequest, { rejectWithValue }) => {
     try {
-      // const response = await subscriptionAPI.fetchSubscription({});
-      // return response.data.data;
+      const response = await transactionAPI.fetchPaymentHistory(params);
+      return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {
         return rejectWithValue(err.response?.data);
@@ -79,16 +79,21 @@ const transactionSlice = createSlice({
     setPaymentHistoryFilter: _setPaymentHistoryFilter,
   },
   extraReducers: (builder) => {
-    // builder
-    //   .addCase(createSubscription.fulfilled, () => {})
-    //   .addCase(createSubscription.pending, () => {})
-    //   .addCase(createSubscription.rejected, () => {});
+    builder
+      .addCase(fetchPaymentHistory.fulfilled, (state, action) => {
+        state.paymentHistoryFilter.totalPage = action.payload.totalPages;
+        state.paymentHistoryFilter.total = action.payload.total;
+        state.totalAmount = action.payload.totalAmount;
+        state.paymentHistoryList = action.payload.payments;
+      })
+      .addCase(fetchPaymentHistory.pending, () => {})
+      .addCase(fetchPaymentHistory.rejected, () => {});
   },
 });
 
 export const transactionActions = transactionSlice.actions;
 export const transactionAsyncActions = {
-  getSubscriptionList,
+  fetchPaymentHistory,
 };
 
 export default transactionSlice.reducer;

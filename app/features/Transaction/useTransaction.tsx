@@ -1,6 +1,13 @@
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { useCallback } from "react";
-import { IPaymentHistoryFilterParams, transactionActions } from "./transactionSlice";
+import {
+  IPaymentHistoryFilterParams,
+  transactionActions,
+  transactionAsyncActions,
+} from "./transactionSlice";
+import { SEARCH_BY } from "@/app/utils/enum";
+import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import transactionAPI from "./transactionAPI";
 
 const useTransaction = () => {
   const dispatch = useAppDispatch();
@@ -18,7 +25,69 @@ const useTransaction = () => {
     },
     [dispatch, paymentHistoryFilter]
   );
-  return { ...transactionState, updateFilter };
+  const onHandleSearch = useCallback((data: IPaymentHistoryFilterParams) => {
+    const params = removeEmptyElementFromObj({
+      ...data,
+      searchType: paymentHistoryFilter.searchBy,
+    });
+    dispatch(transactionAsyncActions.fetchPaymentHistory(params));
+  }, []);
+
+  const fetchQuerySearch = useCallback(
+    async (text: string) => {
+      try {
+        const params = removeEmptyElementFromObj({
+          searchType: paymentHistoryFilter.searchBy,
+          search: text,
+        });
+        const res = await transactionAPI.fetchPaymentHistory(params);
+        const data = res.data.data;
+        return {
+          total: Number(data.total),
+          data: data.payments.map((item) => {
+            switch (paymentHistoryFilter.searchBy) {
+              case SEARCH_BY.ID:
+                return item.no?.toString() || null;
+              case SEARCH_BY.REF:
+                return item.ref || null;
+              case SEARCH_BY.PURCHASE_IP:
+                return item.paymentIp || null;
+              case SEARCH_BY.TRANSACTION_ID:
+                return item.transactionId || null;
+              default:
+                return null;
+            }
+          }),
+          social: {} as any,
+        };
+      } catch {
+        return null;
+      }
+    },
+    [paymentHistoryFilter]
+  );
+  const onHandleChangePage = useCallback(
+    (page: number) => {
+      updateFilter({ page });
+      onHandleSearch({ ...paymentHistoryFilter, page });
+    },
+    [paymentHistoryFilter, updateFilter, onHandleSearch]
+  );
+  const onHandleChangePerPage = useCallback(
+    (limit: number) => {
+      updateFilter({ limit, page: 1 });
+      onHandleSearch({ ...paymentHistoryFilter, limit, page: 1 });
+    },
+    [paymentHistoryFilter, updateFilter, onHandleSearch]
+  );
+  return {
+    ...transactionState,
+    updateFilter,
+    onHandleSearch,
+    fetchQuerySearch,
+    onHandleChangePage,
+    onHandleChangePerPage,
+  };
 };
 
 export default useTransaction;

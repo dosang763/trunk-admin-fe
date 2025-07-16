@@ -1,100 +1,78 @@
 import { useCallback, useMemo } from "react";
 import moment from "moment";
-import { removeEmptyElementFromObj } from "@/app/utils/utils";
-import userAPI from "@/app/features/user/userAPI";
 import { IPaymentHistoryFilterParams } from "./transactionSlice";
 import { Input } from "@/app/components/bases/Input";
 import SelectBox from "@/app/components/bases/SelectBox";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import { Button } from "@/app/components/bases/Button";
 import { TDatePicker } from "@/app/components/UserActivityTrackingComponent";
-import { platformOptions, productTypeOptions, purchaseTypeOptions } from "./helper";
-import { PLATFORM, PRODUCT_TYPE, PURCHASE_TYPE } from "@/app/utils/enum";
+import {
+  languageOptions,
+  paymentStatusOptions,
+  paymentTypeOptions,
+  platformOptions,
+  productTypeOptions,
+  purchaseTypeOptions,
+  searchByOptions,
+} from "./helper";
+import {
+  PAYMENT_STATUS,
+  PAYMENT_TYPE,
+  PLATFORM,
+  PRODUCT_TYPE,
+  PURCHASE_TYPE,
+  SEARCH_BY,
+} from "@/app/utils/enum";
 
 interface ISearchFilter {
   filter: IPaymentHistoryFilterParams;
   onChangeFilters?: (filters: Partial<IPaymentHistoryFilterParams>) => void;
   onSearch?: () => void;
+  onSearchQuery?: (text: string) => Promise<{
+    total: number;
+    data: Array<string | null>;
+  } | null>;
 }
 
-const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
+const SearchFilter = ({ filter, onChangeFilters, onSearch, onSearchQuery }: ISearchFilter) => {
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
       minValue: moment("0000-01-01").valueOf(),
       minDate: moment("0000-01-01").format("YYYY-MM-DD"),
-      maxValue: filter.toDate ? moment(filter.toDate).valueOf() : moment().valueOf(),
-      maxDate: filter.toDate
-        ? moment(filter.toDate).format("YYYY-MM-DD")
+      maxValue: filter.endDate ? moment(filter.endDate).valueOf() : moment().valueOf(),
+      maxDate: filter.endDate
+        ? moment(filter.endDate).format("YYYY-MM-DD")
         : moment().format("YYYY-MM-DD"),
     };
   }, [filter]);
   const toDatePicker: TDatePicker = useMemo(() => {
     return {
-      minValue: moment(filter.fromDate).valueOf(),
-      minDate: moment(filter.fromDate).format("YYYY-MM-DD"),
+      minValue: moment(filter.startDate).valueOf(),
+      minDate: moment(filter.startDate).format("YYYY-MM-DD"),
       maxValue: moment().valueOf(),
       maxDate: moment().format("YYYY-MM-DD"),
     };
-  }, [filter]);
-
-  const fetchUserList = useCallback(async () => {
-    try {
-      const params = removeEmptyElementFromObj({
-        search: filter.search,
-        page: 1,
-        limit: filter.size,
-
-        // userType: filter.user === "all" ? "" : filter.user,
-        // platform: filter.platform === "all" ? "" : filter.platform,
-        // dateFieldFilter: filter.date_type === "all" ? "" : filter.date_type,
-        dateFieldFilterStart: filter.fromDate,
-        dateFieldFilterEnd: filter.toDate,
-      });
-
-      const res = await userAPI.getUserList({ ...params });
-      return {
-        total: Number(res.data.data.total),
-        data: res.data.data.data.map((item) => {
-          switch (filter.searchBy) {
-            case "id":
-              return item.email || null;
-            // case "ref":
-            //   return item.ref;
-            // case "signUpIp":
-            //   return item.signUpIp;
-            // case "recentIp":
-            //   return item.lastSignInDate || null;
-            default:
-              return null;
-          }
-        }),
-        social: {} as any,
-        // social: filter.searchBy === "id" && res.data.data.map((item) => item.social),
-      };
-    } catch {
-      return null;
-    }
   }, [filter]);
 
   const handleBlurInput = useCallback(
     (value: string | number, keyToChange: keyof IPaymentHistoryFilterParams) => {
       let datePicked = value;
       if (
-        (keyToChange === "fromDate" || keyToChange === "toDate") &&
+        (keyToChange === "startDate" || keyToChange === "endDate") &&
         moment(datePicked).valueOf() > moment().valueOf()
       ) {
         datePicked = moment().format("YYYY-MM-DD");
         onChangeFilters?.({ [keyToChange]: datePicked });
       }
       if (
-        (keyToChange === "fromDate" &&
-          (!filter.toDate || moment(datePicked).valueOf() > moment(filter.toDate).valueOf())) ||
-        (keyToChange === "toDate" &&
-          moment(datePicked).valueOf() < moment(filter.fromDate).valueOf())
+        (keyToChange === "startDate" &&
+          (!filter.endDate || moment(datePicked).valueOf() > moment(filter.endDate).valueOf())) ||
+        (keyToChange === "endDate" &&
+          moment(datePicked).valueOf() < moment(filter.startDate).valueOf())
       )
         onChangeFilters?.({
-          fromDate: String(datePicked),
-          toDate: String(datePicked),
+          startDate: String(datePicked),
+          endDate: String(datePicked),
         });
     },
     [filter]
@@ -106,27 +84,25 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
         <Input
           type="date"
           className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
-          value={filter.fromDate}
+          value={filter.startDate}
           min={fromDatePicker.minDate}
           max={fromDatePicker.maxDate}
-          onChange={(e) => onChangeFilters?.({ fromDate: e.target.value })}
+          onChange={(e) => onChangeFilters?.({ startDate: e.target.value })}
           onBlur={(e) => {
-            handleBlurInput(e.target.value, "fromDate");
+            handleBlurInput(e.target.value, "startDate");
           }}
-          placeholder="From"
           required={true}
         />
         <Input
           type="date"
           className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
-          value={filter.toDate}
+          value={filter.endDate}
           min={toDatePicker.minDate}
           max={toDatePicker.maxDate}
-          onChange={(e) => onChangeFilters?.({ toDate: e.target.value })}
+          onChange={(e) => onChangeFilters?.({ endDate: e.target.value })}
           onBlur={(e) => {
-            handleBlurInput(e.target.value, "toDate");
+            handleBlurInput(e.target.value, "endDate");
           }}
-          placeholder={filter.fromDate ? "" : "To"}
           required={true}
         />
         <SelectBox
@@ -150,41 +126,44 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           customClassName="text-[14px] w-auto"
           placeholder="Platform"
         />
-        {/* <SelectBox
+        <SelectBox
           defaultValue={filter.paymentType}
-          options={[]}
-          onChange={(value) => onChangeFilters?.(value, "paymentType")}
+          options={paymentTypeOptions}
+          onChange={(value) => onChangeFilters?.({ paymentType: value as PAYMENT_TYPE })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox
           defaultValue={filter.language}
-          options={[]}
-          onChange={(value) => onChangeFilters?.(value, "language")}
+          options={languageOptions}
+          onChange={(value) =>
+            onChangeFilters?.({ language: value as "All" | "Korean" | "English" })
+          }
           customClassName="text-[14px] w-auto"
         />
         <SelectBox
-          defaultValue={filter.language} //payment status
-          options={[]}
-          onChange={(value) => onChangeFilters?.(value, "language")}
+          defaultValue={filter.paymentStatus}
+          options={paymentStatusOptions}
+          onChange={(value) => onChangeFilters?.({ paymentStatus: value as PAYMENT_STATUS })}
           customClassName="text-[14px] w-auto"
+          placeholder="Payment Status"
         />
         <SelectBox
           defaultValue={filter.searchBy}
-          options={[]}
-          onChange={(value) => onChangeFilters?.(value, "searchBy")}
+          options={searchByOptions}
+          onChange={(value) => onChangeFilters?.({ searchBy: value as SEARCH_BY })}
           customClassName="text-[14px] w-auto"
-        /> */}
+        />
       </div>
       <div className="flex flex-row flex-wrap items-center gap-4">
         <SearchTerm
           handleChangeInput={(value) => onChangeFilters?.({ search: value })}
           filters={filter}
-          callbackApi={fetchUserList}
+          callbackApi={onSearchQuery}
           placeHolder={filter.searchBy.toUpperCase()}
           defaultValue={filter.search}
           handleEnterSearch={onSearch}
         />
-        <Button className="btn btn-primary btn-md" onClick={onSearch}>
+        <Button className="btn btn-search btn-md w-[90px]" onClick={onSearch}>
           Search
         </Button>
       </div>

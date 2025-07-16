@@ -59,3 +59,9 @@ export enum PAYMENT_STATUS {
   NORMAL = "Normal",
   CANCELLED = "Cancelled",
 }
+export enum SEARCH_BY {
+  ID = "ID",
+  REF = "REF",
+  PURCHASE_IP = "purchaseIp",
+  TRANSACTION_ID = "transactionId",
+}

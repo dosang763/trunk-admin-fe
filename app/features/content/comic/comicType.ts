@@ -4,7 +4,6 @@ import { GenreInfo } from "../genre/genreType";
 import { DateFeildFilter } from "./comicSlice";
 import { IResponseData, IResponsePage, TRequestPage } from "@/app/shared/types/type";
 import { Content } from "@/app/shared/types/comics";
-import { IImage } from "@/app/components/pages/comics-management/field-controller/ImageUploadMultiField";
 
 export enum EWebtoonComicsClassification {
   DAILY = 1,
@@ -231,7 +230,7 @@ export interface EpisodeForm {
   bgColor: string;
   thumbnail: string;
   noneUserViewing: boolean;
-  images: IImage[];
+  images: string[];
   isEnableEpisodeString: boolean;
 
   paymentType: PAYMENT_TYPE;

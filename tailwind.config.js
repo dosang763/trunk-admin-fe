@@ -239,6 +239,19 @@ module.exports = {
             border: "2px solid #EDA09C",
           },
         },
+        ".btn-search": {
+          color: "#FFFFFF",
+          backgroundColor: "#000000",
+          "&:hover": {
+            backgroundColor: "#000000",
+          },
+          "&:active": {
+            backgroundColor: "#000000",
+          },
+          "&:disabled": {
+            backgroundColor: "#000000",
+          },
+        },
         ".btn-mono": {
           border: "2px solid rgba(23, 23, 23,0.25)",
           color: "rgba(23, 23, 23,0.3)",

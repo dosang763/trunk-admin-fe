@@ -11,6 +11,7 @@ import comicApi from "../../../../features/content/comic/comicApi";
 import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
 import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
+import { sortedImageUrl } from "@/app/utils/utils";
 // import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
@@ -124,12 +125,13 @@ const EpisodeListComponent = () => {
   );
 
   useEffect(() => {
-    dispatch(
-      comicAsyncActions.getEpisodes({
-        id: Number(comicId),
-        ...episodeFilter,
-      })
-    );
+    if (comicId)
+      dispatch(
+        comicAsyncActions.getEpisodes({
+          id: Number(comicId),
+          ...episodeFilter,
+        })
+      );
 
     return () => {
       dispatch(comicActions.clearEpisodes());
@@ -225,7 +227,9 @@ const EpisodeListComponent = () => {
               episodeNumber: item?.episodeNumber
                 ? String(Number(item.episodeNumber))
                 : (item?.episodeString as string),
-              episodeImages: item?.images.map((image) => image.path) as string[],
+              episodeImages: sortedImageUrl(
+                [...(item?.images || [])]?.map((image) => image.path) as string[]
+              ),
             })
           }
         >
@@ -259,7 +263,10 @@ const EpisodeListComponent = () => {
               {comic?.title} / Total {episodeTotal} Episode{episodeTotal > 1 && "s"}
             </div>
           )}
-          <Button className="btn btn-md btn-green-primary" onClick={handleNavigateToUploadEpisode}>
+          <Button
+            className="btn btn-md btn-green-primary ml-auto"
+            onClick={handleNavigateToUploadEpisode}
+          >
             Upload Episode
           </Button>
         </div>

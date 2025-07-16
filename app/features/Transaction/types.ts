@@ -1,46 +1,35 @@
-import { STATUS } from "@/app/utils/enum";
+import { IResponseData } from "@/app/shared/types/type";
+import { IPaymentHistoryFilterParams } from "./transactionSlice";
+import { SEARCH_BY } from "@/app/utils/enum";
 
-export interface ISubscription {
-  id: number;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: null;
-  name: string;
-  description: string;
-  price: string;
-  currency: string;
-  status: STATUS;
-  subscriptions: any[];
-
-  discountPrice: number;
-  isPopular: boolean;
-  durationDays: number;
+export interface IPaymentHistory {
+  payments: IPaymentData[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  totalAmount: number;
 }
 
-export type ISubscriptionManagementState = {
-  id: number;
-  name: string;
-  description: string;
-  price: string;
-  durationDays: number | undefined;
-  currency: string;
-  status: STATUS;
-  isPopular: boolean;
-  discountPrice: number;
-  action?: "init" | "add" | "edit" | "delete" | "registered";
-};
+export interface IPaymentData {
+  no: number;
+  purchaseType: string;
+  productType: string;
+  ref: string;
+  paymentId: string;
+  paymentAmount: number;
+  signUpDate: string;
+  purchaseDate: string;
+  platform: string;
+  paymentType: string;
+  language: string;
+  paymentIp: string;
+  transactionId: string;
+  paymentStatus: string;
+  userId: number;
+}
 
-export type ISubscriptionAddNewData = ISubscriptionManagementState;
-
-export type IAddSubscriptionRequest = {
-  name: string;
-  description: string;
-  price: number;
-  durationDays: number;
-  currency: string;
-  status: STATUS;
-};
-
-export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
-  id: number;
+export type TPaymentHistoryListReturn = IResponseData<IPaymentHistory>;
+export type TPaymentHistoryListRequest = Omit<IPaymentHistoryFilterParams, "searchBy"> & {
+  searchType: SEARCH_BY;
 };

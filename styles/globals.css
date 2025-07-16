@@ -8,7 +8,7 @@
   html {
     font-size: 16px;
   }
-  input::-webkit-inner-spin-button {
+  /* input::-webkit-inner-spin-button {
     -webkit-appearance: none;
   }
   input[type="date"]:required:invalid::-webkit-datetime-edit {
@@ -20,7 +20,7 @@
   input[type="date"]:not(.has-value):before {
     color: rgb(168, 162, 162);
     content: attr(placeholder);
-  }
+  } */
 }
 
 /* CKEditor */

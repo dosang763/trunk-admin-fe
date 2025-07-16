@@ -1,74 +1,109 @@
 import { Button } from "@/app/components/bases/Button";
 import Table, { IColumn } from "@/app/components/commons/Table";
-import { ISubscriptionManagementState } from "./types";
+// import { ISubscriptionManagementState } from "./types";
 import useTransaction from "./useTransaction";
+import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
+import { IPaymentData } from "./types";
+import Link from "next/link";
+import { formatDate } from "@/app/utils/formatDate";
 
 const PaymentTransactionTable = () => {
   const {
     loading,
-    paymentHistoryFilter: { total },
+    paymentHistoryFilter: { total, page, limit, totalPage },
+    paymentHistoryList,
+    onHandleChangePage,
+    onHandleChangePerPage,
   } = useTransaction();
-
-  const columns: IColumn<ISubscriptionManagementState>[] = [
+  const columns: IColumn<IPaymentData>[] = [
     {
       title: "No",
-      dataIndex: "id",
+      dataIndex: "no",
     },
     {
       title: "Purchase Type",
-      dataIndex: "id",
+      dataIndex: "purchaseType",
     },
     {
       title: "Product Type",
-      dataIndex: "description",
+      dataIndex: "productType",
     },
     {
       title: "REF",
-      dataIndex: "description",
+      dataIndex: "ref",
     },
     {
       title: "Payment ID",
-      dataIndex: "description",
+      dataIndex: "paymentId",
+      width: "150px",
+      render(_, rowItem) {
+        return (
+          <div className="flex flex-row items-center gap-2">
+            <AppTextWithTooltip text={rowItem?.paymentId}>{rowItem?.paymentId}</AppTextWithTooltip>
+          </div>
+        );
+      },
     },
     {
       title: "Payment Amount",
-      dataIndex: "description",
+      dataIndex: "paymentAmount",
     },
     {
       title: "Sign-up Date",
-      dataIndex: "description",
+      dataIndex: "signUpDate",
+      render(value) {
+        if (!value) return "";
+        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+      },
     },
     {
       title: "Purchase Date",
-      dataIndex: "description",
+      dataIndex: "purchaseDate",
+      render(value) {
+        if (!value) return "";
+        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+      },
     },
     {
       title: "Platform",
-      dataIndex: "description",
+      dataIndex: "platform",
     },
     {
       title: "Payment Type",
-      dataIndex: "description",
+      dataIndex: "paymentType",
     },
     {
       title: "Language",
-      dataIndex: "description",
+      dataIndex: "language",
     },
     {
       title: "Payment IP",
-      dataIndex: "description",
+      dataIndex: "paymentIp",
     },
     {
       title: "Transaction ID",
-      dataIndex: "description",
+      dataIndex: "transactionId",
     },
     {
       title: "Payment Status",
-      dataIndex: "description",
+      dataIndex: "paymentStatus",
     },
     {
       title: "Details",
       render: (_text, item) => {
+        if (item?.paymentId && item?.userId) {
+          return (
+            <Link
+              href={{
+                pathname: "/user-management/member-list/member-details",
+                query: { email: item?.paymentId, id: item.userId },
+              }}
+              passHref
+            >
+              <Button className="btn btn-md btn-primary">View</Button>
+            </Link>
+          );
+        }
         return <Button className="btn btn-md btn-primary">View</Button>;
       },
     },
@@ -76,15 +111,26 @@ const PaymentTransactionTable = () => {
 
   return (
     <div className="">
-      <div>Total : 0 / {total}원</div>
+      <div>
+        Total : {paymentHistoryList?.length || 0} / {total}원
+      </div>
       <Table
         columns={columns}
-        data={[]}
+        data={paymentHistoryList}
         customDisplayData="flex flex-row items-center justify-start"
         customClassForWrapper="mt-2.5"
         loading={loading}
-        showPagination={false}
+        showPagination
         isNeedMargin={false}
+        displayIndexNumber={false}
+        filter={{
+          page,
+          size: limit,
+          total,
+          totalPage,
+        }}
+        handleChangePage={onHandleChangePage}
+        handleChangeItemPerPage={onHandleChangePerPage}
       />
     </div>
   );

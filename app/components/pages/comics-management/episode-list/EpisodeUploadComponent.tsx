@@ -7,7 +7,6 @@ import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSli
 import { useAppDispatch } from "@/app/hooks/common";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import moment from "moment";
-import { IImage } from "../field-controller/ImageUploadMultiField";
 
 const EpisodeUploadComponent = () => {
   const router = useRouter();
@@ -25,7 +24,9 @@ const EpisodeUploadComponent = () => {
           contentId: Number(comicId),
           title: data.title.trim(),
           episodeNumber: Number(data.episodeNumber),
-          images: (transformFilter.images as IImage[]).sort((a, b) => a.order - b.order),
+          images: (transformFilter.images as string[])
+            .sort()
+            .map((item: string) => ({ path: item })),
           noneUserViewing: data.noneUserViewing,
         };
         const res = await comicApi.createEpisode(params);
