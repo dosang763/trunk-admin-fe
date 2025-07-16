@@ -123,6 +123,7 @@ const PaymentTransactionTable = () => {
         showPagination
         isNeedMargin={false}
         displayIndexNumber={false}
+        hideGoPageInput
         filter={{
           page,
           size: limit,

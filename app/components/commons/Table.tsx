@@ -82,6 +82,7 @@ export interface ITable<Item> {
   customClassForListBtn?: string;
   hideSizeOptions?: boolean;
   isPaddingXBodyRow?: boolean;
+  hideGoPageInput?: boolean;
 }
 
 export type TableFilterParams = {
@@ -137,6 +138,7 @@ export default function Table<Item>({
   customClassForCheckboxTd,
   customClassForListBtn,
   hideSizeOptions = false,
+  hideGoPageInput = false,
   isPaddingXBodyRow = false,
 }: PropsWithChildren<ITable<Item>>) {
   const [listActiveCheckbox, setListActiveCheckbox] = useState<boolean[]>([]);
@@ -492,6 +494,8 @@ export default function Table<Item>({
               onChangePage={handleChangePage}
               onChangeItemPerPage={handleChangeItemPerPage}
               hideSizeOptions={hideSizeOptions}
+              hideGoPageInput={hideGoPageInput}
+              className="mt-2.5"
             />
           )}
         </div>

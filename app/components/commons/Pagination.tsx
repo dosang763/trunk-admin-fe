@@ -16,6 +16,8 @@ type TProps = {
   onChangePage?: (page: number) => void;
   onChangeItemPerPage?: (itemPerPage: number, currentPage: number) => void;
   hideSizeOptions?: boolean;
+  hideGoPageInput?: boolean;
+  className?: string;
 };
 
 const pageSizeOptions = [
@@ -44,6 +46,8 @@ const Pagination: React.FC<TProps> = ({
   onChangePage,
   onChangeItemPerPage,
   hideSizeOptions = false,
+  hideGoPageInput = false,
+  className,
 }) => {
   const buttonConst = BUTTON_CONST;
   const siblingCount = SIBLING_COUNT;
@@ -112,13 +116,27 @@ const Pagination: React.FC<TProps> = ({
   }, [currentPage]);
 
   return (
-    <ul className="flex justify-end items-center gap-x-2 mb-5">
+    <ul className={classNames("flex justify-end items-center gap-x-2 mb-5", className)}>
+      {!hideSizeOptions && (
+        <SelectBox
+          options={pageSizeOptions}
+          allowBlank
+          defaultValue={itemPerPage}
+          customClassName={classNames(
+            "border-[1px] rounded py-1 px-[6px]",
+            "w-fit h-fit min-w-[97px]",
+            "small-select"
+          )}
+          optionsClass="text-[14px] options"
+          onChange={handleSelectItemPerPage}
+        />
+      )}
       <li
         className={classNames(
-          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
-          { invisible: currentPage === 1 }
+          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer"
+          // { invisible: currentPage === 1 }
         )}
-        onClick={() => handleClickPage(currentPage - 1)}
+        onClick={() => currentPage !== 1 && handleClickPage(currentPage - 1)}
       >
         <BackPageIcon />
       </li>
@@ -152,46 +170,38 @@ const Pagination: React.FC<TProps> = ({
       })}
       <li
         className={classNames(
-          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
-          { hidden: currentPage === totalPageCount || !paginationRange?.length }
+          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer"
+          // { hidden: currentPage === totalPageCount || !paginationRange?.length }
         )}
-        onClick={() => handleClickPage(currentPage + 1)}
+        onClick={() =>
+          currentPage !== totalPageCount &&
+          paginationRange?.length &&
+          handleClickPage(currentPage + 1)
+        }
       >
         <NextPageIcon />
       </li>
-      {!hideSizeOptions && (
-        <SelectBox
-          options={pageSizeOptions}
-          allowBlank
-          defaultValue={itemPerPage}
-          customClassName={classNames(
-            "border-[1px] rounded py-1 px-[6px]",
-            "w-fit h-fit min-w-[97px]",
-            "small-select"
-          )}
-          optionsClass="text-[14px] options"
-          onChange={handleSelectItemPerPage}
-        />
-      )}
-      <div
-        className={classNames(
-          "text-sm font-normal text-[#171717]/50",
-          "flex flex-row items-center whitespace-nowrap"
-        )}
-      >
-        Go to page
-        <Input
+      {!hideGoPageInput && (
+        <div
           className={classNames(
-            "border rounded w-[50px] h-[28px] px-2 ml-2",
-            "first:odd:text-sm even:text-sm text-center",
-            "text-[#171717]/50"
+            "text-sm font-normal text-[#171717]/50",
+            "flex flex-row items-center whitespace-nowrap"
           )}
-          maxLength={4}
-          value={pageInputed}
-          onChange={handleChangedCurrentPage}
-          onKeyUp={handleKeyUp}
-        />
-      </div>
+        >
+          Go to page
+          <Input
+            className={classNames(
+              "border rounded w-[50px] h-[28px] px-2 ml-2",
+              "first:odd:text-sm even:text-sm text-center",
+              "text-[#171717]/50"
+            )}
+            maxLength={4}
+            value={pageInputed}
+            onChange={handleChangedCurrentPage}
+            onKeyUp={handleKeyUp}
+          />
+        </div>
+      )}
     </ul>
   );
 };

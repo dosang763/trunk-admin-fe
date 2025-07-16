@@ -316,6 +316,7 @@ const AdminList = () => {
           handleChangePage={handleChangePage}
           filter={filters}
           handleChangeItemPerPage={handleChangeItemPerPage}
+          hideGoPageInput
         />
       </div>
     </div>
