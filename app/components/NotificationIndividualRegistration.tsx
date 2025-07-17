@@ -124,8 +124,8 @@ const NotificationIndividualRegistration = () => {
               <DatePicker
                 hasFromTo={true}
                 hasArrow={false}
-                handleChangeDate={handleChangeDate}
-                handleBlurDate={handleChangeDate}
+                // handleChangeDate={handleChangeDate}
+                // handleBlurDate={handleChangeDate}
                 from={bodyDetail.from}
                 to={bodyDetail.to}
                 customClass={"justify-start"}

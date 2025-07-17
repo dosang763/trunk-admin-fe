@@ -7,6 +7,10 @@ import cn from "classnames";
 import classNames from "classnames";
 import { IRefOverallFilters } from "../../features/refOverall/refOverallSlice";
 
+export interface IDate {
+  from: string;
+  to: string;
+}
 interface Props {
   from?: string;
   to?: string;
@@ -19,8 +23,8 @@ interface Props {
   noValidateToCurrent?: boolean;
   customClassForInput?: string;
   hadNoValue?: boolean;
-  handleChangeDate?: (value: string, key: string, isArrow?: boolean) => void;
-  handleBlurDate?: (value: string, key: string) => void;
+  handleChangeDate?: (data: Partial<IDate>) => void;
+  handleBlurDate?: (data: Partial<IDate>) => void;
   customClassBetweenDate?: string;
   customStringBetweenDateInput?: string;
   hadBothMonthAndDate?: boolean;
@@ -112,7 +116,7 @@ const DatePicker = ({
       } else {
         handleSetStateDate(value, key);
       }
-      handleChangeDate?.(value, key);
+      handleChangeDate?.({ [key]: value });
     },
     [handleChangeDate, handleSetStateDate, toDate, fromDate]
   );
@@ -129,7 +133,7 @@ const DatePicker = ({
           return;
         }
         handleSetStateDate(moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"), key);
-        handleBlurDate?.(moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD"), key);
+        handleBlurDate?.({ [key]: moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") });
 
         return;
       }
@@ -139,18 +143,18 @@ const DatePicker = ({
       }
       if (moment(e.target.value).valueOf() > picker.maxValue) {
         handleSetStateDate(picker.maxDate, key);
-        handleBlurDate?.(picker.maxDate, key);
+        handleBlurDate?.({ [key]: picker.maxDate });
         return;
       }
 
       if (moment(e.target.value).valueOf() < picker.minValue) {
         handleSetStateDate(picker.minDate, key);
-        handleBlurDate?.(picker.minDate, key);
+        handleBlurDate?.({ [key]: picker.minDate });
         return;
       }
 
       handleSetStateDate(moment().format(e.target.value), key);
-      handleBlurDate?.(e.target.value, key);
+      handleBlurDate?.({ [key]: e.target.value });
     },
     [handleBlurDate, handleSetStateDate, onlyMonth, noValidateToCurrent, hadNoValue]
   );
@@ -255,14 +259,16 @@ const DatePicker = ({
       if (overCurrentDate) {
         return;
       }
+      let datePicked = { from: "", to: "" };
       const fromDateString = handleStringOfDate(fromDate, isPrev, true, overwriteArrowDefaultFnc);
       const toDateString = handleStringOfDate(toDate, isPrev, false, overwriteArrowDefaultFnc);
       handleSetStateDate(fromDateString, DATEPICKER_FROM);
-      handleChangeDate?.(fromDateString, DATEPICKER_FROM, isArrow);
+      datePicked.from = fromDateString;
       if (hasFromTo || hadBothMonthAndDate) {
         handleSetStateDate(toDateString, DATEPICKER_TO);
-        handleChangeDate?.(toDateString, DATEPICKER_TO, isArrow);
+        datePicked.to = toDateString;
       }
+      handleChangeDate?.(datePicked);
     },
     [
       handleStringOfDate,

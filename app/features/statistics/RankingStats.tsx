@@ -166,8 +166,8 @@ const RankingStats = () => {
           <DatePicker
             hasFromTo={true}
             hasArrow={true}
-            handleChangeDate={handleChangeDate}
-            handleBlurDate={handleChangeDate}
+            // handleChangeDate={handleChangeDate}
+            // handleBlurDate={handleChangeDate}
             from={usageStatsFilter.from}
             to={usageStatsFilter.to}
             customClass={"justify-start"}

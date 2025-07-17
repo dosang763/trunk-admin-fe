@@ -84,23 +84,27 @@ export default function Sidebar() {
               {accessibilityState.bSidebarOn ? (
                 <div className="max-w-[225px] w-[210px] h-[62px] relative">
                   <Link href="/" passHref>
-                    <Image
-                      src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
-                      layout="fill"
-                      alt="logo"
-                      className="cursor-pointer"
-                    />
+                    <a className="block w-full h-full relative">
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
+                        layout="fill"
+                        alt="logo"
+                        className="cursor-pointer"
+                      />
+                    </a>
                   </Link>
                 </div>
               ) : (
                 <div className="w-[54px] h-[54px] relative">
                   <Link href="/" passHref>
-                    <Image
-                      src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
-                      layout="fill"
-                      alt="logo-sm"
-                      className="cursor-pointer"
-                    />
+                    <a className="block w-full h-full relative">
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
+                        layout="fill"
+                        alt="logo-sm"
+                        className="cursor-pointer"
+                      />
+                    </a>
                   </Link>
                 </div>
               )}

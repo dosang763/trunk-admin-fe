@@ -4,11 +4,8 @@ import useMenuManagement from "@/app/features/auth/hooks/useMenuManagement";
 import useAuth from "@/app/features/auth/hooks/useAuth";
 import { useEffect } from "react";
 import { useAppDispatch } from "@/app/hooks/common";
-import { mintingPolicyConfigurationAsyncActions } from "@/app/features/configuration/mintingPolicyConfigurationSlice";
-import { adminQuestionAndAnswerAsyncActions } from "@/app/features/customerService/questionAndAnswerSlice";
 import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
 import { useRouter } from "next/router";
-import { authActions } from "@/app/features/auth/authSlice";
 
 interface PrivateRouterProps {
   children: React.ReactNode;
@@ -27,15 +24,15 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   //   }
   // }, [dispatch, token]);
 
-  useEffect(() => {
-    if (user?.id && token) {
-      dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
-      dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
-    } else {
-      dispatch(authActions.logout());
-      router.push("/login");
-    }
-  }, [user, token]);
+  // useEffect(() => {
+  //   if (user?.id && token) {
+  // dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
+  // dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
+  //   } else {
+  //     dispatch(authActions.logout());
+  //     router.push("/login");
+  //   }
+  // }, [user, token]);
 
   useEffect(() => {
     if (user?.id && token && menuAllowAdminAccess && menuAllowAdminAccess.length === 0) {

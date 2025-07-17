@@ -19,10 +19,8 @@ const UsageStats = () => {
   }, []);
 
   const handleChangeDate = useCallback(
-    (value: string, key: string) => {
-      updateFilter({
-        [key]: value,
-      });
+    (data: { from?: string; to?: string }) => {
+      updateFilter(data);
     },
     [updateFilter]
   );
@@ -208,7 +206,7 @@ const UsageStats = () => {
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search
