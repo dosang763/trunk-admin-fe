@@ -74,14 +74,12 @@ const deleteSubscription = createAsyncThunk(
     }
   }
 );
-
 const _createNewSubscription: CaseReducer<
   TSubscriptiontState,
   PayloadAction<ISubscriptionAddNewData>
 > = (state, action) => {
   state.subscriptionList.push({ ...action.payload, action: "add" });
 };
-
 const _changeFieldOfSubscription: CaseReducer<
   TSubscriptiontState,
   PayloadAction<{ id: number; fieldName: keyof ISubscriptionAddNewData; value: unknown }>
@@ -91,13 +89,25 @@ const _changeFieldOfSubscription: CaseReducer<
       return {
         ...item,
         [action.payload.fieldName]: action.payload.value,
-        action: item.action === "add" ? "add" : "edit",
       };
     }
     return item;
   });
 };
-
+const _changeMultiFieldSubscription: CaseReducer<
+  TSubscriptiontState,
+  PayloadAction<{ id: number; data: Partial<ISubscriptionManagementState> }>
+> = (state, action) => {
+  state.subscriptionList = state.subscriptionList.map((item) => {
+    if (item.id === action.payload.id) {
+      return {
+        ...item,
+        ...action.payload.data,
+      };
+    }
+    return item;
+  });
+};
 const _registerSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id: number }>> = (
   state,
   action
@@ -113,7 +123,6 @@ const _registerSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id
     return item;
   });
 };
-
 const _deleteLocalSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id: number }>> = (
   state,
   action
@@ -135,6 +144,7 @@ const subscriptionSlice = createSlice({
     changeFieldOfSubscription: _changeFieldOfSubscription,
     registerSubscription: _registerSubscription,
     deleteLocalSubscription: _deleteLocalSubscription,
+    changeMultiFieldSubscription: _changeMultiFieldSubscription,
   },
   extraReducers: (builder) => {
     builder

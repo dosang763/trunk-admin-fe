@@ -21,7 +21,7 @@ interface SubscriptionTableProps {
 }
 const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
-  const { subscriptionList, loading } = useSubscription();
+  const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
   const listData = subscriptionList.filter(
     (item) => item.action !== "delete" && item.currency?.toLowerCase() === currency.toLowerCase()
   );
@@ -35,7 +35,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onChangeValue(item?.id, e.target.value, "name");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "name");
             }}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
@@ -53,7 +53,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             value={value as string}
             onChange={(e) => {
               if (item?.id) {
-                onChangeValue(item?.id, e.target.value, "durationDays");
+                onHandleChangeValue(item?.id, e.target.value, "durationDays");
               }
             }}
             onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
@@ -72,7 +72,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onChangeValue(item?.id, e.target.value, "price");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "price");
             }}
             inputMode="decimal"
             onKeyPress={(e) => {
@@ -100,7 +100,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
           <textarea
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onChangeValue(item?.id, e.target.value, "description");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "description");
             }}
             className="border-2 h-[36px] px-2 py-1 min-w-0 w-full"
           />
@@ -128,7 +128,8 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
               "btn-third": status === STATUS.INACTIVE,
             })}
             onClick={() => {
-              if (item?.id) handleOpenConfirmChangeStatus(item?.id, status as STATUS);
+              if (item?.id && item.action !== "add" && item.action !== "registered")
+                handleOpenConfirmChangeStatus(item?.id, status as STATUS);
             }}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
@@ -193,21 +194,15 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
       })
     );
   };
-  const onChangeValue = (
-    id: number,
-    value: unknown,
-    fieldName: keyof ISubscriptionManagementState
-  ) => {
-    dispatch(subscriptionActions.changeFieldOfSubscription({ id, fieldName, value }));
-  };
+
   const handleOnDeleteBtnClicked = (id: number) => {
     dispatch(subscriptionActions.deleteLocalSubscription({ id }));
   };
   const handleConfirmToInActive = (id: number) => {
-    onChangeValue(id, STATUS.INACTIVE, "status");
+    onHandleChangeField(id, { status: STATUS.INACTIVE, action: "edit" });
   };
   const handleConfirmToActive = (id: number) => {
-    onChangeValue(id, STATUS.ACTIVE, "status");
+    onHandleChangeField(id, { status: STATUS.ACTIVE, action: "edit" });
   };
   const handleOnOpenModalDeleteLanguage = (id: number) => {
     dispatch(
