@@ -57,6 +57,16 @@ export interface IUserStatsData {
   total: number;
   queryInfo: IQueryDate;
 }
+export interface IUserStatsHourlyData {
+  data: IUserStatsHourly[];
+  total: number;
+  queryInfo: IQueryDate;
+}
+export interface IUserStatsMonthlyData {
+  data: IUserStatsMonthly[];
+  total: number;
+  queryInfo: IQueryDate;
+}
 
 export interface IUsageStats {
   date: string;
@@ -75,6 +85,10 @@ export interface IQueryInfo {
   endDate: string;
   language: string;
 }
+export interface IQueryMonth {
+  startMonth: string;
+  endMonth: string;
+}
 
 export interface IQueryDate {
   startDate: string;
@@ -90,6 +104,24 @@ export interface IUserStats {
   deleteAccount: number;
 }
 
+export interface IUserStatsHourly {
+  hour: string;
+  totalViews: number;
+  userActive: number;
+  signup: number;
+  signupRate: number;
+  deleteAccount: number;
+}
+export interface IUserStatsMonthly {
+  month: string;
+  totalViews: number;
+  userActive: number;
+  signup: number;
+  signupRate: number;
+  deleteAccount: number;
+  avgDailyActiveUsers: number;
+}
+
 export type IUsageStatsDataResponse = IResponseData<IUsageStatsData>;
 export type IUsageStatsDataRequest = IQueryInfo;
 
@@ -98,3 +130,9 @@ export type IRankingStatsDataRequest = IQueryInfo;
 
 export type IUserStatsDailyDataResponse = IResponseData<IUserStatsData>;
 export type IUserStatsDailyDataRequest = IQueryInfo;
+
+export type IUserStatsHourlyDataResponse = IResponseData<IUserStatsHourlyData>;
+export type IUserStatsHourlyDataRequest = { date: string };
+
+export type IUserStatsMonthlyDataResponse = IResponseData<IUserStatsMonthlyData>;
+export type IUserStatsMonthlyDataRequest = IQueryMonth;

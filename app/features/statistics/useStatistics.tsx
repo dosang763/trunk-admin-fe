@@ -3,17 +3,26 @@ import { useCallback } from "react";
 import {
   IRankingStatsFilter,
   IUsageStatsFilter,
-  IUserStatsFilter,
+  IUserStatsDailyFilter,
+  IUserStatsHourlyFilter,
+  IUserStatsMonthlyFilter,
   statisticsActions,
   statisticsAsyncActions,
 } from "./statisticsSlice";
 import { CONTENT_STATS_TAB } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
+import { IUserStatsHourlyDataRequest, IUserStatsMonthlyDataRequest } from "./types";
 
 const useStatistics = () => {
   const dispatch = useAppDispatch();
   const statisticsState = useAppSelector((state) => state.statistics);
-  const { usageStatsFilter, rankingStatsFilter, userStatsFilter } = statisticsState;
+  const {
+    usageStatsFilter,
+    rankingStatsFilter,
+    userStatsFilter,
+    userStatsHourlyFilter,
+    userStatsMonthlyFilter,
+  } = statisticsState;
 
   const updateFilter = useCallback(
     (fieldData: Partial<IUsageStatsFilter>) => {
@@ -35,12 +44,10 @@ const useStatistics = () => {
         })
       );
     },
-    [dispatch, usageStatsFilter]
+    [dispatch, rankingStatsFilter]
   );
   const updateUserDailyFilter = useCallback(
-    (fieldData: Partial<IUserStatsFilter>) => {
-      console.log(fieldData);
-
+    (fieldData: Partial<IUserStatsDailyFilter>) => {
       dispatch(
         statisticsActions.setUserStatsFilter({
           ...userStatsFilter,
@@ -48,7 +55,29 @@ const useStatistics = () => {
         })
       );
     },
-    [dispatch, usageStatsFilter]
+    [dispatch, userStatsFilter]
+  );
+  const updateUserHourlyFilter = useCallback(
+    (fieldData: Partial<IUserStatsHourlyFilter>) => {
+      dispatch(
+        statisticsActions.setUserStatsHourlyFilter({
+          ...userStatsHourlyFilter,
+          ...fieldData,
+        })
+      );
+    },
+    [dispatch, userStatsHourlyFilter]
+  );
+  const updateUserMonthlyFilter = useCallback(
+    (fieldData: Partial<IUserStatsMonthlyFilter>) => {
+      dispatch(
+        statisticsActions.setUserStatsMonthlyFilter({
+          ...userStatsMonthlyFilter,
+          ...fieldData,
+        })
+      );
+    },
+    [dispatch, userStatsHourlyFilter]
   );
   const changeTab = useCallback(
     (tab: CONTENT_STATS_TAB) => {
@@ -74,15 +103,42 @@ const useStatistics = () => {
       })
     );
   }, [dispatch, userStatsFilter]);
+  const fetchUserStatsHourly = useCallback(
+    (params?: Partial<IUserStatsHourlyDataRequest>) => {
+      dispatch(
+        statisticsAsyncActions.fetchUserStatsHourly({
+          date: formatDate(userStatsHourlyFilter.date, "YYYY-MM-DD"),
+          ...params,
+        })
+      );
+    },
+    [dispatch, userStatsHourlyFilter]
+  );
+  const fetchUserStatsMonthly = useCallback(
+    (params?: Partial<IUserStatsMonthlyDataRequest>) => {
+      dispatch(
+        statisticsAsyncActions.fetchUserStatsMonthly({
+          startMonth: formatDate(userStatsMonthlyFilter.startMonth, "YYYY-MM"),
+          endMonth: formatDate(userStatsMonthlyFilter.endMonth, "YYYY-MM"),
+          ...params,
+        })
+      );
+    },
+    [dispatch, userStatsMonthlyFilter]
+  );
 
   return {
     ...statisticsState,
     updateFilter,
     updateRankingFilter,
     updateUserDailyFilter,
+    updateUserHourlyFilter,
+    updateUserMonthlyFilter,
     changeTab,
     fetchUsageStatList,
     fetchUserStatsDaily,
+    fetchUserStatsHourly,
+    fetchUserStatsMonthly,
   };
 };
 

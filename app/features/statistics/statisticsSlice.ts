@@ -7,6 +7,10 @@ import {
   IUsageStatsDataRequest,
   IUserStats,
   IUserStatsDailyDataRequest,
+  IUserStatsHourly,
+  IUserStatsHourlyDataRequest,
+  IUserStatsMonthly,
+  IUserStatsMonthlyDataRequest,
 } from "./types";
 import statisticsAPI from "./statisticsAPI";
 import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
@@ -14,8 +18,18 @@ import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
 export interface IUserStatsFilter {
   [DATEPICKER_FROM]: string;
   [DATEPICKER_TO]: string;
+}
+
+export interface IUserStatsDailyFilter extends IUserStatsFilter {
   language: number;
 }
+export type IUserStatsHourlyFilter = {
+  date: string;
+};
+export type IUserStatsMonthlyFilter = {
+  startMonth: string;
+  endMonth: string;
+};
 export interface IUsageStatsFilter {
   [DATEPICKER_FROM]: string;
   [DATEPICKER_TO]: string;
@@ -35,8 +49,12 @@ export interface IRankingStatsFilter {
 export type TRankingStatsState = {
   usageStatList: IUsageStats[];
   userStatList: IUserStats[];
+  userStatHourlyList: IUserStatsHourly[];
+  userStatMonthlyList: IUserStatsMonthly[];
 
-  userStatsFilter: IUserStatsFilter;
+  userStatsFilter: IUserStatsDailyFilter;
+  userStatsHourlyFilter: IUserStatsHourlyFilter;
+  userStatsMonthlyFilter: IUserStatsMonthlyFilter;
   usageStatsFilter: IUsageStatsFilter;
   rankingStatsFilter: IRankingStatsFilter;
   tab: CONTENT_STATS_TAB;
@@ -46,11 +64,20 @@ export type TRankingStatsState = {
 const initialState: TRankingStatsState = {
   usageStatList: [],
   userStatList: [],
+  userStatHourlyList: [],
+  userStatMonthlyList: [],
 
   userStatsFilter: {
     [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
     [DATEPICKER_TO]: dayjs().format("YYYY-MM-DD"),
     language: -1,
+  },
+  userStatsHourlyFilter: {
+    date: dayjs().format("YYYY-MM-DD"),
+  },
+  userStatsMonthlyFilter: {
+    startMonth: dayjs().startOf("year").format("YYYY-MM"),
+    endMonth: dayjs().endOf("year").format("YYYY-MM"),
   },
   usageStatsFilter: {
     [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
@@ -100,6 +127,34 @@ const fetchUserStatsDaily = createAsyncThunk(
     }
   }
 );
+const fetchUserStatsHourly = createAsyncThunk(
+  "statistics/fetchUserStatsHourly",
+  async (params: IUserStatsHourlyDataRequest, { rejectWithValue }) => {
+    try {
+      const response = await statisticsAPI.fetchUserStatsHourly(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const fetchUserStatsMonthly = createAsyncThunk(
+  "statistics/fetchUserStatsMonthly",
+  async (params: IUserStatsMonthlyDataRequest, { rejectWithValue }) => {
+    try {
+      const response = await statisticsAPI.fetchUserStatsMonthly(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 
 const _setUsageStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUsageStatsFilter>> = (
   state,
@@ -113,11 +168,23 @@ const _setRankingStatsFilter: CaseReducer<
 > = (state, action) => {
   state.rankingStatsFilter = action.payload;
 };
-const _setUserStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUserStatsFilter>> = (
+const _setUserStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUserStatsDailyFilter>> = (
   state,
   action
 ) => {
   state.userStatsFilter = action.payload;
+};
+const _setUserStatsHourlyFilter: CaseReducer<
+  TRankingStatsState,
+  PayloadAction<IUserStatsHourlyFilter>
+> = (state, action) => {
+  state.userStatsHourlyFilter = action.payload;
+};
+const _setUserStatsMonthlyFilter: CaseReducer<
+  TRankingStatsState,
+  PayloadAction<IUserStatsMonthlyFilter>
+> = (state, action) => {
+  state.userStatsMonthlyFilter = action.payload;
 };
 const _setTab: CaseReducer<TRankingStatsState, PayloadAction<CONTENT_STATS_TAB>> = (
   state,
@@ -134,6 +201,8 @@ const statisticsSlice = createSlice({
     setUsageStatsFilter: _setUsageStatsFilter,
     setRankingStatsFilter: _setRankingStatsFilter,
     setUserStatsFilter: _setUserStatsFilter,
+    setUserStatsHourlyFilter: _setUserStatsHourlyFilter,
+    setUserStatsMonthlyFilter: _setUserStatsMonthlyFilter,
     setTab: _setTab,
   },
   extraReducers: (builder) => {
@@ -149,6 +218,18 @@ const statisticsSlice = createSlice({
       })
       .addCase(fetchUserStatsDaily.pending, () => {})
       .addCase(fetchUserStatsDaily.rejected, () => {});
+    builder
+      .addCase(fetchUserStatsHourly.fulfilled, (state, action) => {
+        state.userStatHourlyList = action.payload.data;
+      })
+      .addCase(fetchUserStatsHourly.pending, () => {})
+      .addCase(fetchUserStatsHourly.rejected, () => {});
+    builder
+      .addCase(fetchUserStatsMonthly.fulfilled, (state, action) => {
+        state.userStatMonthlyList = action.payload.data;
+      })
+      .addCase(fetchUserStatsMonthly.pending, () => {})
+      .addCase(fetchUserStatsMonthly.rejected, () => {});
   },
 });
 
@@ -156,6 +237,8 @@ export const statisticsActions = statisticsSlice.actions;
 export const statisticsAsyncActions = {
   fetchUsageStats,
   fetchUserStatsDaily,
+  fetchUserStatsHourly,
+  fetchUserStatsMonthly,
 };
 
 export default statisticsSlice.reducer;

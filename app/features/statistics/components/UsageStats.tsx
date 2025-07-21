@@ -6,15 +6,13 @@ import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
 import useLanguage from "../../admin/useLanguage";
 import { IUsageStats } from "../types";
-import { BigNumber } from "bignumber.js";
 import { formatDate } from "@/app/utils/formatDate";
+import { sum } from "@/app/utils/utils";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
   const { languageManagementList, getLanguage } = useLanguage();
   const [errorMsg] = useState<string>("");
-
-  console.log(usageStatList);
 
   useEffect(() => {
     fetchUsageStatList();
@@ -27,9 +25,6 @@ const UsageStats = () => {
     [updateFilter]
   );
 
-  const sum = (...args: (number | string)[]) => {
-    return args.reduce((a, b) => new BigNumber(a).plus(new BigNumber(b)).toNumber(), 0);
-  };
   const handleSearch = () => {
     fetchUsageStatList();
   };

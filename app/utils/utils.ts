@@ -1,3 +1,4 @@
+import { BigNumber } from "bignumber.js";
 import { RARITY, RARITY_NAME } from "../classes/Character";
 import { ACTIVITY_SUBTYPE } from "../features/activityTracking/userTrackingSlice";
 
@@ -124,4 +125,6 @@ const a = {
   id: 1,
 };
 
-console.log(get(a, "freeEpisodeViews.adult"));
+export const sum = (...args: (number | string)[]) => {
+  return args.reduce((a, b) => new BigNumber(a).plus(new BigNumber(b)).toNumber(), 0);
+};

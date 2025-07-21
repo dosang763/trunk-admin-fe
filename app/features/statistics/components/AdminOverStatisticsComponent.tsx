@@ -10,6 +10,8 @@ import {
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import SystemHeader from "../../../components/commons/PageHeader";
 import OverallStatisticsDaily from "./OverallStatisticsDaily";
+import OverallStatisticsHourly from "./OverallStatisticsHourly";
+import OverallStatisticsMonthly from "./OverallStatisticsMonthly";
 
 const tabOptions = [
   {
@@ -134,18 +136,16 @@ const AdminOverStatisticsComponent = () => {
           <OverallStatisticsDaily />
         </div>
       )}
-      {/* {headerTab === HOURLY && (
+      {headerTab === HOURLY && (
         <div className="px-9 py-4">
-          {" "}
           <OverallStatisticsHourly />
         </div>
       )}
       {headerTab === MONTHLY && (
         <div className="px-9 py-4">
-          {" "}
           <OverallStatisticsMonthly />
         </div>
-      )} */}
+      )}
     </div>
   );
 };

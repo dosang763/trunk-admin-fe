@@ -23,8 +23,8 @@ interface Props {
   noValidateToCurrent?: boolean;
   customClassForInput?: string;
   hadNoValue?: boolean;
-  handleChangeDate?: (data: Partial<IDate>) => void;
-  handleBlurDate?: (data: Partial<IDate>) => void;
+  handleChangeDate?: (data: Partial<IDate>, isArrow?: boolean) => void;
+  handleBlurDate?: (data: Partial<IDate>, isArrow?: boolean) => void;
   customClassBetweenDate?: string;
   customStringBetweenDateInput?: string;
   hadBothMonthAndDate?: boolean;
@@ -270,7 +270,7 @@ const DatePicker = ({
         handleSetStateDate(toDateString, DATEPICKER_TO);
         datePicked.to = toDateString;
       }
-      handleChangeDate?.(datePicked);
+      handleChangeDate?.(datePicked, isArrow);
     },
     [
       handleStringOfDate,
