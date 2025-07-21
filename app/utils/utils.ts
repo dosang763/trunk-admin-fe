@@ -105,3 +105,23 @@ export function sortedImageUrl(list: string[]) {
     return getLeadingNumber(a) - getLeadingNumber(b);
   });
 }
+
+const a = {
+  date: "2025-07-17",
+  freeEpisodeViews: {
+    adult: 34,
+    nonAdult: 0,
+  },
+  paidEpisodeReads: {
+    adult: 4,
+    nonAdult: 0,
+  },
+  combinedBySection: {
+    adult: 38,
+    nonAdult: 0,
+  },
+  totalCombined: 38,
+  id: 1,
+};
+
+console.log(get(a, "freeEpisodeViews.adult"));

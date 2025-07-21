@@ -39,9 +39,9 @@ export default function Modal({
     return (
       <div
         onClick={handleOnCloseBtnClicked}
-        className="self-end h-icon-sm w-icon-sm absolute top-[17px] right-[9px] cursor-pointer"
+        className="self-end h-icon-sm w-icon-sm absolute top-5 right-5 cursor-pointer"
       >
-        <CloseIcon className="fill-icon" />
+        <CloseIcon className="fill-icon w-full h-full" />
       </div>
     );
   }, [bCloseBtn, handleOnCloseBtnClicked]);
@@ -55,13 +55,13 @@ export default function Modal({
       <div
         className={cn(
           "flex flex-col items-start relative mx-6 p-8 bg-white rounded-2xl overflow-hidden",
-          className,
+          className
         )}
       >
         {renderCloseBtn()}
         <div className="w-full overflow-auto">{children}</div>
       </div>
     </div>,
-    container,
+    container
   );
 }

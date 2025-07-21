@@ -1,5 +1,5 @@
 import { NextPage } from "next";
-import AdminOverStatisticsComponent from "../../app/components/AdminOverStatisticsComponent";
+import AdminOverStatisticsComponent from "../../app/features/statistics/components/AdminOverStatisticsComponent";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
 
 const OverallStatistics: NextPage = () => {

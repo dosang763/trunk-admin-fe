@@ -1,5 +1,5 @@
 import cn from "classnames";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Button } from "../../bases/Button";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import {
@@ -16,12 +16,12 @@ import moment from "moment";
 import { shortenString } from "../../../utils/format";
 import { useRouter } from "next/router";
 import { getGenres } from "../../../features/content/genre/genreSlice";
-import { toastMessageActions } from "../../../features/toastMessage/toastMessageSlice";
-import comicApi from "../../../features/content/comic/comicApi";
 import { modalSliceActions } from "../../../features/modal/modal";
 import SearchFilter from "./SearchFilter";
 import { languageManagementAsyncActions } from "@/app/features/admin/languageManagementSlice";
 import { STATUS } from "@/app/utils/enum";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import comicApi from "@/app/features/content/comic/comicApi";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -35,8 +35,7 @@ const ComicsManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { searchFilter, comics, comicTotal } = useAppSelector((state) => state.comic);
-
-  const { genres } = useAppSelector((state) => state.genre);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
@@ -50,42 +49,6 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter]
   );
-
-  const handleBlurInput = useCallback(
-    (value: string | number, keyToChange: keyof ComicFilter) => {
-      let datePicked = value;
-      if (
-        (keyToChange === "fromTime" || keyToChange === "toTime") &&
-        moment(datePicked).valueOf() > moment().valueOf()
-      ) {
-        datePicked = moment().format("YYYY-MM-DD");
-        dispatch(
-          comicActions.setSearchFilter({
-            ...searchFilter,
-            isSearchAbsolute: false,
-            [keyToChange]: datePicked,
-          })
-        );
-      }
-      if (
-        (keyToChange === "fromTime" &&
-          (!searchFilter.toTime ||
-            moment(datePicked).valueOf() > moment(searchFilter.toTime).valueOf())) ||
-        (keyToChange === "toTime" &&
-          moment(datePicked).valueOf() < moment(searchFilter.fromTime).valueOf())
-      )
-        dispatch(
-          comicActions.setSearchFilter({
-            ...searchFilter,
-            isSearchAbsolute: false,
-            fromTime: String(datePicked),
-            toTime: String(datePicked),
-          })
-        );
-    },
-    [dispatch, searchFilter]
-  );
-
   const transformSearchFilter = useCallback(() => {
     const transformFilter: ComicParams = {
       title: searchFilter.searchBy === "title" ? searchFilter.search : undefined,
@@ -104,13 +67,10 @@ const ComicsManagementComponent = () => {
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
     return removeEmtptyObject;
   }, [searchFilter]);
-
   const handleSearch = useCallback(() => {
-    // handleChangePage(1);
     const transformFilter = transformSearchFilter();
     dispatch(comicAsyncActions.getComics({ ...transformFilter, page: 1 }));
   }, [dispatch, searchFilter.status, transformSearchFilter]);
-
   const handleChangePage = useCallback(
     (page: number) => {
       dispatch(
@@ -130,7 +90,6 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
-
   const handleChangeSize = useCallback(
     (size: number) => {
       dispatch(
@@ -159,12 +118,35 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
+  const fetchList = useCallback(() => {
+    setIsLoading(true);
+    const transformFilter = transformSearchFilter();
 
+    if (router.query.author) {
+      dispatch(
+        comicActions.setSearchFilter({
+          ...searchFilter,
+          searchBy: "author",
+          search: router.query.author as string,
+          isSearchAbsolute: true,
+        })
+      );
+
+      transformFilter.searchBy = "author";
+      transformFilter.search = router.query.author as string;
+      transformFilter.isSearchAbsolute = true;
+    }
+
+    dispatch(getComics(transformFilter))
+      .unwrap()
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, [transformSearchFilter, router.query.author]);
   const handleChangeComicStatus = useCallback(
-    async (id: number) => {
+    async (id: number, status: STATUS) => {
       try {
-        const transformFilter = transformSearchFilter();
-        const res = await comicApi.changeStatusComic(id);
+        const res = await comicApi.updateEpisode({ id, body: { status } });
         if (res.status === 200) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -172,7 +154,7 @@ const ComicsManagementComponent = () => {
               type: "success",
             })
           );
-          dispatch(getComics(transformFilter));
+          fetchList();
         }
       } catch {
         dispatch(
@@ -183,16 +165,15 @@ const ComicsManagementComponent = () => {
         );
       }
     },
-    [dispatch, transformSearchFilter]
+    [dispatch, fetchList]
   );
-
   const handleOpenConfirmChangeStatusComicModal = useCallback(
-    (id: number) => {
+    (id: number, status: STATUS) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Would you like to change the Status?",
-          onActionHandler: () => handleChangeComicStatus(id),
+          onActionHandler: () => handleChangeComicStatus(id, status),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
@@ -201,7 +182,6 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, handleChangeComicStatus]
   );
-
   const columns: Array<IColumn<ComicItem>> = [
     {
       title: "Language",
@@ -332,8 +312,16 @@ const ComicsManagementComponent = () => {
       width: "100px",
       render: (_, item) => (
         <Button
-          className={cn("btn btn-md w-full", item?.status ? "btn-green-primary" : "btn-primary")}
-          // onClick={() => handleOpenConfirmChangeStatusComicModal(item?.id as number)}
+          className={cn(
+            "btn btn-md w-full",
+            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary"
+          )}
+          onClick={() =>
+            handleOpenConfirmChangeStatusComicModal(
+              item?.id as number,
+              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE
+            )
+          }
         >
           {item?.status === STATUS.ACTIVE ? "Show" : "Hide"}
         </Button>
@@ -383,25 +371,8 @@ const ComicsManagementComponent = () => {
   // }, []);
 
   useEffect(() => {
-    const transformFilter = transformSearchFilter();
-
-    if (router.query.author) {
-      dispatch(
-        comicActions.setSearchFilter({
-          ...searchFilter,
-          searchBy: "author",
-          search: router.query.author as string,
-          isSearchAbsolute: true,
-        })
-      );
-
-      transformFilter.searchBy = "author";
-      transformFilter.search = router.query.author as string;
-      transformFilter.isSearchAbsolute = true;
-    }
-
-    dispatch(getComics(transformFilter));
-  }, [router.query.author]);
+    fetchList();
+  }, [fetchList]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
@@ -446,6 +417,7 @@ const ComicsManagementComponent = () => {
               size: searchFilter.limit,
               total: comicTotal,
             }}
+            loading={isLoading}
             handleChangePage={handleChangePage}
             handleChangeItemPerPage={handleChangeSize}
             customClassForWrapper="overflow-x-auto"

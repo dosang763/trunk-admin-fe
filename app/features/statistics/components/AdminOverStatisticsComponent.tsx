@@ -1,17 +1,15 @@
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { DAILY, HOURLY, MONTHLY } from "../constants/constant";
+import { DAILY, HOURLY, MONTHLY } from "../../../constants/constant";
 import {
   adminOverallStatisticsActions,
   adminOverallStatisticsAsyncActions,
   TTypeAdminStatisticsHeader,
-} from "../features/overallStatistics/overallStatisticSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import SystemHeader from "./commons/PageHeader";
+} from "../../overallStatistics/overallStatisticSlice";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import SystemHeader from "../../../components/commons/PageHeader";
 import OverallStatisticsDaily from "./OverallStatisticsDaily";
-import OverallStatisticsHourly from "./OverallStatisticsHourly";
-import OverallStatisticsMonthly from "./OverallStatisticsMonthly";
 
 const tabOptions = [
   {
@@ -132,7 +130,7 @@ const AdminOverStatisticsComponent = () => {
         pageTitle="Overall Stats"
       />
       {headerTab === DAILY && (
-        <div className="px-9 py-4">
+        <div className="px-9 py-4 pt-5">
           <OverallStatisticsDaily />
         </div>
       )}

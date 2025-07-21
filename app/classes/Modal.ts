@@ -88,6 +88,9 @@ import ModalSearchComics, {
   ModalSearchComicsProps,
 } from "../components/DisplayManagement/ModalSearchComics";
 import { ComicFilter } from "../features/content/comic/comicSlice";
+import DetailContentStatsModal, {
+  IDetailContentStatsModalProps,
+} from "../components/modals/DetailContentStatsModal";
 
 export const MODALS = [
   "popup/announcement",
@@ -127,6 +130,7 @@ export const MODALS = [
   "popup/stamina-hp-history",
   "popup/preview-episode",
   "popup/search-comics",
+  "popup/detail-contents-stats",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -178,7 +182,7 @@ class Modal implements IModal {
 
   static *generateFromQueue(
     queue: Array<TModalData>,
-    container: HTMLElement,
+    container: HTMLElement
   ): Generator<JSX.Element | null> {
     while (queue.length > 0) {
       const modal = new Modal({ ...queue[0] });
@@ -304,7 +308,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          },
+          }
         );
       }
 
@@ -314,7 +318,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          },
+          }
         );
       }
 
@@ -324,7 +328,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          },
+          }
         );
       }
 
@@ -334,7 +338,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          },
+          }
         );
       }
 
@@ -441,7 +445,7 @@ class Modal implements IModal {
               email: string;
               password: string;
             },
-          },
+          }
         );
       }
 
@@ -483,7 +487,7 @@ class Modal implements IModal {
               notificationId: number;
               listUserIdData?: TUserIndividual[];
             },
-          },
+          }
         );
       }
       case "popup/stamina-hp-history": {
@@ -504,6 +508,14 @@ class Modal implements IModal {
           idsSelected: this._idsSelected ?? [],
           filterDefault: this._filterDefault ?? {},
           onSave: this._onActionHandler,
+        });
+      }
+      case "popup/detail-contents-stats": {
+        return React.createElement<IDetailContentStatsModalProps>(DetailContentStatsModal, {
+          container,
+          propsState: this._propsState as {
+            userId: number;
+          },
         });
       }
 

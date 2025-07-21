@@ -11,6 +11,7 @@ import overallStatisticsAPI, {
 export interface TAdminActivityFilters {
   from: string;
   to: string;
+  // language: number;
 }
 
 export type TTypeAdminStatisticsHeader = "Daily" | "Hourly" | "Monthly";
@@ -82,7 +83,7 @@ const fetchOverallStatistics = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _changeTabHeader: CaseReducer<
@@ -123,7 +124,7 @@ const _handleChangeFilterHourly: CaseReducer<
 
 const _handleChangeStateSearch: CaseReducer<TAdminOverallStatistics, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.isSearching = action.payload;
 };

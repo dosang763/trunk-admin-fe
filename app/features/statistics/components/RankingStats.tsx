@@ -1,16 +1,18 @@
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
-import useStatistics from "./useStatistics";
+import useStatistics from "../useStatistics";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker from "@/app/components/commons/DatePicker";
 import { Button } from "@/app/components/bases/Button";
-import useLanguage from "../admin/useLanguage";
+import useLanguage from "../../admin/useLanguage";
 import { convertDateNumber } from "@/app/utils/format";
 import SearchFilterRanking from "./SearchFilterRanking";
+import useModal from "../../modal/useModal";
 
 const RankingStats = () => {
   const { usageStatsFilter, updateFilter } = useStatistics();
   const { languageManagementList, getLanguage } = useLanguage();
+  const { openModal } = useModal();
   const [errorMsg] = useState<string>("");
 
   // const getDataBaseOnDate = useCallback(() => {
@@ -82,7 +84,7 @@ const RankingStats = () => {
     getLanguage();
   }, []);
 
-  const STATS_COLUMNS: CustomTableColumnDef<any>[] = [
+  const STATS_COLUMNS: CustomTableColumnDef<{ id: number }>[] = [
     {
       field: "id",
       headerName: "Rank",
@@ -152,8 +154,22 @@ const RankingStats = () => {
       field: "id",
       headerName: "Details",
       bodyAlign: "right",
-      render() {
-        return <Button>View Details</Button>;
+      render(rowItem) {
+        return (
+          <Button
+            className="btn btn-md btn-primary"
+            onClick={() =>
+              openModal({
+                type: "popup/detail-contents-stats",
+                propsState: {
+                  userId: rowItem.id,
+                },
+              })
+            }
+          >
+            View
+          </Button>
+        );
       },
     },
   ];
@@ -190,7 +206,8 @@ const RankingStats = () => {
       )}
 
       <div className="mt-5">
-        <CustomTable columns={STATS_COLUMNS} rows={[{ id: "1" }, { id: "2" }]} />
+        <div>Total : 4</div>
+        <CustomTable columns={STATS_COLUMNS} rows={[{ id: 1 }, { id: 2 }]} />
       </div>
     </>
   );

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import useStatistics from "./useStatistics";
+import useStatistics from "../useStatistics";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker from "@/app/components/commons/DatePicker";
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
-import useLanguage from "../admin/useLanguage";
-import { IUsageStats } from "./types";
+import useLanguage from "../../admin/useLanguage";
+import { IUsageStats } from "../types";
 import { BigNumber } from "bignumber.js";
 import { formatDate } from "@/app/utils/formatDate";
 
@@ -13,6 +13,8 @@ const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
   const { languageManagementList, getLanguage } = useLanguage();
   const [errorMsg] = useState<string>("");
+
+  console.log(usageStatList);
 
   useEffect(() => {
     fetchUsageStatList();
@@ -68,18 +70,18 @@ const UsageStats = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalReads",
+      field: "date",
       headerName: "Total",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.freeEpisodesRead.adult, rowItem.freeEpisodesRead.nonAdult).toString();
+        return sum(rowItem.freeEpisodeViews.adult, rowItem.freeEpisodeViews.nonAdult).toString();
       },
     },
     {
-      field: "freeEpisodesRead.adult",
+      field: "freeEpisodeViews.adult",
       headerName: "Adult",
       colSpan: 1,
       rowSpan: 1,
@@ -87,7 +89,7 @@ const UsageStats = () => {
       bodyAlign: "right",
     },
     {
-      field: "freeEpisodesRead.nonAdult",
+      field: "freeEpisodeViews.nonAdult",
       headerName: "Non-Adult",
       colSpan: 1,
       rowSpan: 1,
@@ -110,11 +112,11 @@ const UsageStats = () => {
       lineRow: 3,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.paidEpisodesRead.adult, rowItem.paidEpisodesRead.nonAdult).toString();
+        return sum(rowItem.paidEpisodeReads.adult, rowItem.paidEpisodeReads.nonAdult).toString();
       },
     },
     {
-      field: "paidEpisodesRead.adult",
+      field: "paidEpisodeReads.adult",
       headerName: "Adult",
       colSpan: 1,
       rowSpan: 1,
@@ -122,7 +124,7 @@ const UsageStats = () => {
       bodyAlign: "right",
     },
     {
-      field: "paidEpisodesRead.nonAdult",
+      field: "paidEpisodeReads.nonAdult",
       headerName: "Non-Adult",
       colSpan: 1,
       rowSpan: 1,
@@ -169,13 +171,13 @@ const UsageStats = () => {
     return [
       () => <div>Total</div>,
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.freeEpisodesRead.adult, i.freeEpisodesRead.nonAdult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodesRead.adult)),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodesRead.nonAdult)),
+        sum(...data.map((i) => sum(i.freeEpisodeViews.adult, i.freeEpisodeViews.nonAdult))),
+      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodeViews.adult)),
+      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodeViews.nonAdult)),
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.paidEpisodesRead.adult, i.paidEpisodesRead.nonAdult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodesRead.adult)),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodesRead.nonAdult)),
+        sum(...data.map((i) => sum(i.paidEpisodeReads.adult, i.paidEpisodeReads.nonAdult))),
+      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.adult)),
+      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.nonAdult)),
       (data: IUsageStats[]) =>
         sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.nonAdult))),
       (data: IUsageStats[]) => sum(...data.map((i) => i.combinedBySection.adult)),

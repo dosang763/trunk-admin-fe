@@ -57,6 +57,7 @@ type CustomTableProps<TData> = {
   customClass?: string;
   customClassTable?: string;
   rowEndDecorator?: (((data: TData[], index: number) => React.ReactNode) | null)[];
+  classNameRoot?: string;
 };
 
 const CustomTable = <TData,>({
@@ -72,6 +73,7 @@ const CustomTable = <TData,>({
   customClass,
   customClassTable,
   rowEndDecorator,
+  classNameRoot,
 }: CustomTableProps<TData>) => {
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const isRowExist = useMemo(() => rows.length !== 0, [rows]);
@@ -91,7 +93,7 @@ const CustomTable = <TData,>({
   }, [columns]);
 
   return (
-    <div>
+    <div className={classNames(classNameRoot)}>
       <div className={classNames("overflow-y-auto", customClass)}>
         <table className={classNames("border-collapse border", "w-full", customClassTable)}>
           <thead>
@@ -154,8 +156,8 @@ const CustomTable = <TData,>({
                         {col.render
                           ? col.render(row)
                           : col.format
-                          ? col.format(get(row, col.field))
-                          : get(row, col.field)}
+                          ? col.format(get(row, col.field)?.toString())
+                          : get(row, col.field)?.toString()}
                       </td>
                     ) : null;
                   })}

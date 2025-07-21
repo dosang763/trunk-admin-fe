@@ -65,3 +65,11 @@ export enum SEARCH_BY {
   PURCHASE_IP = "purchaseIp",
   TRANSACTION_ID = "transactionId",
 }
+export enum COMICS_TYPE {
+  ADULT = "Adult",
+  GENERAL = "general",
+}
+export enum SERIES {
+  ON_GOING = "ongoing",
+  COMPLETED = "completed",
+}

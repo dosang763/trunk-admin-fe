@@ -309,7 +309,7 @@ export default function Table<Item>({
                 >
                   <div className="flex justify-center items-center min-h-[30vh]">
                     <div className="w-[34px] h-[37px] animate-spin ">
-                      <LoadingIcon />
+                      <LoadingIcon className="w-full h-full" />
                     </div>
                   </div>
                 </td>

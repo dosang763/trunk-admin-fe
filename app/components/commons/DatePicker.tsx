@@ -28,6 +28,7 @@ interface Props {
   customClassBetweenDate?: string;
   customStringBetweenDateInput?: string;
   hadBothMonthAndDate?: boolean;
+  classNameRoot?: string;
 }
 
 type TDatePicker = {
@@ -54,6 +55,7 @@ const DatePicker = ({
   customClassBetweenDate,
   customStringBetweenDateInput,
   hadBothMonthAndDate,
+  classNameRoot,
 }: Props) => {
   const [fromDate, setFromDate] = useState(
     hadNoValue ? "" : moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD")
@@ -282,7 +284,7 @@ const DatePicker = ({
   );
 
   return (
-    <div className="col-span-2 px-5">
+    <div className={classNames("col-span-2 px-5", classNameRoot)}>
       <div className={`${customClass ? customClass : "mt-4 flex justify-end"}`}>
         <div
           className={classNames(

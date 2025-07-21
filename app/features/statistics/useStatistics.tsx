@@ -3,6 +3,7 @@ import { useCallback } from "react";
 import {
   IRankingStatsFilter,
   IUsageStatsFilter,
+  IUserStatsFilter,
   statisticsActions,
   statisticsAsyncActions,
 } from "./statisticsSlice";
@@ -12,7 +13,7 @@ import { formatDate } from "@/app/utils/formatDate";
 const useStatistics = () => {
   const dispatch = useAppDispatch();
   const statisticsState = useAppSelector((state) => state.statistics);
-  const { usageStatsFilter, rankingStatsFilter } = statisticsState;
+  const { usageStatsFilter, rankingStatsFilter, userStatsFilter } = statisticsState;
 
   const updateFilter = useCallback(
     (fieldData: Partial<IUsageStatsFilter>) => {
@@ -36,6 +37,19 @@ const useStatistics = () => {
     },
     [dispatch, usageStatsFilter]
   );
+  const updateUserDailyFilter = useCallback(
+    (fieldData: Partial<IUserStatsFilter>) => {
+      console.log(fieldData);
+
+      dispatch(
+        statisticsActions.setUserStatsFilter({
+          ...userStatsFilter,
+          ...fieldData,
+        })
+      );
+    },
+    [dispatch, usageStatsFilter]
+  );
   const changeTab = useCallback(
     (tab: CONTENT_STATS_TAB) => {
       dispatch(statisticsActions.setTab(tab));
@@ -51,8 +65,25 @@ const useStatistics = () => {
       })
     );
   }, [dispatch, usageStatsFilter]);
+  const fetchUserStatsDaily = useCallback(() => {
+    dispatch(
+      statisticsAsyncActions.fetchUserStatsDaily({
+        startDate: formatDate(userStatsFilter.from, "YYYY-MM-DD"),
+        endDate: formatDate(userStatsFilter.to, "YYYY-MM-DD"),
+        language: userStatsFilter.language > -1 ? userStatsFilter.language.toString() : "all",
+      })
+    );
+  }, [dispatch, userStatsFilter]);
 
-  return { ...statisticsState, updateFilter, updateRankingFilter, changeTab, fetchUsageStatList };
+  return {
+    ...statisticsState,
+    updateFilter,
+    updateRankingFilter,
+    updateUserDailyFilter,
+    changeTab,
+    fetchUsageStatList,
+    fetchUserStatsDaily,
+  };
 };
 
 export default useStatistics;

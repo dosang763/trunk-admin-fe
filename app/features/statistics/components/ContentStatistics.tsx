@@ -1,5 +1,5 @@
 import SystemHeader from "@/app/components/commons/PageHeader";
-import useStatistics from "./useStatistics";
+import useStatistics from "../useStatistics";
 import { CONTENT_STATS_TAB } from "@/app/utils/enum";
 import UsageStats from "./UsageStats";
 import RankingStats from "./RankingStats";

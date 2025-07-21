@@ -1,11 +1,21 @@
-import { CONTENT_STATS_TAB } from "@/app/utils/enum";
+import { COMICS_TYPE, CONTENT_STATS_TAB, SERIES } from "@/app/utils/enum";
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
-import { IUsageStats, IUsageStatsDataRequest } from "./types";
+import {
+  IUsageStats,
+  IUsageStatsDataRequest,
+  IUserStats,
+  IUserStatsDailyDataRequest,
+} from "./types";
 import statisticsAPI from "./statisticsAPI";
 import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
 
+export interface IUserStatsFilter {
+  [DATEPICKER_FROM]: string;
+  [DATEPICKER_TO]: string;
+  language: number;
+}
 export interface IUsageStatsFilter {
   [DATEPICKER_FROM]: string;
   [DATEPICKER_TO]: string;
@@ -15,16 +25,18 @@ export interface IRankingStatsFilter {
   fromDate: string;
   toDate: string;
   language: number;
-  type: string;
-  series: string;
-  genre: string;
+  type: "all" | COMICS_TYPE;
+  series: "all" | SERIES;
+  genre: number;
   exclusivity: string;
-  searchBy: string;
+  searchBy: "author";
   search: string;
 }
 export type TRankingStatsState = {
   usageStatList: IUsageStats[];
-  // subscriptionAddNew: ISubscriptionAddNewData[];
+  userStatList: IUserStats[];
+
+  userStatsFilter: IUserStatsFilter;
   usageStatsFilter: IUsageStatsFilter;
   rankingStatsFilter: IRankingStatsFilter;
   tab: CONTENT_STATS_TAB;
@@ -33,7 +45,13 @@ export type TRankingStatsState = {
 
 const initialState: TRankingStatsState = {
   usageStatList: [],
-  // subscriptionAddNew: [],
+  userStatList: [],
+
+  userStatsFilter: {
+    [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
+    [DATEPICKER_TO]: dayjs().format("YYYY-MM-DD"),
+    language: -1,
+  },
   usageStatsFilter: {
     [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
     [DATEPICKER_TO]: dayjs().format("YYYY-MM-DD"),
@@ -43,11 +61,11 @@ const initialState: TRankingStatsState = {
     fromDate: dayjs().startOf("month").format("YYYY-MM-DD"),
     toDate: dayjs().format("YYYY-MM-DD"),
     language: -1,
-    type: "All",
-    series: "All",
-    genre: "All",
+    type: "all",
+    series: "all",
+    genre: -1,
     exclusivity: "All",
-    searchBy: "All",
+    searchBy: "author",
     search: "",
   },
   tab: CONTENT_STATS_TAB.CONTENT_USAGE_STATS,
@@ -68,6 +86,21 @@ const fetchUsageStats = createAsyncThunk(
     }
   }
 );
+const fetchUserStatsDaily = createAsyncThunk(
+  "statistics/fetchUserStatsDaily",
+  async (params: IUserStatsDailyDataRequest, { rejectWithValue }) => {
+    try {
+      const response = await statisticsAPI.fetchUserStatsDaily(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+
 const _setUsageStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUsageStatsFilter>> = (
   state,
   action
@@ -79,6 +112,12 @@ const _setRankingStatsFilter: CaseReducer<
   PayloadAction<IRankingStatsFilter>
 > = (state, action) => {
   state.rankingStatsFilter = action.payload;
+};
+const _setUserStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUserStatsFilter>> = (
+  state,
+  action
+) => {
+  state.userStatsFilter = action.payload;
 };
 const _setTab: CaseReducer<TRankingStatsState, PayloadAction<CONTENT_STATS_TAB>> = (
   state,
@@ -94,6 +133,7 @@ const statisticsSlice = createSlice({
     resetState: () => initialState,
     setUsageStatsFilter: _setUsageStatsFilter,
     setRankingStatsFilter: _setRankingStatsFilter,
+    setUserStatsFilter: _setUserStatsFilter,
     setTab: _setTab,
   },
   extraReducers: (builder) => {
@@ -103,12 +143,19 @@ const statisticsSlice = createSlice({
       })
       .addCase(fetchUsageStats.pending, () => {})
       .addCase(fetchUsageStats.rejected, () => {});
+    builder
+      .addCase(fetchUserStatsDaily.fulfilled, (state, action) => {
+        state.userStatList = action.payload.data;
+      })
+      .addCase(fetchUserStatsDaily.pending, () => {})
+      .addCase(fetchUserStatsDaily.rejected, () => {});
   },
 });
 
 export const statisticsActions = statisticsSlice.actions;
 export const statisticsAsyncActions = {
   fetchUsageStats,
+  fetchUserStatsDaily,
 };
 
 export default statisticsSlice.reducer;

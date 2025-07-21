@@ -1,7 +1,7 @@
 import { NextPage } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import AdminOverStatisticsComponent from "../../app/components/AdminOverStatisticsComponent";
+import AdminOverStatisticsComponent from "../../app/features/statistics/components/AdminOverStatisticsComponent";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
 import Protector from "../../app/components/layouts/Protector";
 import { useAppSelector } from "../../app/hooks/common";

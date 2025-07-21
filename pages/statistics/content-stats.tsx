@@ -1,5 +1,5 @@
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import ContentStatistics from "@/app/features/statistics/ContentStatistics";
+import ContentStatistics from "@/app/features/statistics/components/ContentStatistics";
 
 const ContentStatsPage = () => {
   return (

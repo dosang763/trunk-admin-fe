@@ -1,6 +1,6 @@
 import cn from "classnames";
 import { useRouter } from "next/router";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
 import { comicActions, comicAsyncActions } from "../../../../features/content/comic/comicSlice";
 import { EpisodeInfo } from "../../../../features/content/comic/comicType";
@@ -12,6 +12,7 @@ import { toastMessageActions } from "../../../../features/toastMessage/toastMess
 import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
 import { sortedImageUrl } from "@/app/utils/utils";
+import { STATUS } from "@/app/utils/enum";
 // import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
@@ -31,7 +32,6 @@ const EpisodeListComponent = () => {
     },
     [dispatch, episodeFilter]
   );
-
   const handleChangeSize = useCallback(
     (size: number) => {
       dispatch(
@@ -43,7 +43,6 @@ const EpisodeListComponent = () => {
     },
     [dispatch, episodeFilter]
   );
-
   // const renderUserPaymentType = (item?: EpisodeInfo) => {
   //   if (!item) return "";
   //   if (item.paymentType === EWebtoonEpisodePaymentType.FREE) {
@@ -54,11 +53,10 @@ const EpisodeListComponent = () => {
   //     return `${Number(item.amount)} FLKZ`;
   //   }
   // };
-
   const handleChangeEpisodeStatus = useCallback(
-    async (id: number) => {
+    async (id: number, status: STATUS) => {
       try {
-        const res = await comicApi.changeStatusEpisode(id);
+        const res = await comicApi.updateEpisode({ id, body: { status } });
         if (res.status === 200) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -84,14 +82,13 @@ const EpisodeListComponent = () => {
     },
     [comicId, dispatch, episodeFilter]
   );
-
   const handleOpenConfirmChangeStatusEpisodeModal = useCallback(
-    (id: number) => {
+    (id: number, status: STATUS) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Would you like to change the Status?",
-          onActionHandler: () => handleChangeEpisodeStatus(id),
+          onActionHandler: () => handleChangeEpisodeStatus(id, status),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
@@ -100,7 +97,6 @@ const EpisodeListComponent = () => {
     },
     [dispatch, handleChangeEpisodeStatus]
   );
-
   const handleOpenPreviewEpisodeModal = useCallback(
     (preview: PreviewEpisode) => {
       dispatch(
@@ -112,38 +108,40 @@ const EpisodeListComponent = () => {
     },
     [dispatch]
   );
-
   const handleNavigateToUploadEpisode = useCallback(() => {
     router.push(`/contents/comics-management/${comicId}/episode-list/upload`);
   }, [comicId, router]);
-
   const handleNavigateToEditEpisode = useCallback(
     (episodeId: number) => {
       router.push(`/contents/comics-management/${comicId}/episode-list/${episodeId}`);
     },
     [comicId, router]
   );
-
+  const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
-    if (comicId)
+    if (comicId) {
+      setIsLoading(true);
       dispatch(
         comicAsyncActions.getEpisodes({
           id: Number(comicId),
           ...episodeFilter,
         })
-      );
+      )
+        .unwrap()
+        .finally(() => {
+          setIsLoading(false);
+        });
+    }
 
     return () => {
       dispatch(comicActions.clearEpisodes());
     };
   }, [comicId, dispatch, episodeFilter]);
-
   useEffect(() => {
     if (comicId) {
       dispatch(comicAsyncActions.getComicDetail(Number(comicId)));
     }
   }, [comicId, dispatch]);
-
   const columns: Array<IColumn<EpisodeInfo>> = [
     {
       title: "Episode",
@@ -242,10 +240,18 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => (
         <Button
-          className={cn("btn btn-md w-full", item?.id ? "btn-green-primary" : "btn-primary")}
-          onClick={() => handleOpenConfirmChangeStatusEpisodeModal(item?.id as number)}
+          className={cn(
+            "btn btn-md w-full",
+            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary"
+          )}
+          onClick={() =>
+            handleOpenConfirmChangeStatusEpisodeModal(
+              item?.id as number,
+              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE
+            )
+          }
         >
-          {item?.id ? "Show" : "Hide"}
+          {item?.status === STATUS.ACTIVE ? "Show" : "Hide"}
         </Button>
       ),
     },
@@ -279,6 +285,7 @@ const EpisodeListComponent = () => {
               size: episodeFilter.limit,
               total: episodeTotal,
             }}
+            loading={isLoading}
             isRevertIndexNumber
             handleChangePage={handleChangePage}
             handleChangeItemPerPage={handleChangeSize}

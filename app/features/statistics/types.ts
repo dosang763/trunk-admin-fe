@@ -49,24 +49,52 @@ export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
 export interface IUsageStatsData {
   data: IUsageStats[];
   total: number;
+  queryInfo: IQueryInfo;
+}
+
+export interface IUserStatsData {
+  data: IUserStats[];
+  total: number;
+  queryInfo: IQueryDate;
 }
 
 export interface IUsageStats {
-  date: Date;
-  freeEpisodesRead: IResultCollect;
-  paidEpisodesRead: IResultCollect;
+  date: string;
+  freeEpisodeViews: IResultCollect;
+  paidEpisodeReads: IResultCollect;
   combinedBySection: IResultCollect;
-  totalReads: number;
+  totalCombined: number;
 }
 
 export interface IResultCollect {
   adult: number;
   nonAdult: number;
 }
-
-export type IUsageStatsDataResponse = IResponseData<IUsageStatsData>;
-export type IUsageStatsDataRequest = {
+export interface IQueryInfo {
   startDate: string;
   endDate: string;
   language: string;
-};
+}
+
+export interface IQueryDate {
+  startDate: string;
+  endDate: string;
+}
+
+export interface IUserStats {
+  date: string;
+  totalViews: number;
+  userActive: number;
+  signup: number;
+  signupRate: number;
+  deleteAccount: number;
+}
+
+export type IUsageStatsDataResponse = IResponseData<IUsageStatsData>;
+export type IUsageStatsDataRequest = IQueryInfo;
+
+export type IRankingStatsDataResponse = IResponseData<IUsageStatsData>;
+export type IRankingStatsDataRequest = IQueryInfo;
+
+export type IUserStatsDailyDataResponse = IResponseData<IUserStatsData>;
+export type IUserStatsDailyDataRequest = IQueryInfo;

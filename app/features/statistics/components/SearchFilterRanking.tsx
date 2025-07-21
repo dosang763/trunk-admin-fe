@@ -4,9 +4,12 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import { Button } from "@/app/components/bases/Button";
 import { TDatePicker } from "@/app/components/UserActivityTrackingComponent";
-import useStatistics from "./useStatistics";
-import useLanguage from "../admin/useLanguage";
-import { IRankingStatsFilter } from "./statisticsSlice";
+import useStatistics from "../useStatistics";
+import useLanguage from "../../admin/useLanguage";
+import { IRankingStatsFilter } from "../statisticsSlice";
+import { comicsType, seriesOption } from "../helper";
+import { COMICS_TYPE, SERIES } from "@/app/utils/enum";
+import useGenre from "../../content/genre/useGenre";
 
 interface ISearchFilterRankingProps {
   // filter: IRankingStatsFilter;
@@ -17,6 +20,17 @@ interface ISearchFilterRankingProps {
 const SearchFilterRanking = ({}: ISearchFilterRankingProps) => {
   const { rankingStatsFilter: filter, updateRankingFilter: updateFilter } = useStatistics();
   const { languageManagementList, getLanguage } = useLanguage();
+  const { genres } = useGenre();
+
+  const genreOptions = useMemo(() => {
+    return [
+      { label: "All", value: -1 },
+      ...genres.map((genre) => ({
+        label: genre.name,
+        value: genre.id,
+      })),
+    ];
+  }, [genres]);
 
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
@@ -122,20 +136,20 @@ const SearchFilterRanking = ({}: ISearchFilterRankingProps) => {
         />
         <SelectBox
           defaultValue={filter.type}
-          options={[]}
-          onChange={(value) => updateFilter({ type: value as string })}
+          options={comicsType}
+          onChange={(value) => updateFilter({ type: value as COMICS_TYPE })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox
           defaultValue={filter.series}
-          options={[]}
-          onChange={(value) => updateFilter({ series: value as string })}
+          options={seriesOption}
+          onChange={(value) => updateFilter({ series: value as SERIES })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox
           defaultValue={filter.genre}
-          options={[]}
-          onChange={(value) => updateFilter({ genre: value as string })}
+          options={genreOptions}
+          onChange={(value) => updateFilter({ genre: value as number })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox
@@ -147,7 +161,7 @@ const SearchFilterRanking = ({}: ISearchFilterRankingProps) => {
         <SelectBox
           defaultValue={filter.searchBy}
           options={[{ label: "Author Name", value: "author" }]}
-          onChange={(value) => updateFilter({ searchBy: value as string })}
+          onChange={(value) => updateFilter({ searchBy: value as "author" })}
           customClassName="text-[14px] w-auto min-w-[120px]"
           placeholder="Title"
         />

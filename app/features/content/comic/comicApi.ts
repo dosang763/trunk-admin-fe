@@ -142,19 +142,6 @@ const _updateEpisode: TRequest<ComicUploadResponse, TEpisodeEditRequest> = reque
   });
 });
 
-const _changeStatusEpisode: TRequest<ComicUploadResponse, number> = requestCreator<
-  ComicUploadResponse,
-  number
->((episodeId) => {
-  return new Promise((resolve) => {
-    resolve(
-      axiosInstance.put(
-        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-episodes/change-status/${episodeId}`
-      )
-    );
-  });
-});
-
 const _getNextEpisode: TRequest<TNextEpisode, number> = requestCreator<TNextEpisode, number>(
   (comicId) => {
     return new Promise<TNextEpisode>((resolve) => {
@@ -183,9 +170,7 @@ const createEpisode = attachAbortController<ComicUploadResponse, EpisodeRequest>
 const updateEpisode = attachAbortController<ComicUploadResponse, TEpisodeEditRequest>(
   _updateEpisode
 );
-const changeStatusEpisode = attachAbortController<ComicUploadResponse, number>(
-  _changeStatusEpisode
-);
+
 const getNextEpisode = attachAbortController<TNextEpisode, number>(_getNextEpisode);
 
 const comicApi = {
@@ -198,7 +183,6 @@ const comicApi = {
   getEpisodeDetail,
   createEpisode,
   updateEpisode,
-  changeStatusEpisode,
   getNextEpisode,
 };
 

@@ -165,6 +165,11 @@ export interface ComicUploadRequest {
   imageMobile: string;
 }
 
+export interface ComicUploadStatusRequest {
+  episodeId: number;
+  status: STATUS;
+}
+
 export interface ComicEditRequest {
   id: number;
   body: ComicUploadRequest;
@@ -195,6 +200,8 @@ export interface EpisodeInfo {
   paymentAmount: number | null;
   paymentType: string;
   paymentUnit: string;
+
+  status: STATUS;
 }
 
 export interface Image {
@@ -251,6 +258,8 @@ export interface EpisodeRequest {
   paymentType: PAYMENT_TYPE;
   paymentUnit: string;
   paymentAmount: number | null;
+
+  status: STATUS;
 }
 
 // export interface EpisodeRequest {
@@ -276,7 +285,7 @@ export type EpisodeDetailResponse = IResponseData<EpisodeInfo>;
 
 export type TEpisodeEditRequest = {
   id: number;
-  body: EpisodeRequest;
+  body: Partial<EpisodeRequest>;
 };
 
 export interface NextEpisode {
