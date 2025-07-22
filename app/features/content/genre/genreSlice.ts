@@ -48,5 +48,8 @@ const genreSlice = createSlice({
 });
 
 export const genreActions = genreSlice.actions;
+export const genreAsyncActions = {
+  getGenres,
+};
 
 export default genreSlice.reducer;

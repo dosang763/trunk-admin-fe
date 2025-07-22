@@ -5,19 +5,28 @@ import DatePicker from "../../../components/commons/DatePicker";
 import SelectBox from "@/app/components/bases/SelectBox";
 import useLanguage from "../../admin/useLanguage";
 import useStatistics from "../useStatistics";
-import { IUserStats } from "../types";
+import { IUserStats, IUserStatsDailyDataRequest } from "../types";
 
 const OverallStatisticsDaily = () => {
   const { languageManagementList, getLanguage } = useLanguage();
   const { userStatList, userStatsFilter, fetchUserStatsDaily, updateUserDailyFilter } =
     useStatistics();
-  const handleSearch = useCallback(() => {
-    fetchUserStatsDaily();
-  }, [fetchUserStatsDaily]);
+  const handleSearch = useCallback(
+    (params?: Partial<IUserStatsDailyDataRequest>) => {
+      fetchUserStatsDaily(params);
+    },
+    [fetchUserStatsDaily]
+  );
 
   const handleChangeDate = useCallback(
-    (data: { from?: string; to?: string }) => {
+    (data: { from?: string; to?: string }, isArrow?: boolean) => {
       updateUserDailyFilter(data);
+      if (isArrow) {
+        handleSearch({
+          startDate: data.from,
+          endDate: data.to,
+        });
+      }
     },
     [updateUserDailyFilter]
   );
@@ -288,7 +297,10 @@ const OverallStatisticsDaily = () => {
           noValidateToCurrent={true}
           arrowForDate={userStatsFilter.from === userStatsFilter.to}
         />
-        <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
+        <Button
+          onClick={() => handleSearch()}
+          className="btn-primary font-input px-3 py-[10px] rounded-lg"
+        >
           Search
         </Button>
       </div>

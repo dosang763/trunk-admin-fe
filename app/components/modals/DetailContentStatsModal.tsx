@@ -6,12 +6,12 @@ import DatePicker from "../commons/DatePicker";
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
   propsState: {
-    userId: number;
+    contentId: number;
   };
 }
 
 const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsModalProps) => {
-  console.log(propsState.userId);
+  console.log(propsState.contentId);
 
   const STATS_COLUMNS: CustomTableColumnDef<any>[] = [
     {

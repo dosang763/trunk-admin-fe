@@ -66,7 +66,7 @@ export enum SEARCH_BY {
   TRANSACTION_ID = "transactionId",
 }
 export enum COMICS_TYPE {
-  ADULT = "Adult",
+  ADULT = "adult",
   GENERAL = "general",
 }
 export enum SERIES {

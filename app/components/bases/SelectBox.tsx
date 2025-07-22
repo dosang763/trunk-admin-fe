@@ -6,7 +6,7 @@ import useOutsideClick from "../../hooks/useOutsideClick";
 export type TOption = {
   gender?: string;
   label: string;
-  value: string | number;
+  value: unknown;
 };
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
   children?: React.ReactNode;
   disabled?: boolean;
   optionsClass?: string;
-  onChange?: (value: string | number, event: React.MouseEvent<HTMLDivElement>) => boolean | void;
+  onChange?: (value: any, event: React.MouseEvent<HTMLDivElement>) => boolean | void;
   defaultValue?: string | number;
   customClassName?: string;
   placeholder?: string;

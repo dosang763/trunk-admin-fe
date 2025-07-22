@@ -2,6 +2,8 @@ import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
 import axiosInstance from "../configuration/AxiosSetup";
 import {
+  IContentStatsRankingDataRequest,
+  IContentStatsRankingDataResponse,
   IUsageStatsDataRequest,
   IUsageStatsDataResponse,
   IUserStatsDailyDataRequest,
@@ -24,8 +26,11 @@ const _fetchUsageStats: TRequest<IUsageStatsDataResponse, IUsageStatsDataRequest
     );
   });
 });
-const _fetchRankingStats: TRequest<IUsageStatsDataResponse, IUsageStatsDataRequest> =
-  requestCreator<IUsageStatsDataResponse, IUsageStatsDataRequest>((params) => {
+const _fetchContentRankingStats: TRequest<
+  IContentStatsRankingDataResponse,
+  Partial<IContentStatsRankingDataRequest>
+> = requestCreator<IContentStatsRankingDataResponse, Partial<IContentStatsRankingDataRequest>>(
+  (params) => {
     return new Promise((resolve) => {
       resolve(
         axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/content-ranking/statistics`, {
@@ -33,7 +38,8 @@ const _fetchRankingStats: TRequest<IUsageStatsDataResponse, IUsageStatsDataReque
         })
       );
     });
-  });
+  }
+);
 const _fetchUserStatsDaily: TRequest<IUserStatsDailyDataResponse, IUserStatsDailyDataRequest> =
   requestCreator<IUserStatsDailyDataResponse, IUserStatsDailyDataRequest>((params) => {
     return new Promise((resolve) => {
@@ -70,6 +76,10 @@ const _fetchUserStatsMonthly: TRequest<
 const fetchUsageStats = attachAbortController<IUsageStatsDataResponse, IUsageStatsDataRequest>(
   _fetchUsageStats
 );
+const fetchContentRankingStats = attachAbortController<
+  IContentStatsRankingDataResponse,
+  Partial<IContentStatsRankingDataRequest>
+>(_fetchContentRankingStats);
 const fetchUserStatsDaily = attachAbortController<
   IUserStatsDailyDataResponse,
   IUserStatsDailyDataRequest
@@ -85,6 +95,7 @@ const fetchUserStatsMonthly = attachAbortController<
 
 const statisticsAPI = {
   fetchUsageStats,
+  fetchContentRankingStats,
   fetchUserStatsDaily,
   fetchUserStatsHourly,
   fetchUserStatsMonthly,

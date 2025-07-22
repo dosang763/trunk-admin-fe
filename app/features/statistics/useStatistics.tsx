@@ -11,7 +11,12 @@ import {
 } from "./statisticsSlice";
 import { CONTENT_STATS_TAB } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
-import { IUserStatsHourlyDataRequest, IUserStatsMonthlyDataRequest } from "./types";
+import {
+  IContentStatsRankingDataRequest,
+  IUserStatsDailyDataRequest,
+  IUserStatsHourlyDataRequest,
+  IUserStatsMonthlyDataRequest,
+} from "./types";
 
 const useStatistics = () => {
   const dispatch = useAppDispatch();
@@ -77,7 +82,7 @@ const useStatistics = () => {
         })
       );
     },
-    [dispatch, userStatsHourlyFilter]
+    [dispatch, userStatsMonthlyFilter]
   );
   const changeTab = useCallback(
     (tab: CONTENT_STATS_TAB) => {
@@ -94,15 +99,32 @@ const useStatistics = () => {
       })
     );
   }, [dispatch, usageStatsFilter]);
-  const fetchUserStatsDaily = useCallback(() => {
-    dispatch(
-      statisticsAsyncActions.fetchUserStatsDaily({
-        startDate: formatDate(userStatsFilter.from, "YYYY-MM-DD"),
-        endDate: formatDate(userStatsFilter.to, "YYYY-MM-DD"),
-        language: userStatsFilter.language > -1 ? userStatsFilter.language.toString() : "all",
-      })
-    );
-  }, [dispatch, userStatsFilter]);
+  const fetchContentStatRankingList = useCallback(
+    (params?: Partial<IContentStatsRankingDataRequest>) => {
+      dispatch(
+        statisticsAsyncActions.fetchContentRankingStats({
+          startDate: formatDate(rankingStatsFilter.fromDate, "YYYY-MM-DD"),
+          endDate: formatDate(rankingStatsFilter.toDate, "YYYY-MM-DD"),
+          author: rankingStatsFilter.search,
+          ...params,
+        })
+      );
+    },
+    [dispatch, rankingStatsFilter]
+  );
+  const fetchUserStatsDaily = useCallback(
+    (params?: Partial<IUserStatsDailyDataRequest>) => {
+      dispatch(
+        statisticsAsyncActions.fetchUserStatsDaily({
+          startDate: formatDate(userStatsFilter.from, "YYYY-MM-DD"),
+          endDate: formatDate(userStatsFilter.to, "YYYY-MM-DD"),
+          language: userStatsFilter.language > -1 ? userStatsFilter.language.toString() : "all",
+          ...params,
+        })
+      );
+    },
+    [dispatch, userStatsFilter]
+  );
   const fetchUserStatsHourly = useCallback(
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
       dispatch(
@@ -136,6 +158,7 @@ const useStatistics = () => {
     updateUserMonthlyFilter,
     changeTab,
     fetchUsageStatList,
+    fetchContentStatRankingList,
     fetchUserStatsDaily,
     fetchUserStatsHourly,
     fetchUserStatsMonthly,

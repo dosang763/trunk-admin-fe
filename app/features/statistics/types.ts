@@ -1,5 +1,5 @@
 import { IResponseData } from "@/app/shared/types/type";
-import { STATUS } from "@/app/utils/enum";
+import { COMICS_TYPE, SERIES, STATUS } from "@/app/utils/enum";
 
 export interface ISubscription {
   id: number;
@@ -89,10 +89,19 @@ export interface IQueryMonth {
   startMonth: string;
   endMonth: string;
 }
-
 export interface IQueryDate {
   startDate: string;
   endDate: string;
+}
+export interface IQueryContentStatsRanking {
+  type: COMICS_TYPE;
+  series: SERIES;
+  startDate: string;
+  endDate: string;
+  author: string;
+  genre: string;
+  limit: number;
+  offset: number;
 }
 
 export interface IUserStats {
@@ -122,6 +131,30 @@ export interface IUserStatsMonthly {
   avgDailyActiveUsers: number;
 }
 
+export interface IContentStatsRankingData {
+  data: IContentStatsRanking[];
+  total: number;
+  limit: number;
+  offset: number;
+  lastUpdated: string;
+  cacheAge: number;
+}
+
+export interface IContentStatsRanking {
+  contentId: number;
+  title: string;
+  releaseDate: string;
+  type: string;
+  episodes: number;
+  author: string;
+  series: string;
+  genre: string;
+  freeEpisodeRead: string;
+  paidEpisodeRead: string;
+  totalEpisodeRead: string;
+  lastUpdated: string;
+}
+
 export type IUsageStatsDataResponse = IResponseData<IUsageStatsData>;
 export type IUsageStatsDataRequest = IQueryInfo;
 
@@ -136,3 +169,6 @@ export type IUserStatsHourlyDataRequest = { date: string };
 
 export type IUserStatsMonthlyDataResponse = IResponseData<IUserStatsMonthlyData>;
 export type IUserStatsMonthlyDataRequest = IQueryMonth;
+
+export type IContentStatsRankingDataResponse = IResponseData<IContentStatsRankingData>;
+export type IContentStatsRankingDataRequest = IQueryContentStatsRanking;

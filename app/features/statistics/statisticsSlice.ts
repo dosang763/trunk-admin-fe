@@ -3,6 +3,8 @@ import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@redu
 import { AxiosError } from "axios";
 import dayjs from "dayjs";
 import {
+  IContentStatsRanking,
+  IContentStatsRankingDataRequest,
   IUsageStats,
   IUsageStatsDataRequest,
   IUserStats,
@@ -39,9 +41,12 @@ export interface IRankingStatsFilter {
   fromDate: string;
   toDate: string;
   language: number;
-  type: "all" | COMICS_TYPE;
-  series: "all" | SERIES;
-  genre: number;
+  type: COMICS_TYPE | undefined;
+  series: SERIES | undefined;
+  genre: {
+    id: number | undefined;
+    name: string;
+  };
   exclusivity: string;
   searchBy: "author";
   search: string;
@@ -49,6 +54,7 @@ export interface IRankingStatsFilter {
 export type TRankingStatsState = {
   usageStatList: IUsageStats[];
   userStatList: IUserStats[];
+  contentStatRankingList: IContentStatsRanking[];
   userStatHourlyList: IUserStatsHourly[];
   userStatMonthlyList: IUserStatsMonthly[];
 
@@ -64,6 +70,7 @@ export type TRankingStatsState = {
 const initialState: TRankingStatsState = {
   usageStatList: [],
   userStatList: [],
+  contentStatRankingList: [],
   userStatHourlyList: [],
   userStatMonthlyList: [],
 
@@ -88,9 +95,12 @@ const initialState: TRankingStatsState = {
     fromDate: dayjs().startOf("month").format("YYYY-MM-DD"),
     toDate: dayjs().format("YYYY-MM-DD"),
     language: -1,
-    type: "all",
-    series: "all",
-    genre: -1,
+    type: undefined,
+    series: undefined,
+    genre: {
+      id: undefined,
+      name: "",
+    },
     exclusivity: "All",
     searchBy: "author",
     search: "",
@@ -104,6 +114,20 @@ const fetchUsageStats = createAsyncThunk(
   async (params: IUsageStatsDataRequest, { rejectWithValue }) => {
     try {
       const response = await statisticsAPI.fetchUsageStats(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
+const fetchContentRankingStats = createAsyncThunk(
+  "statistics/fetchContentRankingStats",
+  async (params: Partial<IContentStatsRankingDataRequest>, { rejectWithValue }) => {
+    try {
+      const response = await statisticsAPI.fetchContentRankingStats(params);
       return response.data.data;
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -213,6 +237,12 @@ const statisticsSlice = createSlice({
       .addCase(fetchUsageStats.pending, () => {})
       .addCase(fetchUsageStats.rejected, () => {});
     builder
+      .addCase(fetchContentRankingStats.fulfilled, (state, action) => {
+        state.contentStatRankingList = action.payload.data;
+      })
+      .addCase(fetchContentRankingStats.pending, () => {})
+      .addCase(fetchContentRankingStats.rejected, () => {});
+    builder
       .addCase(fetchUserStatsDaily.fulfilled, (state, action) => {
         state.userStatList = action.payload.data;
       })
@@ -239,6 +269,7 @@ export const statisticsAsyncActions = {
   fetchUserStatsDaily,
   fetchUserStatsHourly,
   fetchUserStatsMonthly,
+  fetchContentRankingStats,
 };
 
 export default statisticsSlice.reducer;

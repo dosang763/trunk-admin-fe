@@ -1,10 +1,10 @@
 import { TOption } from "@/app/components/bases/SelectBox";
 import { COMICS_TYPE, SERIES } from "@/app/utils/enum";
 
-export const comicsType: (Omit<TOption, "value"> & { value: "all" | COMICS_TYPE })[] = [
+export const comicsType: (Omit<TOption, "value"> & { value: undefined | COMICS_TYPE })[] = [
   {
     label: "All",
-    value: "all",
+    value: undefined,
   },
   {
     label: "Adult",
@@ -15,10 +15,10 @@ export const comicsType: (Omit<TOption, "value"> & { value: "all" | COMICS_TYPE 
     value: COMICS_TYPE.GENERAL,
   },
 ];
-export const seriesOption: (Omit<TOption, "value"> & { value: "all" | SERIES })[] = [
+export const seriesOption: (Omit<TOption, "value"> & { value: undefined | SERIES })[] = [
   {
     label: "All",
-    value: "all",
+    value: undefined,
   },
   {
     label: "Ongoing",

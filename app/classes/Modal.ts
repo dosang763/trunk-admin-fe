@@ -514,7 +514,7 @@ class Modal implements IModal {
         return React.createElement<IDetailContentStatsModalProps>(DetailContentStatsModal, {
           container,
           propsState: this._propsState as {
-            userId: number;
+            contentId: number;
           },
         });
       }

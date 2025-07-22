@@ -1,157 +1,113 @@
-import moment from "moment";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useStatistics from "../useStatistics";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker from "@/app/components/commons/DatePicker";
 import { Button } from "@/app/components/bases/Button";
 import useLanguage from "../../admin/useLanguage";
-import { convertDateNumber } from "@/app/utils/format";
 import SearchFilterRanking from "./SearchFilterRanking";
 import useModal from "../../modal/useModal";
+import { IContentStatsRanking } from "../types";
+import { comicsType, seriesOption } from "../helper";
 
 const RankingStats = () => {
-  const { usageStatsFilter, updateFilter } = useStatistics();
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { contentStatRankingList, fetchContentStatRankingList } = useStatistics();
+  const { getLanguage } = useLanguage();
   const { openModal } = useModal();
   const [errorMsg] = useState<string>("");
+  const total = contentStatRankingList?.length || 0;
 
-  // const getDataBaseOnDate = useCallback(() => {
-  //   const rangeOfDate =
-  //     (moment(filtersDailyAfterSearch.to).valueOf() -
-  //       moment(filtersDailyAfterSearch.from).valueOf()) /
-  //     1000 /
-  //     60 /
-  //     60 /
-  //     24;
-  //   return rangeOfDate;
-  // }, [filtersDailyAfterSearch.to, filtersDailyAfterSearch.from]);
-
-  // const validateDateInput = useCallback(() => {
-  //   const rangeOfDate = getDataBaseOnDate();
-  //   return rangeOfDate < MAX_DATE;
-  // }, [getDataBaseOnDate]);
-
-  // const handleSearch = useCallback(() => {
-  //   const validate = validateDateInput();
-  //   setErrorMsg(validate ? "" : "Maximum filtered period: 90 days");
-  //   if (validate) {
-  //     dispatch(adminOverallStatisticsActions.handleChangeStateSearch(true));
-  //   }
-  // }, [validateDateInput, dispatch]);
-
-  const handleChangeDate = useCallback(
-    (value: string, key: string, isArrow?: boolean) => {
-      updateFilter({
-        [key]: value,
-      });
-      if (isArrow) {
-        // handleSearch();
-      }
-    },
-    [updateFilter]
-  );
-
-  const generateDateString = useCallback((previousDate: string) => {
-    const maxDay = moment(previousDate.toString()).endOf("month").format("DD");
-    const [year, month, day] = previousDate.split("-");
-    const date = `${+month === 12 && +day === +maxDay ? +year + 1 : year}-${
-      +day === +maxDay ? convertDateNumber(+month === 12 ? "01" : +month + 1) : month
-    }-${+day === +maxDay ? "01" : convertDateNumber(+day + 1)}`;
-    return moment(date).format("YYYY-MM-DD");
-  }, []);
-
-  const generateArrayDate = useCallback(() => {
-    // const row = getDataBaseOnDate() + 1;
-    // let previousDate = filtersDailyAfterSearch.from,
-    //   date = "";
-    // const newArr = Array(row)
-    //   .fill(generateDefaultBodyRow())
-    //   .map((ele, index) => {
-    //     if (index !== 0) {
-    //       date = generateDateString(previousDate);
-    //       previousDate = date;
-    //     }
-    //     return {
-    //       ...ele,
-    //       Date: index === 0 ? filtersDailyAfterSearch.from : date,
-    //     };
-    //   });
-    // return newArr.reverse();
-  }, [generateDateString]);
-
-  const handleSearch = () => {};
   useEffect(() => {
     getLanguage();
   }, []);
+  useEffect(() => {
+    fetchContentStatRankingList();
+  }, []);
 
-  const STATS_COLUMNS: CustomTableColumnDef<{ id: number }>[] = [
+  const STATS_COLUMNS: CustomTableColumnDef<IContentStatsRanking>[] = [
     {
-      field: "id",
+      field: "title",
       headerName: "Rank",
       bodyAlign: "right",
+      render() {
+        return <></>;
+      },
     },
     {
-      field: "id",
+      field: "title",
       headerName: "Title",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "title",
       headerName: "Release Date",
       bodyAlign: "right",
+      render() {
+        return <></>;
+      },
     },
     {
-      field: "id",
+      field: "type",
       headerName: "Type",
       bodyAlign: "right",
+      render(rowItem) {
+        return <>{comicsType.find((i) => i.value === rowItem.type)?.label}</>;
+      },
     },
     {
-      field: "id",
-      headerName: "Update Day",
+      field: "title",
+      headerName: "Day",
       bodyAlign: "right",
+      render() {
+        return <></>;
+      },
     },
     {
-      field: "id",
+      field: "episodes",
       headerName: "Episodes",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "author",
       headerName: "Author",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "series",
       headerName: "Series",
       bodyAlign: "right",
+      render(rowItem) {
+        return <>{seriesOption.find((i) => i.value === rowItem.series)?.label}</>;
+      },
     },
     {
-      field: "id",
+      field: "genre",
       headerName: "Genre",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "title",
       headerName: "Exclusivity",
       bodyAlign: "right",
+      render() {
+        return <></>;
+      },
     },
     {
-      field: "id",
+      field: "freeEpisodeRead",
       headerName: "Free Episodes Read",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "paidEpisodeRead",
       headerName: "Paid Episodes Read",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "totalEpisodeRead",
       headerName: "Total Episodes Read",
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "title",
       headerName: "Details",
       bodyAlign: "right",
       render(rowItem) {
@@ -162,7 +118,7 @@ const RankingStats = () => {
               openModal({
                 type: "popup/detail-contents-stats",
                 propsState: {
-                  userId: rowItem.id,
+                  contentId: rowItem.contentId,
                 },
               })
             }
@@ -176,29 +132,7 @@ const RankingStats = () => {
 
   return (
     <>
-      <div className="flex flex-col items-start gap-5">
-        <div className="flex items-center">
-          <div>Select Month</div>
-          <DatePicker
-            hasFromTo={true}
-            hasArrow={true}
-            // handleChangeDate={handleChangeDate}
-            // handleBlurDate={handleChangeDate}
-            from={usageStatsFilter.from}
-            to={usageStatsFilter.to}
-            customClass={"justify-start"}
-            noValidateToCurrent={true}
-            arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
-          />
-          <Button
-            onClick={handleSearch}
-            className="btn-primary font-input px-3 py-[10px] rounded-lg ml-5"
-          >
-            Search
-          </Button>
-        </div>
-        <SearchFilterRanking />
-      </div>
+      <SearchFilterRanking />
       {errorMsg && (
         <div className="mt-3 h-[24px]">
           <div className="text-[#D72E33] text-[14px]">{errorMsg}</div>
@@ -206,8 +140,11 @@ const RankingStats = () => {
       )}
 
       <div className="mt-5">
-        <div>Total : 4</div>
-        <CustomTable columns={STATS_COLUMNS} rows={[{ id: 1 }, { id: 2 }]} />
+        <div>Total : {total}</div>
+        <CustomTable
+          columns={STATS_COLUMNS}
+          rows={contentStatRankingList.map((i, index) => ({ ...i, id: `${index}-${i.contentId}` }))}
+        />
       </div>
     </>
   );
