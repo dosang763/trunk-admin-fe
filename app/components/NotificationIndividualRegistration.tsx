@@ -6,7 +6,7 @@ import { TNotificationsOptionsDetail } from "../features/customerService/notific
 import {
   adminNotificationsActions,
   adminNotificationsAsyncActions,
-} from "../features/customerService/notificationsSlice";
+} from "../features/customerService/notifications/notificationsSlice";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";

@@ -15,3 +15,8 @@ export function formatDate(date: string, dateFormat: string = "YYYY/MM/DD  hh:mm
   const localTimezone = dayjs.tz.guess();
   return dayjs(date).tz(localTimezone).format(dateFormat);
 }
+
+export function formatDateByTimestamp(time: number, dateFormat: string = "YYYY/MM/DD  hh:mm A") {
+  const localTimezone = dayjs.tz.guess();
+  return dayjs.unix(time).tz(localTimezone).format(dateFormat);
+}

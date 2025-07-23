@@ -1,15 +1,12 @@
 import { NextPage } from "next";
 import DefaultLayout from "../../../../app/components/layouts/DefaultLayout";
-import Protector from "../../../../app/components/layouts/Protector";
-import QuestionAndAnswerDetail from "../../../../app/components/QuestionAndAnswerDetail";
+import QuestionAndAnswerDetail from "@/app/features/customerService/question-answer/components/QuestionAndAnswerDetail";
 
 const QuestionAnswerDetails: NextPage = () => {
   return (
-    <Protector>
-      <DefaultLayout title="Q&A Details" description="Q&A Details">
-        <QuestionAndAnswerDetail />
-      </DefaultLayout>
-    </Protector>
+    <DefaultLayout title="Q&A Details" description="Q&A Details">
+      <QuestionAndAnswerDetail />
+    </DefaultLayout>
   );
 };
 

@@ -1,0 +1,129 @@
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { useCallback } from "react";
+import {
+  adminNotificationsActions,
+  adminNotificationsAsyncActions,
+  TCurrentType,
+  TNotificationsFilter,
+} from "./notificationsSlice";
+import { TNotificationsBody } from "./notificationsAPI1";
+
+const useNotifications = () => {
+  const dispatch = useAppDispatch();
+  const notificationState = useAppSelector((state) => state.adminNotifications);
+  const { systemfilters, userfilters, listNotifications, listUserNotifications, currentType } =
+    notificationState;
+
+  const setIsLoading = useCallback(
+    (value: boolean) => {
+      dispatch(adminNotificationsActions.handleSetLoading(value));
+    },
+    [dispatch]
+  );
+  const fetchSystemNotifications = useCallback(async () => {
+    setIsLoading(true);
+    await dispatch(
+      adminNotificationsAsyncActions.fetchSystemNotifications({
+        page: systemfilters.page,
+        limit: systemfilters.limit,
+      })
+    );
+    setIsLoading(false);
+  }, [dispatch, systemfilters]);
+  const fetchUserNotifications = useCallback(async () => {
+    setIsLoading(true);
+    await dispatch(
+      adminNotificationsAsyncActions.fetchUserNotifications({
+        page: userfilters.page,
+        limit: userfilters.limit,
+      })
+    );
+    setIsLoading(false);
+  }, [dispatch, userfilters]);
+  const updateSystemFilters = useCallback(
+    (data: Partial<TNotificationsFilter>) => {
+      dispatch(
+        adminNotificationsActions.handleChangeFilter({
+          ...systemfilters,
+          ...data,
+        })
+      );
+    },
+    [dispatch, systemfilters]
+  );
+  const updateUserFilters = useCallback(
+    (data: Partial<TNotificationsFilter>) => {
+      dispatch(
+        adminNotificationsActions.handleChangeUserFilter({
+          ...userfilters,
+          ...data,
+        })
+      );
+    },
+    [dispatch, userfilters]
+  );
+  const onDeleteNotification = useCallback(
+    (listCheckbox: boolean[]) => {
+      const body = {
+        ids: listNotifications.filter((_, index) => listCheckbox[index]).map((ele) => ele.id),
+      };
+      dispatch(adminNotificationsAsyncActions.deleteSystemNotification(body));
+    },
+    [dispatch, listNotifications]
+  );
+  const onDeleteUserNotification = useCallback(
+    (listCheckbox: boolean[]) => {
+      const body = {
+        ids: listUserNotifications.filter((_, index) => listCheckbox[index]).map((ele) => ele.id),
+      };
+      dispatch(adminNotificationsAsyncActions.deleteUserNotification(body));
+    },
+    [dispatch, listUserNotifications]
+  );
+  const onAddSystemNotification = useCallback(
+    (body: TNotificationsBody) => {
+      dispatch(adminNotificationsAsyncActions.addSystemNotifications(body));
+    },
+    [dispatch]
+  );
+  const onAddUserNotification = useCallback(
+    (body: TNotificationsBody) => {
+      dispatch(adminNotificationsAsyncActions.addUserNotifications(body));
+    },
+    [dispatch]
+  );
+  const onChangeHeaderTab = useCallback(
+    (tab: TCurrentType) => {
+      if (tab === currentType) return;
+      // dispatch(adminNotificationsActions.resetFilter());
+      dispatch(adminNotificationsActions.setCurrentType(tab));
+    },
+    [dispatch, currentType]
+  );
+  const fetchSystemNotificationsDetail = useCallback(
+    async (id: number) => {
+      setIsLoading(true);
+      // await dispatch(adminNotificationsAsyncActions.fetchSystemNotificationsDetail(id));
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 2000);
+    },
+    [dispatch]
+  );
+
+  return {
+    ...notificationState,
+    fetchSystemNotifications,
+    fetchUserNotifications,
+    updateSystemFilters,
+    updateUserFilters,
+    onDeleteNotification,
+    onDeleteUserNotification,
+    onChangeHeaderTab,
+    onAddSystemNotification,
+    onAddUserNotification,
+    fetchSystemNotificationsDetail,
+  };
+};
+
+export default useNotifications;

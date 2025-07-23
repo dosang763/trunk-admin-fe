@@ -2,7 +2,11 @@ import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TUserListOption } from "../user/userAPI";
-import { TDataListNotifications, TNotifications, TUserIndividual } from "./notificationsSlice";
+import {
+  TDataListNotifications,
+  TNotifications,
+  TUserIndividual,
+} from "./notifications/notificationsSlice";
 
 export type TNotificationsReturn = {
   data: TNotifications;
@@ -25,7 +29,7 @@ export type TNotificationsDetailsParams = {
 export type TNotificationsBody = {
   name?: string;
   title: string;
-  description: string;
+  content: string;
   status: string;
 };
 
@@ -42,7 +46,7 @@ export type TNotificationsOptionsDetail = {
   id?: number;
   name?: string;
   title: string;
-  description: string;
+  content: string;
   status: string;
   from?: string;
   to?: string;

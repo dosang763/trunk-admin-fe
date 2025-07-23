@@ -1,31 +1,24 @@
+import { useAppDispatch } from "@/app/hooks/common";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { Button } from "./bases/Button";
-
-import {
-  adminNotificationsActions,
-  adminNotificationsAsyncActions,
-} from "../features/customerService/notificationsSlice";
-import { convertToHTML } from "../utils/format";
-import LoadingIcon from "./icons/LoadingIcon";
-import { NOTIFICATION_TYPE } from "../constants/constant";
+import useNotifications from "../useNotifications";
+import { adminNotificationsActions, TCurrentType } from "../notificationsSlice";
+import { NOTIFICATION_TYPE } from "@/app/constants/constant";
+import LoadingIcon from "@/app/components/icons/LoadingIcon";
+import { Button } from "@/app/components/bases/Button";
 
 const NotificationsDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id, type } = router.query;
-  const { notificationsDetail, bodyDetail } = useAppSelector((state) => state.adminNotifications);
-
-  const handleGetData = useCallback(() => {
-    if (id) {
-      const params = {
-        id: +id,
-      };
-      dispatch(adminNotificationsAsyncActions.fetchNotificationsDetail(params));
-    }
-  }, [id, dispatch]);
+  const {
+    loading,
+    notificationsDetail,
+    bodyDetail,
+    onChangeHeaderTab,
+    fetchSystemNotificationsDetail,
+  } = useNotifications();
 
   const handleReply = useCallback(() => {
     router.push(
@@ -36,18 +29,18 @@ const NotificationsDetail = () => {
   }, [router, id]);
 
   const handleCancel = useCallback(() => {
-    dispatch(adminNotificationsActions.setCurrentType(type ? (type as string) : "all_user"));
     dispatch(
-      adminNotificationsActions.handleChangeFilter({
-        type: type ? (type as string) : "all_user",
-      })
+      adminNotificationsActions.setCurrentType(
+        type ? (type as TCurrentType) : NOTIFICATION_TYPE.ALL
+      )
     );
+    onChangeHeaderTab(type ? (type as TCurrentType) : NOTIFICATION_TYPE.ALL);
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
   }, [router, dispatch, type]);
 
   useEffect(() => {
-    handleGetData();
+    if (id) fetchSystemNotificationsDetail(+id);
   }, [id]);
 
   return (
@@ -58,10 +51,10 @@ const NotificationsDetail = () => {
             Admin {">"} Customer Service {">"} Notifications {">"} Detail
           </div>
         </div>
-        {notificationsDetail.id === -1 ? (
+        {loading ? (
           <div className="flex justify-center items-center h-full">
             <div className="w-[34px] h-[37px] animate-spin ">
-              <LoadingIcon />
+              <LoadingIcon className="w-full h-full" />
             </div>
           </div>
         ) : (
@@ -102,7 +95,7 @@ const NotificationsDetail = () => {
                   Views
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[35%]">
-                  {notificationsDetail.views}
+                  {/* {notificationsDetail.views} */}
                 </div>
               </div>
               <div className="flex">
@@ -116,7 +109,7 @@ const NotificationsDetail = () => {
               <div className="border border-solid border-[#1717171a] text-center flex-1">
                 <div
                   className="ck-content min-h-[50vh] text-left p-3"
-                  dangerouslySetInnerHTML={convertToHTML(bodyDetail.description)}
+                  // dangerouslySetInnerHTML={convertToHTML(bodyDetail.description)}
                 ></div>
                 {/* <textarea
                             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
@@ -129,7 +122,6 @@ const NotificationsDetail = () => {
               </div>
             </div>
             <div className="flex gap-3 mt-3 justify-center">
-              {}
               <Button onClick={handleReply} className="btn btn-secondary btn-md">
                 Edit
               </Button>

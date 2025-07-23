@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { modalSliceActions } from "../../features/modal/modal";
 import { useAppDispatch } from "../../hooks/common";
-import { TFilePitch } from "../QuestionAndAnswerDetail";
+import { TFilePitch } from "../../features/customerService/question-answer/components/QuestionAndAnswerDetail";
 
 interface IUploader {
   files: TFilePitch[];
@@ -27,7 +27,7 @@ const UploadInput = ({ className, setFiles, files, defaultFiles, isLoading }: IU
         propsState: {
           setIsDirty,
         },
-      }),
+      })
     );
   }, [dispatch, isDirty]);
 
@@ -46,17 +46,17 @@ const UploadInput = ({ className, setFiles, files, defaultFiles, isLoading }: IU
           url: "",
         }));
         const listFilesAfterFilter = [...files, ...acceptedFilesData].filter(
-          (_, index) => index < 10 - defaultFiles.length,
+          (_, index) => index < 10 - defaultFiles.length
         );
         setFiles(listFilesAfterFilter);
         setError(
           files.length + defaultFiles.length >= 10 || acceptedFilesData.length > 10
             ? "Your image could not be uploaded. Uploaded images are maxed"
-            : "",
+            : ""
         );
       }
     },
-    [files, setFiles, setIsDirty, defaultFiles, isLoading],
+    [files, setFiles, setIsDirty, defaultFiles, isLoading]
   );
 
   const { getInputProps, getRootProps, fileRejections } = useDropzone({
@@ -86,7 +86,7 @@ const UploadInput = ({ className, setFiles, files, defaultFiles, isLoading }: IU
             className,
             "w-full px-[16px] py-[12px] cursor-text",
             "border-[2px] border-[#000000]/[10%] dark:border-[#FFFFFF]/[20%]  rounded-[8px]",
-            "dark:focus-within:border-white/70",
+            "dark:focus-within:border-white/70"
           )}
         >
           <input disabled={isLoading} {...getInputProps()} />

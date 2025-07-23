@@ -1,20 +1,18 @@
 import React, { useCallback, useEffect } from "react";
-import FormWithEditor from "./commons/FormWithEditor";
-import { Input } from "./bases/Input";
 import { Controller, useForm } from "react-hook-form";
 import { useRouter } from "next/router";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { modalSliceActions } from "../features/modal/modal";
-import {
-  adminNotificationsActions,
-  adminNotificationsAsyncActions,
-} from "../features/customerService/notificationsSlice";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import { useAppDispatch } from "../../../../hooks/common";
+import { modalSliceActions } from "../../../../features/modal/modal";
+import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
 import {
   TNotificationsBody,
   TNotificationsOptionsDetail,
-} from "../features/customerService/notificationsAPI";
-import { useProfileUser } from "../hooks/useProfileUser";
+} from "../../../../features/customerService/notificationsAPI";
+import { useProfileUser } from "../../../../hooks/useProfileUser";
+import FormWithEditor from "@/app/components/commons/FormWithEditor";
+import { Input } from "@/app/components/bases/Input";
+import { adminNotificationsActions, adminNotificationsAsyncActions } from "../notificationsSlice";
+import useNotifications from "../useNotifications";
 
 const NotificationRegistration = () => {
   const router = useRouter();
@@ -22,9 +20,15 @@ const NotificationRegistration = () => {
   const user = useProfileUser();
 
   const { id } = router.query;
-  const { bodyDetail, bUpdating, bAdding, notificationsDetail } = useAppSelector(
-    (state) => state.adminNotifications
-  );
+  const {
+    bodyDetail,
+    bSystemUpdating,
+    bSystemAdding,
+    notificationsDetail,
+    onAddSystemNotification,
+    fetchSystemNotificationsDetail,
+  } = useNotifications();
+  const isDisabledSubmit = !!(id && bodyDetail.id === -1);
   const { control, getValues, reset, setValue, watch } = useForm({
     defaultValues: {
       name: bodyDetail.name || user.username || "",
@@ -106,18 +110,20 @@ const NotificationRegistration = () => {
         const { id } = bodyDetail;
         const body: TNotificationsOptionsDetail | TNotificationsBody = {
           ...formValues,
-          description: dataEditor,
+          content: dataEditor,
         };
         if (id !== -1) {
           (body as TNotificationsOptionsDetail).id = id;
         }
-        await dispatch(
-          bodyDetail.id !== -1
-            ? adminNotificationsAsyncActions.updateNotificationsDetail(
-                body as TNotificationsOptionsDetail
-              )
-            : adminNotificationsAsyncActions.addNotifications(body)
-        );
+        if (bodyDetail.id !== -1) {
+          await dispatch(
+            adminNotificationsAsyncActions.updateNotificationsDetail(
+              body as TNotificationsOptionsDetail
+            )
+          );
+        } else {
+          onAddSystemNotification(body as TNotificationsBody);
+        }
         handleResetFormData();
       }
     },
@@ -141,42 +147,30 @@ const NotificationRegistration = () => {
     [dispatch, getValues, notificationsDetail.createdAt]
   );
 
-  const setFormValues = useCallback(() => {
-    const { name, title, status } = bodyDetail;
-    setValue("name", name || "");
-    setValue("title", title);
-    setValue("status", status);
-  }, [bodyDetail, setValue]);
-
-  const handleGetData = useCallback(async () => {
-    if (id && bodyDetail.id === -1) {
-      const params = {
-        id: +id,
-      };
-      await dispatch(adminNotificationsAsyncActions.fetchNotificationsDetail(params));
-    }
-  }, [id, dispatch, bodyDetail]);
-
   const handleCancel = useCallback(() => {
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
   }, [router, dispatch]);
 
   useEffect(() => {
-    handleGetData();
+    if (id) fetchSystemNotificationsDetail(+id);
   }, [id]);
 
   useEffect(() => {
-    if (bodyDetail.id !== -1) {
-      setFormValues();
+    if (id && bodyDetail) {
+      reset({
+        name: bodyDetail.name || "",
+        title: bodyDetail.title || "",
+        status: bodyDetail.status || "active",
+      });
     } else {
       setValue("name", user.username || "");
     }
-  }, [bodyDetail, setFormValues, user.username, setValue]);
+  }, [bodyDetail, user.username, setValue]);
 
   useEffect(() => {
-    const message = bUpdating ? "Edit" : "Add";
-    if (bUpdating === "fulfilled" || bAdding === "fulfilled") {
+    const message = bSystemUpdating ? "Edit" : "Add";
+    if (bSystemUpdating === "fulfilled" || bSystemAdding === "fulfilled") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: `${message} successfully`,
@@ -184,7 +178,7 @@ const NotificationRegistration = () => {
         })
       );
       router.push("/customer-service/notifications");
-    } else if (bUpdating === "rejected" || bAdding === "rejected") {
+    } else if (bSystemUpdating === "rejected" || bSystemAdding === "rejected") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: `${message} unsuccessfully`,
@@ -198,7 +192,7 @@ const NotificationRegistration = () => {
         ? adminNotificationsActions.resetUpdating()
         : adminNotificationsActions.resetAdding()
     );
-  }, [bUpdating, bAdding, dispatch]);
+  }, [bSystemUpdating, bSystemAdding, dispatch]);
 
   return (
     <div className="h-full pb-7">
@@ -215,12 +209,12 @@ const NotificationRegistration = () => {
           {id ? "Edit" : "Create New"} Post
         </div>
         <FormWithEditor
-          dataDescription={bodyDetail.description}
+          dataDescription={bodyDetail.content}
           onCancel={handleCancel}
           columns={cols}
           onPreview={handlePreview}
           onSubmit={onSubmit}
-          isDisabledSubmitBtn={watch("title").trim().length <= 0}
+          isDisabledSubmitBtn={isDisabledSubmit || watch("title").trim().length <= 0}
         />
       </div>
     </div>

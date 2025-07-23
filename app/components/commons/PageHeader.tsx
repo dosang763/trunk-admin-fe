@@ -6,7 +6,7 @@ import { checkTabAllowAccess } from "../../utils/validate";
 
 type Props = {
   tab: string;
-  onSetTab: (tab: string) => void;
+  onSetTab?: (tab: string) => void;
   tabOptions: {
     label: string;
     value: string;
@@ -28,9 +28,9 @@ function SystemHeader({
   const { menuAllowAdminAccess } = useAppSelector((state) => state.menuManagement);
   const onClickTabHandler = useCallback(
     (tab: string) => {
-      onSetTab(tab);
+      onSetTab?.(tab);
     },
-    [onSetTab],
+    [onSetTab]
   );
 
   const tabsAllowAcess = useMemo(() => {
@@ -45,7 +45,7 @@ function SystemHeader({
     <div
       className={classNames(
         "flex flex-col border-b border-b-[#000000]/10 px-9 mt-7",
-        additionalClass,
+        additionalClass
       )}
     >
       {!removePageTitle && (

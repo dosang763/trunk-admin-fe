@@ -1,0 +1,230 @@
+import classNames from "classnames";
+import { useRouter } from "next/router";
+import { useCallback, useEffect } from "react";
+import { adminNotificationsActions, TDataListNotifications } from "../notificationsSlice";
+import { modalSliceActions } from "../../../modal/modal";
+import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
+import { useAppDispatch } from "../../../../hooks/common";
+import SelectBox from "../../../../components/bases/SelectBox";
+import Table, { IColumn } from "../../../../components/commons/Table";
+import useNotifications from "../useNotifications";
+import { typeOptions } from "../helper";
+import { formatDateByTimestamp } from "@/app/utils/formatDate";
+
+const NotificationsUserTable = () => {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const {
+    userfilters,
+    listUserNotifications,
+    bUserDeleting,
+    loading,
+    currentType,
+    fetchUserNotifications,
+    updateUserFilters,
+    onDeleteUserNotification,
+  } = useNotifications();
+
+  const handleBtnNotifications = useCallback(
+    (key: string, listCheckbox?: boolean[]) => {
+      switch (key) {
+        case "Delete":
+          if (listCheckbox && listCheckbox.length > 0) {
+            dispatch(
+              modalSliceActions.addToQueue({
+                type: "popup/confirm",
+                confirmText: "Delete",
+                onActionHandler: () => onDeleteUserNotification(listCheckbox),
+                content: "Are you sure you want to delete this record?",
+                customClassnameContent: "font-bold text-[#171717]",
+              })
+            );
+          }
+          break;
+      }
+    },
+    [router, dispatch, onDeleteUserNotification, currentType]
+  );
+
+  const handleChangeType = useCallback(
+    (value: string | number) => {
+      updateUserFilters({ status: `${value}`, page: 1 });
+    },
+    [updateUserFilters]
+  );
+  const handleShowPopupIndividual = useCallback(
+    (id: number | string | undefined) => {
+      if (id) {
+        dispatch(
+          modalSliceActions.addToQueue({
+            type: "popup/user-id-individual",
+            propsState: {
+              notificationId: id,
+            },
+          })
+        );
+      }
+    },
+    [dispatch]
+  );
+
+  const columnsUser: IColumn<TDataListNotifications>[] = [
+    {
+      title: "Title",
+      dataIndex: "title",
+      sortable: false,
+      customClassTd: "text-center",
+      customHeaderTable: "min-w-[300px]",
+      customWrapper: "flex justify-center",
+
+      render: (text, item) => {
+        return (
+          <div
+            className="cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[25vw]"
+            title={item?.title}
+            onClick={() => {
+              router.push(
+                `/customer-service/notifications/details?id=${item?.id}&type=${currentType}`
+              );
+            }}
+          >
+            {item?.title}
+          </div>
+        );
+      },
+    },
+    {
+      title: "Handler",
+      dataIndex: "admin",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (_, item) => {
+        return <div>{item?.name}</div>;
+      },
+    },
+    {
+      title: "Exposed Date",
+      dataIndex: "startTime",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (text) => {
+        if (!text) return "";
+        return formatDateByTimestamp(Number(text), "YYYY-MM-DD HH:mm:ss");
+      },
+    },
+    {
+      title: "End Date",
+      dataIndex: "endTime",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (text) => {
+        if (!text) return "";
+        return formatDateByTimestamp(Number(text), "YYYY-MM-DD HH:mm:ss");
+      },
+    },
+    {
+      title: "User Number",
+      dataIndex: "id",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (text, item) => {
+        return <></>;
+        return (
+          <div className="cursor-pointer" onClick={() => handleShowPopupIndividual(item?.id)}>
+            {0}
+          </div>
+        );
+      },
+    },
+    {
+      title: "Views",
+      dataIndex: "viewCount",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (text, _item) => {
+        return <>{text}</>;
+      },
+    },
+    {
+      title: "",
+      dataIndex: "createdAt",
+      sortable: false,
+      customClassTd: "text-center",
+      renderHeader: () => {
+        return (
+          <div className="w-fit mx-auto text-black">
+            <SelectBox
+              onChange={(value) => handleChangeType(value)}
+              defaultValue={userfilters.status}
+              options={typeOptions}
+            />
+          </div>
+        );
+      },
+      render: (_, item) => {
+        return (
+          <div
+            className={classNames(
+              "btn btn-primary cursor-auto font-input w-[92px] px-3 h-fit py-[10px] rounded-lg capitalize mx-auto",
+              item?.status === "inactive" ? "bg-sky-600 hover:bg-[#57a0f2]" : ""
+            )}
+          >
+            {item?.status}
+          </div>
+        );
+      },
+    },
+  ];
+
+  useEffect(() => {
+    if (bUserDeleting === "fulfilled") {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Delete successfully",
+          type: "success",
+        })
+      );
+    } else if (bUserDeleting === "rejected") {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Delete unsuccessfully",
+          description: "Invalid config",
+          type: "danger",
+        })
+      );
+    }
+    dispatch(
+      adminNotificationsActions.handleChangeUserFilter({
+        page: 1,
+      })
+    );
+    dispatch(adminNotificationsActions.resetDeleting());
+  }, [bUserDeleting, dispatch]);
+
+  useEffect(() => {
+    fetchUserNotifications();
+  }, [fetchUserNotifications]);
+
+  return (
+    <div className="col-span-1 border-t">
+      <Table
+        columns={columnsUser}
+        data={listUserNotifications}
+        textNoDataSearch="No data found for this search"
+        handleChangePage={(value) => updateUserFilters({ page: value })}
+        filter={{ ...userfilters, size: userfilters.limit }}
+        handleChangeItemPerPage={(value) => updateUserFilters({ limit: value })}
+        isDisplayHeaderCenter={true}
+        isBorderForNo={false}
+        isRevertIndexNumber={true}
+        displayCheckbox={true}
+        listBtnCheckbox={["Delete"]}
+        handleClickBtnCheckbox={handleBtnNotifications}
+        getListCheckbox={true}
+        loading={loading}
+      />
+    </div>
+  );
+};
+
+export default NotificationsUserTable;

@@ -1,32 +1,24 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import moment from "moment";
-import { TActionStage } from "../../classes/API";
-import { IUserSanctions } from "../memberSanctions/memberSanctionsAPI";
-import { TUserListOption } from "../user/userAPI";
+import { TActionStage } from "../../../classes/API";
+import { IUserSanctions } from "../../memberSanctions/memberSanctionsAPI";
+import { TUserListOption } from "../../user/userAPI";
 import notificationsAPI, {
   TBodyDeleteUserIdIndividual,
   TDeleteNotificationBody,
   TNotificationsBody,
   TNotificationsDetailsParams,
   TNotificationsOptionsDetail,
-  TNotificationsParams,
-} from "./notificationsAPI";
+} from "../notificationsAPI";
+import notificationsAPI1, { TNotificationsParams } from "./notificationsAPI1";
+import { NOTIFICATION_TYPE } from "@/app/constants/constant";
 
 export interface TNotificationsFilter {
   page: number;
-  take: number;
+  limit: number;
   status: string;
-  type: "all_user" | "individual" | string;
   total?: number;
 }
-
-type TFilterAction = {
-  page?: number;
-  take?: number;
-  status?: string;
-  total?: number;
-  type?: "all_user" | "individual" | string;
-};
 
 export type TUserIndividual = {
   id: number;
@@ -43,34 +35,49 @@ export type TUserIndividual = {
   userSanctions?: IUserSanctions | null;
 };
 
-export type TDataListNotifications = {
-  id: number;
-  adminId: number;
-  title: string;
-  name: string;
-  description: string;
-  views: number;
+export interface TNotifications {
   status: string;
-  createdAt: string;
-  updatedAt: string | null;
-  deletedAt: string | null;
-  admin: {
-    username: string;
-  };
-  publishDate: string;
-  userIds: string;
-  endTheActiveTime: string;
-  startTheActiveTime: string;
-  users: TUserIndividual[];
-};
-
-export type TNotifications = {
+  message: string;
   data: TDataListNotifications[];
+  total: number;
   page: number;
-  size: number;
-  totalPage: number;
-  totalRow: number;
-};
+  limit: number;
+  totalPages: number;
+}
+
+export interface TDataListNotifications {
+  id: number;
+  name: string;
+  title: string;
+  status: string;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+  viewCount: number;
+}
+
+export interface TUserNotifications {
+  status: string;
+  message: string;
+  data: TDataListUserNotifications[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface TDataListUserNotifications {
+  id: number;
+  name: string;
+  title: string;
+  startTime: string;
+  endTime: string;
+  status: string;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+  viewCount: number;
+}
 
 export type TOptionsDetails = {
   response?: string;
@@ -80,18 +87,28 @@ export type TOptionsDetails = {
   userIds?: string[];
 };
 
+export type TCurrentType = (typeof NOTIFICATION_TYPE)[keyof typeof NOTIFICATION_TYPE];
+
 type TNotificationsState = {
-  filters: TNotificationsFilter;
+  systemfilters: TNotificationsFilter;
+  userfilters: TNotificationsFilter;
   listDelete: boolean[];
   listNotifications: TDataListNotifications[];
+  listUserNotifications: TDataListUserNotifications[];
+
+  bSystemDeleting?: TActionStage;
+  bUserDeleting?: TActionStage;
+  bSystemUpdating?: TActionStage;
+  bUserUpdating?: TActionStage;
+  bSystemAdding?: TActionStage;
+  bUserAdding?: TActionStage;
+
   notificationsDetail: TDataListNotifications;
   bodyDetail: TNotificationsOptionsDetail;
-  bUpdating?: TActionStage;
-  bAdding?: TActionStage;
-  bDeleting?: TActionStage;
+
   loading: boolean;
   userListId: number[];
-  currentType: "all_user" | "individual" | string;
+  currentType: TCurrentType;
   listUserIdIndividual: TUserIndividual[];
   bDeletingUserId?: TActionStage;
   listUserIdRegistrationIndividual: TUserIndividual[];
@@ -99,14 +116,20 @@ type TNotificationsState = {
 
 const initialState: TNotificationsState = {
   loading: false,
-  filters: {
+  systemfilters: {
     page: 1,
-    take: 20,
+    limit: 20,
     status: "all",
     total: -1,
-    type: "all_user",
+  },
+  userfilters: {
+    page: 1,
+    limit: 20,
+    status: "all",
+    total: -1,
   },
   listNotifications: [],
+  listUserNotifications: [],
   listDelete: [],
   notificationsDetail: {
     id: -1,
@@ -116,8 +139,6 @@ const initialState: TNotificationsState = {
     description: "",
     views: -1,
     status: "",
-    createdAt: "",
-    updatedAt: "",
     deletedAt: "",
     admin: {
       username: "",
@@ -130,7 +151,7 @@ const initialState: TNotificationsState = {
   },
   bodyDetail: {
     name: "",
-    description: "",
+    content: "",
     title: "",
     status: "",
     id: -1,
@@ -141,12 +162,19 @@ const initialState: TNotificationsState = {
   listUserIdRegistrationIndividual: [],
 };
 
-const fetchNotifications = createAsyncThunk(
-  "fetch/questionAndAnswer",
+const fetchSystemNotifications = createAsyncThunk(
+  "fetch/fetchSystemNotifications",
   async (params: TNotificationsParams) => {
-    const res = await notificationsAPI.fetchNotifications(params);
-    return res.data;
-  },
+    const res = await notificationsAPI1.fetchSystemNotifications(params);
+    return res.data.data;
+  }
+);
+const fetchUserNotifications = createAsyncThunk(
+  "fetch/fetchUserNotifications",
+  async (params: TNotificationsParams) => {
+    const res = await notificationsAPI1.fetchUserNotifications(params);
+    return res.data.data;
+  }
 );
 
 const fetchListUserId = createAsyncThunk("fetch/listUserId", async (params: TUserListOption) => {
@@ -159,7 +187,7 @@ const fetchNotificationsDetail = createAsyncThunk(
   async (params: TNotificationsDetailsParams) => {
     const res = await notificationsAPI.fetchNotificationsDetail(params);
     return res.data;
-  },
+  }
 );
 
 const updateNotificationsDetail = createAsyncThunk(
@@ -167,23 +195,37 @@ const updateNotificationsDetail = createAsyncThunk(
   async (params: TNotificationsOptionsDetail) => {
     const res = await notificationsAPI.updateNotificationsDetail(params);
     return res;
-  },
+  }
 );
 
-const addNotifications = createAsyncThunk(
-  "add/notifications",
+const addSystemNotifications = createAsyncThunk(
+  "add/addSystemNotifications",
   async (params: TNotificationsBody) => {
-    const res = await notificationsAPI.addNotification(params);
+    const res = await notificationsAPI1.addSystemNotifications(params);
     return res;
-  },
+  }
+);
+const addUserNotifications = createAsyncThunk(
+  "add/addUserNotifications",
+  async (params: TNotificationsBody) => {
+    const res = await notificationsAPI1.addUserNotifications(params);
+    return res;
+  }
 );
 
-const deleteNotification = createAsyncThunk(
-  "delete/notification",
+const deleteSystemNotification = createAsyncThunk(
+  "delete/system-notification",
   async (params: TDeleteNotificationBody) => {
-    const res = await notificationsAPI.deleteNotification(params);
+    const res = await notificationsAPI1.deleteSystemNotification(params);
     return res;
-  },
+  }
+);
+const deleteUserNotification = createAsyncThunk(
+  "delete/user-notification",
+  async (params: TDeleteNotificationBody) => {
+    const res = await notificationsAPI1.deleteUserNotification(params);
+    return res;
+  }
 );
 
 const deleteUserIdIndividual = createAsyncThunk(
@@ -191,22 +233,31 @@ const deleteUserIdIndividual = createAsyncThunk(
   async (params: TBodyDeleteUserIdIndividual) => {
     const res = await notificationsAPI.deleteUserIdNotification(params);
     return res;
-  },
+  }
 );
 
 const _changeStatusDelete: CaseReducer<TNotificationsState, PayloadAction<number>> = (
   state,
-  action,
+  action
 ) => {
   state.listDelete[action.payload] = !state.listDelete[action.payload];
 };
 
-const _handleChangeFilter: CaseReducer<TNotificationsState, PayloadAction<TFilterAction>> = (
-  state,
-  action,
-) => {
-  state.filters = {
-    ...state.filters,
+const _handleChangeFilter: CaseReducer<
+  TNotificationsState,
+  PayloadAction<Partial<TNotificationsFilter>>
+> = (state, action) => {
+  state.systemfilters = {
+    ...state.systemfilters,
+    ...action.payload,
+  };
+};
+const _handleChangeUserFilter: CaseReducer<
+  TNotificationsState,
+  PayloadAction<Partial<TNotificationsFilter>>
+> = (state, action) => {
+  state.userfilters = {
+    ...state.userfilters,
     ...action.payload,
   };
 };
@@ -224,7 +275,7 @@ const _handleChangeOptionsDetail: CaseReducer<
 const _resetBodyDetail: CaseReducer<TNotificationsState> = (state) => {
   state.bodyDetail = {
     name: "",
-    description: "",
+    content: "",
     title: "",
     status: "",
     id: -1,
@@ -232,54 +283,43 @@ const _resetBodyDetail: CaseReducer<TNotificationsState> = (state) => {
 };
 
 const _resetUpdating: CaseReducer<TNotificationsState> = (state) => {
-  state.bUpdating = undefined;
+  state.bSystemUpdating = undefined;
+  state.bUserUpdating = undefined;
 };
 
 const _resetDeleting: CaseReducer<TNotificationsState> = (state) => {
-  state.bDeleting = undefined;
+  state.bSystemDeleting = undefined;
+  state.bUserDeleting = undefined;
 };
 const _resetAdding: CaseReducer<TNotificationsState> = (state) => {
-  state.bAdding = undefined;
+  state.bSystemAdding = undefined;
+  state.bUserAdding = undefined;
 };
 const _resetDeletingUserId: CaseReducer<TNotificationsState> = (state) => {
   state.bDeletingUserId = undefined;
 };
 
-const _resetState: CaseReducer<
-  TNotificationsState,
-  PayloadAction<"all_user" | "individual" | string | undefined>
-> = (state, action) => {
-  state.filters = { ...initialState.filters };
-  if (action.payload) {
-    state.filters = {
-      ...state.filters,
-      type: action.payload,
-    };
-  }
-  state.currentType = "all_user";
-  state.listNotifications = [];
-  state.listDelete = [];
-  state.notificationsDetail = { ...initialState.notificationsDetail };
-  state.bodyDetail = { ...initialState.bodyDetail };
+const _resetState: CaseReducer<TNotificationsState> = () => {
+  return initialState;
 };
 
 const _handleSetLoading: CaseReducer<TNotificationsState, PayloadAction<boolean>> = (
   state,
-  action,
+  action
 ) => {
   state.loading = action.payload;
 };
 
-const _setCurrentType: CaseReducer<TNotificationsState, PayloadAction<string>> = (
+const _setCurrentType: CaseReducer<TNotificationsState, PayloadAction<TCurrentType>> = (
   state,
-  action,
+  action
 ) => {
   state.currentType = action.payload;
 };
 
 const _handleChangeUserIds: CaseReducer<TNotificationsState, PayloadAction<number[]>> = (
   state,
-  action,
+  action
 ) => {
   state.userListId = action.payload;
 };
@@ -292,8 +332,13 @@ const _handleChangeListUserIdRegistrationIndividual: CaseReducer<
 };
 
 const _resetFilter: CaseReducer<TNotificationsState> = (state) => {
-  state.filters = {
-    ...initialState.filters,
+  state.systemfilters = {
+    ...initialState.systemfilters,
+  };
+};
+const _resetUserFilter: CaseReducer<TNotificationsState> = (state) => {
+  state.userfilters = {
+    ...initialState.userfilters,
   };
 };
 
@@ -303,6 +348,7 @@ const adminNotificationsSlice = createSlice({
   reducers: {
     changeStatusDelete: _changeStatusDelete,
     handleChangeFilter: _handleChangeFilter,
+    handleChangeUserFilter: _handleChangeUserFilter,
     handleChangeOptionsDetail: _handleChangeOptionsDetail,
     resetUpdating: _resetUpdating,
     resetDeleting: _resetDeleting,
@@ -315,12 +361,19 @@ const adminNotificationsSlice = createSlice({
     handleChangeUserIds: _handleChangeUserIds,
     handleChangeListUserIdRegistrationIndividual: _handleChangeListUserIdRegistrationIndividual,
     resetFilter: _resetFilter,
+    resetUserFilter: _resetUserFilter,
   },
   extraReducers: (builder) => {
-    builder.addCase(fetchNotifications.fulfilled, (state, action) => {
-      const { data, totalRow } = action.payload;
+    builder.addCase(fetchSystemNotifications.fulfilled, (state, action) => {
+      const { data, total } = action.payload;
       state.listNotifications = data;
-      state.filters.total = totalRow;
+      state.systemfilters.total = total;
+      state.loading = false;
+    });
+    builder.addCase(fetchUserNotifications.fulfilled, (state, action) => {
+      const { data, total } = action.payload;
+      state.listUserNotifications = data;
+      state.userfilters.total = total;
       state.loading = false;
     });
     builder.addCase(fetchNotificationsDetail.fulfilled, (state, action) => {
@@ -350,23 +403,35 @@ const adminNotificationsSlice = createSlice({
       state.userListId = JSON.parse(userIds);
       state.listUserIdIndividual = users ? [...users] : [];
     });
-    builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
-      state.bUpdating = "fulfilled";
+    // builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
+    //   state.bUpdating = "fulfilled";
+    // });
+    // builder.addCase(updateNotificationsDetail.rejected, (state) => {
+    //   state.bUpdating = "rejected";
+    // });
+    builder.addCase(deleteSystemNotification.fulfilled, (state) => {
+      state.bSystemDeleting = "fulfilled";
     });
-    builder.addCase(updateNotificationsDetail.rejected, (state) => {
-      state.bUpdating = "rejected";
+    builder.addCase(deleteSystemNotification.rejected, (state) => {
+      state.bSystemDeleting = "rejected";
     });
-    builder.addCase(deleteNotification.fulfilled, (state) => {
-      state.bDeleting = "fulfilled";
+    builder.addCase(deleteUserNotification.fulfilled, (state) => {
+      state.bUserDeleting = "fulfilled";
     });
-    builder.addCase(deleteNotification.rejected, (state) => {
-      state.bDeleting = "rejected";
+    builder.addCase(deleteUserNotification.rejected, (state) => {
+      state.bUserDeleting = "rejected";
     });
-    builder.addCase(addNotifications.fulfilled, (state) => {
-      state.bAdding = "fulfilled";
+    builder.addCase(addSystemNotifications.fulfilled, (state) => {
+      state.bSystemAdding = "fulfilled";
     });
-    builder.addCase(addNotifications.rejected, (state) => {
-      state.bAdding = "rejected";
+    builder.addCase(addSystemNotifications.rejected, (state) => {
+      state.bSystemAdding = "rejected";
+    });
+    builder.addCase(addUserNotifications.fulfilled, (state) => {
+      state.bUserAdding = "fulfilled";
+    });
+    builder.addCase(addUserNotifications.rejected, (state) => {
+      state.bUserAdding = "rejected";
     });
     builder.addCase(fetchListUserId.fulfilled, (state, action) => {
       state.listUserIdRegistrationIndividual = action.payload;
@@ -383,11 +448,15 @@ const adminNotificationsSlice = createSlice({
 
 export const adminNotificationsActions = adminNotificationsSlice.actions;
 export const adminNotificationsAsyncActions = {
-  fetchNotifications,
+  fetchSystemNotifications,
+  fetchUserNotifications,
+
   fetchNotificationsDetail,
   updateNotificationsDetail,
-  deleteNotification,
-  addNotifications,
+  deleteSystemNotification,
+  deleteUserNotification,
+  addSystemNotifications,
+  addUserNotifications,
   fetchListUserId,
   deleteUserIdIndividual,
 };

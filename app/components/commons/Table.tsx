@@ -233,7 +233,9 @@ export default function Table<Item>({
                 <th className="px-4 pt-3.5 pb-2">
                   {!hideCheckboxAll && (
                     <CheckBox
-                      checked={listActiveCheckbox.every((ele) => ele) && data.length > 0}
+                      checked={
+                        listActiveCheckbox.every((ele) => ele) && data.length > 0 && !loading
+                      }
                       onClick={() =>
                         handleClickCheckbox(
                           -1,

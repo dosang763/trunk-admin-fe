@@ -77,7 +77,7 @@ import WarningUploadModal, {
   IWarningUploadModalProps,
 } from "../components/modals/WarningUploadModal";
 import { TClaimRequestData } from "../features/claim/claimSlice";
-import { TUserIndividual } from "../features/customerService/notificationsSlice";
+import { TUserIndividual } from "../features/customerService/notifications/notificationsSlice";
 import PreviewEpisodeModal, {
   IPreviewEpisodeProps,
   PreviewEpisode,

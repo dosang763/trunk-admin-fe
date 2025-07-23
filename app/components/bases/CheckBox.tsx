@@ -20,7 +20,7 @@ function CheckBox({ checked, disabled, children, onClick }: Props) {
   );
 
   return (
-    <div className="cursor-pointer select-none min-w-5 h-5 relative" onClick={handleOnClicked}>
+    <div className="cursor-pointer select-none w-5 h-5 relative" onClick={handleOnClicked}>
       <div
         className={classNames(
           "w-full h-full border-[1.6px] border-[#171717]/30 rounded flex justify-center items-center",

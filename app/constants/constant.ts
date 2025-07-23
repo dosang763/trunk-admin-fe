@@ -72,7 +72,7 @@ export const TIME_START_CHECK_EXPIRED = Number(process.env.NEXT_PUBLIC_START_CHE
 export const NOTIFICATION_TYPE = {
   ALL: "all_user",
   INDIVIDUAL: "individual",
-};
+} as const;
 export const START_DATE = "startDate";
 export const END_DATE = "endDate";
 

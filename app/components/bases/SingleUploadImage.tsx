@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { FileService, TUploadOptions } from "../../API/FileService";
 import CloseIcon from "../icons/CloseIcon";
-import { TFilePitch } from "../QuestionAndAnswerDetail";
+import { TFilePitch } from "../../features/customerService/question-answer/components/QuestionAndAnswerDetail";
 
 type IProps = {
   listFile: TFilePitch[];

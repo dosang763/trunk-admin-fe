@@ -1,12 +1,12 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { TActionStage } from "../../classes/API";
-import { TFilePitch } from "../../components/QuestionAndAnswerDetail";
-import { IFromOrToUser } from "../user/userAPI";
 import questionAndAnswerAPI, {
   TQuestionAndAnswerDetailsParams,
   TQuestionAndAnswerOptionsDetails,
   TQuestionAndAnswerParams,
 } from "./questionAndAnswerAPI";
+import { IFromOrToUser } from "../../user/userAPI";
+import { TFilePitch } from "@/app/features/customerService/question-answer/components/QuestionAndAnswerDetail";
+import { TActionStage } from "@/app/classes/API";
 
 export type TStatusQA =
   | "pending"
@@ -143,7 +143,66 @@ const initialState: TQuestionAndAnswerState = {
     total: 0,
     isRead: "all",
   },
-  listQuestion: [],
+  listQuestion: [
+    {
+      id: 1,
+      userId: 101,
+      title: "Làm sao để cải thiện hiệu suất React component?",
+      description:
+        "Component của tôi re-render liên tục khi props thay đổi, có cách nào tối ưu không?",
+      files: null,
+      createdAt: "2025-07-23T10:00:00.000Z",
+      updatedAt: "2025-07-23T10:00:00.000Z",
+      deletedAt: null,
+      user: {
+        id: 101,
+        email: "Nguyễn Văn A",
+        social: null,
+      },
+      res: [],
+      responseCheckTime: null,
+      responseCompletedTime: null,
+      isRead: "false",
+    },
+    {
+      id: 2,
+      userId: 102,
+      title: "Cách viết API authentication bằng NestJS?",
+      description: "Tôi đang dùng NestJS và muốn implement JWT cho API. Có hướng dẫn cụ thể không?",
+      files: ["https://example.com/file1.pdf"],
+      createdAt: "2025-07-21T15:30:00.000Z",
+      updatedAt: "2025-07-21T15:30:00.000Z",
+      deletedAt: null,
+      user: {
+        id: 102,
+        email: "Trần Thị B",
+        social: null,
+      },
+      res: [],
+      responseCheckTime: null,
+      responseCompletedTime: null,
+      isRead: "true",
+    },
+    {
+      id: 3,
+      userId: 103,
+      title: "Phân biệt useMemo và useCallback trong React",
+      description: "Hai hook này có gì khác nhau, dùng sai có ảnh hưởng gì tới hiệu năng không?",
+      files: [],
+      createdAt: "2025-07-20T08:45:00.000Z",
+      updatedAt: "2025-07-20T08:45:00.000Z",
+      deletedAt: null,
+      user: {
+        id: 103,
+        email: "Lê Văn C",
+        social: null,
+      },
+      res: [],
+      responseCheckTime: null,
+      responseCompletedTime: null,
+      isRead: "false",
+    },
+  ],
   listDelete: [],
   questionAndAnswerDetail: {
     id: -1,
@@ -184,7 +243,7 @@ const initialState: TQuestionAndAnswerState = {
 
 const fetchQuestionAndAnswer = createAsyncThunk(
   "fetch/questionAndAnswer",
-  async (params: TQuestionAndAnswerParams) => {
+  async (params: Partial<TQuestionAndAnswerParams>) => {
     const res = await questionAndAnswerAPI.fetchQuestionAndAnswer(params);
     return res.data;
   }
@@ -229,14 +288,11 @@ const _changeStatusDelete: CaseReducer<TQuestionAndAnswerState, PayloadAction<nu
   state.listDelete[action.payload] = !state.listDelete[action.payload];
 };
 
-const _handleChangeFilter: CaseReducer<TQuestionAndAnswerState, PayloadAction<TFilterAction>> = (
-  state,
-  action
-) => {
-  state.filters = {
-    ...state.filters,
-    ...action.payload,
-  };
+const _handleChangeFilter: CaseReducer<
+  TQuestionAndAnswerState,
+  PayloadAction<TQuestionAndAnswerFilters>
+> = (state, action) => {
+  state.filters = action.payload;
 };
 
 const _handleChangeOptionsDetail: CaseReducer<
@@ -289,21 +345,8 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
 const _resetState: CaseReducer<
   TQuestionAndAnswerState,
   PayloadAction<{ currentPage: number; currentSize: number }>
-> = (state, action) => {
-  state.questionAndAnswerDetail = {
-    ...initialState.questionAndAnswerDetail,
-  };
-  state.bodyDetail = initialState.bodyDetail;
-  state.filters = {
-    ...initialState.filters,
-  };
-  if (action.payload) {
-    state.filters.page = action.payload.currentPage;
-    state.filters.take = action.payload.currentSize;
-  }
-  state.listQuestion = [];
-  state.listDelete = [];
-  state.loading = false;
+> = () => {
+  return initialState;
 };
 
 const _handleSetLoading: CaseReducer<TQuestionAndAnswerState, PayloadAction<boolean>> = (
@@ -346,7 +389,7 @@ const adminQuestionAndAnswerSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(fetchQuestionAndAnswer.fulfilled, (state, action) => {
       const { data, totalRow } = action.payload;
-      state.listQuestion = data;
+      // state.listQuestion = data;
       state.filters.total = totalRow;
       state.loading = false;
     });

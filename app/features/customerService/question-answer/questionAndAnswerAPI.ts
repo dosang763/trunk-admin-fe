@@ -1,6 +1,4 @@
 import axios from "axios";
-import { attachAbortController } from "../../classes/AbortSignal";
-import { requestCreator, TRequest } from "../../classes/API";
 import {
   TDataListQuestion,
   TListQuestion,
@@ -8,6 +6,8 @@ import {
   TStatusQA,
   TStatusQAFilter,
 } from "./questionAndAnswerSlice";
+import { requestCreator, TRequest } from "@/app/classes/API";
+import { attachAbortController } from "@/app/classes/AbortSignal";
 
 export type TQuestionAndAnswerReturn = {
   data: TListQuestion;
@@ -48,18 +48,20 @@ export type TQuestionAndAnswerStatisticsReturn = {
   data: TStatisticsQA;
 };
 
-const _fetchQuestionAndAnswer: TRequest<TQuestionAndAnswerReturn, TQuestionAndAnswerParams> =
-  requestCreator<TQuestionAndAnswerReturn, TQuestionAndAnswerParams>(
-    (params: TQuestionAndAnswerParams) => {
-      return new Promise((resolve) => {
-        resolve(
-          axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa`, {
-            params,
-          }),
-        );
-      });
-    },
-  );
+const _fetchQuestionAndAnswer: TRequest<
+  TQuestionAndAnswerReturn,
+  Partial<TQuestionAndAnswerParams>
+> = requestCreator<TQuestionAndAnswerReturn, Partial<TQuestionAndAnswerParams>>(
+  (params: Partial<TQuestionAndAnswerParams>) => {
+    return new Promise((resolve) => {
+      resolve(
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa`, {
+          params,
+        })
+      );
+    });
+  }
+);
 
 const _fetchQuestionAndAnswerDetails: TRequest<
   TQuestionAndAnswerDetailReturn,
@@ -69,7 +71,7 @@ const _fetchQuestionAndAnswerDetails: TRequest<
     return new Promise((resolve) => {
       resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa/${id}`));
     });
-  },
+  }
 );
 
 const _updateQuestionAndAnswerDetails: TRequest<
@@ -85,7 +87,7 @@ const _updateQuestionAndAnswerDetails: TRequest<
     return new Promise((resolve) => {
       resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/qa/update-answer/${id}`, body));
     });
-  },
+  }
 );
 
 const _fetchStatisticsAnalyse: TRequest<TQuestionAndAnswerStatisticsReturn> = requestCreator<
@@ -108,12 +110,12 @@ const _addNewResponse: TRequest<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptio
       return new Promise((resolve) => {
         resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/qa/answer/${id}`, body));
       });
-    },
+    }
   );
 
 const fetchQuestionAndAnswer = attachAbortController<
   TQuestionAndAnswerReturn,
-  TQuestionAndAnswerParams
+  Partial<TQuestionAndAnswerParams>
 >(_fetchQuestionAndAnswer);
 
 const fetchQuestionAndAnswerDetails = attachAbortController<

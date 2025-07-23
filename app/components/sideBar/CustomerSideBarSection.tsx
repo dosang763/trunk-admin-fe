@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import SideBarSection from "../commons/SideBarSection";
 import DiagramIcon from "../icons/DiagramIcon";
 import { checkAllowAccess } from "../../utils/validate";
-import { adminNotificationsActions } from "../../features/customerService/notificationsSlice";
+import { adminNotificationsActions } from "../../features/customerService/notifications/notificationsSlice";
 
 interface Props {
   handleClickTab: () => void;
