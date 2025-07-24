@@ -1,8 +1,5 @@
-import { useCallback } from "react";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
-import { adminQuestionAndAnswerActions, TOptionsDetails } from "../questionAndAnswerSlice";
 import { useAppDispatch } from "@/app/hooks/common";
-import saveAs from "file-saver";
 import moment from "moment";
 import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
@@ -14,27 +11,10 @@ const InquiryDescription = () => {
   const dispatch = useAppDispatch();
   const { questionAndAnswerDetail, bodyDetail, bUpdating } = useQuestionAndAnswer();
 
-  const handleClickPlusReply = useCallback(async () => {
-    const params: TOptionsDetails = {
-      id: null,
-      response: "",
-      status: "pending",
-      files: [],
-      isLoading: false,
-    };
-    if (bodyDetail[bodyDetail.length - 1].id)
-      dispatch(adminQuestionAndAnswerActions.addNewFormReply(params));
-    setTimeout(() => {
-      window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth",
-      });
-    }, 0);
-  }, [dispatch, bodyDetail]);
-  const handleDownload = useCallback(async (image: string) => {
-    const arrSplitUrl = image.split("/");
-    saveAs(image, arrSplitUrl[arrSplitUrl.length - 1]);
-  }, []);
+  // const handleDownload = useCallback(async (image: string) => {
+  //   const arrSplitUrl = image.split("/");
+  //   saveAs(image, arrSplitUrl[arrSplitUrl.length - 1]);
+  // }, []);
 
   return (
     <div>
@@ -72,11 +52,8 @@ const InquiryDescription = () => {
             User
           </div>
           <div className="px-3 py-5 border border-solid border-[#1717171a] text-center flex-1 flex gap-3 items-center justify-center">
-            {questionAndAnswerDetail.user?.email ||
-              questionAndAnswerDetail.user?.social?.socialId ||
-              "-"}
-            {(questionAndAnswerDetail.user?.email ||
-              questionAndAnswerDetail.user?.social?.socialId) && (
+            {questionAndAnswerDetail.user?.email || questionAndAnswerDetail.user?.socialId || "-"}
+            {(questionAndAnswerDetail.user?.email || questionAndAnswerDetail.user?.socialId) && (
               <Button
                 onClick={() =>
                   router.push(
@@ -122,17 +99,12 @@ const InquiryDescription = () => {
                   width={150}
                   height={150}
                   alt="preview"
-                  onClick={() => handleDownload(imageUrl)}
+                  // onClick={() => handleDownload(imageUrl)}
                   src={imageUrl}
                   className="cursor-pointer"
                 />
               ))}
           </div>
-        </div>
-        <div className="w-full mt-2 flex items-center justify-end">
-          <Button className="btn btn-secondary btn-md" onClick={handleClickPlusReply}>
-            + Reply
-          </Button>
         </div>
       </div>
     </div>

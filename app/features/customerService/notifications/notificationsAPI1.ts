@@ -2,19 +2,18 @@ import axios from "axios";
 import { attachAbortController } from "../../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../../classes/API";
 import {
-  TDataListNotifications,
+  INotificationDetail,
   TNotifications,
   TUserIndividual,
   TUserNotifications,
 } from "./notificationsSlice";
 import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../../configuration/AxiosSetup";
 
 export type TNotificationsReturn = IResponseData<TNotifications>;
 export type TUserNotificationsReturn = IResponseData<TUserNotifications>;
 
-export type TNotificationsDetailReturn = {
-  data: TDataListNotifications;
-};
+export type TNotificationsDetailReturn = IResponseData<INotificationDetail>;
 
 export type TNotificationsParams = {
   page: number;
@@ -89,14 +88,16 @@ const _fetchUserNotifications: TRequest<TUserNotificationsReturn, TNotifications
     });
   });
 
-// const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificationsDetailsParams> =
-//   requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
-//     ({ id }: TNotificationsDetailsParams) => {
-//       return new Promise((resolve) => {
-//         resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/announce/${id}`));
-//       });
-//     }
-//   );
+const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificationsDetailsParams> =
+  requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
+    ({ id }: TNotificationsDetailsParams) => {
+      return new Promise((resolve) => {
+        resolve(
+          axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${id}`)
+        );
+      });
+    }
+  );
 
 // const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> = requestCreator<
 //   boolean,
@@ -189,10 +190,10 @@ const fetchUserNotifications = attachAbortController<
 //   _fetchUserListId
 // );
 
-// const fetchNotificationsDetail = attachAbortController<
-//   TNotificationsDetailReturn,
-//   TNotificationsDetailsParams
-// >(_fetchNotificationsDetail);
+const fetchNotificationsDetail = attachAbortController<
+  TNotificationsDetailReturn,
+  TNotificationsDetailsParams
+>(_fetchNotificationsDetail);
 
 // const updateNotificationsDetail = attachAbortController<boolean, TNotificationsOptionsDetail>(
 //   _updateNotificationDetail
@@ -219,7 +220,7 @@ const deleteUserNotification = attachAbortController<boolean, TDeleteUserNotific
 const notificationsAPI1 = {
   fetchSystemNotifications,
   fetchUserNotifications,
-  // fetchNotificationsDetail,
+  fetchNotificationsDetail,
   // updateNotificationsDetail,
   deleteSystemNotification,
   deleteUserNotification,

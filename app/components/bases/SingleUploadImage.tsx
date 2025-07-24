@@ -27,14 +27,12 @@ function SingleUploadImage({
   const handleUploadFile = useCallback(async () => {
     if (listFile.length > 0 && listFile.length !== currentLengthOfFile) {
       updateLoading && updateLoading(true);
-
       setCurrentLengthOfFile(listFile.length);
       const response = await Promise.all(
         listFile.map(async (file) => {
           const params: TUploadOptions = {
             file: file.file,
           };
-
           return await FileService.uploadImage(params);
         })
       );
@@ -77,11 +75,7 @@ function SingleUploadImage({
               <div
                 style={{
                   backgroundImage: `url(${
-                    typeof file !== "string" && file.url
-                      ? `${process.env.NEXT_PUBLIC_IMAGE_SERVER?.replace("/common", "")}/${
-                          file.url
-                        }`
-                      : (file as string)
+                    typeof file !== "string" && file.url ? file.url : (file as string)
                   })`,
                 }}
                 className="w-[50px] h-[50px] bg-cover bg-center bg-no-repeat"

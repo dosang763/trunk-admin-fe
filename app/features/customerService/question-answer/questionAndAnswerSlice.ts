@@ -65,20 +65,17 @@ export type TDataListQuestion = {
   files: string[] | null;
   createdAt: string;
   updatedAt: string;
-  deletedAt: string | null;
   user: IFromOrToUser;
   res: TResQuestion[];
   responseCheckTime: string | null;
-  responseCompletedTime: string | null;
   isRead: string;
 };
 
 export type TListQuestion = {
   data: TDataListQuestion[];
   page: number;
-  size: number;
-  totalPage: number;
-  totalRow: number;
+  take: number;
+  total: number;
 };
 
 export type TOptionsDetails = {
@@ -143,66 +140,7 @@ const initialState: TQuestionAndAnswerState = {
     total: 0,
     isRead: "all",
   },
-  listQuestion: [
-    {
-      id: 1,
-      userId: 101,
-      title: "Làm sao để cải thiện hiệu suất React component?",
-      description:
-        "Component của tôi re-render liên tục khi props thay đổi, có cách nào tối ưu không?",
-      files: null,
-      createdAt: "2025-07-23T10:00:00.000Z",
-      updatedAt: "2025-07-23T10:00:00.000Z",
-      deletedAt: null,
-      user: {
-        id: 101,
-        email: "Nguyễn Văn A",
-        social: null,
-      },
-      res: [],
-      responseCheckTime: null,
-      responseCompletedTime: null,
-      isRead: "false",
-    },
-    {
-      id: 2,
-      userId: 102,
-      title: "Cách viết API authentication bằng NestJS?",
-      description: "Tôi đang dùng NestJS và muốn implement JWT cho API. Có hướng dẫn cụ thể không?",
-      files: ["https://example.com/file1.pdf"],
-      createdAt: "2025-07-21T15:30:00.000Z",
-      updatedAt: "2025-07-21T15:30:00.000Z",
-      deletedAt: null,
-      user: {
-        id: 102,
-        email: "Trần Thị B",
-        social: null,
-      },
-      res: [],
-      responseCheckTime: null,
-      responseCompletedTime: null,
-      isRead: "true",
-    },
-    {
-      id: 3,
-      userId: 103,
-      title: "Phân biệt useMemo và useCallback trong React",
-      description: "Hai hook này có gì khác nhau, dùng sai có ảnh hưởng gì tới hiệu năng không?",
-      files: [],
-      createdAt: "2025-07-20T08:45:00.000Z",
-      updatedAt: "2025-07-20T08:45:00.000Z",
-      deletedAt: null,
-      user: {
-        id: 103,
-        email: "Lê Văn C",
-        social: null,
-      },
-      res: [],
-      responseCheckTime: null,
-      responseCompletedTime: null,
-      isRead: "false",
-    },
-  ],
+  listQuestion: [],
   listDelete: [],
   questionAndAnswerDetail: {
     id: -1,
@@ -388,14 +326,14 @@ const adminQuestionAndAnswerSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(fetchQuestionAndAnswer.fulfilled, (state, action) => {
-      const { data, totalRow } = action.payload;
-      // state.listQuestion = data;
-      state.filters.total = totalRow;
+      const { data, total } = action.payload.data;
+      state.listQuestion = data;
+      state.filters.total = total;
       state.loading = false;
     });
     builder.addCase(fetchQuestionAndAnswerDetail.fulfilled, (state, action) => {
-      const { res } = action.payload;
-      state.questionAndAnswerDetail = action.payload;
+      const { res } = action.payload.data;
+      state.questionAndAnswerDetail = action.payload.data;
       if (res.length) {
         const dataBodyDetail = res.map((item) => {
           return {

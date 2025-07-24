@@ -1,11 +1,8 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../../../hooks/common";
-import {
-  adminQuestionAndAnswerActions,
-  adminQuestionAndAnswerAsyncActions,
-} from "../questionAndAnswerSlice";
+import { adminQuestionAndAnswerActions } from "../questionAndAnswerSlice";
 import InquiryDescription from "./InquiryDescription";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import ResponseDescription from "./ResponseDescription";
@@ -19,19 +16,13 @@ const QuestionAndAnswerDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id } = router.query;
-  const { bUpdating } = useQuestionAndAnswer();
+  const { questionAndAnswerDetail, bUpdating, fetchQuestionAndAnswerDetail } =
+    useQuestionAndAnswer();
 
-  const handleGetData = useCallback(() => {
-    if (id) {
-      const params = {
-        id: +id,
-      };
-      dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail(params));
-    }
-  }, [id, dispatch]);
+  console.log(questionAndAnswerDetail);
 
   useEffect(() => {
-    handleGetData();
+    if (id) fetchQuestionAndAnswerDetail(Number(id));
   }, [id]);
 
   useEffect(() => {

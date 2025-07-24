@@ -8,14 +8,12 @@ import {
 } from "./questionAndAnswerSlice";
 import { requestCreator, TRequest } from "@/app/classes/API";
 import { attachAbortController } from "@/app/classes/AbortSignal";
+import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../../configuration/AxiosSetup";
 
-export type TQuestionAndAnswerReturn = {
-  data: TListQuestion;
-};
+export type TQuestionAndAnswerReturn = IResponseData<TListQuestion>;
 
-export type TQuestionAndAnswerDetailReturn = {
-  data: TDataListQuestion;
-};
+export type TQuestionAndAnswerDetailReturn = IResponseData<TDataListQuestion>;
 
 export type TAddOrUpdateReplyReturn = {
   data: boolean;
@@ -55,7 +53,7 @@ const _fetchQuestionAndAnswer: TRequest<
   (params: Partial<TQuestionAndAnswerParams>) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa`, {
           params,
         })
       );
@@ -69,23 +67,7 @@ const _fetchQuestionAndAnswerDetails: TRequest<
 > = requestCreator<TQuestionAndAnswerDetailReturn, TQuestionAndAnswerDetailsParams>(
   ({ id }: TQuestionAndAnswerDetailsParams) => {
     return new Promise((resolve) => {
-      resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa/${id}`));
-    });
-  }
-);
-
-const _updateQuestionAndAnswerDetails: TRequest<
-  TAddOrUpdateReplyReturn,
-  TQuestionAndAnswerOptionsDetails
-> = requestCreator<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptionsDetails>(
-  ({ id, response, status, files }: TQuestionAndAnswerOptionsDetails) => {
-    const body = {
-      response,
-      status,
-      files,
-    };
-    return new Promise((resolve) => {
-      resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/qa/update-answer/${id}`, body));
+      resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/${id}`));
     });
   }
 );
@@ -99,6 +81,21 @@ const _fetchStatisticsAnalyse: TRequest<TQuestionAndAnswerStatisticsReturn> = re
   });
 });
 
+const _updateQuestionAndAnswerDetails: TRequest<
+  TAddOrUpdateReplyReturn,
+  TQuestionAndAnswerOptionsDetails
+> = requestCreator<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptionsDetails>(
+  ({ id, response, status, files }: TQuestionAndAnswerOptionsDetails) => {
+    const body = {
+      response,
+      status,
+      files,
+    };
+    return new Promise((resolve) => {
+      resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/update-answer/${id}`, body));
+    });
+  }
+);
 const _addNewResponse: TRequest<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptionsDetails> =
   requestCreator<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptionsDetails>(
     ({ id, response, status, files }: TQuestionAndAnswerOptionsDetails) => {
@@ -108,7 +105,9 @@ const _addNewResponse: TRequest<TAddOrUpdateReplyReturn, TQuestionAndAnswerOptio
         files,
       };
       return new Promise((resolve) => {
-        resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/qa/answer/${id}`, body));
+        resolve(
+          axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/answer/${id}`, body)
+        );
       });
     }
   );

@@ -12,6 +12,7 @@ const nextConfig = {
       "static.flickrz.com",
       "static.staging.flickrz.com",
       "random.imagecdn.app",
+      "example.com",
     ],
   },
   // webpack(config, { dev, isServer }) {

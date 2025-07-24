@@ -2,7 +2,6 @@ import { useCallback } from "react";
 import { TFilePitch } from "./QuestionAndAnswerDetail";
 import {
   adminQuestionAndAnswerActions,
-  adminQuestionAndAnswerAsyncActions,
   TOptionsDetails,
   TStatusQA,
 } from "../questionAndAnswerSlice";
@@ -15,48 +14,49 @@ import UploadInputV2 from "@/app/components/bases/UploadInputV2";
 import SingleUploadImage from "@/app/components/bases/SingleUploadImage";
 import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
+import { baseURL } from "@/app/constants/env";
 
 const ResponseDescription = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { questionAndAnswerDetail, bodyDetail, bUpdating } = useQuestionAndAnswer();
+  const {
+    questionAndAnswerDetail,
+    bodyDetail,
+    addNewReponse,
+    updateQuestionAndAnserDetail,
+    fetchQuestionAndAnswerDetail,
+  } = useQuestionAndAnswer();
+
+  const { id, response, status, files, defaultReplyFiles } = bodyDetail[0];
+  const filesConvert = files?.map((file: TFilePitch) => {
+    return file.url;
+  });
+  console.log([...(defaultReplyFiles || []), ...(filesConvert || [])]);
+
   const handleReply = useCallback(
     async (index: number) => {
       const { id, response, status, files, defaultReplyFiles } = bodyDetail[index];
       const filesConvert = files?.map((file: TFilePitch) => {
-        return `${process.env.NEXT_PUBLIC_IMAGE_SERVER?.replace("/common", "")}/${file.url}`;
+        return file.url;
       });
       if (!id) {
-        await dispatch(
-          adminQuestionAndAnswerAsyncActions.addNewReponse({
-            id: questionAndAnswerDetail.id,
-            response,
-            status,
-            files: [...(defaultReplyFiles || []), ...(filesConvert || [])],
-          })
-        );
-        await dispatch(
-          adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail({
-            id: questionAndAnswerDetail.id,
-          })
-        );
-        return;
-      }
-      await dispatch(
-        adminQuestionAndAnswerAsyncActions.updateQuestionAndAnserDetail({
+        await addNewReponse({
+          id: questionAndAnswerDetail.id,
+          response,
+          status,
+          files: [...(defaultReplyFiles || []), ...(filesConvert || [])],
+        });
+      } else {
+        await updateQuestionAndAnserDetail({
           id,
           response,
           status,
           files: [...(defaultReplyFiles || []), ...(filesConvert || [])],
-        })
-      );
-      await dispatch(
-        adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail({
-          id: questionAndAnswerDetail.id,
-        })
-      );
+        });
+      }
+      fetchQuestionAndAnswerDetail(questionAndAnswerDetail.id);
     },
-    [bodyDetail, dispatch, questionAndAnswerDetail.id]
+    [bodyDetail, dispatch, fetchQuestionAndAnswerDetail, , questionAndAnswerDetail.id]
   );
   const handleChangeOptions = useCallback(
     (
@@ -85,7 +85,9 @@ const ResponseDescription = () => {
     (listPath: string[], index: number, currentFiles: TFilePitch[], _item: TOptionsDetails) => {
       handleChangeOptions(index, false, "isLoading");
       const arr = currentFiles.map((files, index) => {
-        return typeof files !== "string" ? { ...files, url: listPath[index] } : files;
+        return typeof files !== "string"
+          ? { ...files, url: `${baseURL}/${listPath[index]}` }
+          : files;
       });
       handleChangeOptions(index, [...arr], "files");
     },
@@ -105,9 +107,31 @@ const ResponseDescription = () => {
         : currentFiles.filter((file) => file.url !== url);
     handleChangeOptions(index, [...arr], indexImg !== -1 && !url ? "defaultReplyFiles" : "files");
   };
+  const handleClickPlusReply = useCallback(async () => {
+    const params: TOptionsDetails = {
+      id: null,
+      response: "",
+      status: "pending",
+      files: [],
+      isLoading: false,
+    };
+    if (bodyDetail[bodyDetail.length - 1].id)
+      dispatch(adminQuestionAndAnswerActions.addNewFormReply(params));
+    setTimeout(() => {
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth",
+      });
+    }, 0);
+  }, [dispatch, bodyDetail]);
 
   return (
     <>
+      <div className="w-full mt-3 flex items-center justify-end">
+        <Button className="btn btn-secondary btn-md" onClick={handleClickPlusReply}>
+          + Reply
+        </Button>
+      </div>
       {bodyDetail.length &&
         bodyDetail.map((item, index) => {
           return (

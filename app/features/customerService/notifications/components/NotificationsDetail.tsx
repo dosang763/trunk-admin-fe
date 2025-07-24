@@ -7,18 +7,14 @@ import { adminNotificationsActions, TCurrentType } from "../notificationsSlice";
 import { NOTIFICATION_TYPE } from "@/app/constants/constant";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import { Button } from "@/app/components/bases/Button";
+import { convertToHTML } from "@/app/utils/format";
 
 const NotificationsDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id, type } = router.query;
-  const {
-    loading,
-    notificationsDetail,
-    bodyDetail,
-    onChangeHeaderTab,
-    fetchSystemNotificationsDetail,
-  } = useNotifications();
+  const { loading, notificationsDetail, onChangeHeaderTab, fetchSystemNotificationsDetail } =
+    useNotifications();
 
   const handleReply = useCallback(() => {
     router.push(
@@ -95,7 +91,7 @@ const NotificationsDetail = () => {
                   Views
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[35%]">
-                  {/* {notificationsDetail.views} */}
+                  {0}
                 </div>
               </div>
               <div className="flex">
@@ -109,16 +105,8 @@ const NotificationsDetail = () => {
               <div className="border border-solid border-[#1717171a] text-center flex-1">
                 <div
                   className="ck-content min-h-[50vh] text-left p-3"
-                  // dangerouslySetInnerHTML={convertToHTML(bodyDetail.description)}
+                  dangerouslySetInnerHTML={convertToHTML(notificationsDetail.content)}
                 ></div>
-                {/* <textarea
-                            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                                handleChangeOptions(e.target.value, "description")
-                            }
-                            defaultValue={bodyDetail.description}
-                            rows={17}
-                            className="px-3 py-5 border-0 mb-[-5px] w-full"
-                        ></textarea> */}
               </div>
             </div>
             <div className="flex gap-3 mt-3 justify-center">

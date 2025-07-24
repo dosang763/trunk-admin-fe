@@ -101,15 +101,17 @@ const useNotifications = () => {
     [dispatch, currentType]
   );
   const fetchSystemNotificationsDetail = useCallback(
-    async (id: number) => {
+    (id: number) => {
       setIsLoading(true);
-      // await dispatch(adminNotificationsAsyncActions.fetchSystemNotificationsDetail(id));
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 2000);
+      dispatch(adminNotificationsAsyncActions.fetchNotificationsDetail({ id }))
+        .unwrap()
+        .finally(() => setIsLoading(false));
     },
     [dispatch]
   );
+  const resetNoficationDetail = useCallback(() => {
+    dispatch(adminNotificationsActions.resetNotificationsDetail());
+  }, [dispatch]);
 
   return {
     ...notificationState,
@@ -123,6 +125,7 @@ const useNotifications = () => {
     onAddSystemNotification,
     onAddUserNotification,
     fetchSystemNotificationsDetail,
+    resetNoficationDetail,
   };
 };
 

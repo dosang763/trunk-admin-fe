@@ -21,19 +21,19 @@ const NotificationRegistration = () => {
 
   const { id } = router.query;
   const {
-    bodyDetail,
     bSystemUpdating,
     bSystemAdding,
     notificationsDetail,
     onAddSystemNotification,
     fetchSystemNotificationsDetail,
+    resetNoficationDetail,
   } = useNotifications();
-  const isDisabledSubmit = !!(id && bodyDetail.id === -1);
+  const isDisabledSubmit = !!(id && notificationsDetail.id === -1);
   const { control, getValues, reset, setValue, watch } = useForm({
     defaultValues: {
-      name: bodyDetail.name || user.username || "",
-      title: bodyDetail.title || "",
-      status: bodyDetail.status || "active",
+      name: notificationsDetail.name || user.username || "",
+      title: notificationsDetail.title || "",
+      status: notificationsDetail.status || "active",
     },
   });
   const cols = [
@@ -107,7 +107,7 @@ const NotificationRegistration = () => {
       const [title] = getValues(["title"]);
       if (title) {
         const formValues = getValues();
-        const { id } = bodyDetail;
+        const { id } = notificationsDetail;
         const body: TNotificationsOptionsDetail | TNotificationsBody = {
           ...formValues,
           content: dataEditor,
@@ -115,7 +115,7 @@ const NotificationRegistration = () => {
         if (id !== -1) {
           (body as TNotificationsOptionsDetail).id = id;
         }
-        if (bodyDetail.id !== -1) {
+        if (notificationsDetail.id !== -1) {
           await dispatch(
             adminNotificationsAsyncActions.updateNotificationsDetail(
               body as TNotificationsOptionsDetail
@@ -127,7 +127,7 @@ const NotificationRegistration = () => {
         handleResetFormData();
       }
     },
-    [getValues, dispatch, bodyDetail, handleResetFormData]
+    [getValues, dispatch, notificationsDetail, handleResetFormData]
   );
 
   const handlePreview = useCallback(
@@ -154,19 +154,21 @@ const NotificationRegistration = () => {
 
   useEffect(() => {
     if (id) fetchSystemNotificationsDetail(+id);
+    return () => resetNoficationDetail();
   }, [id]);
 
   useEffect(() => {
-    if (id && bodyDetail) {
+    if (id && notificationsDetail) {
       reset({
-        name: bodyDetail.name || "",
-        title: bodyDetail.title || "",
-        status: bodyDetail.status || "active",
+        name: notificationsDetail.name || "",
+        title: notificationsDetail.title || "",
+        status: notificationsDetail.status || "active",
+        // content: notificationsDetail.content || "",
       });
     } else {
       setValue("name", user.username || "");
     }
-  }, [bodyDetail, user.username, setValue]);
+  }, [notificationsDetail, user.username, setValue]);
 
   useEffect(() => {
     const message = bSystemUpdating ? "Edit" : "Add";
@@ -209,7 +211,7 @@ const NotificationRegistration = () => {
           {id ? "Edit" : "Create New"} Post
         </div>
         <FormWithEditor
-          dataDescription={bodyDetail.content}
+          dataDescription={notificationsDetail.content}
           onCancel={handleCancel}
           columns={cols}
           onPreview={handlePreview}

@@ -3,18 +3,18 @@ import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TUserListOption } from "../user/userAPI";
 import {
-  TDataListNotifications,
+  INotificationDetail,
   TNotifications,
   TUserIndividual,
 } from "./notifications/notificationsSlice";
+import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TNotificationsReturn = {
   data: TNotifications;
 };
 
-export type TNotificationsDetailReturn = {
-  data: TDataListNotifications;
-};
+export type TNotificationsDetailReturn = IResponseData<INotificationDetail>;
 
 export type TNotificationsParams = {
   page: number;
@@ -83,7 +83,9 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
   requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
     ({ id }: TNotificationsDetailsParams) => {
       return new Promise((resolve) => {
-        resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/announce/${id}`));
+        resolve(
+          axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${id}`)
+        );
       });
     }
   );

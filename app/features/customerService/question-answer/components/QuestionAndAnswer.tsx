@@ -1,5 +1,4 @@
 import classNames from "classnames";
-import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
 import {
@@ -12,13 +11,13 @@ import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import Table, { IColumn } from "@/app/components/commons/Table";
 import SelectBox from "@/app/components/bases/SelectBox";
 import { listLoginSNS } from "@/app/constants/social";
-import Tooltip from "@/app/components/bases/Tooltip";
-import { shortenString } from "@/app/utils/format";
 import { Button } from "@/app/components/bases/Button";
 import { otherStatAsyncActions } from "../../../configuration/otherStatSlice";
 import { priorityOrder, typeOptions } from "../helper";
 import SearchFilters from "./SearchFilters";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
+import { formatDate } from "@/app/utils/formatDate";
+import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
 
 const QuestionAndAnswer = () => {
   const {
@@ -40,8 +39,6 @@ const QuestionAndAnswer = () => {
     const status = arrStatus.sort((a, b) => priorityOrder.indexOf(a) - priorityOrder.indexOf(b))[0];
     return status;
   }, []);
-
-  console.log(listQuestion, filters);
 
   const renderColorStatus = useCallback((res: TResQuestion[] | undefined) => {
     const status = renderStatus(res);
@@ -83,7 +80,7 @@ const QuestionAndAnswer = () => {
       customClassTd: "text-center",
 
       render: (text) => {
-        return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
+        return formatDate(`${text}`, "YYYY-MM-DD HH:mm:ss");
       },
     },
     {
@@ -98,7 +95,7 @@ const QuestionAndAnswer = () => {
           // onClick={() => handleClickQA(Number(item?.id), item?.userId || -1)}
           >
             {item && item.res?.length > 0
-              ? moment(String(item && item.res[0].createdAt)).format("YYYY-MM-DD HH:mm:ss")
+              ? formatDate(String(item && item.res[0].createdAt), "YYYY-MM-DD HH:mm:ss")
               : "-"}
           </div>
         );
@@ -160,7 +157,7 @@ const QuestionAndAnswer = () => {
       sortable: false,
       customClassTd: "text-center",
       render: (text) => {
-        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+        return <>{text ? formatDate(`${text}`, "YYYY-MM-DD HH:mm:ss") : "-"}</>;
       },
     },
     {
@@ -171,16 +168,18 @@ const QuestionAndAnswer = () => {
       customWrapper: "flex justify-center",
       render: (text, item) => {
         return (
-          <div
-            className="cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[15vw]"
-            title={item?.title}
-            onClick={() => {
-              router.push(
-                `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.take}`
-              );
-            }}
-          >
-            {item?.title}
+          <div>
+            <AppTextWithTooltip className="cursor-pointer" text={item?.title}>
+              <span
+                onClick={() => {
+                  router.push(
+                    `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.take}`
+                  );
+                }}
+              >
+                {item?.title}
+              </span>
+            </AppTextWithTooltip>
           </div>
         );
       },
@@ -226,7 +225,7 @@ const QuestionAndAnswer = () => {
                 </div>
               )}
             </div>
-            <Tooltip
+            {/* <Tooltip
               message={(user?.email as string) || (user?.social?.socialId as string)}
               position="left"
             >
@@ -242,7 +241,12 @@ const QuestionAndAnswer = () => {
                   user?.email ? 20 : 18
                 )}
               </div>
-            </Tooltip>
+            </Tooltip> */}
+            <AppTextWithTooltip
+              text={(user?.email as string) || (user?.social?.socialId as string)}
+            >
+              {(user?.email as string) || (user?.social?.socialId as string)}
+            </AppTextWithTooltip>
           </div>
         );
       },
@@ -267,25 +271,12 @@ const QuestionAndAnswer = () => {
       },
     },
   ];
-
-  // const handleGetData = useCallback(
-  //   async (currentPage = 0) => {
-  //     dispatch(adminQuestionAndAnswerActions.handleSetLoading(true));
-  //     const params = { ...filters };
-  //     delete params.total;
-  //     params.page = currentPage ? currentPage : params.page;
-  //     params.take = currentSize ? currentSize : params.take;
-  //     await dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswer(params));
-  //     dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
-  //   },
-  //   [dispatch, filters, currentSize]
-  // );
-
   const handleChangeType = useCallback(
     (value: string | number) => {
-      updateFilter({ isRead: value as string, page: 1 });
+      fetchQuestionAndAnswer({ isRead: value as string, page: 1 });
+      updateFilter({ isRead: value as string });
     },
-    [updateFilter]
+    [fetchQuestionAndAnswer]
   );
 
   const handleChangePages = useCallback(
@@ -304,34 +295,6 @@ const QuestionAndAnswer = () => {
     [dispatch, updateFilter]
   );
 
-  const handleClickToggleAutoReply = useCallback(async () => {
-    // if (otherStat.qaAutoReplyStatus === "active") {
-    //   await dispatch(
-    //     otherStatAsyncActions.updateOtherStat({
-    //       defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
-    //       reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-    //       // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-    //       refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
-    //       increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
-    //       intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
-    //       refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
-    //       tokenRefillHp: otherStat.tokenRefillHp,
-    //       fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
-    //       rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
-    //       rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
-    //       rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
-    //       enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
-    //       defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
-    //       pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
-    //       qaAutoReplyContent: otherStat.qaAutoReplyContent,
-    //       qaAutoReplyStatus: "inactive",
-    //     })
-    //   );
-    //   await dispatch(otherStatAsyncActions.fetchOtherStat());
-    // } else {
-    //   dispatch(modalSliceActions.addToQueue({ type: "popup/automated-reply" }));
-    // }
-  }, [dispatch, otherStat]);
   const handleClearData = useCallback(() => {
     dispatch(
       adminQuestionAndAnswerActions.resetState({

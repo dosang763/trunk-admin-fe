@@ -42,7 +42,7 @@ export interface IDataNftHistory {
 export interface IFromOrToUser {
   id: number | string;
   email: string;
-  social: ISocial | null;
+  socialId: string;
 }
 
 type TResponse = {

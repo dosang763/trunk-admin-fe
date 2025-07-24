@@ -9,6 +9,7 @@ import { TDatePicker } from "@/app/components/pages/comics-management/type";
 import { searchByOptions, statusOption, typeOfSubmittedDateOptions } from "../helper";
 import questionAndAnswerAPI from "../questionAndAnswerAPI";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
+import classNames from "classnames";
 
 const SearchFilters = () => {
   const { filters, updateFilter, fetchQuestionAndAnswer } = useQuestionAndAnswer();
@@ -53,6 +54,34 @@ const SearchFilters = () => {
     },
     [filters, updateFilter]
   );
+  const handleClickToggleAutoReply = useCallback(async () => {
+    // if (otherStat.qaAutoReplyStatus === "active") {
+    //   await dispatch(
+    //     otherStatAsyncActions.updateOtherStat({
+    //       defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
+    //       reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //       // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+    //       refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
+    //       increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
+    //       intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
+    //       refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
+    //       tokenRefillHp: otherStat.tokenRefillHp,
+    //       fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
+    //       rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
+    //       rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
+    //       rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
+    //       enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
+    //       defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
+    //       pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
+    //       qaAutoReplyContent: otherStat.qaAutoReplyContent,
+    //       qaAutoReplyStatus: "inactive",
+    //     })
+    //   );
+    //   await dispatch(otherStatAsyncActions.fetchOtherStat());
+    // } else {
+    //   dispatch(modalSliceActions.addToQueue({ type: "popup/automated-reply" }));
+    // }
+  }, []);
   const handleSearch = useCallback(() => {
     fetchQuestionAndAnswer({
       page: 1,
@@ -65,8 +94,8 @@ const SearchFilters = () => {
       delete params.total;
       const res = await questionAndAnswerAPI.fetchQuestionAndAnswer(params);
       return {
-        total: res.data.totalRow,
-        data: res.data.data.map((item) => {
+        total: res.data.data.total,
+        data: res.data.data.data.map((item) => {
           switch (filters.searchType) {
             case "title":
               return item.title;
@@ -94,7 +123,7 @@ const SearchFilters = () => {
           Q&A List
         </h3>
       </div>
-      <div className="flex gap-12 items-center px-[48px]">
+      <div className="flex gap-5 items-center px-[48px]">
         <SelectBox
           options={typeOfSubmittedDateOptions}
           customClassName="w-fit text-[14px]"
@@ -124,7 +153,7 @@ const SearchFilters = () => {
           required={true}
         />
       </div>
-      <div className="relative flex items-center px-[48px] mt-5 gap-8">
+      <div className="relative flex items-center px-[48px] mt-5 gap-5">
         <SelectBox
           options={statusOption}
           customClassName="w-full max-w-[316px] text-[14px]"
@@ -147,15 +176,16 @@ const SearchFilters = () => {
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search
         </Button>
-        {/* <Button
-              className={classNames("absolute font-input px-3 py-[10px] rounded-lg right-2", {
-                "btn-primary": otherStat.qaAutoReplyStatus === "active",
-                "btn-third": otherStat.qaAutoReplyStatus === "inactive",
-              })}
-              onClick={handleClickToggleAutoReply}
-            >
-              Automated Reply {otherStat.qaAutoReplyStatus === "active" ? "Off" : "On"}
-            </Button> */}
+        <Button
+          className={classNames("ml-auto font-input px-3 py-[10px] rounded-lg right-2 btn-third", {
+            // "btn-primary": otherStat.qaAutoReplyStatus === "active",
+            // "btn-third": otherStat.qaAutoReplyStatus === "inactive",
+          })}
+          // onClick={handleClickToggleAutoReply}
+        >
+          Automated Reply
+          {/* {otherStat.qaAutoReplyStatus === "active" ? "Off" : "On"} */}
+        </Button>
       </div>
     </div>
   );

@@ -1,5 +1,4 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import moment from "moment";
 import { TActionStage } from "../../../classes/API";
 import { IUserSanctions } from "../../memberSanctions/memberSanctionsAPI";
 import { TUserListOption } from "../../user/userAPI";
@@ -51,9 +50,24 @@ export interface TDataListNotifications {
   title: string;
   status: string;
   content: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
   viewCount: number;
+}
+export interface INotificationDetail {
+  status: string;
+  message: string;
+  data: INotificationDetailData;
+}
+export interface INotificationDetailData {
+  id: number;
+  name: string;
+  title: string;
+  status: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: null;
 }
 
 export interface TUserNotifications {
@@ -103,7 +117,7 @@ type TNotificationsState = {
   bSystemAdding?: TActionStage;
   bUserAdding?: TActionStage;
 
-  notificationsDetail: TDataListNotifications;
+  notificationsDetail: INotificationDetailData;
   bodyDetail: TNotificationsOptionsDetail;
 
   loading: boolean;
@@ -132,22 +146,14 @@ const initialState: TNotificationsState = {
   listUserNotifications: [],
   listDelete: [],
   notificationsDetail: {
+    content: "",
+    createdAt: "",
+    deletedAt: null,
     id: -1,
-    adminId: -1,
-    title: "",
     name: "",
-    description: "",
-    views: -1,
     status: "",
-    deletedAt: "",
-    admin: {
-      username: "",
-    },
-    publishDate: "",
-    userIds: "",
-    startTheActiveTime: "",
-    endTheActiveTime: "",
-    users: [],
+    title: "",
+    updatedAt: "",
   },
   bodyDetail: {
     name: "",
@@ -185,8 +191,8 @@ const fetchListUserId = createAsyncThunk("fetch/listUserId", async (params: TUse
 const fetchNotificationsDetail = createAsyncThunk(
   "fetch/notificationsDetail",
   async (params: TNotificationsDetailsParams) => {
-    const res = await notificationsAPI.fetchNotificationsDetail(params);
-    return res.data;
+    const res = await notificationsAPI1.fetchNotificationsDetail(params);
+    return res.data.data;
   }
 );
 
@@ -281,6 +287,9 @@ const _resetBodyDetail: CaseReducer<TNotificationsState> = (state) => {
     id: -1,
   };
 };
+const _resetNotificationsDetail: CaseReducer<TNotificationsState> = (state) => {
+  state.notificationsDetail = initialState.notificationsDetail;
+};
 
 const _resetUpdating: CaseReducer<TNotificationsState> = (state) => {
   state.bSystemUpdating = undefined;
@@ -350,18 +359,19 @@ const adminNotificationsSlice = createSlice({
     handleChangeFilter: _handleChangeFilter,
     handleChangeUserFilter: _handleChangeUserFilter,
     handleChangeOptionsDetail: _handleChangeOptionsDetail,
+    handleSetLoading: _handleSetLoading,
+    setCurrentType: _setCurrentType,
+    handleChangeUserIds: _handleChangeUserIds,
+    handleChangeListUserIdRegistrationIndividual: _handleChangeListUserIdRegistrationIndividual,
+    resetFilter: _resetFilter,
+    resetUserFilter: _resetUserFilter,
     resetUpdating: _resetUpdating,
     resetDeleting: _resetDeleting,
     resetAdding: _resetAdding,
     resetBodyDetail: _resetBodyDetail,
     resetState: _resetState,
-    handleSetLoading: _handleSetLoading,
-    setCurrentType: _setCurrentType,
     resetDeletingUserId: _resetDeletingUserId,
-    handleChangeUserIds: _handleChangeUserIds,
-    handleChangeListUserIdRegistrationIndividual: _handleChangeListUserIdRegistrationIndividual,
-    resetFilter: _resetFilter,
-    resetUserFilter: _resetUserFilter,
+    resetNotificationsDetail: _resetNotificationsDetail,
   },
   extraReducers: (builder) => {
     builder.addCase(fetchSystemNotifications.fulfilled, (state, action) => {
@@ -377,31 +387,20 @@ const adminNotificationsSlice = createSlice({
       state.loading = false;
     });
     builder.addCase(fetchNotificationsDetail.fulfilled, (state, action) => {
-      const {
-        id,
-        name,
-        status,
-        title,
-        description,
-        startTheActiveTime,
-        endTheActiveTime,
-        userIds,
-        users,
-      } = action.payload;
-      state.notificationsDetail = action.payload;
-      const body = {
-        id,
-        name,
-        status,
-        title,
-        description,
-        from: moment(startTheActiveTime).utc().format("YYYY-MM-DD"),
-        to: moment(endTheActiveTime).utc().format("YYYY-MM-DD"),
-        userIds: JSON.parse(userIds),
-      };
-      state.bodyDetail = { ...state.bodyDetail, ...body };
-      state.userListId = JSON.parse(userIds);
-      state.listUserIdIndividual = users ? [...users] : [];
+      state.notificationsDetail = action.payload.data;
+      // const body = {
+      //   id,
+      //   name,
+      //   status,
+      //   title,
+      //   description,
+      //   from: moment(startTheActiveTime).utc().format("YYYY-MM-DD"),
+      //   to: moment(endTheActiveTime).utc().format("YYYY-MM-DD"),
+      //   userIds: JSON.parse(userIds),
+      // };
+      // state.bodyDetail = { ...state.bodyDetail, ...body };
+      // state.userListId = JSON.parse(userIds);
+      // state.listUserIdIndividual = users ? [...users] : [];
     });
     // builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
     //   state.bUpdating = "fulfilled";
