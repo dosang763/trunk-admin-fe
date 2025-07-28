@@ -1,5 +1,4 @@
 import { useCallback } from "react";
-import { categoriesActions } from "../features/customerService/categoriesSlice";
 import { useAppDispatch } from "../hooks/common";
 import { scrollToEndOfElement } from "../utils/utils";
 import CategoriesTable from "./CategoriesTable";
@@ -13,29 +12,29 @@ const CustomerManagingCategories = () => {
     (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
       const id = parseInt((Math.random() * 100000).toString());
-      dispatch(
-        categoriesActions.addNewCategories({
-          id: id,
-          title: "",
-          createdAt: "",
-          status: 0,
-          deletedAt: "",
-        }),
-      );
-      dispatch(
-        categoriesActions.newCategories({
-          id: id,
-          title: "",
-          createdAt: "",
-          status: 0,
-          deletedAt: "",
-        }),
-      );
+      // dispatch(
+      //   categoriesActions.addNewCategories({
+      //     id: id,
+      //     title: "",
+      //     createdAt: "",
+      //     status: 0,
+      //     deletedAt: "",
+      //   }),
+      // );
+      // dispatch(
+      //   categoriesActions.newCategories({
+      //     id: id,
+      //     title: "",
+      //     createdAt: "",
+      //     status: 0,
+      //     deletedAt: "",
+      //   }),
+      // );
       setTimeout(() => {
         scrollToEndOfElement("categories-table");
       }, 0);
     },
-    [dispatch],
+    [dispatch]
   );
 
   return (

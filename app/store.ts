@@ -52,7 +52,7 @@ import linktreeConfigReudcer from "./features/configuration/linktreeManagingCate
 import transactionWalletReducer from "./features/transactionWallet/transactionWalletSlice";
 import menuManagementReducer from "./features/admin/menuManagementSlice";
 import languageManagementReducer from "./features/admin/languageManagementSlice";
-import deleteAccountsReducer from "./features/customerService/deleteAccountSlice";
+import deleteAccountsReducer from "./features/customerService/delete-account/deleteAccountSlice";
 import refOverallReducer from "./features/refOverall/refOverallSlice";
 import unverifiedMembersReducer from "./features/unverifiedMembers/unverifiedMembersSlice";
 import referralManagingReducer from "./features/configuration/referralManagingSlice";

@@ -5,7 +5,6 @@ import {
   categoriesActions,
   categoriesAsyncActions,
 } from "../features/customerService/categoriesSlice";
-import { ICategoriesData } from "../features/customerService/categoriesAPI";
 import Table, { IColumn } from "./commons/Table";
 import { Button } from "./bases/Button";
 import { modalSliceActions } from "../features/modal/modal";
@@ -19,14 +18,15 @@ function CategoriesTable(): React.ReactElement {
     field: string;
     message: string;
   }>();
-  const { categoriesList, categoriesArray, bAdding, bUpdating, bDeleting, loading } =
-    useAppSelector((state) => state.categories);
+  const { categoriesList, bAdding, bUpdating, bDeleting, loading } = useAppSelector(
+    (state) => state.categories
+  );
 
   const handleOnChange = useCallback(
     (id: number, title: string) => {
-      dispatch(categoriesActions.updateCategories({ id: id, title: title, status: 0 }));
+      // dispatch(categoriesActions.updateCategories({ id: id, title: title, status: 0 }));
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleDeleteCategories = useCallback(
@@ -35,22 +35,22 @@ function CategoriesTable(): React.ReactElement {
       await dispatch(categoriesAsyncActions.deleteCategories({ ids: [id] }));
       await dispatch(categoriesAsyncActions.fetchCategoriesList());
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleToggleStatus = useCallback(
-    async (item?: ICategoriesData) => {
+    async (item?: any) => {
       if (!item) return;
       dispatch(categoriesActions.setLoading(true));
       await dispatch(
         categoriesAsyncActions.updateCategoriesStatus({
           ...item,
           status: item.status === 1 ? 0 : 1,
-        }),
+        })
       );
       await dispatch(categoriesAsyncActions.fetchCategoriesList());
     },
-    [dispatch],
+    [dispatch]
   );
 
   const handleOnClickedBtnDelete = useCallback(
@@ -62,14 +62,14 @@ function CategoriesTable(): React.ReactElement {
           confirmText: "Delete",
           onActionHandler: () => handleDeleteCategories(id),
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
     },
-    [dispatch, handleDeleteCategories],
+    [dispatch, handleDeleteCategories]
   );
 
   const onNameInputBluredHandler = useCallback(
-    (itemRow?: ICategoriesData | undefined, e?: React.FocusEvent<HTMLInputElement>) => {
+    (itemRow?: any | undefined, e?: React.FocusEvent<HTMLInputElement>) => {
       const target = e?.currentTarget;
       const getID = itemRow ? itemRow.id : target?.getAttribute("data-id") || "";
       const id = isNaN(Number(getID)) ? getID : parseInt(getID.toString());
@@ -87,45 +87,45 @@ function CategoriesTable(): React.ReactElement {
           message: `This category title is the same as the one in line ${
             indexDuplicatedName.index + 1
           }`,
-        },
+        }
       );
 
       return indexDuplicatedName;
     },
-    [categoriesList],
+    [categoriesList]
   );
 
   const handleOnClickedBtnRegister = useCallback(
-    (id: number, itemRow?: ICategoriesData) => {
-      if (itemRow) {
-        const item = categoriesArray.find((ele) => ele.id === itemRow.id);
-        const indexDuplicated = onNameInputBluredHandler(item);
-        if (indexDuplicated) return;
-      }
-      categoriesArray.map(async (item) => {
-        if (item.id === id && errorMessage?.id !== item.id) {
-          if (item.title.trim().length <= 0) return;
-          const res: any = await dispatch(
-            categoriesAsyncActions.addCategories({ title: item.title }),
-          );
-          if (!res.error) {
-            dispatch(
-              categoriesActions.removeCategories({
-                id: item.id,
-                title: item.title,
-                status: 0,
-              }),
-            );
-            dispatch(categoriesAsyncActions.fetchCategoriesList());
-          }
-        }
-      });
+    (id: number, itemRow?: any) => {
+      // if (itemRow) {
+      //   const item = [].find((ele) => ele.id === itemRow.id);
+      //   const indexDuplicated = onNameInputBluredHandler(item);
+      //   if (indexDuplicated) return;
+      // }
+      // [].map(async (item) => {
+      //   if (item.id === id && errorMessage?.id !== item.id) {
+      //     if (item.title.trim().length <= 0) return;
+      //     const res: any = await dispatch(
+      //       categoriesAsyncActions.addCategories({ title: item.title })
+      //     );
+      //     if (!res.error) {
+      //       dispatch(
+      //         categoriesActions.removeCategories({
+      //           id: item.id,
+      //           title: item.title,
+      //           status: 0,
+      //         })
+      //       );
+      //       dispatch(categoriesAsyncActions.fetchCategoriesList());
+      //     }
+      //   }
+      // });
     },
-    [dispatch, categoriesArray, errorMessage, onNameInputBluredHandler],
+    [dispatch, , errorMessage, onNameInputBluredHandler]
   );
 
   const handleClickToggleStatus = useCallback(
-    async (item?: ICategoriesData) => {
+    async (item?: any) => {
       if (!item) return;
       dispatch(
         modalSliceActions.addToQueue({
@@ -137,13 +137,13 @@ function CategoriesTable(): React.ReactElement {
           cancelText: "No",
           onActionHandler: () => handleToggleStatus(item),
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
     },
-    [dispatch, handleToggleStatus],
+    [dispatch, handleToggleStatus]
   );
 
-  const columns: IColumn<ICategoriesData>[] = [
+  const columns: IColumn<any>[] = [
     {
       title: "Customer Categories",
       dataIndex: "title",
@@ -156,7 +156,7 @@ function CategoriesTable(): React.ReactElement {
                 onBlur={(e) => onNameInputBluredHandler(undefined, e)}
                 data-id={item.id}
                 className="input-sm input-border max-w-[200px]"
-                value={categoriesArray.find((ele) => ele.id === item?.id)?.title}
+                // value={categoriesArray.find((ele) => ele.id === item?.id)?.title}
               />
             </TooltipWrapper>
           );
@@ -229,7 +229,7 @@ function CategoriesTable(): React.ReactElement {
         toastMessageActions.addToastMessage({
           title: `${message} successfully`,
           type: "success",
-        }),
+        })
       );
     } else if (bUpdating === "rejected" || bAdding === "rejected") {
       dispatch(
@@ -237,7 +237,7 @@ function CategoriesTable(): React.ReactElement {
           title: `${message} unsuccessfully`,
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     if (message === "Add") {
@@ -253,7 +253,7 @@ function CategoriesTable(): React.ReactElement {
         toastMessageActions.addToastMessage({
           title: "Delete successfully",
           type: "success",
-        }),
+        })
       );
     } else if (bDeleting === "rejected") {
       dispatch(
@@ -261,7 +261,7 @@ function CategoriesTable(): React.ReactElement {
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(categoriesActions.resetDeleting());

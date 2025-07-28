@@ -77,12 +77,12 @@ const fetchTransBurnList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TTransBurnState, PayloadAction<IFiltersTransBurn>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -120,7 +120,7 @@ const transBurnSlice = createSlice({
             asset: item.activity?.asset,
           };
         });
-        state.transBurnList = list;
+        // state.transBurnList = list;
       })
       .addCase(fetchTransBurnList.rejected, (state) => {
         state.transBurnList = initialState.transBurnList;

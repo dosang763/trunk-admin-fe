@@ -2,18 +2,19 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import userAPI, { TUserManagement } from "../../../features/user/userAPI";
 import { IMemberListFilterParams, IPlayer, userActions } from "../../../features/user/userSlice";
-import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import { useAppDispatch } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
 import SearchFilter from "./SearchFilter";
 import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
 import { Button } from "../../bases/Button";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 import { formatDate } from "@/app/utils/formatDate";
+import useUser from "@/app/features/user/useUser";
 
 const MemberList = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { memberListFilter } = useAppSelector((state) => state.user);
+  const { memberListFilter } = useUser();
 
   const [users, setUsers] = useState<IPlayer[]>([]);
   const [total, setTotal] = useState<number>(0);
@@ -282,6 +283,8 @@ const MemberList = () => {
     },
   ];
 
+  console.log(memberListFilter);
+
   return (
     <div className="h-full pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
@@ -305,9 +308,8 @@ const MemberList = () => {
           columns={TOTAL_TRANSACTION_COLUMNS}
           rows={users}
           hoverLineTable
-          count={0}
-          page={0}
           loading={loading}
+          showPagination
           filter={memberListFilter}
           handleChangePage={handleChangePage}
           handleChangeItemPerPage={handleChangeItemPerPage}

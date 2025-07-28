@@ -29,7 +29,7 @@ export const listTypeDate: { label: string; value: DateLoginType }[] = [
   { label: "Restricted Date", value: "restrictedDate" },
 ];
 
-export type SearchByType = "id" | "ref" | "signUpIp" | "recentIp";
+export type SearchByType = "id" | "email" | "ref" | "signUpIp" | "recentIp";
 export const listSearchBy: { label: string; value: SearchByType }[] = [
   { label: "User ID", value: "id" },
   { label: "REF", value: "ref" },

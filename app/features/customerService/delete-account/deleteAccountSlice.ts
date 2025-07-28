@@ -1,7 +1,7 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import userAPI, { TUserListOption } from "../user/userAPI";
-import { DEFAULT_PAGE_LIMIT } from "../../constants/constant";
-import { IPlayer } from "../user/userSlice";
+import userAPI, { TUserListOption } from "../../user/userAPI";
+import { DEFAULT_PAGE_LIMIT } from "../../../constants/constant";
+import { IPlayer } from "../../user/userSlice";
 
 export interface IDeleteAccountFilterParams {
   fromDate: string;
@@ -49,10 +49,9 @@ export const fetchDeleteAccountList = createAsyncThunk(
 
 const _resetState: CaseReducer<TDeleteAccountState> = (state) => {
   state.listDeleteAccount = initialState.listDeleteAccount;
-  (state.filters = {
+  state.filters = {
     ...initialState.filters,
-  }),
-    (state.loading = true);
+  };
 };
 
 const _handleChangeFilter: CaseReducer<
@@ -84,9 +83,9 @@ const deleteAccountSlice = createSlice({
     builder.addCase(fetchDeleteAccountList.fulfilled, (state, action) => {
       // const { users, totalPage, totalRow } = action.payload;
       // state.listDeleteAccount = users;
-      // state.loading = false;
       // state.filters.totalPage = totalPage;
       // state.filters.total = +totalRow;
+      state.loading = false;
     });
   },
 });

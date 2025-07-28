@@ -1,7 +1,7 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TStatusQA } from "../customerService/questionAndAnswerSlice";
+import { TStatusQA } from "../customerService/question-answer/questionAndAnswerSlice";
 
 export interface IResponseQA {
   id: number;
@@ -51,7 +51,7 @@ const _getQAByUserId: TRequest<TQaByUserIdReturn, TQaByUserIdRequest> = requestC
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa/user/${options.id}`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });

@@ -73,12 +73,12 @@ const fetchTransDetailList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TTransDetailState, PayloadAction<IFiltersTransDetail>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -131,8 +131,8 @@ const transDetailSlice = createSlice({
             nftId: `#${item.nftId}`,
             rarity,
             userId: item.nft && item.nft.userId,
-            from: item.fromUser.email || item.fromUser.social?.socialId || "",
-            to: item.toUser.email || item.toUser.social?.socialId || "",
+            from: item.fromUser.email || item.fromUser?.socialId || "",
+            to: item.toUser.email || item.toUser?.socialId || "",
           };
         });
         state.transDetailList = list;

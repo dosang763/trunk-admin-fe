@@ -100,18 +100,18 @@ export const FileService = {
         });
     });
   },
-  // uploadImageOther: (options: TUploadOptions): Promise<TReturnUploadImage> => {
-  //   return new Promise((resolve, reject) => {
-  //     const formData = new FormData();
-  //     formData.append("image", options.file);
-  //     axios
-  //       .post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/upload-image`, formData)
-  //       .then((data) => {
-  //         resolve(data);
-  //       })
-  //       .catch((err) => {
-  //         reject(err);
-  //       });
-  //   });
-  // },
+  uploadImageSettings: (options: TUploadOptions): Promise<TReturnUploadImage> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      formData.append("image", options.file);
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/setting-image`, formData)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+    });
+  },
 };

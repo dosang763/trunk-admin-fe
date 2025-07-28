@@ -137,13 +137,13 @@ const TransactionBurningComponent = () => {
         return (
           <Button
             className="btn btn-primary btn-md"
-            onClick={() =>
-              router.push(
-                `/user-management/member-list/member-details?email=${
-                  item?.user?.email || item?.user?.social?.socialId
-                }&id=${item?.userId}`
-              )
-            }
+            // onClick={() =>
+            //   router.push(
+            //     `/user-management/member-list/member-details?email=${
+            //       item?.user?.email || item?.user?.social?.socialId
+            //     }&id=${item?.userId}`
+            //   )
+            // }
           >
             View
           </Button>

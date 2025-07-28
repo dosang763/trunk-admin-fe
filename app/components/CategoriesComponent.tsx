@@ -2,7 +2,6 @@ import React, { useCallback } from "react";
 import ConfigurationSection from "./commons/ConfigurationSection";
 import ButtonAddNew from "./commons/ButtonAddNew";
 import { useAppDispatch } from "../hooks/common";
-import { categoriesActions } from "../features/customerService/categoriesSlice";
 import { scrollToEndOfElement } from "../utils/utils";
 import CategoriesTable from "./CategoriesTable";
 
@@ -13,29 +12,29 @@ const CategoriesComponent = () => {
     (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation();
       const id = parseInt((Math.random() * 100000).toString());
-      dispatch(
-        categoriesActions.addNewCategories({
-          id: id,
-          title: "",
-          createdAt: "",
-          status: 0,
-          deletedAt: "",
-        }),
-      );
-      dispatch(
-        categoriesActions.newCategories({
-          id: id,
-          title: "",
-          createdAt: "",
-          status: 0,
-          deletedAt: "",
-        }),
-      );
+      // dispatch(
+      //   categoriesActions.addNewCategories({
+      //     id: id,
+      //     title: "",
+      //     createdAt: "",
+      //     status: 0,
+      //     deletedAt: "",
+      //   }),
+      // );
+      // dispatch(
+      //   categoriesActions.newCategories({
+      //     id: id,
+      //     title: "",
+      //     createdAt: "",
+      //     status: 0,
+      //     deletedAt: "",
+      //   }),
+      // );
       setTimeout(() => {
         scrollToEndOfElement("categories-table");
       }, 0);
     },
-    [dispatch],
+    [dispatch]
   );
 
   return (

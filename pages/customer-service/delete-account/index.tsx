@@ -1,15 +1,12 @@
 import { NextPage } from "next";
 import DefaultLayout from "../../../app/components/layouts/DefaultLayout";
-import Protector from "../../../app/components/layouts/Protector";
-import DeleteAccountsComponent from "../../../app/components/DeleteAccountsComponent";
+import DeleteAccountsComponent from "@/app/features/customerService/delete-account/components/DeleteAccountsComponent";
 
 const DeleteAccount: NextPage = () => {
   return (
-    <Protector>
-      <DefaultLayout title="Delete Account" description="Delete Account">
-        <DeleteAccountsComponent />
-      </DefaultLayout>
-    </Protector>
+    <DefaultLayout title="Delete Account" description="Delete Account">
+      <DeleteAccountsComponent />
+    </DefaultLayout>
   );
 };
 

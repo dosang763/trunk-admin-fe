@@ -209,7 +209,7 @@ const NotificationsUserTable = () => {
     <div className="col-span-1 border-t">
       <Table
         columns={columnsUser}
-        data={listUserNotifications}
+        data={[]}
         textNoDataSearch="No data found for this search"
         handleChangePage={(value) => updateUserFilters({ page: value })}
         filter={{ ...userfilters, size: userfilters.limit }}

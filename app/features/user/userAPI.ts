@@ -11,6 +11,7 @@ import {
 } from "@/app/components/pages/user-management/helper";
 import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
 import { STATUS } from "@/app/utils/enum";
+import { SearchByType } from "./type";
 
 interface ICharacterOfNft {
   id: number | string;
@@ -118,14 +119,16 @@ export type TParams = {
 };
 
 export type TUserListOption = {
-  userType?: TUserType;
-  platform?: PlatformType;
-  dateFieldFilter?: DateLoginType;
-  dateFieldFilterStart?: string;
-  dateFieldFilterEnd?: string;
-  search?: string;
-  page?: number;
-  limit?: number;
+  userType: TUserType;
+  platform: PlatformType;
+  dateFieldFilter: DateLoginType;
+  dateFieldFilterStart: string;
+  dateFieldFilterEnd: string;
+  inputFieldFilter: SearchByType;
+  search: string;
+  email: string;
+  page: number;
+  limit: number;
   // is_verify?: "yes" | "no";
   // keyword?: string;
   // page?: number;
@@ -389,9 +392,9 @@ const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
   });
 });
 
-const _getUserList: TRequest<TPlayerResponse, TUserListOption> = requestCreator<
+const _getUserList: TRequest<TPlayerResponse, Partial<TUserListOption>> = requestCreator<
   TPlayerResponse,
-  TUserListOption
+  Partial<TUserListOption>
 >((params) => {
   return new Promise((resolve) => {
     resolve(
@@ -503,7 +506,7 @@ const _getNFTHistory: TRequest<TNFTHistoryReturn, TNFTHistoryRequest> = requestC
 
 const getTopPlayers = attachAbortController<TPlayerResponse, TParams>(_getTopPlayers);
 const getStatistic = attachAbortController<TStatisticResponse, TParams>(_getStatistic);
-const getUserList = attachAbortController<TPlayerResponse, TUserListOption>(_getUserList);
+const getUserList = attachAbortController<TPlayerResponse, Partial<TUserListOption>>(_getUserList);
 const deleteUser = attachAbortController<unknown, TPathID>(_deleteUser);
 const getUserPermission = attachAbortController<AxiosResponse, TPathID>(_getUserPermission);
 const setUserPermission = attachAbortController<AxiosResponse, TParamsPermission>(

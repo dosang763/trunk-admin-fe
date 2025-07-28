@@ -8,7 +8,6 @@ import {
   adminNotificationsAsyncActions,
 } from "../features/customerService/notifications/notificationsSlice";
 import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { useProfileUser } from "../hooks/useProfileUser";
 import { removeEmptyElementFromObj } from "../utils/utils";
@@ -25,8 +24,8 @@ const NotificationIndividualRegistration = () => {
   const { id } = router.query;
   const {
     bodyDetail,
-    bUpdating,
-    bAdding,
+    bSystemUpdating,
+    bSystemAdding,
     notificationsDetail,
     userListId,
     listUserIdRegistrationIndividual,
@@ -197,7 +196,7 @@ const NotificationIndividualRegistration = () => {
         await dispatch(
           bodyDetail.id !== -1
             ? adminNotificationsAsyncActions.updateNotificationsDetail(body)
-            : adminNotificationsAsyncActions.addNotifications(body)
+            : adminNotificationsAsyncActions.addSystemNotifications(body)
         );
         handleResetFormData();
       }
@@ -245,7 +244,7 @@ const NotificationIndividualRegistration = () => {
 
   const handleCancel = useCallback(() => {
     dispatch(adminNotificationsActions.setCurrentType("individual"));
-    dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
+    // dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
   }, [router, dispatch]);
@@ -268,32 +267,32 @@ const NotificationIndividualRegistration = () => {
   }, [bodyDetail.id, user.username, setValue]);
 
   useEffect(() => {
-    const message = bUpdating ? "Edit" : "Add";
-    if (bUpdating === "fulfilled" || bAdding === "fulfilled") {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: `${message} successfully`,
-          type: "success",
-        })
-      );
-      dispatch(adminNotificationsActions.setCurrentType("individual"));
-      dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
-      router.push("/customer-service/notifications");
-    } else if (bUpdating === "rejected" || bAdding === "rejected") {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: `${message} unsuccessfully`,
-          description: "Invalid config",
-          type: "danger",
-        })
-      );
-    }
-    dispatch(
-      message === "Edit"
-        ? adminNotificationsActions.resetUpdating()
-        : adminNotificationsActions.resetAdding()
-    );
-  }, [bUpdating, bAdding, dispatch]);
+    // const message = bUpdating ? "Edit" : "Add";
+    // if (bUpdating === "fulfilled" || bAdding === "fulfilled") {
+    //   dispatch(
+    //     toastMessageActions.addToastMessage({
+    //       title: `${message} successfully`,
+    //       type: "success",
+    //     })
+    //   );
+    //   dispatch(adminNotificationsActions.setCurrentType("individual"));
+    //   dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
+    //   router.push("/customer-service/notifications");
+    // } else if (bUpdating === "rejected" || bAdding === "rejected") {
+    //   dispatch(
+    //     toastMessageActions.addToastMessage({
+    //       title: `${message} unsuccessfully`,
+    //       description: "Invalid config",
+    //       type: "danger",
+    //     })
+    //   );
+    // }
+    // dispatch(
+    //   message === "Edit"
+    //     ? adminNotificationsActions.resetUpdating()
+    //     : adminNotificationsActions.resetAdding()
+    // );
+  }, [dispatch]);
 
   return (
     <div className="h-full pb-7">
@@ -319,7 +318,7 @@ const NotificationIndividualRegistration = () => {
             {id ? "Edit" : "Create New"} Post
           </div>
           <FormWithEditor
-            dataDescription={bodyDetail.description}
+            // dataDescription={bodyDetail.description}
             onCancel={handleCancel}
             columns={cols}
             onPreview={handlePreview}

@@ -33,7 +33,7 @@ const UserIdNotificationIndividualModal = ({
   const {
     listUserIdIndividual,
     bDeletingUserId,
-    filters,
+    systemfilters,
     userListId,
     listUserIdRegistrationIndividual,
   } = useAppSelector((state) => state.adminNotifications);
@@ -98,9 +98,9 @@ const UserIdNotificationIndividualModal = ({
             await dispatch(adminNotificationsAsyncActions.deleteUserIdIndividual(params));
             dispatch(modalSliceActions.shiftFromQueue());
             dispatch(adminNotificationsActions.handleSetLoading(true));
-            const paramsNoti = { ...filters };
+            const paramsNoti = { ...systemfilters };
             delete paramsNoti.total;
-            await dispatch(adminNotificationsAsyncActions.fetchNotifications(paramsNoti));
+            await dispatch(adminNotificationsAsyncActions.fetchSystemNotifications(paramsNoti));
             setIsDeleting(false);
           }
         } else {
@@ -133,7 +133,7 @@ const UserIdNotificationIndividualModal = ({
       listUserIdIndividual,
       notificationId,
       dispatch,
-      filters,
+      systemfilters,
       userListId,
       listUserIdRegistrationIndividual,
       isDeleting,

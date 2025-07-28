@@ -67,12 +67,12 @@ const fetchTransMintList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TTransMintState, PayloadAction<IFiltersTransMint>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -192,8 +192,8 @@ const transMintSlice = createSlice({
               rarity: rarityAsset,
               nftId: `${capitalizeFirstLetter(item.nft?.type)} #${item.nft?.id}`,
             },
-            from: item.fromUser?.email || item.fromUser?.social?.socialId || "",
-            to: item.toUser?.email || item.toUser?.social?.socialId || "",
+            from: item.fromUser?.email || item.fromUser?.socialId || "",
+            to: item.toUser?.email || item.toUser?.socialId || "",
           };
         });
         state.transMintList = list;

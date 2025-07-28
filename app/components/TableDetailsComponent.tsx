@@ -396,7 +396,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               "text-sky-600": Number(item?.fromUser?.id) === Number(id),
             })}
           >
-            <>{item?.fromUser?.email || item?.fromUser?.social?.socialId || "-"}</>
+            {/* <>{item?.fromUser?.email || item?.fromUser?.social?.socialId || "-"}</> */}
           </div>
         );
       },
@@ -412,7 +412,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
               "text-sky-600": Number(item?.toUser?.id) === Number(id),
             })}
           >
-            <>{item?.toUser?.email || item?.toUser?.social?.socialId || "-"}</>
+            {/* <>{item?.toUser?.email || item?.toUser?.social?.socialId || "-"}</> */}
           </div>
         );
       },
@@ -670,7 +670,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           return "-";
         return (
           <div className="!my-[-19px] flex items-center justify-center gap-[1px]">
-            {images.map((item, index) => (
+            {/* {images.map((item, index) => (
               <Image
                 key={index}
                 src={String(item)}
@@ -680,7 +680,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
                 onClick={() => handleClickPopupPreviewImage && handleClickPopupPreviewImage(item)}
                 className="cursor-pointer mr-2"
               />
-            ))}
+            ))} */}
           </div>
         );
       },

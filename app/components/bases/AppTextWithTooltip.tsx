@@ -6,8 +6,8 @@ interface TextWithTooltipProps extends Omit<TooltipProps, "content"> {
   tooltip?: React.ReactNode;
   tooltipPlacement?: TooltipProps["placement"];
   className?: string;
-  maxLines?: number; // Số dòng tối đa trước khi hiển thị dấu "..."
-  classNameTooltip?: string; //
+  maxLines?: number;
+  classNameTooltip?: string;
 }
 
 const AppTextWithTooltip = ({

@@ -1,13 +1,13 @@
 import { NextPage } from "next";
 import DefaultLayout from "../../app/components/layouts/DefaultLayout";
 import Protector from "../../app/components/layouts/Protector";
-import QuestionAndAnswer from "../../app/components/QuestionAndAnswer";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { useAppSelector } from "../../app/hooks/common";
 import { findFirstRouteChild } from "../../app/utils/validate";
 import NotAllowAccess from "../../app/components/NotAllowAccess";
 import LoadingFullScreen from "../../app/components/LoadingFullScreen";
+import QuestionAndAnswer from "@/app/features/customerService/question-answer/components/QuestionAndAnswer";
 
 const CustomerService: NextPage = () => {
   const router = useRouter();

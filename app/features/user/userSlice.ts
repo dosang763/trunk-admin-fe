@@ -28,20 +28,23 @@ import userAPI, {
   TStaminaHpHistoryParams,
   TStatisticResponse,
   TTotalNftTypesByUser,
+  TUserListOption,
   TUserManagement,
   TUserSortBy,
 } from "./userAPI";
 import { convertClassification } from "../../utils/utils";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
-import { TStatusQA } from "../customerService/questionAndAnswerSlice";
 import { EEventPartnerSite } from "../event/eventListSlice";
 import {
   DateLoginType,
   PlatformType,
   SearchByType,
+  TUserType,
 } from "@/app/components/pages/user-management/helper";
 import { TMemberSanctionsInfo } from "../memberSanctions/memberSanctionsSlice";
 import { STATUS } from "@/app/utils/enum";
+import { TStatusQA } from "../customerService/question-answer/questionAndAnswerSlice";
+import { AxiosError } from "axios";
 
 export interface IWalletResponse {
   id: number | string;
@@ -100,6 +103,7 @@ export type IPlayer = TUserManagement;
 //   social_id?: string;
 //   comment?: string;
 // }
+export type IUser = TUserManagement;
 
 export interface ISocial {
   id: number;
@@ -162,7 +166,7 @@ export interface IStatisticFilterParams {
 }
 
 export interface IMemberListFilterParams {
-  user: "all" | "sgt" | "srt" | "sanctions";
+  user: TUserType;
   platform: PlatformType;
   date_type: DateLoginType;
   fromDate: string;
@@ -375,6 +379,7 @@ type UserState = {
   listStaminaHpHistory: TStaminaHpHistory[];
 
   memberSanctionsInfo: TMemberSanctionsInfo[];
+  memberList: IUser[];
 };
 
 const initialState: UserState = {
@@ -481,12 +486,12 @@ const initialState: UserState = {
         fromUser: {
           id: "",
           email: "",
-          social: null,
+          socialId: "",
         },
         toUser: {
           id: "",
           email: "",
-          social: null,
+          socialId: "",
         },
       },
     ],
@@ -538,12 +543,12 @@ const initialState: UserState = {
         fromUser: {
           id: "",
           email: "",
-          social: null,
+          socialId: "",
         },
         toUser: {
           id: "",
           email: "",
-          social: null,
+          socialId: "",
         },
       },
     ],
@@ -622,6 +627,7 @@ const initialState: UserState = {
   listStaminaHpHistory: [],
 
   memberSanctionsInfo: [],
+  memberList: [],
 };
 
 const _setUserFilter: CaseReducer<UserState, PayloadAction<IUserFilterParams>> = (
@@ -630,86 +636,72 @@ const _setUserFilter: CaseReducer<UserState, PayloadAction<IUserFilterParams>> =
 ) => {
   state.userFilter = action.payload;
 };
-
 const _setStatisticFilter: CaseReducer<UserState, PayloadAction<IStatisticFilterParams>> = (
   state,
   action
 ) => {
   state.statisticFilter = action.payload;
 };
-
 const _setMemberListFilter: CaseReducer<UserState, PayloadAction<IMemberListFilterParams>> = (
   state,
   action
 ) => {
   state.memberListFilter = action.payload;
 };
-
 const _setNftHistoryFilter: CaseReducer<UserState, PayloadAction<INftHistoryFilter>> = (
   state,
   action
 ) => {
   state.nftHistoryFilter = action.payload;
 };
-
 const _resetNftHistoryFilter: CaseReducer<UserState> = (state) => {
   state.nftHistoryFilter = initialState.nftHistoryFilter;
 };
-
 const _setNftTransFilter: CaseReducer<UserState, PayloadAction<INftTransHisDetailFilter>> = (
   state,
   action
 ) => {
   state.nftTransHisDetailFilter = action.payload;
 };
-
 const _setSaleInfoFilter: CaseReducer<UserState, PayloadAction<TNftOfSaleHistory>> = (
   state,
   action
 ) => {
   state.saleInformation = action.payload;
 };
-
 const _setTokenList: CaseReducer<UserState, PayloadAction<TTokenList>> = (state, action) => {
   state.tokenList = action.payload;
 };
-
 const _setTokenListFilter: CaseReducer<UserState, PayloadAction<TTokenListFilters>> = (
   state,
   action
 ) => {
   state.tokenListFilters = action.payload;
 };
-
 const _resetTokenListFilter: CaseReducer<UserState> = (state) => {
   state.tokenListFilters.actionType = "all";
 };
-
 const _setTokenSwapFilter: CaseReducer<UserState, PayloadAction<TTokenSwap>> = (state, action) => {
   state.tokenSwap = action.payload;
 };
-
 const _setWalletTransFilter: CaseReducer<UserState, PayloadAction<TWalletTransactionHistory>> = (
   state,
   action
 ) => {
   state.walletTransactionHistory = action.payload;
 };
-
 const _setInquiryHistoryFilter: CaseReducer<UserState, PayloadAction<TInquiryHistory>> = (
   state,
   action
 ) => {
   state.inquiryHistory = action.payload;
 };
-
 const _setListResponseQAFilter: CaseReducer<UserState, PayloadAction<TListResponseQA>> = (
   state,
   action
 ) => {
   state.listResponseQA = action.payload;
 };
-
 const _setStaminaHpHistoryFilter: CaseReducer<UserState, PayloadAction<TStaminaHpFiltersAction>> = (
   state,
   action
@@ -741,20 +733,16 @@ const _handleSort: CaseReducer<UserState, PayloadAction<string>> = (state, actio
     }
   }
 };
-
 const _handleChangePage: CaseReducer<UserState, PayloadAction<number>> = (state, action) => {
   state.userFilter.page = action.payload;
 };
-
 const _handleChangeSize: CaseReducer<UserState, PayloadAction<number>> = (state, action) => {
   state.userFilter.size = action.payload;
   state.userFilter.page = 1;
 };
-
 const _resetMemberListFilter: CaseReducer<UserState> = (state) => {
   state.memberListFilter = initialState.memberListFilter;
 };
-
 export const getTopPlayers = createAsyncThunk(
   "user/getTopPlayers",
   (params: TParams, { rejectWithValue }) => {
@@ -772,7 +760,20 @@ export const getTopPlayers = createAsyncThunk(
     return res;
   }
 );
-
+const getMemberList = createAsyncThunk(
+  "auth/getMemberList",
+  async (params: Partial<TUserListOption>, { rejectWithValue }) => {
+    try {
+      const response = await userAPI.getUserList(params);
+      return response.data.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 export const getStatistic = createAsyncThunk("user/getStatistic", async (params: TParams) => {
   try {
     const res: TStatisticResponse = await userAPI.getStatistic(params);
@@ -1317,7 +1318,12 @@ const userSlice = createSlice({
           user: item.user,
         };
       });
-      state.nftHistory = listNft;
+      // state.nftHistory = listNft;
+    });
+    builder.addCase(getMemberList.fulfilled, (state, action) => {
+      state.memberList = action.payload.data;
+      state.memberListFilter.total = action.payload.total;
+      state.memberListFilter.totalPage = action.payload.totalPages;
     });
   },
 });
@@ -1333,6 +1339,7 @@ export const userAsyncActions = {
   getListResponseQA,
   getStaminaHpHistory,
   getNFTHistory,
+  getMemberList,
 };
 
 export default userSlice.reducer;

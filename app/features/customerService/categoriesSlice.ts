@@ -5,7 +5,7 @@ import categoriesAPI, {
   TUpdateStatusCategories,
 } from "./categoriesAPI";
 import { TActionStage, TError } from "../../classes/API";
-import { ICategories } from "./categories.type";
+import { ICategories, ICategoriesData } from "./categories.type";
 
 export type TCategoriesState = {
   categoriesList: ICategories[];
@@ -85,32 +85,32 @@ const _addNewCategories: CaseReducer<TCategoriesState, PayloadAction<ICategories
   state,
   action
 ) => {
-  state.categoriesList.push(action.payload);
+  // state.categoriesList.push(action.payload);
 };
 
 const _newCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
   action
 ) => {
-  state.categoriesArray.push(action.payload);
+  // state.categoriesArray.push(action.payload);
 };
 
 const _updateCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
   action
 ) => {
-  state.categoriesArray.map((item) => {
-    if (item.id === action.payload.id) {
-      item.title = action.payload.title;
-    }
-  });
+  // state.categoriesArray.map((item) => {
+  //   if (item.id === action.payload.id) {
+  //     item.title = action.payload.title;
+  //   }
+  // });
 };
 
 const _removeCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
   action
 ) => {
-  state.categoriesArray = state.categoriesArray.filter((arrow) => arrow.id !== action.payload.id);
+  // state.categoriesArray = state.categoriesArray.filter((arrow) => arrow.id !== action.payload.id);
 };
 
 const categoriesSlice = createSlice({

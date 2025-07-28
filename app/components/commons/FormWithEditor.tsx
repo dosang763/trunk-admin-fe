@@ -38,6 +38,8 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
   // const Editor = dynamic(() => import("./TextEditor"), { ssr: false });
   const [dataEditor, setDataEditor] = useState("");
 
+  console.log(dataEditor);
+
   const editorRef = useRef();
   const [editorLoaded, setEditorLoaded] = useState(false);
   const { CKEditor, Editor } = editorRef.current || {
@@ -50,7 +52,7 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
       supportAllValues: true,
     },
     simpleUpload: {
-      uploadUrl: `${process.env.NEXT_PUBLIC_API_URL}/file/images/common`,
+      uploadUrl: `${process.env.NEXT_PUBLIC_API_URL}/admin/upload/setting-image`,
       withCredentials: true,
       headers: {
         "X-CSRF-TOKEN": "CSRF-Token",
@@ -117,14 +119,16 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
               return (editor.plugins.get("FileRepository").createUploadAdapter = (loader: any) => {
                 return new UploadAdapter(
                   loader,
-                  `${process.env.NEXT_PUBLIC_API_URL}/file/images/common`
+                  `${process.env.NEXT_PUBLIC_API_URL}/admin/upload/setting-image`
                 );
               });
             }}
             data={dataDescription}
             config={config as any}
             editor={Editor}
-            onChange={(_: any, editor: any) => setDataEditor(editor.getData())}
+            onChange={(_: any, editor: any) => {
+              setDataEditor(editor.getData());
+            }}
           />
         )}
       </>
