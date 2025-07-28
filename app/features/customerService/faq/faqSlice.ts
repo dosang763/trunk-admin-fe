@@ -2,18 +2,18 @@ import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@redu
 import faqAPI, {
   IFiltersFAQ,
   TDeleteOption,
-  TFaq,
   TFaqDetailRequest,
-  TFaqOptionDetail,
+  TFaqOptionDetailParams,
   TFaqRequestOption,
+  TFaqUpdateDetailParams,
 } from "./faqAPI";
-import { TActionStage, TError } from "../../classes/API";
-import { DEFAULT_PAGE_LIMIT } from "../../constants/constant";
+import { TActionStage, TError } from "../../../classes/API";
+import { DEFAULT_PAGE_LIMIT } from "../../../constants/constant";
+import { IFaq, IFaqDetail } from "./faq.type";
 
 type TFaqState = {
-  listFaq: TFaq[];
-  faqDetail: TFaq;
-  bodyDetail: TFaqOptionDetail;
+  listFaq: IFaq[];
+  faqDetail: IFaqDetail | null;
   bAdding?: TActionStage;
   bUpdating?: TActionStage;
   bDeleting?: TActionStage;
@@ -23,35 +23,7 @@ type TFaqState = {
 
 const initialState: TFaqState = {
   listFaq: [],
-  faqDetail: {
-    id: -1,
-    name: "",
-    title: "",
-    customerServiceCategory: {
-      id: -1,
-      title: "",
-      createdAt: "",
-      deletedAt: "",
-      status: -1,
-    },
-    status: "active",
-    content: "",
-    type: "faq",
-    createdAt: "",
-    views: "",
-    updatedAt: "",
-    deletedAt: "",
-    customerServiceCategoryId: -1,
-  },
-  bodyDetail: {
-    id: -1,
-    name: "",
-    title: "",
-    customerServiceCategoryId: -1,
-    status: "",
-    content: "",
-    type: "faq",
-  },
+  faqDetail: null,
   loading: true,
   filters: {
     total: 0,
@@ -62,6 +34,7 @@ const initialState: TFaqState = {
     toTime: "",
     categoryId: -1,
     search: "",
+    status: undefined,
   },
 };
 
@@ -69,14 +42,13 @@ export const fetchPostList = createAsyncThunk(
   "fetch/postList",
   async (params: TFaqRequestOption) => {
     const res = await faqAPI.getPostList(params);
-    return res.data;
-  },
+    return res.data.data;
+  }
 );
 
 const createNewFaq = createAsyncThunk(
   "create/NewFaq",
-  async (body: TFaqOptionDetail, { rejectWithValue }) => {
-    body.customerServiceCategoryId = +body.customerServiceCategoryId;
+  async (body: TFaqOptionDetailParams, { rejectWithValue }) => {
     const res = await faqAPI
       .createNewPost(body)
       .then((res) => res)
@@ -87,7 +59,7 @@ const createNewFaq = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const deleteFaq = createAsyncThunk(
@@ -103,23 +75,24 @@ const deleteFaq = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchFaqDetail = createAsyncThunk("fetch/FaqDetail", async (params: TFaqDetailRequest) => {
   const res = await faqAPI.fetchFaqDetail(params);
-  return res.data;
+  return res.data.data;
 });
 
-const updateFaqDetail = createAsyncThunk("update/FaqDetail", async (params: TFaqOptionDetail) => {
-  params.customerServiceCategoryId = +params.customerServiceCategoryId;
-  const res = await faqAPI.updateFaqDetail(params);
-  return res;
-});
+const updateFaqDetail = createAsyncThunk(
+  "update/FaqDetail",
+  async (params: TFaqUpdateDetailParams) => {
+    const res = await faqAPI.updateFaqDetail(params);
+    return res;
+  }
+);
 
 const _resetState: CaseReducer<TFaqState> = (state) => {
   state.listFaq = initialState.listFaq;
-  state.bodyDetail = { ...initialState.bodyDetail };
   state.loading = true;
   state.filters = {
     ...initialState.filters,
@@ -139,19 +112,7 @@ const _resetDeleting: CaseReducer<TFaqState> = (state) => {
 };
 
 const _resetFaqDetail: CaseReducer<TFaqState> = (state) => {
-  state.faqDetail = { ...initialState.faqDetail };
-};
-
-const _resetBodyDetail: CaseReducer<TFaqState> = (state) => {
-  state.bodyDetail = {
-    id: -1,
-    name: "",
-    title: "",
-    customerServiceCategoryId: -1,
-    status: "",
-    content: "",
-    type: "faq",
-  };
+  state.faqDetail = null;
 };
 
 const _setLoading: CaseReducer<TFaqState, PayloadAction<boolean>> = (state, action) => {
@@ -168,7 +129,6 @@ const faqSlice = createSlice({
   reducers: {
     resetState: _resetState,
     resetFaqDetail: _resetFaqDetail,
-    resetBodyDetail: _resetBodyDetail,
     resetAdding: _resetAdding,
     resetUpdating: _resetUpdating,
     resetDeleting: _resetDeleting,
@@ -178,7 +138,9 @@ const faqSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchPostList.fulfilled, (state, action) => {
-        state.listFaq = action.payload;
+        state.listFaq = action.payload.data;
+        state.filters.total = action.payload.pagination.total;
+        state.filters.totalPage = action.payload.pagination.totalPages;
         state.loading = false;
       })
       .addCase(fetchPostList.rejected, (state) => {
@@ -207,26 +169,7 @@ const faqSlice = createSlice({
         state.bDeleting = "rejected";
       });
     builder.addCase(fetchFaqDetail.fulfilled, (state, action) => {
-      const {
-        id,
-        name,
-        title,
-        customerServiceCategory,
-        status,
-        content,
-        customerServiceCategoryId,
-      } = action.payload;
       state.faqDetail = action.payload;
-      const body = {
-        id,
-        name,
-        title,
-        customerServiceCategory,
-        status,
-        content,
-        customerServiceCategoryId,
-      };
-      state.bodyDetail = { ...state.bodyDetail, ...body };
     });
   },
 });

@@ -317,8 +317,8 @@ const QuestionAndAnswer = () => {
 
   return (
     <div className="h-full pb-7">
-      <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
-        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center border-b pb-3">
+      <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3 overflow-auto">
+        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 border-b pb-3">
           Admin {">"} Customer Service {">"} 1:1 Q&A
         </div>
         <SearchFilters />

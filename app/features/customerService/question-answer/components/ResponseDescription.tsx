@@ -27,12 +27,6 @@ const ResponseDescription = () => {
     fetchQuestionAndAnswerDetail,
   } = useQuestionAndAnswer();
 
-  const { id, response, status, files, defaultReplyFiles } = bodyDetail[0];
-  const filesConvert = files?.map((file: TFilePitch) => {
-    return file.url;
-  });
-  console.log([...(defaultReplyFiles || []), ...(filesConvert || [])]);
-
   const handleReply = useCallback(
     async (index: number) => {
       const { id, response, status, files, defaultReplyFiles } = bodyDetail[index];

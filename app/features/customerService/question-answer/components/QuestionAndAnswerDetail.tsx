@@ -16,10 +16,7 @@ const QuestionAndAnswerDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id } = router.query;
-  const { questionAndAnswerDetail, bUpdating, fetchQuestionAndAnswerDetail } =
-    useQuestionAndAnswer();
-
-  console.log(questionAndAnswerDetail);
+  const { bUpdating, bUpdatingMessage, fetchQuestionAndAnswerDetail } = useQuestionAndAnswer();
 
   useEffect(() => {
     if (id) fetchQuestionAndAnswerDetail(Number(id));
@@ -38,13 +35,13 @@ const QuestionAndAnswerDetail = () => {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Reply unsuccessfully",
-          description: "Invalid config",
+          description: bUpdatingMessage?.message || "Invalid config",
           type: "danger",
         })
       );
     }
     dispatch(adminQuestionAndAnswerActions.resetUpdating());
-  }, [bUpdating, dispatch]);
+  }, [bUpdating, bUpdatingMessage, dispatch]);
 
   useEffect(() => {
     return () => {

@@ -1,34 +1,34 @@
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { useProfileUser } from "../hooks/useProfileUser";
-import { Input } from "./bases/Input";
-import FormWithEditor from "./commons/FormWithEditor";
-import { faqActions, faqAsyncActions } from "../features/customerService/faqSlice";
-import { categoriesAsyncActions } from "../features/customerService/categoriesSlice";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { TFaqOptionDetail } from "../features/customerService/faqAPI";
+import { useAppDispatch } from "../../../../hooks/common";
+import { useProfileUser } from "../../../../hooks/useProfileUser";
+import { Input } from "../../../../components/bases/Input";
+import FormWithEditor from "../../../../components/commons/FormWithEditor";
+import { faqActions } from "../faqSlice";
+import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
+import useFAQ from "../useFAQ";
+import useCategories from "../../useCategories";
+import { STATUS } from "@/app/utils/enum";
+import { TFaqOptionDetailParams, TFaqUpdateDetailParams } from "../faqAPI";
 
 const FaqRegistration = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const user = useProfileUser();
+  const { categoriesList, fetchCategoriesList } = useCategories();
   const { id } = router.query;
 
-  const { bAdding, bUpdating, bodyDetail } = useAppSelector((state) => state.faq);
-  const { categoriesList } = useAppSelector((state) => state.categories);
-  const { control, getValues, reset, setValue, watch } = useForm({
-    defaultValues: {
-      id: bodyDetail.id || -1,
-      title: bodyDetail.title || "",
-      name: bodyDetail.name || user.username || "",
-      customerServiceCategoryId: bodyDetail.customerServiceCategoryId || -1,
-      status: bodyDetail.status || "active",
-      content: bodyDetail.content || "",
-      type: bodyDetail.type || "faq",
-    },
-  });
+  const {
+    bAdding,
+    bUpdating,
+    faqDetail,
+    fetchFaqDetail,
+    updateFaqDetail,
+    createNewPost,
+    resetFaqDetail,
+  } = useFAQ();
+  const { control, getValues, reset, setValue, watch } = useForm();
 
   const listFilterActiveStatusCategory = useMemo(() => {
     return categoriesList.filter((ele) => ele.status);
@@ -54,7 +54,9 @@ const FaqRegistration = () => {
         <Controller
           name="title"
           control={control}
-          render={({ field }) => <Input {...field} className="input-border input-sm w-full" />}
+          render={({ field }) => (
+            <Input {...field} required className="input-border input-sm w-full" />
+          )}
         />
       }
       key="Title"
@@ -62,13 +64,13 @@ const FaqRegistration = () => {
     <FormWithEditor.Column
       title="Category"
       item={
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-wrap items-start justify-start gap-x-5 gap-y-1">
           {categoriesList.length > 0 && listFilterActiveStatusCategory.length > 0 ? (
             categoriesList.map((category) => {
-              if (category.status === 1) {
+              if (category.status === STATUS.ACTIVE) {
                 return (
                   <Controller
-                    name="customerServiceCategoryId"
+                    name="categoryId"
                     control={control}
                     key={category.id}
                     render={({ field }) => (
@@ -92,7 +94,7 @@ const FaqRegistration = () => {
           )}
         </div>
       }
-      key="customerServiceCategoryId"
+      key="categoryId"
     />,
     <FormWithEditor.Column
       title="Status"
@@ -108,7 +110,7 @@ const FaqRegistration = () => {
                   type="radio"
                   id="active"
                   value="active"
-                  checked={field.value === "active"}
+                  checked={field.value === STATUS.ACTIVE}
                 />
                 <label htmlFor="active">Active</label>
               </div>
@@ -124,7 +126,7 @@ const FaqRegistration = () => {
                   type="radio"
                   id="inactive"
                   value="inactive"
-                  checked={field.value === "inactive"}
+                  checked={field.value === STATUS.INACTIVE}
                 />
                 <label htmlFor="inactive">Inactive</label>
               </div>
@@ -138,66 +140,61 @@ const FaqRegistration = () => {
 
   const handleResetFormData = useCallback(() => {
     reset();
-    dispatch(faqActions.resetBodyDetail());
-  }, [dispatch, reset]);
+  }, [reset]);
 
   const onSubmit = useCallback(
     async (dataEditor: string) => {
       const [title] = getValues(["title"]);
       if (title) {
         const formValues = getValues();
-        const { id } = bodyDetail;
-        const body: TFaqOptionDetail = {
-          ...formValues,
+        const body: TFaqOptionDetailParams = {
+          categoryId: +formValues.categoryId,
+          title: formValues.title,
+          status: formValues.status,
+          name: formValues.name,
           content: dataEditor,
         };
-        if (id !== -1) {
-          (body as TFaqOptionDetail).id = id;
-          await dispatch(faqAsyncActions.updateFaqDetail(body as TFaqOptionDetail));
-        } else {
-          await dispatch(faqAsyncActions.createNewFaq(body));
-        }
-        handleResetFormData();
+        try {
+          if (id && faqDetail) {
+            await updateFaqDetail({ id: faqDetail.id, ...body } as TFaqUpdateDetailParams).unwrap();
+          } else {
+            await createNewPost(body).unwrap();
+          }
+          handleResetFormData();
+        } catch (err) {}
       }
     },
-    [getValues, dispatch, bodyDetail, handleResetFormData],
+    [getValues, dispatch, handleResetFormData, faqDetail, updateFaqDetail, createNewPost]
   );
 
-  const handleGetData = useCallback(async () => {
-    await dispatch(categoriesAsyncActions.fetchCategoriesList());
-    if (id && bodyDetail.id === -1) {
-      const params = {
-        id: +id,
-      };
-      await dispatch(faqAsyncActions.fetchFaqDetail(params));
-    }
-  }, [id, dispatch, bodyDetail]);
-
   useEffect(() => {
-    handleGetData();
-  }, [id]);
-
+    if (id) fetchFaqDetail({ id: Number(id) });
+    fetchCategoriesList();
+  }, [id, fetchCategoriesList]);
   useEffect(() => {
-    if (bodyDetail.id !== -1) {
-      const { title, customerServiceCategoryId, status, content } = bodyDetail;
-      setValue("name", user.username || "");
-      setValue("title", title);
-      setValue("customerServiceCategoryId", customerServiceCategoryId);
-      setValue("status", status);
-      setValue("content", content);
+    if (id && faqDetail) {
+      reset({
+        name: faqDetail.admin.username,
+        title: faqDetail.title,
+        status: faqDetail.status,
+        content: faqDetail.content,
+        categoryId: faqDetail?.category?.id,
+      });
     } else {
-      setValue("name", user.username || "");
-      setValue("customerServiceCategoryId", listFilterActiveStatusCategory[0]?.id);
+      reset({
+        name: user.username || "",
+        status: STATUS.ACTIVE,
+        categoryId: listFilterActiveStatusCategory[0]?.id,
+      });
     }
-  }, [bodyDetail, setValue, user.username, dispatch, listFilterActiveStatusCategory]);
-
+  }, [faqDetail, listFilterActiveStatusCategory, user, id]);
   useEffect(() => {
     if (bAdding === "fulfilled") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Add successfully",
           type: "success",
-        }),
+        })
       );
       router.push("/customer-service/faq");
     } else if (bAdding === "rejected") {
@@ -206,19 +203,18 @@ const FaqRegistration = () => {
           title: "Add unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(faqActions.resetAdding());
   }, [dispatch, bAdding]);
-
   useEffect(() => {
     if (bUpdating === "fulfilled") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Update successfully",
           type: "success",
-        }),
+        })
       );
       router.push("/customer-service/faq");
     } else if (bUpdating === "rejected") {
@@ -227,11 +223,16 @@ const FaqRegistration = () => {
           title: "Update unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     dispatch(faqActions.resetUpdating());
   }, [dispatch, bUpdating]);
+  useEffect(() => {
+    return () => {
+      resetFaqDetail();
+    };
+  }, [resetFaqDetail]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
@@ -247,16 +248,16 @@ const FaqRegistration = () => {
       </div>
       <div className="col-span-1 border-t">
         <FormWithEditor
-          dataDescription={bodyDetail.content || ""}
+          dataDescription={faqDetail?.content || ""}
           isDisplayPreviewBtn={false}
           onCancel={() => router.push("/customer-service/faq")}
           columns={cols}
           onSubmit={onSubmit}
-          isDisabledSubmitBtn={
-            watch("title").trim().length <= 0 ||
-            watch("customerServiceCategoryId") <= 0 ||
-            listFilterActiveStatusCategory.length <= 0
-          }
+          // isDisabledSubmitBtn={
+          //   watch("title").trim().length <= 0 ||
+          //   watch("customerServiceCategoryId") <= 0 ||
+          //   listFilterActiveStatusCategory.length <= 0
+          // }
         />
       </div>
     </div>

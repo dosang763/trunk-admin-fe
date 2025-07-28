@@ -41,7 +41,7 @@ import transDetailReducer from "./features/transDetail/transDetailSlice";
 import transMintReducer from "./features/transMint/transMintSlice";
 import transBurnReducer from "./features/transBurn/transBurnSlice";
 import detailBasicInfoReducer from "./features/detailBasicInfo/detailBasicInfoSlice";
-import faqReducer from "./features/customerService/faqSlice";
+import faqReducer from "./features/customerService/faq/faqSlice";
 import adminNotificationsReducer from "./features/customerService/notifications/notificationsSlice";
 import categoriesReducer from "./features/customerService/categoriesSlice";
 import termOfUseReducer from "./features/customerService/termOfUseSlice";

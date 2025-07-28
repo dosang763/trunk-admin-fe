@@ -7,6 +7,9 @@ import questionAndAnswerAPI, {
 import { IFromOrToUser } from "../../user/userAPI";
 import { TFilePitch } from "@/app/features/customerService/question-answer/components/QuestionAndAnswerDetail";
 import { TActionStage } from "@/app/classes/API";
+import { TErrorResponse } from "@/app/shared/types/type";
+import { AxiosError } from "axios";
+import { STATUS } from "@/app/utils/enum";
 
 export type TStatusQA =
   | "pending"
@@ -121,10 +124,13 @@ type TQuestionAndAnswerState = {
   questionAndAnswerDetail: TDataListQuestion;
   bodyDetail: TOptionsDetails[];
   bUpdating?: TActionStage;
+  bUpdatingMessage?: TErrorResponse | null;
   loading: boolean;
   statisticsQA: TStatisticsQA;
   currentPage?: number;
   currentSize?: number;
+
+  isReplyAuto: STATUS;
 };
 
 const initialState: TQuestionAndAnswerState = {
@@ -150,15 +156,13 @@ const initialState: TQuestionAndAnswerState = {
     files: [],
     createdAt: "",
     updatedAt: "",
-    deletedAt: "",
     user: {
       id: -1,
       email: "",
-      social: null,
+      socialId: "",
     },
     res: [],
     responseCheckTime: null,
-    responseCompletedTime: null,
     isRead: "",
   },
   bodyDetail: [
@@ -177,6 +181,8 @@ const initialState: TQuestionAndAnswerState = {
   },
   currentPage: 1,
   currentSize: 20,
+  bUpdatingMessage: null,
+  isReplyAuto: STATUS.INACTIVE,
 };
 
 const fetchQuestionAndAnswer = createAsyncThunk(
@@ -205,9 +211,16 @@ const fetchQuestionAndAnswerStatistics = createAsyncThunk(
 
 const updateQuestionAndAnserDetail = createAsyncThunk(
   "update/questionAndAnserDetail",
-  async (params: TQuestionAndAnswerOptionsDetails) => {
-    const res = await questionAndAnswerAPI.updateQuestionAndAnswerDetails(params);
-    return res.data;
+  async (params: TQuestionAndAnswerOptionsDetails, { rejectWithValue }) => {
+    try {
+      const res = await questionAndAnswerAPI.updateQuestionAndAnswerDetails(params);
+      return res.data;
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
   }
 );
 
@@ -252,6 +265,7 @@ const _addNewFormReply: CaseReducer<TQuestionAndAnswerState, PayloadAction<TOpti
 
 const _resetUpdating: CaseReducer<TQuestionAndAnswerState> = (state) => {
   state.bUpdating = undefined;
+  state.bUpdatingMessage = null;
 };
 
 const _resetBodyDetail: CaseReducer<TQuestionAndAnswerState> = (state) => {
@@ -267,15 +281,13 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
     files: [],
     createdAt: "",
     updatedAt: "",
-    deletedAt: "",
     user: {
       id: -1,
       email: "",
-      social: null,
+      socialId: "",
     },
     res: [],
     responseCheckTime: null,
-    responseCompletedTime: null,
     isRead: "",
   };
 };
@@ -366,8 +378,9 @@ const adminQuestionAndAnswerSlice = createSlice({
       .addCase(updateQuestionAndAnserDetail.fulfilled, (state) => {
         state.bUpdating = "fulfilled";
       })
-      .addCase(updateQuestionAndAnserDetail.rejected, (state) => {
+      .addCase(updateQuestionAndAnserDetail.rejected, (state, action) => {
         state.bUpdating = "rejected";
+        state.bUpdatingMessage = action.payload as TErrorResponse;
       });
   },
 });

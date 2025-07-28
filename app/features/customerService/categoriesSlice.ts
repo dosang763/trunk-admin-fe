@@ -1,15 +1,15 @@
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import categoriesAPI, {
-  ICategoriesData,
   TAddNewCategories,
   TDeleteItemListCategories,
   TUpdateStatusCategories,
 } from "./categoriesAPI";
 import { TActionStage, TError } from "../../classes/API";
+import { ICategories } from "./categories.type";
 
 export type TCategoriesState = {
-  categoriesList: ICategoriesData[];
-  categoriesArray: ICategoriesData[];
+  categoriesList: ICategories[];
+  // categoriesArray: ICategoriesData[];
   bAdding?: TActionStage;
   bUpdating?: TActionStage;
   bDeleting?: TActionStage;
@@ -18,13 +18,16 @@ export type TCategoriesState = {
 
 const initialState: TCategoriesState = {
   categoriesList: [],
-  categoriesArray: [],
+  // categoriesArray: [],
   loading: true,
 };
 
 const fetchCategoriesList = createAsyncThunk("fetch/CategoriesList", async () => {
-  const res = await categoriesAPI.getListCategories({});
-  return res.data;
+  const res = await categoriesAPI.getListCategories({
+    page: 1,
+    limit: 100,
+  });
+  return res.data.data;
 });
 
 const addCategories = createAsyncThunk("add/Categories", async (options: TAddNewCategories) => {
@@ -45,7 +48,7 @@ const updateCategoriesStatus = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const deleteCategories = createAsyncThunk(
@@ -53,13 +56,13 @@ const deleteCategories = createAsyncThunk(
   async (options: TDeleteItemListCategories) => {
     const res = await categoriesAPI.deleteCategories(options as TDeleteItemListCategories);
     return res;
-  },
+  }
 );
 
 const _resetState: CaseReducer<TCategoriesState> = (state) => {
-  state.categoriesList = initialState.categoriesList;
-  state.categoriesArray = initialState.categoriesArray;
-  state.loading = true;
+  // state.categoriesList = initialState.categoriesList;
+  // state.categoriesArray = initialState.categoriesArray;
+  // state.loading = true;
 };
 
 const _resetAdding: CaseReducer<TCategoriesState> = (state) => {
@@ -80,21 +83,21 @@ const _setLoading: CaseReducer<TCategoriesState, PayloadAction<boolean>> = (stat
 
 const _addNewCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
-  action,
+  action
 ) => {
   state.categoriesList.push(action.payload);
 };
 
 const _newCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
-  action,
+  action
 ) => {
   state.categoriesArray.push(action.payload);
 };
 
 const _updateCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
-  action,
+  action
 ) => {
   state.categoriesArray.map((item) => {
     if (item.id === action.payload.id) {
@@ -105,7 +108,7 @@ const _updateCategories: CaseReducer<TCategoriesState, PayloadAction<ICategories
 
 const _removeCategories: CaseReducer<TCategoriesState, PayloadAction<ICategoriesData>> = (
   state,
-  action,
+  action
 ) => {
   state.categoriesArray = state.categoriesArray.filter((arrow) => arrow.id !== action.payload.id);
 };
@@ -127,7 +130,7 @@ const categoriesSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchCategoriesList.fulfilled, (state, action) => {
-        state.categoriesList = [...action.payload, ...state.categoriesArray];
+        state.categoriesList = action.payload.data;
         state.loading = false;
       })
       .addCase(fetchCategoriesList.rejected, (state) => {

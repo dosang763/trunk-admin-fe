@@ -26,6 +26,9 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   // }, [dispatch, token]);
 
   useEffect(() => {
+    if (user?.id && token && menuAllowAdminAccess && menuAllowAdminAccess.length === 0) {
+      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+    }
     if (user?.id && token) {
       // dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
       // dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerStatistics());
@@ -35,28 +38,18 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
     }
   }, [user, token]);
 
-  useEffect(() => {
-    if (user?.id && token && menuAllowAdminAccess && menuAllowAdminAccess.length === 0) {
-      dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
-    }
-  }, [user, token]);
-
   if (isLoadingMenu === "pending" || !token) {
     return <LoadingFullScreen />;
   }
-
   const isMenuLoaded = isLoadingMenu === "fulfilled";
   const isMenuRejected = isLoadingMenu === "rejected";
   const isNoMenu = menuAllowAdminAccess.length === 0;
-
   if (isMenuLoaded && !pathnameForFirstLogin) {
     return <AccessDenied />;
   }
-
   if ((isMenuLoaded || isMenuRejected) && (isNoMenu || !isAccessPage)) {
     return <AccessDenied />;
   }
-
   return <>{children}</>;
 };
 

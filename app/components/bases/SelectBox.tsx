@@ -125,6 +125,15 @@ function SelectBox({
           "mr-6 text-[#171717]/90 leading-[22px] whitespace-nowrap select-none",
           customLabel
         )}
+        style={{
+          display: "-webkit-box",
+          WebkitLineClamp: 1,
+          WebkitBoxOrient: "vertical",
+          textOverflow: "ellipsis",
+          overflow: "hidden",
+          overflowWrap: "anywhere",
+          wordBreak: "break-all",
+        }}
       >
         {selected ? selected.label : children}
       </div>

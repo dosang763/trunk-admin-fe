@@ -10,7 +10,7 @@ import { TQuestionAndAnswerOptionsDetails, TQuestionAndAnswerParams } from "./qu
 const useQuestionAndAnswer = () => {
   const dispatch = useAppDispatch();
   const questionAndAnswerState = useAppSelector((state) => state.adminQuestionAndAnswer);
-  const { filters, listQuestion, loading, currentPage, currentSize } = questionAndAnswerState;
+  const { filters } = questionAndAnswerState;
 
   const setIsLoading = useCallback(
     (value: boolean) => {

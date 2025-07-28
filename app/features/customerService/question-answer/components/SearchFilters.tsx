@@ -10,9 +10,12 @@ import { searchByOptions, statusOption, typeOfSubmittedDateOptions } from "../he
 import questionAndAnswerAPI from "../questionAndAnswerAPI";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import classNames from "classnames";
+import { STATUS } from "@/app/utils/enum";
+import useModal from "@/app/features/modal/useModal";
 
 const SearchFilters = () => {
-  const { filters, updateFilter, fetchQuestionAndAnswer } = useQuestionAndAnswer();
+  const { filters, isReplyAuto, updateFilter, fetchQuestionAndAnswer } = useQuestionAndAnswer();
+  const { openModal } = useModal();
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
       minValue: moment("0000-01-01").valueOf(),
@@ -55,33 +58,33 @@ const SearchFilters = () => {
     [filters, updateFilter]
   );
   const handleClickToggleAutoReply = useCallback(async () => {
-    // if (otherStat.qaAutoReplyStatus === "active") {
-    //   await dispatch(
-    //     otherStatAsyncActions.updateOtherStat({
-    //       defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
-    //       reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-    //       // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-    //       refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
-    //       increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
-    //       intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
-    //       refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
-    //       tokenRefillHp: otherStat.tokenRefillHp,
-    //       fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
-    //       rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
-    //       rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
-    //       rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
-    //       enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
-    //       defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
-    //       pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
-    //       qaAutoReplyContent: otherStat.qaAutoReplyContent,
-    //       qaAutoReplyStatus: "inactive",
-    //     })
-    //   );
-    //   await dispatch(otherStatAsyncActions.fetchOtherStat());
-    // } else {
-    //   dispatch(modalSliceActions.addToQueue({ type: "popup/automated-reply" }));
-    // }
-  }, []);
+    if (isReplyAuto === STATUS.ACTIVE) {
+      // await dispatch(
+      //   otherStatAsyncActions.updateOtherStat({
+      //     defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
+      //     reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+      //     // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
+      //     refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
+      //     increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
+      //     intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
+      //     refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
+      //     tokenRefillHp: otherStat.tokenRefillHp,
+      //     fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
+      //     rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
+      //     rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
+      //     rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
+      //     enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
+      //     defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
+      //     pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
+      //     qaAutoReplyContent: otherStat.qaAutoReplyContent,
+      //     qaAutoReplyStatus: "inactive",
+      //   })
+      // );
+      // await dispatch(otherStatAsyncActions.fetchOtherStat());
+    } else {
+      openModal({ type: "popup/automated-reply" });
+    }
+  }, [openModal]);
   const handleSearch = useCallback(() => {
     fetchQuestionAndAnswer({
       page: 1,
@@ -178,13 +181,12 @@ const SearchFilters = () => {
         </Button>
         <Button
           className={classNames("ml-auto font-input px-3 py-[10px] rounded-lg right-2 btn-third", {
-            // "btn-primary": otherStat.qaAutoReplyStatus === "active",
-            // "btn-third": otherStat.qaAutoReplyStatus === "inactive",
+            "btn-primary": isReplyAuto === STATUS.INACTIVE,
+            "btn-third": isReplyAuto === STATUS.ACTIVE,
           })}
-          // onClick={handleClickToggleAutoReply}
+          onClick={handleClickToggleAutoReply}
         >
-          Automated Reply
-          {/* {otherStat.qaAutoReplyStatus === "active" ? "Off" : "On"} */}
+          Automated Reply {isReplyAuto === STATUS.INACTIVE ? "Off" : "On"}
         </Button>
       </div>
     </div>

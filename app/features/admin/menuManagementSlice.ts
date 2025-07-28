@@ -61,6 +61,7 @@ const initialState: TMenuManagementState = {
   menuAllowAdminAccess: [],
   adminInfo: null,
   adminRole: ROLE_ADMIN.ADMIN,
+  isLoadingMenu: "pending",
 };
 
 const fetchMenuManagement = createAsyncThunk("get/admin-menu-management", async () => {

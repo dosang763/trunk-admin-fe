@@ -1,18 +1,19 @@
 import axios from "axios";
 import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
+import { IResponseData, TRequestPage } from "@/app/shared/types/type";
+import { ICategoriesData } from "./categories.type";
 
-export type ICategoriesData = {
-  createdAt?: string;
-  deletedAt?: string;
-  id: number;
-  status: 1 | 0;
-  title: string;
-};
+// export type ICategoriesData = {
+//   createdAt?: string;
+//   deletedAt?: string;
+//   id: number;
+//   status: 1 | 0;
+//   title: string;
+// };
 
-export type TCategoriesReturn = {
-  data: ICategoriesData[];
-};
+export type TCategoriesReturn = IResponseData<ICategoriesData>;
+export type TCategoriesParams = TRequestPage;
 
 export type TAddNewCategories = {
   title: string;
@@ -27,13 +28,14 @@ export type TUpdateStatusCategories = {
   status: 1 | 0;
 };
 
-const _getListCategories: TRequest<TCategoriesReturn> = requestCreator<TCategoriesReturn, unknown>(
-  () => {
-    return new Promise((resolve) => {
-      resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories`));
-    });
-  },
-);
+const _getListCategories: TRequest<TCategoriesReturn, TCategoriesParams> = requestCreator<
+  TCategoriesReturn,
+  TCategoriesParams
+>((params) => {
+  return new Promise((resolve) => {
+    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/support/categories`, { params }));
+  });
+});
 
 const _addCategories: TRequest<unknown, TAddNewCategories> = requestCreator<
   unknown,
@@ -43,7 +45,7 @@ const _addCategories: TRequest<unknown, TAddNewCategories> = requestCreator<
     resolve(
       axios.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories`, {
         ...options,
-      }),
+      })
     );
   });
 });
@@ -57,8 +59,8 @@ const _updateCategories: TRequest<boolean, TUpdateStatusCategories> = requestCre
     resolve(
       axios.put(
         `${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories/update-status/${id}`,
-        body,
-      ),
+        body
+      )
     );
   });
 });
@@ -71,17 +73,18 @@ const _deleteCategories: TRequest<unknown, TDeleteItemListCategories> = requestC
     resolve(
       axios.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories/delete`, {
         ...options,
-      }),
+      })
     );
   });
 });
 
-const getListCategories = attachAbortController<TCategoriesReturn>(_getListCategories);
+const getListCategories = attachAbortController<TCategoriesReturn, TCategoriesParams>(
+  _getListCategories
+);
 const addCategories = attachAbortController<unknown, TAddNewCategories>(_addCategories);
 const updateCategories = attachAbortController<boolean, TUpdateStatusCategories>(_updateCategories);
-
 const deleteCategories = attachAbortController<unknown, TDeleteItemListCategories>(
-  _deleteCategories,
+  _deleteCategories
 );
 
 const categoriesAPI = { getListCategories, addCategories, updateCategories, deleteCategories };

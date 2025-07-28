@@ -10,8 +10,8 @@ const NotificationsComponent = () => {
   const { currentType, onChangeHeaderTab } = useNotifications();
   return (
     <div className="h-full pb-7">
-      <div className="grid grid-cols-none grid-rows-[80px_35px_1fr] h-full pb-7 px-9 mt-3">
-        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center border-b pb-3">
+      <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3">
+        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 border-b pb-3">
           Admin {">"} Customer Service {">"} Notifications
         </div>
         <SystemHeader
@@ -24,7 +24,7 @@ const NotificationsComponent = () => {
         />
         <div>
           <div className="flex flex-row items-center justify-between mb-4">
-            <h3 className="font-bold text-[#171717]/90 w-full text-[18px] underline mt-[20px]">
+            <h3 className="font-bold text-[#171717]/90 w-full text-[18px] underline">
               Notification List
             </h3>
           </div>

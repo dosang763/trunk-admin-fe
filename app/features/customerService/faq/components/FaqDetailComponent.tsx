@@ -1,26 +1,16 @@
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { Button } from "./bases/Button";
-import { convertToHTML } from "../utils/format";
-import { faqActions, faqAsyncActions } from "../features/customerService/faqSlice";
-import LoadingIcon from "./icons/LoadingIcon";
+import { useAppDispatch } from "../../../../hooks/common";
+import { Button } from "../../../../components/bases/Button";
+import { convertToHTML } from "../../../../utils/format";
+import LoadingIcon from "../../../../components/icons/LoadingIcon";
+import useFAQ from "../useFAQ";
 
 const FaqDetailComponent = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id } = router.query;
-  const { faqDetail, bodyDetail } = useAppSelector((state) => state.faq);
-
-  const handleGetData = useCallback(() => {
-    if (id) {
-      dispatch(faqActions.resetFaqDetail());
-      const params = {
-        id: +id,
-      };
-      dispatch(faqAsyncActions.fetchFaqDetail(params));
-    }
-  }, [id, dispatch]);
+  const { faqDetail, fetchFaqDetail } = useFAQ();
 
   const handleEdit = useCallback(() => {
     router.push(`/customer-service/faq/registration?id=${id}`);
@@ -28,12 +18,11 @@ const FaqDetailComponent = () => {
 
   const handleCancel = useCallback(() => {
     router.push("/customer-service/faq");
-    dispatch(faqActions.resetBodyDetail());
   }, [router, dispatch]);
 
   useEffect(() => {
-    handleGetData();
-  }, [id, handleGetData]);
+    if (id) fetchFaqDetail({ id: Number(id) });
+  }, [id, fetchFaqDetail]);
 
   return (
     <div className="h-full pb-7">
@@ -43,7 +32,7 @@ const FaqDetailComponent = () => {
             Admin {">"} Customer Service {">"} FAQ {">"} Detail
           </div>
         </div>
-        {faqDetail.id === -1 ? (
+        {!faqDetail ? (
           <div className="flex justify-center items-center h-full">
             <div className="w-[34px] h-[37px] animate-spin ">
               <LoadingIcon />
@@ -65,7 +54,7 @@ const FaqDetailComponent = () => {
                   Name
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[70%]">
-                  {faqDetail.name}
+                  {faqDetail.admin.username}
                 </div>
               </div>
 
@@ -83,9 +72,7 @@ const FaqDetailComponent = () => {
                   Category
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[70%]">
-                  {faqDetail.customerServiceCategory
-                    ? faqDetail.customerServiceCategory.title
-                    : "Preparing"}
+                  {faqDetail?.category?.title || "Preparing"}
                 </div>
               </div>
 
@@ -94,19 +81,18 @@ const FaqDetailComponent = () => {
                   Status
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[70%]">
-                  {faqDetail.status}
+                  {faqDetail.status === "inactive" ? "Inactive" : "Active"}
                 </div>
               </div>
 
               <div className="border border-solid border-[#1717171a] text-center flex-1">
                 <div
                   className="ck-content min-h-[50vh] text-left p-3"
-                  dangerouslySetInnerHTML={convertToHTML(bodyDetail.content)}
+                  dangerouslySetInnerHTML={convertToHTML(faqDetail.content)}
                 ></div>
               </div>
             </div>
             <div className="flex gap-3 mt-3 justify-center">
-              {}
               <Button onClick={handleEdit} className="btn btn-secondary btn-md">
                 Edit
               </Button>

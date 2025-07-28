@@ -497,7 +497,7 @@ export default function Table<Item>({
               onChangeItemPerPage={handleChangeItemPerPage}
               hideSizeOptions={hideSizeOptions}
               hideGoPageInput={hideGoPageInput}
-              className="mt-2.5"
+              // className="mt-2.5"
             />
           )}
         </div>

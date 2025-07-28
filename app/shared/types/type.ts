@@ -38,3 +38,7 @@ export type TRequestPage = {
   page: number;
   limit: number;
 };
+export type TErrorResponse = {
+  key: string;
+  message: string;
+};
