@@ -6,6 +6,7 @@ export enum SettingGroup {
   LINK_TREE_WHITEPAPER = "link_tree_whitepaper",
   CONTENT_CLASSIFICATION = "content_classification",
   CONTENT_DATE = "content_date",
+  SUPPORT_AUTO_REPLY = "support_auto_reply",
 }
 
 export enum STATUS {
@@ -72,4 +73,8 @@ export enum COMICS_TYPE {
 export enum SERIES {
   ON_GOING = "ongoing",
   COMPLETED = "completed",
+}
+export enum LEGAL_TYPE {
+  TERM_OF_USE = "terms_of_use",
+  PRIVACY_POLICY = "privacy_policy",
 }

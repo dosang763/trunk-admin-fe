@@ -9,7 +9,8 @@ import { TFilePitch } from "@/app/features/customerService/question-answer/compo
 import { TActionStage } from "@/app/classes/API";
 import { TErrorResponse } from "@/app/shared/types/type";
 import { AxiosError } from "axios";
-import { STATUS } from "@/app/utils/enum";
+import { SettingGroup } from "@/app/utils/enum";
+import adminSettingAPI from "../../configuration/adminSettingAPI";
 
 export type TStatusQA =
   | "pending"
@@ -130,7 +131,8 @@ type TQuestionAndAnswerState = {
   currentPage?: number;
   currentSize?: number;
 
-  isReplyAuto: STATUS;
+  isReplyAuto: boolean;
+  contentReplyAuto: string;
 };
 
 const initialState: TQuestionAndAnswerState = {
@@ -182,7 +184,8 @@ const initialState: TQuestionAndAnswerState = {
   currentPage: 1,
   currentSize: 20,
   bUpdatingMessage: null,
-  isReplyAuto: STATUS.INACTIVE,
+  isReplyAuto: false,
+  contentReplyAuto: "",
 };
 
 const fetchQuestionAndAnswer = createAsyncThunk(
@@ -223,7 +226,6 @@ const updateQuestionAndAnserDetail = createAsyncThunk(
     }
   }
 );
-
 const addNewReponse = createAsyncThunk(
   "add/newResponse",
   async (params: TQuestionAndAnswerOptionsDetails) => {
@@ -231,6 +233,12 @@ const addNewReponse = createAsyncThunk(
     return res.data;
   }
 );
+const fetchAutoReply = createAsyncThunk("questionAndAnswer/fetchAutoReply", async () => {
+  const res = await adminSettingAPI.fetchSettingByGroup({
+    group: SettingGroup.SUPPORT_AUTO_REPLY,
+  });
+  return res.data.data;
+});
 
 const _changeStatusDelete: CaseReducer<TQuestionAndAnswerState, PayloadAction<number>> = (
   state,
@@ -382,6 +390,15 @@ const adminQuestionAndAnswerSlice = createSlice({
         state.bUpdating = "rejected";
         state.bUpdatingMessage = action.payload as TErrorResponse;
       });
+    builder.addCase(fetchAutoReply.fulfilled, (state, action) => {
+      const metaData = Object.values(action.payload.metadata);
+      const foundAutoReply = metaData.find((ele) => ele.key === "enabled");
+      const foundAutoReplyContent = metaData.find((ele) => ele.key === "content");
+      if (foundAutoReply && foundAutoReplyContent) {
+        state.isReplyAuto = foundAutoReply.value === "true";
+        state.contentReplyAuto = foundAutoReplyContent.value;
+      }
+    });
   },
 });
 
@@ -392,6 +409,7 @@ export const adminQuestionAndAnswerAsyncActions = {
   fetchQuestionAndAnswerStatistics,
   updateQuestionAndAnserDetail,
   addNewReponse,
+  fetchAutoReply,
 };
 
 export default adminQuestionAndAnswerSlice.reducer;

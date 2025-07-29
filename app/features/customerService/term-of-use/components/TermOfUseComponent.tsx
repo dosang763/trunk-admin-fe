@@ -1,48 +1,47 @@
+import { useAppDispatch } from "@/app/hooks/common";
 import classNames from "classnames";
-import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
-import {
-  ITermOfUse,
-  termOfUseActions,
-  termOfUseAsyncActions,
-} from "../features/customerService/termOfUseSlice";
-import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { capitalizeFirstLetter } from "../utils/utils";
-import { Button } from "./bases/Button";
-import Table, { IColumn } from "./commons/Table";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import Table, { IColumn } from "@/app/components/commons/Table";
+import { Button } from "@/app/components/bases/Button";
+import { capitalizeFirstLetter } from "@/app/utils/utils";
+import useTermOfUse from "../useTermOfUse";
+import useModal from "@/app/features/modal/useModal";
+import { formatDate } from "@/app/utils/formatDate";
+import { STATUS } from "@/app/utils/enum";
+import { ILegal } from "../type";
+import { legalActions } from "../legalSlice";
 
 const TermOfUseComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { termOfUseList, bUpdating, bDeleting, loading } = useAppSelector(
-    (state) => state.termOfUse,
-  );
-
+  const {
+    legalList,
+    legalFilter,
+    legalFilterPage,
+    bUpdating,
+    bDeleting,
+    loading,
+    fetchTermOfUseList,
+    updateStatusTermOfUse,
+    deleteMultiTermOfUse,
+    updateFilter,
+  } = useTermOfUse();
+  const { openModal } = useModal();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
   const handleRedirectToDetailsPage = useCallback(
     (id: number | undefined) => {
       router.push(`/customer-service/term-of-use/details?termId=${id}`);
     },
-    [router],
+    [router]
   );
-
-  const handleRedirectToRegistrationPage = useCallback(
-    (id: number | undefined) => {
-      router.push(`/customer-service/term-of-use/registration?termId=${id}`);
-    },
-    [router],
-  );
-
   const handleConfirmDeleteRecord = useCallback(async () => {
-    dispatch(termOfUseActions.setLoading(true));
-    await dispatch(termOfUseAsyncActions.deleteTermOfUse({ ids: listActiveCheckbox }));
-    await dispatch(termOfUseAsyncActions.fetchTermOfUseList({ type: "term" }));
-  }, [dispatch, listActiveCheckbox]);
-
+    deleteMultiTermOfUse({ ids: listActiveCheckbox }).finally(() => {
+      fetchTermOfUseList();
+    });
+  }, [fetchTermOfUseList, deleteMultiTermOfUse, listActiveCheckbox]);
   const handleClickDelete = useCallback(async () => {
     if (!listActiveCheckbox.length) {
       dispatch(
@@ -50,72 +49,78 @@ const TermOfUseComponent = () => {
           title: "Delete failed",
           description: "Please select record you wanna delete",
           type: "danger",
-        }),
+        })
       );
       return;
     }
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/confirm",
-        content: "Are you sure you want to delete this record?",
-        onActionHandler: () => handleConfirmDeleteRecord(),
-        confirmText: "Delete",
-        cancelText: "Cancel",
-        customClassnameContent: "font-bold text-[#171717]",
-      }),
-    );
+    openModal({
+      type: "popup/confirm",
+      content: "Are you sure you want to delete this record?",
+      onActionHandler: () => handleConfirmDeleteRecord(),
+      confirmText: "Delete",
+      cancelText: "Cancel",
+      customClassnameContent: "font-bold text-[#171717]",
+    });
   }, [dispatch, handleConfirmDeleteRecord, listActiveCheckbox.length]);
-
   const handleClickPreview = useCallback(
     (dataEditor?: string, title?: string) => {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/preview-notification-modal",
-          propsState: {
-            description: dataEditor,
-            title,
-          },
-        }),
-      );
+      openModal({
+        type: "popup/preview-notification-modal",
+        propsState: {
+          description: dataEditor,
+          title,
+        },
+      });
     },
-    [dispatch],
+    [dispatch]
   );
-
   const handleConfirmToggleStatus = useCallback(
-    async (item: ITermOfUse) => {
-      dispatch(termOfUseActions.setLoading(true));
-      await dispatch(
-        termOfUseAsyncActions.updateTermOfUse({
-          ...item,
-          status: item.status === "active" ? "inactive" : "active",
-          type: "term",
-        }),
-      );
-      await dispatch(termOfUseAsyncActions.fetchTermOfUseList({ type: "term" }));
+    async (item: ILegal) => {
+      updateStatusTermOfUse({
+        id: item.id,
+        status: item.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
+      }).finally(() => {
+        fetchTermOfUseList();
+      });
     },
-    [dispatch],
+    [fetchTermOfUseList, updateStatusTermOfUse]
   );
-
   const handleClickToggleStatus = useCallback(
-    async (item?: ITermOfUse) => {
+    async (item?: ILegal) => {
       if (!item) return;
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/confirm",
-          content: `Would you like to change the status to ${
-            item.status === "active" ? "Inactive" : "Active"
-          }?`,
-          onActionHandler: () => handleConfirmToggleStatus(item),
-          confirmText: "Yes",
-          cancelText: "No",
-          customClassnameContent: "font-bold text-[#171717]",
-        }),
-      );
+      openModal({
+        type: "popup/confirm",
+        content: `Would you like to change the status to ${
+          item.status === "active" ? "Inactive" : "Active"
+        }?`,
+        onActionHandler: () => handleConfirmToggleStatus(item),
+        confirmText: "Yes",
+        cancelText: "No",
+        customClassnameContent: "font-bold text-[#171717]",
+      });
     },
-    [dispatch, handleConfirmToggleStatus],
+    [dispatch, handleConfirmToggleStatus]
   );
-
-  const columns: IColumn<ITermOfUse>[] = [
+  const handleChangeItemPerPage = useCallback(
+    (limit: number) => {
+      updateFilter({ limit, page: 1 });
+      fetchTermOfUseList({
+        limit,
+        page: 1,
+      });
+    },
+    [fetchTermOfUseList]
+  );
+  const handleChangePage = useCallback(
+    (page: number) => {
+      updateFilter({ page });
+      fetchTermOfUseList({
+        page,
+      });
+    },
+    [fetchTermOfUseList]
+  );
+  const columns: IColumn<ILegal>[] = [
     {
       title: "Title",
       dataIndex: "title",
@@ -129,14 +134,14 @@ const TermOfUseComponent = () => {
             title={text?.toString()}
             onClick={() => handleRedirectToDetailsPage(item?.id)}
           >
-            {text}
+            {text as string}
           </div>
         );
       },
     },
     {
       title: "Unique Identifier Name",
-      dataIndex: "uniqueIdentifierName",
+      dataIndex: "version",
       customHeaderTable: "max-w-[50%]",
       customWrapper: "flex justify-center",
       render: (text) => {
@@ -146,7 +151,7 @@ const TermOfUseComponent = () => {
             title={text?.toString()}
             className="text-ellipsis overflow-hidden whitespace-nowrap max-w-[15vw]"
           >
-            {text}
+            {text as string}
           </div>
         );
       },
@@ -164,7 +169,7 @@ const TermOfUseComponent = () => {
       dataIndex: "createdAt",
       render: (text) => {
         if (!text) return "-";
-        return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
+        return formatDate(String(text), "YYYY-MM-DD HH:mm:ss");
       },
     },
     {
@@ -186,7 +191,12 @@ const TermOfUseComponent = () => {
         return (
           <Button
             className="btn btn-primary btn-md px-6 bg-white text-[#000000] border-2 hover:bg-[#ebf5f4]"
-            onClick={() => handleRedirectToRegistrationPage(item?.id)}
+            onClick={() =>
+              router.push({
+                pathname: "term-of-use/edit",
+                query: { termId: item?.id },
+              })
+            }
           >
             Edit
           </Button>
@@ -203,8 +213,8 @@ const TermOfUseComponent = () => {
             className={classNames(
               "flex justify-center items-center btn-primary btn-md w-[90px] cursor-pointer",
               {
-                "bg-sky-600 hover:bg-[#57a0f2]": text === "inactive",
-              },
+                "bg-sky-600 hover:bg-[#57a0f2]": text === STATUS.INACTIVE,
+              }
             )}
             onClick={() => handleClickToggleStatus(item)}
           >
@@ -214,44 +224,40 @@ const TermOfUseComponent = () => {
       },
     },
   ];
-
   const handleChecked = useCallback(
     (listChecked: boolean[]) => {
       const listIdActive: number[] = [];
       listChecked.map((item, index) => {
         if (item === true) {
-          listIdActive.push(termOfUseList[index].id);
+          listIdActive.push(legalList[index].id);
         }
         return;
       });
       setListActiveCheckbox(listIdActive);
     },
-    [termOfUseList],
+    [legalList]
   );
-
   useEffect(() => {
-    dispatch(termOfUseActions.setLoading(true));
-    dispatch(termOfUseAsyncActions.fetchTermOfUseList({ type: "term" }));
-  }, [dispatch]);
-
+    fetchTermOfUseList();
+  }, []);
   useEffect(() => {
     if (bDeleting === "fulfilled") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Delete successfully",
           type: "success",
-        }),
+        })
       );
-      dispatch(termOfUseActions.resetMessageState());
+      dispatch(legalActions.resetMessageState());
     } else if (bDeleting === "rejected") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Delete unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
-      dispatch(termOfUseActions.resetMessageState());
+      dispatch(legalActions.resetMessageState());
     }
 
     if (bUpdating === "fulfilled") {
@@ -259,18 +265,18 @@ const TermOfUseComponent = () => {
         toastMessageActions.addToastMessage({
           title: "Update successfully",
           type: "success",
-        }),
+        })
       );
-      dispatch(termOfUseActions.resetMessageState());
+      dispatch(legalActions.resetMessageState());
     } else if (bUpdating === "rejected") {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
-      dispatch(termOfUseActions.resetMessageState());
+      dispatch(legalActions.resetMessageState());
     }
   }, [dispatch, bDeleting, bUpdating]);
 
@@ -291,17 +297,25 @@ const TermOfUseComponent = () => {
           displayCheckbox
           isRevertIndexNumber
           columns={columns}
-          data={termOfUseList}
+          data={legalList}
           isDisplayHeaderCenter
           customDisplayData="flex flex-row items-center justify-center"
           handleChecked={handleChecked}
-          showPagination={false}
+          showPagination
+          filter={{
+            page: legalFilter.page,
+            size: legalFilter.limit,
+            total: legalFilterPage.total,
+            totalPage: legalFilterPage.totalPages,
+          }}
           loading={loading}
+          handleChangeItemPerPage={handleChangeItemPerPage}
+          handleChangePage={handleChangePage}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button
             className="btn btn-primary btn-md px-6 bg-sky-600 hover:bg-[#57a0f2]"
-            onClick={() => handleRedirectToRegistrationPage(undefined)}
+            onClick={() => router.push("term-of-use/publish")}
           >
             Publish
           </Button>

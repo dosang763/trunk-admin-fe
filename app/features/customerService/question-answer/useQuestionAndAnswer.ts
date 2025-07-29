@@ -6,6 +6,8 @@ import {
 } from "./questionAndAnswerSlice";
 import { useCallback } from "react";
 import { TQuestionAndAnswerOptionsDetails, TQuestionAndAnswerParams } from "./questionAndAnswerAPI";
+import { IUpdateAutoReplyParams } from "@/app/shared/types/adminSetting.type";
+import adminSettingAPI from "../../configuration/adminSettingAPI";
 
 const useQuestionAndAnswer = () => {
   const dispatch = useAppDispatch();
@@ -69,6 +71,21 @@ const useQuestionAndAnswer = () => {
     },
     [dispatch]
   );
+  const fetchAutoReply = useCallback(async () => {
+    return dispatch(adminQuestionAndAnswerAsyncActions.fetchAutoReply());
+  }, [dispatch]);
+  const updateAutoReply = useCallback(
+    async (params: Partial<IUpdateAutoReplyParams>) => {
+      try {
+        await adminSettingAPI.updateAutoReply(params);
+        return true;
+      } catch (err) {
+        console.log(err);
+        return false;
+      }
+    },
+    [dispatch]
+  );
   return {
     ...questionAndAnswerState,
     updateFilter,
@@ -77,6 +94,8 @@ const useQuestionAndAnswer = () => {
     setIsLoading,
     addNewReponse,
     updateQuestionAndAnserDetail,
+    fetchAutoReply,
+    updateAutoReply,
   };
 };
 

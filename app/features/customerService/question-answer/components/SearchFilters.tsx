@@ -3,18 +3,24 @@ import { Input } from "@/app/components/bases/Input";
 import SelectBox from "@/app/components/bases/SelectBox";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import moment from "moment";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { TQuestionAndAnswerFilters } from "../questionAndAnswerSlice";
 import { TDatePicker } from "@/app/components/pages/comics-management/type";
 import { searchByOptions, statusOption, typeOfSubmittedDateOptions } from "../helper";
 import questionAndAnswerAPI from "../questionAndAnswerAPI";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import classNames from "classnames";
-import { STATUS } from "@/app/utils/enum";
 import useModal from "@/app/features/modal/useModal";
 
 const SearchFilters = () => {
-  const { filters, isReplyAuto, updateFilter, fetchQuestionAndAnswer } = useQuestionAndAnswer();
+  const {
+    filters,
+    isReplyAuto,
+    updateFilter,
+    fetchQuestionAndAnswer,
+    fetchAutoReply,
+    updateAutoReply,
+  } = useQuestionAndAnswer();
   const { openModal } = useModal();
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
@@ -58,33 +64,15 @@ const SearchFilters = () => {
     [filters, updateFilter]
   );
   const handleClickToggleAutoReply = useCallback(async () => {
-    if (isReplyAuto === STATUS.ACTIVE) {
-      // await dispatch(
-      //   otherStatAsyncActions.updateOtherStat({
-      //     defaultReadTime: parseInt(deFormatCommaNumber(otherStat.defaultReadTime)),
-      //     reduceTimePerFocus: parseFloat(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-      //     // reduceTimePerFocus: parseInt(deFormatCommaNumber(otherStat.reduceTimePerFocus)),
-      //     refillStaminCost: parseFloat(deFormatCommaNumber(otherStat.refillStaminCost)),
-      //     increasePerTime: parseInt(deFormatCommaNumber(otherStat.increasePerTime)),
-      //     intervalMinutes: parseInt(deFormatCommaNumber(otherStat.intervalMinutes)),
-      //     refillHpCost: parseFloat(deFormatCommaNumber(otherStat.refillHpCost)),
-      //     tokenRefillHp: otherStat.tokenRefillHp,
-      //     fromNumberNft: parseInt(deFormatCommaNumber(otherStat.fromNumberNft)),
-      //     rateDecayHp1: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp1)),
-      //     rateDecayHp2: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp2)),
-      //     rateDecayHp3: parseFloat(deFormatCommaNumber(otherStat.rateDecayHp3)),
-      //     enduranceEffect: parseFloat(deFormatCommaNumber(otherStat.enduranceEffect)),
-      //     defaultLuckRate: parseFloat(deFormatCommaNumber(otherStat.defaultLuckRate)),
-      //     pointOfLuck: parseFloat(deFormatCommaNumber(otherStat.pointOfLuck)),
-      //     qaAutoReplyContent: otherStat.qaAutoReplyContent,
-      //     qaAutoReplyStatus: "inactive",
-      //   })
-      // );
-      // await dispatch(otherStatAsyncActions.fetchOtherStat());
+    if (!isReplyAuto) {
+      await updateAutoReply({
+        enabled: !isReplyAuto,
+      });
+      fetchAutoReply();
     } else {
       openModal({ type: "popup/automated-reply" });
     }
-  }, [openModal]);
+  }, [openModal, isReplyAuto, updateAutoReply]);
   const handleSearch = useCallback(() => {
     fetchQuestionAndAnswer({
       page: 1,
@@ -118,6 +106,12 @@ const SearchFilters = () => {
       return null;
     }
   }, [filters]);
+
+  useEffect(() => {
+    fetchAutoReply();
+  }, [fetchAutoReply]);
+
+  console.log(isReplyAuto);
 
   return (
     <div>
@@ -180,13 +174,13 @@ const SearchFilters = () => {
           Search
         </Button>
         <Button
-          className={classNames("ml-auto font-input px-3 py-[10px] rounded-lg right-2 btn-third", {
-            "btn-primary": isReplyAuto === STATUS.INACTIVE,
-            "btn-third": isReplyAuto === STATUS.ACTIVE,
+          className={classNames("ml-auto font-input px-3 py-[10px] rounded-lg right-2", {
+            "btn-primary": !isReplyAuto,
+            "btn-third": !!isReplyAuto,
           })}
           onClick={handleClickToggleAutoReply}
         >
-          Automated Reply {isReplyAuto === STATUS.INACTIVE ? "Off" : "On"}
+          Automated Reply {!isReplyAuto ? "Off" : "On"}
         </Button>
       </div>
     </div>

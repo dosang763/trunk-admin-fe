@@ -6,7 +6,7 @@ export type TAdminSetting = {
   group: string;
   id: number;
   key: string;
-  metadata: [];
+  metadata: TMetaDataAdminSetting[];
   order: number;
   status: STATUS;
   updatedAt: string;
@@ -21,3 +21,19 @@ export type TSettingUpdate = {
 export type TAdminSettingRequest = {
   settings: TSettingUpdate[];
 };
+export type TMetaDataAdminSetting = {
+  createdAt: string;
+  deletedAt: string | null;
+  id: number;
+  key: string;
+  updatedAt: string;
+  value: string;
+};
+export interface IUpdateAutoReplyParams {
+  enabled: boolean;
+  content: string;
+  delay_minutes: number;
+  admin_username: string;
+  email_template: string;
+  subject_prefix: string;
+}
