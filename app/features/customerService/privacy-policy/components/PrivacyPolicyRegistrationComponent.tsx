@@ -1,22 +1,19 @@
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { useProfileUser } from "../hooks/useProfileUser";
-import { Input } from "./bases/Input";
-import FormWithEditor from "./commons/FormWithEditor";
+import { modalSliceActions } from "../../../modal/modal";
+import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
+import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
+import { useProfileUser } from "../../../../hooks/useProfileUser";
+import { Input } from "../../../../components/bases/Input";
+import FormWithEditor from "../../../../components/commons/FormWithEditor";
 import {
   TPrivacyPolicyRegistrationBody,
   TPrivacyPolicyRegistrationByIdBody,
-} from "../features/customerService/privacyPolicyAPI";
-import {
-  privacyPolicyActions,
-  privacyPolicyAsyncActions,
-} from "../features/customerService/privacyPolicySlice";
-import LoadingIcon from "./icons/LoadingIcon";
-import RadioButton from "./bases/RadioButton";
+} from "../../privacyPolicyAPI";
+import { privacyPolicyActions, privacyPolicyAsyncActions } from "../../privacyPolicySlice";
+import LoadingIcon from "../../../../components/icons/LoadingIcon";
+import RadioButton from "../../../../components/bases/RadioButton";
 
 const PrivacyPolicyRegistrationComponent = () => {
   const router = useRouter();
@@ -123,10 +120,10 @@ const PrivacyPolicyRegistrationComponent = () => {
             description: dataEditor,
             title,
           },
-        }),
+        })
       );
     },
-    [dispatch, getValues],
+    [dispatch, getValues]
   );
 
   const onSubmit = useCallback(
@@ -144,11 +141,11 @@ const PrivacyPolicyRegistrationComponent = () => {
         registrationData.id === -1
           ? privacyPolicyAsyncActions.addPrivacyPolicy(body as TPrivacyPolicyRegistrationBody)
           : privacyPolicyAsyncActions.updatePrivacyPolicy(
-              body as TPrivacyPolicyRegistrationByIdBody,
-            ),
+              body as TPrivacyPolicyRegistrationByIdBody
+            )
       );
     },
-    [getValues, dispatch, registrationData],
+    [getValues, dispatch, registrationData]
   );
 
   useEffect(() => {
@@ -180,7 +177,7 @@ const PrivacyPolicyRegistrationComponent = () => {
         toastMessageActions.addToastMessage({
           title: `${message} successfully`,
           type: "success",
-        }),
+        })
       );
       router.push("/customer-service/privacy-policy");
     } else if (bUpdating === "rejected" || bAdding === "rejected") {
@@ -189,7 +186,7 @@ const PrivacyPolicyRegistrationComponent = () => {
           title: `${message} unsuccessfully`,
           description: "Invalid config",
           type: "danger",
-        }),
+        })
       );
     }
     if (message === "Add") {

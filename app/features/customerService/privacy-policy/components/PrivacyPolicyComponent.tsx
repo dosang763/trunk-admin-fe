@@ -6,41 +6,36 @@ import {
   IPrivacyPolicy,
   privacyPolicyActions,
   privacyPolicyAsyncActions,
-} from "../features/customerService/privacyPolicySlice";
-import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { capitalizeFirstLetter } from "../utils/utils";
-import { Button } from "./bases/Button";
-import Table, { IColumn } from "./commons/Table";
-import { modalSliceActions } from "../features/modal/modal";
-import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+} from "../../privacyPolicySlice";
+import { ILegal } from "../../legal/type";
+import { useProfileUser } from "@/app/hooks/useProfileUser";
+import Table, { IColumn } from "@/app/components/commons/Table";
+import { modalSliceActions } from "@/app/features/modal/modal";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import { useAppDispatch } from "@/app/hooks/common";
+import { capitalizeFirstLetter } from "@/app/utils/utils";
+import { Button } from "@/app/components/bases/Button";
+import useLegal from "../../legal/useLegal";
+import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
 
 const PrivacyPolicyComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { privacyPolicyList, bDeleting, loading } = useAppSelector((state) => state.privacyPolicy);
-
+  const { legalList, loading, fetchLegalList, deleteMultiLegal } = useLegal();
+  const { username } = useProfileUser();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
   const handleRedirectToDetailsPage = useCallback(
     (id: number | undefined) => {
-      router.push(`/customer-service/privacy-policy/details?privacyPolicyId=${id}`);
+      router.push(`/customer-service/privacy-policy/detail?privacyPolicyId=${id}`);
     },
-    [router],
+    [router]
   );
-
-  const handleRedirectToRegistrationPage = useCallback(
-    (id: number | undefined) => {
-      router.push(`/customer-service/privacy-policy/registration?privacyPolicyId=${id}`);
-    },
-    [router],
-  );
-
   const handleConfirmedDelete = useCallback(async () => {
-    dispatch(privacyPolicyActions.setLoading(true));
-    await dispatch(privacyPolicyAsyncActions.deletePrivacyPolicy({ ids: listActiveCheckbox }));
-    await dispatch(privacyPolicyAsyncActions.fetchPrivacyPolicyList({ type: "policy" }));
-  }, [dispatch, listActiveCheckbox]);
-
+    deleteMultiLegal({ ids: listActiveCheckbox }).finally(() => {
+      fetchLegalList();
+    });
+  }, [deleteMultiLegal, fetchLegalList, listActiveCheckbox]);
   const handleClickDelete = useCallback(async () => {
     if (!listActiveCheckbox.length) {
       dispatch(
@@ -48,7 +43,7 @@ const PrivacyPolicyComponent = () => {
           title: "Delete failed",
           description: "Delete unsuccessfully",
           type: "danger",
-        }),
+        })
       );
       return;
     }
@@ -60,10 +55,9 @@ const PrivacyPolicyComponent = () => {
         confirmText: "Delete",
         cancelText: "Cancel",
         customClassnameContent: "font-bold text-[#171717]",
-      }),
+      })
     );
   }, [dispatch, handleConfirmedDelete, listActiveCheckbox.length]);
-
   const handleClickPreview = useCallback(
     (dataEditor?: string, title?: string) => {
       dispatch(
@@ -73,30 +67,25 @@ const PrivacyPolicyComponent = () => {
             description: dataEditor,
             title,
           },
-        }),
+        })
       );
     },
-    [dispatch],
+    [dispatch]
   );
-
   const handleConfirmedToggleStatus = useCallback(
-    async (item?: IPrivacyPolicy) => {
+    async (item?: ILegal) => {
       if (!item) return;
-      dispatch(privacyPolicyActions.setLoading(true));
-      await dispatch(
-        privacyPolicyAsyncActions.updatePrivacyPolicy({
-          ...item,
-          status: item.status === "active" ? "inactive" : "active",
-          type: "policy",
-        }),
-      );
-      await dispatch(privacyPolicyAsyncActions.fetchPrivacyPolicyList({ type: "policy" }));
+      updateStatusTermOfUse({
+        id: item.id,
+        status: item.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
+      }).finally(() => {
+        fetchTermOfUseList();
+      });
     },
-    [dispatch],
+    [dispatch]
   );
-
   const handleClickToggleStatus = useCallback(
-    async (item?: IPrivacyPolicy) => {
+    async (item?: ILegal) => {
       if (!item) return;
       dispatch(
         modalSliceActions.addToQueue({
@@ -108,13 +97,12 @@ const PrivacyPolicyComponent = () => {
           confirmText: "Yes",
           cancelText: "No",
           customClassnameContent: "font-bold text-[#171717]",
-        }),
+        })
       );
     },
-    [dispatch, handleConfirmedToggleStatus],
+    [dispatch, handleConfirmedToggleStatus]
   );
-
-  const columns: IColumn<IPrivacyPolicy>[] = [
+  const columns: IColumn<ILegal>[] = [
     {
       title: "Title",
       dataIndex: "title",
@@ -128,14 +116,14 @@ const PrivacyPolicyComponent = () => {
             className="text-sky-600 cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[20vw]"
             onClick={() => handleRedirectToDetailsPage(item?.id)}
           >
-            {text}
+            {text as string}
           </div>
         );
       },
     },
     {
       title: "Unique Identifier Name",
-      dataIndex: "uniqueIdentifierName",
+      dataIndex: "name",
       customHeaderTable: "max-w-[50%]",
       customWrapper: "flex justify-center",
       render: (text) => {
@@ -145,7 +133,7 @@ const PrivacyPolicyComponent = () => {
             title={text?.toString()}
             className="text-ellipsis overflow-hidden whitespace-nowrap max-w-[15vw]"
           >
-            {text}
+            {text as string}
           </div>
         );
       },
@@ -155,7 +143,7 @@ const PrivacyPolicyComponent = () => {
       dataIndex: "name",
       render: (text) => {
         if (!text) return "-";
-        return <>{text}</>;
+        return <>{username}</>;
       },
     },
     {
@@ -185,7 +173,12 @@ const PrivacyPolicyComponent = () => {
         return (
           <Button
             className="btn btn-primary btn-md px-6 bg-white text-[#000000] border-2 hover:bg-[#ebf5f4]"
-            onClick={() => handleRedirectToRegistrationPage(item?.id)}
+            onClick={() =>
+              router.push({
+                pathname: "/customer-service/privacy-policy/edit",
+                query: { privacyPolicyId: item?.id },
+              })
+            }
           >
             Edit
           </Button>
@@ -203,7 +196,7 @@ const PrivacyPolicyComponent = () => {
               "flex justify-center items-center btn-primary btn-md w-[90px] cursor-pointer",
               {
                 "bg-sky-600 hover:bg-[#57a0f2]": text === "inactive",
-              },
+              }
             )}
             onClick={() => handleClickToggleStatus(item)}
           >
@@ -213,45 +206,25 @@ const PrivacyPolicyComponent = () => {
       },
     },
   ];
-
   const handleChecked = useCallback(
     (listChecked: boolean[]) => {
       const listIdActive: number[] = [];
       listChecked.map((item, index) => {
         if (item === true) {
-          listIdActive.push(privacyPolicyList[index].id);
+          listIdActive.push(legalList[index].id);
         }
         return;
       });
       setListActiveCheckbox(listIdActive);
     },
-    [privacyPolicyList],
+    [legalList]
   );
 
   useEffect(() => {
-    dispatch(privacyPolicyActions.setLoading(true));
-    dispatch(privacyPolicyAsyncActions.fetchPrivacyPolicyList({ type: "policy" }));
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (bDeleting === "fulfilled") {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Delete successfully",
-          type: "success",
-        }),
-      );
-    } else if (bDeleting === "rejected") {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Delete unsuccessfully",
-          description: "Invalid config",
-          type: "danger",
-        }),
-      );
-    }
-    dispatch(privacyPolicyActions.resetDeleting());
-  }, [dispatch, bDeleting]);
+    fetchLegalList({
+      type: LEGAL_TYPE.PRIVACY_POLICY,
+    });
+  }, []);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
@@ -270,17 +243,17 @@ const PrivacyPolicyComponent = () => {
           displayCheckbox
           isRevertIndexNumber
           columns={columns}
-          data={privacyPolicyList}
+          data={legalList}
           isDisplayHeaderCenter
           customDisplayData="flex flex-row items-center justify-center"
           handleChecked={handleChecked}
-          showPagination={false}
+          showPagination
           loading={loading}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button
             className="btn btn-primary btn-md px-6 bg-sky-600 hover:bg-[#57a0f2]"
-            onClick={() => handleRedirectToRegistrationPage(undefined)}
+            onClick={() => router.push("/customer-service/privacy-policy/publish")}
           >
             Publish
           </Button>

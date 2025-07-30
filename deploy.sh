@@ -50,6 +50,7 @@ ssh -p "$SERVER_PORT" "$SERVER_USER@$SERVER_IP" << EOF
     cd "$REMOTE_DIR" || exit 1
 
     rm -rf /home/sotatek/trunk/fe-admin/app
+    rm -rf /home/sotatek/trunk/fe-admin/pages
 
     echo "📦 Giải nén file $ARCHIVE_NAME..."
     tar --overwrite --remove-files -xzf "$ARCHIVE_NAME"
