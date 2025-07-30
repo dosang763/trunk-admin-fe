@@ -37,9 +37,6 @@ const FormWithEditor: React.FC<IFormEditor> & { Column: typeof FormColumn } = ({
 }) => {
   // const Editor = dynamic(() => import("./TextEditor"), { ssr: false });
   const [dataEditor, setDataEditor] = useState("");
-
-  console.log(dataEditor);
-
   const editorRef = useRef();
   const [editorLoaded, setEditorLoaded] = useState(false);
   const { CKEditor, Editor } = editorRef.current || {

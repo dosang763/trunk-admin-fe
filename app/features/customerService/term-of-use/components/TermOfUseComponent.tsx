@@ -6,12 +6,12 @@ import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSli
 import Table, { IColumn } from "@/app/components/commons/Table";
 import { Button } from "@/app/components/bases/Button";
 import { capitalizeFirstLetter } from "@/app/utils/utils";
-import useTermOfUse from "../useTermOfUse";
 import useModal from "@/app/features/modal/useModal";
 import { formatDate } from "@/app/utils/formatDate";
-import { STATUS } from "@/app/utils/enum";
-import { ILegal } from "../type";
-import { legalActions } from "../legalSlice";
+import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
+import { ILegal } from "../../legal/type";
+import { legalActions } from "../../legal/legalSlice";
+import useLegal from "../../legal/useLegal";
 
 const TermOfUseComponent = () => {
   const router = useRouter();
@@ -23,11 +23,11 @@ const TermOfUseComponent = () => {
     bUpdating,
     bDeleting,
     loading,
-    fetchTermOfUseList,
-    updateStatusTermOfUse,
-    deleteMultiTermOfUse,
+    fetchLegalList,
+    updateStatusLegal,
+    deleteMultiLegal,
     updateFilter,
-  } = useTermOfUse();
+  } = useLegal();
   const { openModal } = useModal();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
@@ -38,10 +38,10 @@ const TermOfUseComponent = () => {
     [router]
   );
   const handleConfirmDeleteRecord = useCallback(async () => {
-    deleteMultiTermOfUse({ ids: listActiveCheckbox }).finally(() => {
-      fetchTermOfUseList();
+    deleteMultiLegal({ ids: listActiveCheckbox }).finally(() => {
+      fetchLegalList();
     });
-  }, [fetchTermOfUseList, deleteMultiTermOfUse, listActiveCheckbox]);
+  }, [fetchLegalList, deleteMultiLegal, listActiveCheckbox]);
   const handleClickDelete = useCallback(async () => {
     if (!listActiveCheckbox.length) {
       dispatch(
@@ -76,14 +76,14 @@ const TermOfUseComponent = () => {
   );
   const handleConfirmToggleStatus = useCallback(
     async (item: ILegal) => {
-      updateStatusTermOfUse({
+      updateStatusLegal({
         id: item.id,
         status: item.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
       }).finally(() => {
-        fetchTermOfUseList();
+        fetchLegalList();
       });
     },
-    [fetchTermOfUseList, updateStatusTermOfUse]
+    [fetchLegalList, updateStatusLegal]
   );
   const handleClickToggleStatus = useCallback(
     async (item?: ILegal) => {
@@ -104,21 +104,21 @@ const TermOfUseComponent = () => {
   const handleChangeItemPerPage = useCallback(
     (limit: number) => {
       updateFilter({ limit, page: 1 });
-      fetchTermOfUseList({
+      fetchLegalList({
         limit,
         page: 1,
       });
     },
-    [fetchTermOfUseList]
+    [fetchLegalList]
   );
   const handleChangePage = useCallback(
     (page: number) => {
       updateFilter({ page });
-      fetchTermOfUseList({
+      fetchLegalList({
         page,
       });
     },
-    [fetchTermOfUseList]
+    [fetchLegalList]
   );
   const columns: IColumn<ILegal>[] = [
     {
@@ -238,7 +238,9 @@ const TermOfUseComponent = () => {
     [legalList]
   );
   useEffect(() => {
-    fetchTermOfUseList();
+    fetchLegalList({
+      type: LEGAL_TYPE.TERM_OF_USE,
+    });
   }, []);
   useEffect(() => {
     if (bDeleting === "fulfilled") {

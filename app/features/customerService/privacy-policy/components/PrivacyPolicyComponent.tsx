@@ -2,11 +2,6 @@ import classNames from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
-import {
-  IPrivacyPolicy,
-  privacyPolicyActions,
-  privacyPolicyAsyncActions,
-} from "../../privacyPolicySlice";
 import { ILegal } from "../../legal/type";
 import { useProfileUser } from "@/app/hooks/useProfileUser";
 import Table, { IColumn } from "@/app/components/commons/Table";
@@ -21,7 +16,7 @@ import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
 const PrivacyPolicyComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { legalList, loading, fetchLegalList, deleteMultiLegal } = useLegal();
+  const { legalList, loading, fetchLegalList, deleteMultiLegal, updateStatusLegal } = useLegal();
   const { username } = useProfileUser();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
@@ -33,7 +28,9 @@ const PrivacyPolicyComponent = () => {
   );
   const handleConfirmedDelete = useCallback(async () => {
     deleteMultiLegal({ ids: listActiveCheckbox }).finally(() => {
-      fetchLegalList();
+      fetchLegalList({
+        type: LEGAL_TYPE.PRIVACY_POLICY,
+      });
     });
   }, [deleteMultiLegal, fetchLegalList, listActiveCheckbox]);
   const handleClickDelete = useCallback(async () => {
@@ -75,14 +72,16 @@ const PrivacyPolicyComponent = () => {
   const handleConfirmedToggleStatus = useCallback(
     async (item?: ILegal) => {
       if (!item) return;
-      updateStatusTermOfUse({
+      updateStatusLegal({
         id: item.id,
         status: item.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
       }).finally(() => {
-        fetchTermOfUseList();
+        fetchLegalList({
+          type: LEGAL_TYPE.PRIVACY_POLICY,
+        });
       });
     },
-    [dispatch]
+    [updateStatusLegal, fetchLegalList]
   );
   const handleClickToggleStatus = useCallback(
     async (item?: ILegal) => {

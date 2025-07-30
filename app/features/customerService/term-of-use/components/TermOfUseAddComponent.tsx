@@ -3,19 +3,21 @@ import { useCallback } from "react";
 import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../../../hooks/common";
 import TermOfUseForm, { TFormValues } from "./TermOfUseForm";
-import useTermOfUse from "../useTermOfUse";
+import useLegal from "../../legal/useLegal";
+import { LEGAL_TYPE } from "@/app/utils/enum";
 
 const TermOfUseAddComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { addTermOfUse } = useTermOfUse();
+  const { addLegal } = useLegal();
 
   const onSubmit = useCallback(
     async (data: TFormValues) => {
       try {
-        await addTermOfUse({
+        await addLegal({
           ...data,
           version: "1.0.0",
+          type: LEGAL_TYPE.TERM_OF_USE,
         });
         dispatch(
           toastMessageActions.addToastMessage({

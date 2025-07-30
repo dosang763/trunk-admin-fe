@@ -190,33 +190,5 @@ const PrivactPolicyForm = ({ dataForm, onSubmit }: PrivactPolicyFormProps) => {
       </div>
     </div>
   );
-  // return (
-  //   <>
-  //     <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
-  //       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
-  //         Admin {">"} Custemer Service {">"} Term of Use {">"} Registration
-  //       </div>
-  //       <div className="relative flex flex-col border-t gap-5 pl-6 pt-3">
-  //         <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">Term of Use</p>
-  //         <div className="relative gap-6 flex flex-row pl-6">
-  //           <div className="active-route" />
-  //           <p className="font-medium text-[#171717]/90 w-full text-[14px]">
-  //             {termId && termId !== "undefined" ? "Edit Post" : "Create New Post"}
-  //           </p>
-  //         </div>
-  //       </div>
-  //       <div className="col-span-1 border-t">
-  //         <FormWithEditor
-  //           dataDescription={dataForm?.content || ""}
-  //           onCancel={() => router.push("/customer-service/term-of-use")}
-  //           columns={cols}
-  //           onPreview={handlePreview}
-  //           onSubmit={handleSubmit}
-  //           isDisabledSubmitBtn={watch("title")?.trim().length <= 0}
-  //         />
-  //       </div>
-  //     </div>
-  //   </>
-  // );
 };
 export default PrivactPolicyForm;

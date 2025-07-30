@@ -1,15 +1,15 @@
 import { useCallback, useEffect } from "react";
 import { useRouter } from "next/router";
-import useTermOfUse from "../useTermOfUse";
 import { formatDate } from "@/app/utils/formatDate";
 import { useProfileUser } from "@/app/hooks/useProfileUser";
 import { convertToHTML } from "@/app/utils/format";
 import { Button } from "@/app/components/bases/Button";
+import useLegal from "../../legal/useLegal";
 
 const TermOfUseDetailsComponent = () => {
   const router = useRouter();
   const user = useProfileUser();
-  const { fetchTermOfUseDetailById, legalDetail } = useTermOfUse();
+  const { fetchLegalDetailById, legalDetail } = useLegal();
   const { termId } = router.query;
 
   const handleClickEdit = useCallback(() => {
@@ -24,7 +24,7 @@ const TermOfUseDetailsComponent = () => {
     (async () => {
       if (termId) {
         const params = { id: +termId };
-        fetchTermOfUseDetailById(params);
+        fetchLegalDetailById(params);
       }
     })();
   }, [termId]);

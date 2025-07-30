@@ -3,21 +3,23 @@ import { useCallback, useEffect } from "react";
 import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../../../hooks/common";
 import TermOfUseForm, { TFormValues } from "./TermOfUseForm";
-import useTermOfUse from "../useTermOfUse";
+import useLegal from "../../legal/useLegal";
+import { LEGAL_TYPE } from "@/app/utils/enum";
 
 const TermOfUseEditComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { legalDetail, updateTermOfUse, fetchTermOfUseDetailById } = useTermOfUse();
+  const { legalDetail, updateLegal, fetchLegalDetailById } = useLegal();
   const { termId } = router.query;
 
   const onSubmit = useCallback(
     async (data: TFormValues) => {
       try {
-        await updateTermOfUse({
+        await updateLegal({
           ...data,
           id: Number(termId),
           version: "1.0.0",
+          type: LEGAL_TYPE.TERM_OF_USE,
         });
         dispatch(
           toastMessageActions.addToastMessage({
@@ -42,9 +44,9 @@ const TermOfUseEditComponent = () => {
 
   useEffect(() => {
     if (termId) {
-      fetchTermOfUseDetailById({ id: Number(termId) });
+      fetchLegalDetailById({ id: Number(termId) });
     }
-  }, [termId, fetchTermOfUseDetailById]);
+  }, [termId, fetchLegalDetailById]);
   return <TermOfUseForm dataForm={legalDetail} onSubmit={onSubmit} />;
 };
 

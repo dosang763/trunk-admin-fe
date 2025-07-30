@@ -8,10 +8,10 @@ import { useProfileUser } from "@/app/hooks/useProfileUser";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { ILegal, TLegalFormBody } from "../type";
-import useTermOfUse from "../useTermOfUse";
-import { legalActions } from "../legalSlice";
+import { ILegal, TLegalFormBody } from "../../legal/type";
+import { legalActions } from "../../legal/legalSlice";
 import { STATUS } from "@/app/utils/enum";
+import useLegal from "../../legal/useLegal";
 
 export type TFormValues = Omit<TLegalFormBody, "type" | "version">;
 
@@ -24,7 +24,7 @@ const TermOfUseForm = ({ dataForm, onSubmit }: TermOfUseFormProps) => {
   const { termId } = router.query;
   const dispatch = useAppDispatch();
   const user = useProfileUser();
-  const { bAdding, bUpdating, resetState } = useTermOfUse();
+  const { bAdding, bUpdating, resetState } = useLegal();
   const { control, getValues, setValue, reset, watch } = useForm<TFormValues>();
   const cols = [
     <FormWithEditor.Column title="Name" item={<>{user.username}</>} key="Name" />,

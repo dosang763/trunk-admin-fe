@@ -44,7 +44,7 @@ import detailBasicInfoReducer from "./features/detailBasicInfo/detailBasicInfoSl
 import faqReducer from "./features/customerService/faq/faqSlice";
 import adminNotificationsReducer from "./features/customerService/notifications/notificationsSlice";
 import categoriesReducer from "./features/customerService/categoriesSlice";
-import legalReducer from "./features/customerService/term-of-use/legalSlice";
+import legalReducer from "./features/customerService/legal/legalSlice";
 import privacyPolicyReducer from "./features/customerService/privacyPolicySlice";
 import distributeNftReducer from "./features/distributeNft/distributeNftSlice";
 import memberSanctionsReducer from "./features/memberSanctions/memberSanctionsSlice";
