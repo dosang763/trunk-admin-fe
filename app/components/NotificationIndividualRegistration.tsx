@@ -1,12 +1,12 @@
 import moment from "moment";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { TNotificationsOptionsDetail } from "../features/customerService/notificationsAPI";
 import {
   adminNotificationsActions,
   adminNotificationsAsyncActions,
 } from "../features/customerService/notifications/notificationsSlice";
+import { TNotificationsOptionsDetail } from "../features/customerService/notificationsAPI";
 import { modalSliceActions } from "../features/modal/modal";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { useProfileUser } from "../hooks/useProfileUser";
@@ -14,23 +14,36 @@ import { removeEmptyElementFromObj } from "../utils/utils";
 import { Input } from "./bases/Input";
 import DatePicker from "./commons/DatePicker";
 import FormWithEditor from "./commons/FormWithEditor";
-import LoadingIcon from "./icons/LoadingIcon";
 
 const NotificationIndividualRegistration = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const user = useProfileUser();
 
+  const getUsedIdsDetail = useCallback((recipients: any[]): number[] => {
+    if (!recipients || !Array.isArray(recipients)) {
+      return [];
+    }
+    return recipients.map((recipient: any) => recipient.userId);
+  }, []);
+
   const { id } = router.query;
   const {
     bodyDetail,
-    bSystemUpdating,
-    bSystemAdding,
     notificationsDetail,
     userListId,
     listUserIdRegistrationIndividual,
+    bUserAdding,
+    bUserUpdating,
   } = useAppSelector((state) => state.adminNotifications);
-  const { control, getValues, reset, setValue, watch } = useForm({
+
+  const { control, getValues, reset, setValue, watch } = useForm<{
+    name: string;
+    userNumber: number;
+    title: string;
+    date: string;
+    status: string;
+  }>({
     defaultValues: {
       name: bodyDetail.name || user.username || "",
       userNumber: userListId.length || 0,
@@ -39,8 +52,6 @@ const NotificationIndividualRegistration = () => {
       status: bodyDetail.status || "active",
     },
   });
-  const [isLoadingUserNumber, setLoadingUserNumber] = useState(!userListId.length);
-  const [isLoading, setIsLoading] = useState(id && bodyDetail.id === -1);
 
   const handleChangeDate = useCallback(
     (value: string, key: string) => {
@@ -55,13 +66,22 @@ const NotificationIndividualRegistration = () => {
 
   const handleShowPopupIndividual = useCallback(
     (id: number | string | undefined) => {
-      const propsState = id
-        ? {
-            notificationId: id,
-          }
-        : {
-            listUserIdData: listUserIdRegistrationIndividual,
-          };
+      let recipientsData: any[] = [];
+      if (id && notificationsDetail && (notificationsDetail as any).recipients) {
+        recipientsData = (notificationsDetail as any).recipients.map((recipient: any) => ({
+          id: recipient.userId,
+          email: recipient.user?.email || recipient.user?.socialId || `User ${recipient.userId}`,
+          social: recipient.user?.social || null,
+          userSanctions: recipient.user?.userSanctions || null,
+        }));
+      }
+
+      const propsState = {
+        notificationId: id ? +id : undefined,
+        listUserIdData:
+          recipientsData.length > 0 ? recipientsData : listUserIdRegistrationIndividual,
+      };
+
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/user-id-individual",
@@ -70,7 +90,7 @@ const NotificationIndividualRegistration = () => {
       );
       return;
     },
-    [dispatch, listUserIdRegistrationIndividual]
+    [dispatch, listUserIdRegistrationIndividual, notificationsDetail]
   );
 
   const cols = [
@@ -80,23 +100,14 @@ const NotificationIndividualRegistration = () => {
         <Controller
           name="userNumber"
           control={control}
-          render={({ field }) =>
-            // <Input {...field} className="input-border input-sm w-full" />
-            isLoadingUserNumber ? (
-              <div className="flex justify-center w-full">
-                <div className="w-[15px] h-[17px] animate-spin">
-                  <LoadingIcon />
-                </div>
-              </div>
-            ) : (
-              <div
-                onClick={() => handleShowPopupIndividual(id as string)}
-                className="w-full min-h-[24px] text-center cursor-pointer"
-              >
-                {field.value}
-              </div>
-            )
-          }
+          render={({ field }) => (
+            <div
+              onClick={() => handleShowPopupIndividual(id as string)}
+              className="w-full min-h-[24px] text-center cursor-pointer"
+            >
+              {field.value}
+            </div>
+          )}
         />
       }
       key="Name"
@@ -180,28 +191,60 @@ const NotificationIndividualRegistration = () => {
   const onSubmit = useCallback(
     async (dataEditor: string) => {
       const [title] = getValues(["title"]);
+
       if (title) {
         const formValues = getValues();
-        const { id } = bodyDetail;
+        const { id: bodyDetailId } = bodyDetail;
+        let usedIdsDetail: number[] = [];
+        if (notificationsDetail && (notificationsDetail as any).recipients) {
+          usedIdsDetail = getUsedIdsDetail((notificationsDetail as any).recipients);
+        }
         const body = removeEmptyElementFromObj({
           ...formValues,
-          description: dataEditor,
-          startTheActiveTime: bodyDetail.from ? bodyDetail.from : moment().format("YYYY-MM-DD"),
-          endTheActiveTime: bodyDetail.to ? bodyDetail.to : moment().format("YYYY-MM-DD"),
-          userIds: userListId,
+          content: dataEditor,
+          startTime: bodyDetail.from
+            ? moment(bodyDetail.from).unix()
+            : moment().startOf("day").unix(),
+          endTime: bodyDetail.to ? moment(bodyDetail.to).unix() : moment().endOf("day").unix(),
+          userIds: usedIdsDetail,
+          name: formValues.name,
+          title: formValues.title,
+          status: formValues.status,
         });
-        if (id !== -1) {
-          (body as TNotificationsOptionsDetail).id = id;
+
+        if (bodyDetailId !== -1) {
+          (body as TNotificationsOptionsDetail).id = bodyDetailId;
         }
-        await dispatch(
-          bodyDetail.id !== -1
-            ? adminNotificationsAsyncActions.updateNotificationsDetail(body)
-            : adminNotificationsAsyncActions.addSystemNotifications(body)
-        );
+
+        if (id) {
+          const updateBody = {
+            ...body,
+            id: +id,
+          };
+
+          await dispatch(adminNotificationsAsyncActions.updateNotificationsDetailUser(updateBody));
+        } else {
+          await dispatch(adminNotificationsAsyncActions.addUserNotifications(body));
+        }
+
         handleResetFormData();
+
+        dispatch(adminNotificationsActions.setCurrentType("individual"));
+        dispatch(adminNotificationsActions.handleChangeFilter({ page: 1 }));
+        router.push("/customer-service/notifications");
+        dispatch(adminNotificationsActions.resetBodyDetail());
       }
     },
-    [getValues, dispatch, bodyDetail, handleResetFormData, userListId]
+    [
+      getValues,
+      dispatch,
+      bodyDetail,
+      handleResetFormData,
+      userListId,
+      router,
+      id,
+      notificationsDetail,
+    ]
   );
 
   const handlePreview = useCallback(
@@ -223,10 +266,19 @@ const NotificationIndividualRegistration = () => {
 
   const setFormValues = useCallback(() => {
     const { userIds, title, status } = bodyDetail;
-    setValue("userNumber", userIds?.length || 0);
-    setValue("title", title);
+
+    let userNumber = 0;
+    if (notificationsDetail && (notificationsDetail as any).recipients) {
+      userNumber = (notificationsDetail as any).recipients.length;
+    } else {
+      userNumber = userIds?.length || 0;
+    }
+
+    setValue("userNumber", userNumber);
+    const titleToSet = id && notificationsDetail ? notificationsDetail.title : title;
+    setValue("title", titleToSet);
     setValue("status", status);
-  }, [bodyDetail, setValue]);
+  }, [bodyDetail, setValue, notificationsDetail, id]);
 
   const handleGetData = useCallback(async () => {
     const params = JSON.parse(localStorage.getItem("paramsList") || "{}");
@@ -234,24 +286,26 @@ const NotificationIndividualRegistration = () => {
       const params = {
         id: +id,
       };
-      await dispatch(adminNotificationsAsyncActions.fetchNotificationsDetail(params));
+      await dispatch(adminNotificationsAsyncActions.fetchIndividualNotificationsDetail(params));
     } else if (!userListId.length && bodyDetail.id === -1 && params && !id) {
-      setLoadingUserNumber(true);
       await dispatch(adminNotificationsAsyncActions.fetchListUserId(params));
     }
-    setLoadingUserNumber(false);
   }, [id, dispatch, bodyDetail, userListId]);
 
   const handleCancel = useCallback(() => {
     dispatch(adminNotificationsActions.setCurrentType("individual"));
-    // dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
+    dispatch(adminNotificationsActions.handleChangeFilter({ page: 1 }));
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
   }, [router, dispatch]);
 
   useEffect(() => {
-    setValue("userNumber", userListId.length);
-  }, [userListId]);
+    if (id && notificationsDetail && (notificationsDetail as any).recipients) {
+      setValue("userNumber", (notificationsDetail as any).recipients.length);
+    } else {
+      setValue("userNumber", userListId.length);
+    }
+  }, [userListId, notificationsDetail, setValue, id]);
 
   useEffect(() => {
     handleGetData();
@@ -260,73 +314,47 @@ const NotificationIndividualRegistration = () => {
   useEffect(() => {
     if (bodyDetail.id !== -1) {
       setFormValues();
-      setIsLoading(false);
-    } else {
+    } else if (!id) {
       setValue("name", user.username || "");
     }
-  }, [bodyDetail.id, user.username, setValue]);
+  }, [bodyDetail.id, user.username, setValue, id]);
 
   useEffect(() => {
-    // const message = bUpdating ? "Edit" : "Add";
-    // if (bUpdating === "fulfilled" || bAdding === "fulfilled") {
-    //   dispatch(
-    //     toastMessageActions.addToastMessage({
-    //       title: `${message} successfully`,
-    //       type: "success",
-    //     })
-    //   );
-    //   dispatch(adminNotificationsActions.setCurrentType("individual"));
-    //   dispatch(adminNotificationsActions.handleChangeFilter({ type: "individual" }));
-    //   router.push("/customer-service/notifications");
-    // } else if (bUpdating === "rejected" || bAdding === "rejected") {
-    //   dispatch(
-    //     toastMessageActions.addToastMessage({
-    //       title: `${message} unsuccessfully`,
-    //       description: "Invalid config",
-    //       type: "danger",
-    //     })
-    //   );
-    // }
-    // dispatch(
-    //   message === "Edit"
-    //     ? adminNotificationsActions.resetUpdating()
-    //     : adminNotificationsActions.resetAdding()
-    // );
-  }, [dispatch]);
+    if (id && notificationsDetail && notificationsDetail.id !== -1) {
+      setFormValues();
+    }
+  }, [notificationsDetail, id, setFormValues]);
+
+  // Reset notificationsDetail when creating new notification (no id)
+  useEffect(() => {
+    if (!id) {
+      dispatch(adminNotificationsActions.resetNotificationsDetail());
+    }
+  }, [id, dispatch]);
 
   return (
     <div className="h-full pb-7">
-      {isLoading ? (
-        <div className="flex justify-center w-full h-full items-center">
-          <div className="w-[35px] h-[37px] animate-spin">
-            <LoadingIcon />
+      <div className="h-full pb-7 px-9 mt-3">
+        <div className="flex flex-row items-center justify-between mb-4">
+          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center border-b pb-3 w-full">
+            Admin {">"} Customer Service {">"} Notifications {">"} Registration
           </div>
         </div>
-      ) : (
-        <div className="h-full pb-7 px-9 mt-3">
-          <div className="flex flex-row items-center justify-between mb-4">
-            <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center border-b pb-3 w-full">
-              Admin {">"} Customer Service {">"} Notifications {">"} Registration
-            </div>
-          </div>
-          <div className="flex flex-row items-center justify-between mb-4">
-            <h3 className="font-bold text-[#171717]/90 w-full text-[18px] underline">
-              Announcement
-            </h3>
-          </div>
-          <div className="mb-2 font-bold text-[#171717]/90 w-full text-[17px] pl-[15px] gap-16">
-            {id ? "Edit" : "Create New"} Post
-          </div>
-          <FormWithEditor
-            // dataDescription={bodyDetail.description}
-            onCancel={handleCancel}
-            columns={cols}
-            onPreview={handlePreview}
-            onSubmit={onSubmit}
-            isDisabledSubmitBtn={watch("title").trim().length <= 0}
-          />
+        <div className="flex flex-row items-center justify-between mb-4">
+          <h3 className="font-bold text-[#171717]/90 w-full text-[18px] underline">Announcement</h3>
         </div>
-      )}
+        <div className="mb-2 font-bold text-[#171717]/90 w-full text-[17px] pl-[15px] gap-16">
+          {id ? "Edit" : "Create New"} Post
+        </div>
+        <FormWithEditor
+          dataDescription={notificationsDetail.content}
+          onCancel={handleCancel}
+          columns={cols}
+          onPreview={handlePreview}
+          onSubmit={onSubmit}
+          isDisabledSubmitBtn={watch("title")?.trim().length <= 0}
+        />
+      </div>
     </div>
   );
 };

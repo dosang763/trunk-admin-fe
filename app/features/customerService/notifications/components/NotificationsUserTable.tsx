@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { adminNotificationsActions, TDataListNotifications } from "../notificationsSlice";
+import { adminNotificationsActions, TDataListUserNotifications } from "../notificationsSlice";
 import { modalSliceActions } from "../../../modal/modal";
 import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../../../hooks/common";
@@ -68,7 +68,7 @@ const NotificationsUserTable = () => {
     [dispatch]
   );
 
-  const columnsUser: IColumn<TDataListNotifications>[] = [
+  const columnsUser: IColumn<TDataListUserNotifications>[] = [
     {
       title: "Title",
       dataIndex: "title",
@@ -112,26 +112,16 @@ const NotificationsUserTable = () => {
         return formatDateByTimestamp(Number(text), "YYYY-MM-DD HH:mm:ss");
       },
     },
-    {
-      title: "End Date",
-      dataIndex: "endTime",
-      sortable: false,
-      customClassTd: "text-center",
-      render: (text) => {
-        if (!text) return "";
-        return formatDateByTimestamp(Number(text), "YYYY-MM-DD HH:mm:ss");
-      },
-    },
+
     {
       title: "User Number",
       dataIndex: "id",
       sortable: false,
       customClassTd: "text-center",
       render: (text, item) => {
-        return <></>;
         return (
           <div className="cursor-pointer" onClick={() => handleShowPopupIndividual(item?.id)}>
-            {0}
+            {item?.recipientCount}
           </div>
         );
       },
@@ -142,7 +132,7 @@ const NotificationsUserTable = () => {
       sortable: false,
       customClassTd: "text-center",
       render: (text, _item) => {
-        return <>{text}</>;
+        return <div>{Number(text)}</div>;
       },
     },
     {
@@ -209,7 +199,7 @@ const NotificationsUserTable = () => {
     <div className="col-span-1 border-t">
       <Table
         columns={columnsUser}
-        data={[]}
+        data={listUserNotifications}
         textNoDataSearch="No data found for this search"
         handleChangePage={(value) => updateUserFilters({ page: value })}
         filter={{ ...userfilters, size: userfilters.limit }}

@@ -13,8 +13,13 @@ const NotificationsDetail = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { id, type } = router.query;
-  const { loading, notificationsDetail, onChangeHeaderTab, fetchSystemNotificationsDetail } =
-    useNotifications();
+  const {
+    loading,
+    notificationsDetail,
+    onChangeHeaderTab,
+    fetchSystemNotificationsDetail,
+    fetchIndividualNotificationsDetail,
+  } = useNotifications();
 
   const handleReply = useCallback(() => {
     router.push(
@@ -36,8 +41,14 @@ const NotificationsDetail = () => {
   }, [router, dispatch, type]);
 
   useEffect(() => {
-    if (id) fetchSystemNotificationsDetail(+id);
-  }, [id]);
+    if (id) {
+      if (type === NOTIFICATION_TYPE.INDIVIDUAL) {
+        fetchIndividualNotificationsDetail(+id);
+      } else {
+        fetchSystemNotificationsDetail(+id);
+      }
+    }
+  }, [id, type, fetchSystemNotificationsDetail, fetchIndividualNotificationsDetail]);
 
   return (
     <div className="h-full pb-7">

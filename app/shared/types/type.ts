@@ -7,6 +7,11 @@ export interface IMeta {
 
 export interface IData<Data> extends IMeta {
   data: Data;
+  allUsersEmailId?: Array<{
+    id: number;
+    email: string;
+  }>;
+  currentPage?: number;
 }
 
 export type IResponseData<Data> = {

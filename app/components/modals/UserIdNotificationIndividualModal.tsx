@@ -33,7 +33,7 @@ const UserIdNotificationIndividualModal = ({
   const {
     listUserIdIndividual,
     bDeletingUserId,
-    systemfilters,
+    userfilters,
     userListId,
     listUserIdRegistrationIndividual,
   } = useAppSelector((state) => state.adminNotifications);
@@ -88,25 +88,19 @@ const UserIdNotificationIndividualModal = ({
         if (notificationId) {
           if (!isDeleting) {
             setIsDeleting(true);
-            const userIds = listUserIdIndividual
-              .filter((_, index) => listCheckbox[index])
-              .map((ele) => ele.id);
+            const id = listUserId.filter((_, index) => listCheckbox[index]).map((ele) => ele.id);
             const params = {
-              id: notificationId,
-              userIds,
+              ids: id,
             };
             await dispatch(adminNotificationsAsyncActions.deleteUserIdIndividual(params));
             dispatch(modalSliceActions.shiftFromQueue());
             dispatch(adminNotificationsActions.handleSetLoading(true));
-            const paramsNoti = { ...systemfilters };
-            delete paramsNoti.total;
-            await dispatch(adminNotificationsAsyncActions.fetchSystemNotifications(paramsNoti));
+            const { total, status, ...paramsNoti } = userfilters;
+            await dispatch(adminNotificationsAsyncActions.fetchUserNotifications(paramsNoti));
             setIsDeleting(false);
           }
         } else {
-          const userIds = listUserIdRegistrationIndividual
-            .filter((_, index) => listCheckbox[index])
-            .map((ele) => ele.id);
+          const userIds = listUserId.filter((_, index) => listCheckbox[index]).map((ele) => ele.id);
           const filterUserListId = userListId.filter(
             (ele) => userIds.findIndex((num) => num === ele) === -1
           );
@@ -130,10 +124,10 @@ const UserIdNotificationIndividualModal = ({
       }
     },
     [
-      listUserIdIndividual,
+      listUserId,
       notificationId,
       dispatch,
-      systemfilters,
+      userfilters,
       userListId,
       listUserIdRegistrationIndividual,
       isDeleting,
@@ -143,7 +137,7 @@ const UserIdNotificationIndividualModal = ({
   const handleGetData = useCallback(async () => {
     setIsLoading(true);
     await dispatch(
-      adminNotificationsAsyncActions.fetchNotificationsDetail({
+      adminNotificationsAsyncActions.fetchIndividualNotificationsDetail({
         id: notificationId,
       })
     );
