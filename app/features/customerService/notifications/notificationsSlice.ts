@@ -22,7 +22,7 @@ export interface TNotificationsFilter {
 export type TUserIndividual = {
   id: number;
   email: string;
-  social: {
+  social?: {
     id: number;
     userId: number;
     socialId: string;
@@ -30,7 +30,7 @@ export type TUserIndividual = {
     type: string;
     createdAt: string;
     updatedAt: string;
-  };
+  } | null;
   userSanctions?: IUserSanctions | null;
 };
 
@@ -91,6 +91,7 @@ export interface TDataListUserNotifications {
   createdAt: Date;
   updatedAt: Date;
   viewCount: number;
+  recipientCount: number;
 }
 
 export type TOptionsDetails = {
@@ -184,8 +185,9 @@ const fetchUserNotifications = createAsyncThunk(
 );
 
 const fetchListUserId = createAsyncThunk("fetch/listUserId", async (params: TUserListOption) => {
-  const res = await notificationsAPI.fetchUserListId(params);
-  return res.data;
+  const res = await notificationsAPI1.fetchUserListId(params);
+  const result = (res.data as any)?.data?.allUsersEmailId || [];
+  return result;
 });
 
 const fetchNotificationsDetail = createAsyncThunk(
@@ -196,10 +198,25 @@ const fetchNotificationsDetail = createAsyncThunk(
   }
 );
 
+const fetchIndividualNotificationsDetail = createAsyncThunk(
+  "fetch/individualNotificationsDetail",
+  async (params: TNotificationsDetailsParams) => {
+    const res = await notificationsAPI1.fetchIndividualNotificationsDetail(params);
+    return res.data.data;
+  }
+);
+
 const updateNotificationsDetail = createAsyncThunk(
   "update/notificationsDetail",
   async (params: TNotificationsOptionsDetail) => {
     const res = await notificationsAPI.updateNotificationsDetail(params);
+    return res;
+  }
+);
+const updateNotificationsDetailUser = createAsyncThunk(
+  "update/notificationsDetailUser",
+  async (params: TNotificationsOptionsDetail) => {
+    const res = await notificationsAPI.updateNotificationsDetailUser(params);
     return res;
   }
 );
@@ -402,6 +419,22 @@ const adminNotificationsSlice = createSlice({
       // state.userListId = JSON.parse(userIds);
       // state.listUserIdIndividual = users ? [...users] : [];
     });
+    builder.addCase(fetchIndividualNotificationsDetail.fulfilled, (state, action) => {
+      state.notificationsDetail = action.payload.data;
+
+      // Process recipients data to populate listUserIdIndividual
+      if (action.payload.data && (action.payload.data as any).recipients) {
+        const recipients = (action.payload.data as any).recipients;
+        state.listUserIdIndividual = recipients.map((recipient: any) => ({
+          id: recipient.userId,
+          email: recipient.user?.email || recipient.user?.socialId || `User ${recipient.userId}`,
+          social: recipient.user?.social || null,
+          userSanctions: recipient.user?.userSanctions || null,
+        }));
+      } else {
+        state.listUserIdIndividual = [];
+      }
+    });
     // builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
     //   state.bUpdating = "fulfilled";
     // });
@@ -433,8 +466,13 @@ const adminNotificationsSlice = createSlice({
       state.bUserAdding = "rejected";
     });
     builder.addCase(fetchListUserId.fulfilled, (state, action) => {
-      state.listUserIdRegistrationIndividual = action.payload;
-      state.userListId = action.payload.map((ele) => ele.id);
+      state.listUserIdRegistrationIndividual = action.payload.map((user: any) => ({
+        id: user.id,
+        email: user.email,
+        social: null,
+        userSanctions: null,
+      }));
+      state.userListId = action.payload.map((ele: any) => ele.id);
     });
     builder.addCase(deleteUserIdIndividual.fulfilled, (state) => {
       state.bDeletingUserId = "fulfilled";
@@ -451,6 +489,7 @@ export const adminNotificationsAsyncActions = {
   fetchUserNotifications,
 
   fetchNotificationsDetail,
+  fetchIndividualNotificationsDetail,
   updateNotificationsDetail,
   deleteSystemNotification,
   deleteUserNotification,
@@ -458,6 +497,7 @@ export const adminNotificationsAsyncActions = {
   addUserNotifications,
   fetchListUserId,
   deleteUserIdIndividual,
+  updateNotificationsDetailUser,
 };
 
 export default adminNotificationsSlice.reducer;

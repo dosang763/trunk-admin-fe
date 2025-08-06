@@ -9,6 +9,7 @@ import {
 } from "./notificationsSlice";
 import { IResponseData } from "@/app/shared/types/type";
 import axiosInstance from "../../configuration/AxiosSetup";
+import { TPlayerResponse, TUserListOption } from "@/app/features/user/userAPI";
 
 export type TNotificationsReturn = IResponseData<TNotifications>;
 export type TUserNotificationsReturn = IResponseData<TUserNotifications>;
@@ -99,6 +100,19 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
     }
   );
 
+const _fetchIndividualNotificationsDetail: TRequest<
+  TNotificationsDetailReturn,
+  TNotificationsDetailsParams
+> = requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
+  ({ id }: TNotificationsDetailsParams) => {
+    return new Promise((resolve) => {
+      resolve(
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user/${id}`)
+      );
+    });
+  }
+);
+
 // const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> = requestCreator<
 //   boolean,
 //   TNotificationsOptionsDetail
@@ -154,16 +168,18 @@ const _deleteUserNotification: TRequest<boolean, TDeleteUserNotificationBody> = 
   });
 });
 
-// const _fetchUserListId: TRequest<TUserListIdNotificationIndividual, TUserListOption> =
-//   requestCreator<TUserListIdNotificationIndividual, TUserListOption>((params: TUserListOption) => {
-//     return new Promise((resolve) => {
-//       resolve(
-//         axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/users-ids`, {
-//           params,
-//         })
-//       );
-//     });
-//   });
+const _fetchUserListId: TRequest<TPlayerResponse, Partial<TUserListOption>> = requestCreator<
+  TPlayerResponse,
+  Partial<TUserListOption>
+>((params) => {
+  return new Promise((resolve) => {
+    resolve(
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management`, {
+        params,
+      })
+    );
+  });
+});
 
 // const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> = requestCreator<
 //   unknown,
@@ -186,14 +202,19 @@ const fetchUserNotifications = attachAbortController<
   TNotificationsParams
 >(_fetchUserNotifications);
 
-// const fetchUserListId = attachAbortController<TUserListIdNotificationIndividual, TUserListOption>(
-//   _fetchUserListId
-// );
+const fetchUserListId = attachAbortController<TPlayerResponse, Partial<TUserListOption>>(
+  _fetchUserListId
+);
 
 const fetchNotificationsDetail = attachAbortController<
   TNotificationsDetailReturn,
   TNotificationsDetailsParams
 >(_fetchNotificationsDetail);
+
+const fetchIndividualNotificationsDetail = attachAbortController<
+  TNotificationsDetailReturn,
+  TNotificationsDetailsParams
+>(_fetchIndividualNotificationsDetail);
 
 // const updateNotificationsDetail = attachAbortController<boolean, TNotificationsOptionsDetail>(
 //   _updateNotificationDetail
@@ -221,12 +242,13 @@ const notificationsAPI1 = {
   fetchSystemNotifications,
   fetchUserNotifications,
   fetchNotificationsDetail,
+  fetchIndividualNotificationsDetail,
   // updateNotificationsDetail,
   deleteSystemNotification,
   deleteUserNotification,
   addSystemNotifications,
   addUserNotifications,
-  // fetchUserListId,
+  fetchUserListId,
   // deleteUserIdNotification,
 };
 export default notificationsAPI1;

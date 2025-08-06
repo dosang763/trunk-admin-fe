@@ -1,15 +1,19 @@
+import useUser from "@/app/features/user/useUser";
+import { formatDate } from "@/app/utils/formatDate";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import userAPI, { TUserManagement } from "../../../features/user/userAPI";
 import { IMemberListFilterParams, IPlayer, userActions } from "../../../features/user/userSlice";
 import { useAppDispatch } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
-import SearchFilter from "./SearchFilter";
-import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
-import { Button } from "../../bases/Button";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
-import { formatDate } from "@/app/utils/formatDate";
-import useUser from "@/app/features/user/useUser";
+import { Button } from "../../bases/Button";
+import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
+import SearchFilter from "./SearchFilter";
+import {
+  adminNotificationsActions,
+  adminNotificationsAsyncActions,
+} from "@/app/features/customerService/notifications/notificationsSlice";
 
 const MemberList = () => {
   const router = useRouter();
@@ -283,7 +287,26 @@ const MemberList = () => {
     },
   ];
 
-  console.log(memberListFilter);
+  const handleClickUserNotification = useCallback(async () => {
+    setLoading(true);
+    const params = removeEmptyElementFromObj({
+      search: memberListFilter.search,
+      page: memberListFilter.page,
+      limit: memberListFilter.size,
+      userType: memberListFilter.user === "all" ? "" : memberListFilter.user,
+      platform: memberListFilter.platform === "all" ? "" : memberListFilter.platform,
+      dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
+      dateFieldFilterStart: memberListFilter.fromDate,
+      dateFieldFilterEnd: memberListFilter.toDate,
+      inputFieldFilter: memberListFilter.searchBy,
+    });
+    localStorage.setItem("paramsList", JSON.stringify(params));
+    await dispatch(adminNotificationsAsyncActions.fetchListUserId(params));
+    // Reset all notification state to ensure clean slate for new notification
+    dispatch(adminNotificationsActions.resetBodyDetail());
+    dispatch(adminNotificationsActions.resetNotificationsDetail());
+    router.push("/customer-service/notifications/individual-registration");
+  }, [router, memberListFilter, dispatch]);
 
   return (
     <div className="h-full pb-7 px-9 mt-3">
@@ -303,7 +326,12 @@ const MemberList = () => {
         />
       </div>
       <div className="mt-10">
-        <div className="mb-3">Total : {total} ㅣ 일반회원 2 / 탈퇴회원 1 / 제재회원 1</div>
+        <div className="flex flex-row justify-between items-center mb-3">
+          <div className="mb-3">Total : {total} ㅣ 일반회원 2 / 탈퇴회원 1 / 제재회원 1</div>
+          <Button className="btn btn-primary btn-md" onClick={handleClickUserNotification}>
+            User Notifications
+          </Button>
+        </div>
         <CustomTable
           columns={TOTAL_TRANSACTION_COLUMNS}
           rows={users}

@@ -58,8 +58,7 @@ export type TDeleteNotificationBody = {
 };
 
 export type TBodyDeleteUserIdIndividual = {
-  id: number;
-  userIds: number[];
+  ids: number[];
 };
 
 export type TUserListIdNotificationIndividual = {
@@ -90,6 +89,21 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
     }
   );
 
+const _updateNotificationDetailUser: TRequest<boolean, TNotificationsOptionsDetail> =
+  requestCreator<boolean, TNotificationsOptionsDetail>((body: TNotificationsOptionsDetail) => {
+    const cloneBody = { ...body };
+    if (cloneBody.id) {
+      delete cloneBody.id;
+    }
+    return new Promise((resolve) => {
+      resolve(
+        axios.put(
+          `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user/${body.id}`,
+          cloneBody
+        )
+      );
+    });
+  });
 const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> = requestCreator<
   boolean,
   TNotificationsOptionsDetail
@@ -99,7 +113,12 @@ const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> 
     delete cloneBody.id;
   }
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/announce/${body.id}`, cloneBody));
+    resolve(
+      axios.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${body.id}`,
+        cloneBody
+      )
+    );
   });
 });
 
@@ -138,7 +157,7 @@ const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> 
 >((data) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/announce/individual-delete-user-ids`, {
+      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, {
         data,
       })
     );
@@ -158,6 +177,9 @@ const fetchNotificationsDetail = attachAbortController<
   TNotificationsDetailsParams
 >(_fetchNotificationsDetail);
 
+const updateNotificationsDetailUser = attachAbortController<boolean, TNotificationsOptionsDetail>(
+  _updateNotificationDetailUser
+);
 const updateNotificationsDetail = attachAbortController<boolean, TNotificationsOptionsDetail>(
   _updateNotificationDetail
 );
@@ -179,6 +201,7 @@ const notificationsAPI = {
   fetchNotifications,
   fetchNotificationsDetail,
   updateNotificationsDetail,
+  updateNotificationsDetailUser,
   deleteNotification,
   addNotification,
   fetchUserListId,
