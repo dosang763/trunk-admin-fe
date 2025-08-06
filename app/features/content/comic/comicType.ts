@@ -94,6 +94,7 @@ export interface ComicItem {
   imagePc: string;
   imageMobile: string;
   expectedReleaseDate: string;
+  isAdult: boolean;
   author: AuthorInfo;
   genre: GenreInfo;
   status: string;
@@ -153,6 +154,7 @@ export interface ComicParams extends TRequestPage {
 
 export interface ComicUploadRequest {
   languageId: number | null;
+  isAdult: boolean;
   title: string;
   description: string;
   genreId: number | null;

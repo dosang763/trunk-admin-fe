@@ -1,7 +1,7 @@
+import DisplayManagementComponent from "@/app/components/DisplayManagement";
+import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import { NextPage } from "next";
 import React from "react";
-import DefaultLayout from "../../../app/components/layouts/DefaultLayout";
-import DisplayManagementComponent from "../../../app/components/DisplayManagement";
 
 const DisplayManagement: NextPage = () => {
   return (

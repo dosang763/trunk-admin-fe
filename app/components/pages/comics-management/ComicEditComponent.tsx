@@ -18,7 +18,7 @@ const ComicEditComponent = () => {
       try {
         await comicApi.updateComic({
           id: Number(comicId),
-          body: data,
+          body: { ...data, isAdult: !!data.isAdult },
         });
         dispatch(
           toastMessageActions.addToastMessage({

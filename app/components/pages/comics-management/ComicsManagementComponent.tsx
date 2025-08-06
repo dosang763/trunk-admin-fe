@@ -334,11 +334,11 @@ const ComicsManagementComponent = () => {
   }, [router]);
 
   const handleDisplayManagement = useCallback(() => {
-    router.push("/contents/display-management");
+    router.push("/contents/comics-management/display-management");
   }, [router]);
 
   const handleNavigateToAuthorRegistration = useCallback(() => {
-    router.push("/contents/author-management/registration");
+    router.push("/contents/comics-management/author-management/registration");
   }, [router]);
 
   const handleNavigateToUploadComics = useCallback(() => {

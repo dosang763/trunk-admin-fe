@@ -18,6 +18,7 @@ import DescriptionField from "./field-controller/DescriptionField";
 import ExpectedReleaseDateField from "./field-controller/ExpectedReleaseDateField";
 import ImageField from "./field-controller/ImageField";
 import { comicActions } from "@/app/features/content/comic/comicSlice";
+import AdultSelectField from "./field-controller/AdultSelectField";
 
 interface Props {
   comic?: ComicItem;
@@ -27,6 +28,7 @@ interface Props {
 
 export interface ComicForm {
   languageId: number | null;
+  isAdult: number;
   title: string;
   description: string;
   genreId: number | null;
@@ -41,6 +43,7 @@ export interface ComicForm {
 
 const defaultValues = {
   languageId: null,
+  isAdult: 0,
   title: "",
   description: "",
   genreId: null,
@@ -81,6 +84,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   useEffect(() => {
     if (comic) {
       setValue("languageId", comic.settingLanguage.setting.id || null);
+      setValue("isAdult", !!comic.isAdult ? 1 : 0);
       setValue("genreId", comic.genre.id || null);
       setValue("authorId", comic.author.id || null);
       setValue(
@@ -107,6 +111,11 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       key="Language"
       title="Language"
       item={<LanguageField name="languageId" control={control} />}
+    />,
+    <FormGrid.Column
+      key="adult-non-adult"
+      title="Adult / Non-adult"
+      item={<AdultSelectField control={control} name="isAdult" />}
     />,
     <FormGrid.Column
       key="Genres"

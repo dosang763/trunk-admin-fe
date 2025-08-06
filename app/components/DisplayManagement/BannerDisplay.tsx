@@ -28,6 +28,8 @@ export const BannerDisplay = () => {
   const [updating, setUpdating] = useState(false);
   const [comics, setComics] = useState<IComicsDisplay[]>([]);
 
+  console.log(comics);
+
   useEffect(() => {
     setLoading(true);
     WebtoonComicsService.getDisplayMainBanner()
@@ -43,7 +45,7 @@ export const BannerDisplay = () => {
     setUpdating(true);
     WebtoonComicsService.putDisplay({
       type: DISPLAY_TYPE.MAIN_BANNER,
-      displays: comics.map((v, index) => ({ contentId: v.id, order: index + 1 })),
+      displays: comics.map((v, index) => ({ contentId: v.content.id, order: index + 1 })),
     })
       .then(() => {
         dispatch(
@@ -86,7 +88,7 @@ export const BannerDisplay = () => {
                 dispatch(
                   modalSliceActions.addToQueue({
                     type: "popup/search-comics",
-                    idsSelected: comics.map((i) => i.id),
+                    idsSelected: comics.map((i) => i.content.id),
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },

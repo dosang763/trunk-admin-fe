@@ -64,7 +64,7 @@ export default function ModalSearchComics({
     onSave?.(
       comicsSelected.map((v) => ({
         id: v.id,
-        content: { imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
+        content: { id: v.id, imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
         genre: { name: v.genre.name },
       }))
     );
