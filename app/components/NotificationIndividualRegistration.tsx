@@ -224,7 +224,12 @@ const NotificationIndividualRegistration = () => {
 
           await dispatch(adminNotificationsAsyncActions.updateNotificationsDetailUser(updateBody));
         } else {
-          await dispatch(adminNotificationsAsyncActions.addUserNotifications(body));
+          await dispatch(
+            adminNotificationsAsyncActions.addUserNotifications({
+              ...body,
+              userIds: userListId,
+            })
+          );
         }
 
         handleResetFormData();
@@ -324,13 +329,6 @@ const NotificationIndividualRegistration = () => {
       setFormValues();
     }
   }, [notificationsDetail, id, setFormValues]);
-
-  // Reset notificationsDetail when creating new notification (no id)
-  useEffect(() => {
-    if (!id) {
-      dispatch(adminNotificationsActions.resetNotificationsDetail());
-    }
-  }, [id, dispatch]);
 
   return (
     <div className="h-full pb-7">
