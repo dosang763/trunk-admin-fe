@@ -44,6 +44,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         );
       },
     },
+
     {
       title: "usagePeriod",
       dataIndex: "durationDays",
