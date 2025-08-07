@@ -60,7 +60,6 @@ type CustomTableProps<TData> = {
   customClassTable?: string;
   rowEndDecorator?: (((data: TData[], index: number) => React.ReactNode) | null)[];
   classNameRoot?: string;
-  isStickyHeader?: boolean;
 };
 
 const CustomTable = <TData,>({
@@ -77,7 +76,6 @@ const CustomTable = <TData,>({
   customClassTable,
   rowEndDecorator,
   classNameRoot,
-  isStickyHeader = false,
 }: CustomTableProps<TData>) => {
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const isRowExist = useMemo(() => rows.length !== 0, [rows]);
