@@ -41,6 +41,7 @@ const OverallStatisticsHourly = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      isStickyHeader: true,
     },
     {
       field: "totalViews",
@@ -308,6 +309,8 @@ const OverallStatisticsHourly = () => {
           rows={userStatHourlyList.map((i, index) => ({ ...i, id: `${index}-${i.hour}` }))}
           rowEndDecorator={renderTotal()}
           hoverLineTable
+          customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
+          customClassTable="!border-separate !border-spacing-0 !border-0"
         />
       </div>
     </>
