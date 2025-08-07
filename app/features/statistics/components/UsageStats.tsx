@@ -40,6 +40,7 @@ const UsageStats = () => {
       rowSpan: 3,
       lineRow: 1,
       bodyAlign: "right",
+      isStickyHeader: true,
       format(value) {
         return (
           <div className="whitespace-nowrap">

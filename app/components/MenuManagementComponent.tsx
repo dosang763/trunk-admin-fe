@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { NUMBER_OF_ROWS } from "../config/decentralize";
 import {
   menuManagementActions,
@@ -12,20 +12,16 @@ import RadioButton from "./bases/RadioButton";
 import LoadingIcon from "./icons/LoadingIcon";
 import { ROLE_ADMIN, STATUS } from "../utils/enum";
 import useAuth from "../features/auth/hooks/useAuth";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 
 const MenuManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { user } = useAuth();
-
-  console.log(user);
+  const [selectAll, setSelectAll] = useState<boolean>(true);
 
   const { menuManagement, statusMenu, adminRole, adminInfo, bMenuUpdating } = useAppSelector(
     (state) => state.menuManagement
-  );
-  const selectAll = useMemo(
-    () => statusMenu.filter((i) => i.status === STATUS.ACTIVE).length === statusMenu.length,
-    [statusMenu]
   );
 
   const { adminId, role } = router.query;
@@ -50,6 +46,13 @@ const MenuManagementComponent = () => {
           role: adminRole,
         })
       );
+    dispatch(
+      toastMessageActions.addToastMessage({
+        title: "Successfully",
+        description: "Permissions updated successfully",
+        type: "success",
+      })
+    );
     await dispatch(
       menuManagementAsyncActions.updateStatusMenu({ adminId: Number(adminId), menus: statusMenu })
     );
@@ -70,6 +73,7 @@ const MenuManagementComponent = () => {
   );
 
   const handleClickSelectAll = useCallback(() => {
+    setSelectAll(selectAll ? false : true);
     dispatch(menuManagementActions.setSelectAll(selectAll ? false : true));
   }, [dispatch, selectAll]);
 
@@ -85,9 +89,22 @@ const MenuManagementComponent = () => {
     dispatch(menuManagementActions.setAdminRole(role as ROLE_ADMIN));
   }, [dispatch, role]);
 
+  // Set all menus as active when selectAll is true on component mount
+  useEffect(() => {
+    if (selectAll && menuManagement.length > 0) {
+      dispatch(menuManagementActions.setSelectAll(true));
+    }
+  }, [dispatch, selectAll, menuManagement]);
+
   const isActive = (id: number) => {
     return statusMenu.find((item) => item.menuId === id)?.status === STATUS.ACTIVE;
   };
+
+  useEffect(() => {
+    if (role === ROLE_ADMIN.ADMIN) {
+      setSelectAll(false);
+    }
+  }, [role, adminRole]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[150px_1fr]">
