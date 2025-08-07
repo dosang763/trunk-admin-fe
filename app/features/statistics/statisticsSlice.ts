@@ -27,6 +27,7 @@ export interface IUserStatsDailyFilter extends IUserStatsFilter {
 }
 export type IUserStatsHourlyFilter = {
   date: string;
+  language: string;
 };
 export type IUserStatsMonthlyFilter = {
   startMonth: string;
@@ -81,6 +82,7 @@ const initialState: TRankingStatsState = {
   },
   userStatsHourlyFilter: {
     date: dayjs().format("YYYY-MM-DD"),
+    language: "",
   },
   userStatsMonthlyFilter: {
     startMonth: dayjs().startOf("year").format("YYYY-MM"),

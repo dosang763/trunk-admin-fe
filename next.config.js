@@ -13,6 +13,7 @@ const nextConfig = {
       "static.staging.flickrz.com",
       "random.imagecdn.app",
       "example.com",
+      "image.webtoon.sotatek.works",
     ],
   },
   // webpack(config, { dev, isServer }) {

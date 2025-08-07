@@ -10,6 +10,7 @@ import {
 import { IResponseData } from "@/app/shared/types/type";
 import axiosInstance from "../../configuration/AxiosSetup";
 import { TPlayerResponse, TUserListOption } from "@/app/features/user/userAPI";
+import { STATUS } from "@/app/utils/enum";
 
 export type TNotificationsReturn = IResponseData<TNotifications>;
 export type TUserNotificationsReturn = IResponseData<TUserNotifications>;
@@ -19,6 +20,7 @@ export type TNotificationsDetailReturn = IResponseData<INotificationDetail>;
 export type TNotificationsParams = {
   page: number;
   limit: number;
+  status: STATUS | "";
 };
 
 export type TNotificationsDetailsParams = {

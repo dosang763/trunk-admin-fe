@@ -14,7 +14,7 @@ export const tabOptions = [
 export const typeOptions = [
   {
     label: "All",
-    value: "all",
+    value: "",
   },
   {
     label: "Active",

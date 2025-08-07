@@ -129,8 +129,8 @@ const useStatistics = () => {
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
       dispatch(
         statisticsAsyncActions.fetchUserStatsHourly({
-          date: formatDate(userStatsHourlyFilter.date, "YYYY-MM-DD"),
-          ...params,
+          date: formatDate(params?.date ?? userStatsHourlyFilter.date, "YYYY/MM/DD"),
+          language: params?.language ?? userStatsHourlyFilter.language,
         })
       );
     },

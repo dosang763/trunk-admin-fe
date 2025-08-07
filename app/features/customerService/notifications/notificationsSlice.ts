@@ -11,11 +11,12 @@ import notificationsAPI, {
 } from "../notificationsAPI";
 import notificationsAPI1, { TNotificationsParams } from "./notificationsAPI1";
 import { NOTIFICATION_TYPE } from "@/app/constants/constant";
+import { STATUS } from "@/app/utils/enum";
 
 export interface TNotificationsFilter {
   page: number;
   limit: number;
-  status: string;
+  status: STATUS | "";
   total?: number;
 }
 
@@ -134,13 +135,13 @@ const initialState: TNotificationsState = {
   systemfilters: {
     page: 1,
     limit: 20,
-    status: "all",
+    status: "",
     total: -1,
   },
   userfilters: {
     page: 1,
     limit: 20,
-    status: "all",
+    status: "",
     total: -1,
   },
   listNotifications: [],
@@ -266,14 +267,11 @@ const _changeStatusDelete: CaseReducer<TNotificationsState, PayloadAction<number
   state.listDelete[action.payload] = !state.listDelete[action.payload];
 };
 
-const _handleChangeFilter: CaseReducer<
-  TNotificationsState,
-  PayloadAction<Partial<TNotificationsFilter>>
-> = (state, action) => {
-  state.systemfilters = {
-    ...state.systemfilters,
-    ...action.payload,
-  };
+const _handleChangeFilter: CaseReducer<TNotificationsState, PayloadAction<TNotificationsFilter>> = (
+  state,
+  action
+) => {
+  state.systemfilters = action.payload;
 };
 const _handleChangeUserFilter: CaseReducer<
   TNotificationsState,
@@ -435,12 +433,12 @@ const adminNotificationsSlice = createSlice({
         state.listUserIdIndividual = [];
       }
     });
-    // builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
-    //   state.bUpdating = "fulfilled";
-    // });
-    // builder.addCase(updateNotificationsDetail.rejected, (state) => {
-    //   state.bUpdating = "rejected";
-    // });
+    builder.addCase(updateNotificationsDetail.fulfilled, (state) => {
+      state.bSystemUpdating = "fulfilled";
+    });
+    builder.addCase(updateNotificationsDetail.rejected, (state) => {
+      state.bSystemUpdating = "rejected";
+    });
     builder.addCase(deleteSystemNotification.fulfilled, (state) => {
       state.bSystemDeleting = "fulfilled";
     });

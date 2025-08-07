@@ -11,6 +11,7 @@ import SelectBox from "../../../../components/bases/SelectBox";
 import Table, { IColumn } from "../../../../components/commons/Table";
 import useNotifications from "../useNotifications";
 import { typeOptions } from "../helper";
+import { STATUS } from "@/app/utils/enum";
 
 const NotificationsSystemTable = () => {
   const router = useRouter();
@@ -57,9 +58,10 @@ const NotificationsSystemTable = () => {
 
   const handleChangeType = useCallback(
     (value: string | number) => {
-      updateSystemFilters({ status: `${value}`, page: 1 });
+      updateSystemFilters({ status: value as STATUS, page: 1 });
+      fetchSystemNotifications({ status: value as STATUS, page: 1 });
     },
-    [updateSystemFilters]
+    [updateSystemFilters, fetchSystemNotifications]
   );
 
   const columnsSystem: IColumn<TDataListNotifications>[] = [
@@ -161,17 +163,13 @@ const NotificationsSystemTable = () => {
         })
       );
     }
-    dispatch(
-      adminNotificationsActions.handleChangeFilter({
-        page: 1,
-      })
-    );
+    updateSystemFilters({ page: 1 });
     dispatch(adminNotificationsActions.resetDeleting());
   }, [bSystemDeleting, dispatch]);
 
   useEffect(() => {
     fetchSystemNotifications();
-  }, [fetchSystemNotifications]);
+  }, []);
 
   // useEffect(() => {
   //   return () => {

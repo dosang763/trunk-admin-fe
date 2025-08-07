@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { useAppDispatch } from "@/app/hooks/common";
 import { Button } from "@/app/components/bases/Button";
 import DatePicker from "@/app/components/commons/DatePicker";
@@ -6,6 +6,8 @@ import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/Cust
 import { IUserStatsHourly, IUserStatsHourlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
 import { sum } from "@/app/utils/utils";
+import SelectBox from "@/app/components/bases/SelectBox";
+import useLanguage from "../../admin/useLanguage";
 
 const OverallStatisticsHourly = () => {
   const dispatch = useAppDispatch();
@@ -15,6 +17,9 @@ const OverallStatisticsHourly = () => {
     updateUserHourlyFilter,
     fetchUserStatsHourly,
   } = useStatistics();
+  const { languageManagementList, getLanguage } = useLanguage();
+
+  console.log(userStatHourlyList);
 
   const handleSearch = useCallback(
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
@@ -44,23 +49,23 @@ const OverallStatisticsHourly = () => {
       isStickyHeader: true,
     },
     {
-      field: "totalViews",
+      field: "date",
       headerName: "Views",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      render() {
+        return <>0</>;
+      },
     },
     {
-      field: "totalViews",
+      field: "loginCount",
       headerName: "Login",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
       field: "",
@@ -71,23 +76,29 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "signup",
+      field: "date",
       headerName: "Sign-ups",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render() {
+        return <>0</>;
+      },
     },
     {
-      field: "signupRate",
+      field: "date",
       headerName: "Sign-up Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render() {
+        return <>0.00%</>;
+      },
     },
     {
-      field: "deleteAccount",
+      field: "deletedAccounts",
       headerName: "Account Deletions",
       colSpan: 1,
       rowSpan: 2,
@@ -103,25 +114,22 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "adultVerifiedCount",
       headerName: "Verified",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "adultVerifiedCount",
       headerName: "Verification Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0</>;
       },
     },
     {
@@ -133,47 +141,38 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAttemptCount",
       headerName: "Purchase Attempt",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "firtPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAmount",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAmount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0.00%</>;
       },
     },
     {
@@ -185,36 +184,30 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "rePurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "rePurchaseAmount",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "rePurchaseAmount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0</>;
       },
     },
     {
@@ -226,53 +219,79 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "date",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0</>;
       },
     },
     {
-      field: "totalViews",
+      field: "date",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0</>;
       },
     },
     {
-      field: "totalViews",
+      field: "date",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render() {
-        return <></>;
+        return <>0.00%</>;
       },
     },
   ];
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.totalViews))),
-      () => <></>,
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => i.signup)),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => i.signupRate)),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => i.deleteAccount)),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.loginCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => 0)),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => 0)),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => i.deletedAccounts)),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.adultVerifiedCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firstPurchaseAttemptCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firtPurchaseCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firstPurchaseAmount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseAmount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseAttemptCount))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
     ];
   }, []);
+  useEffect(() => {
+    getLanguage();
+  }, [getLanguage]);
 
   return (
     <>
       <div className="flex items-center">
+        <SelectBox
+          defaultValue={userStatsHourlyFilter.language}
+          options={[{ value: "All", id: "" }, ...languageManagementList].map((i) => ({
+            label: i.value,
+            value: i.id,
+          }))}
+          onChange={(value) => updateUserHourlyFilter?.({ language: value })}
+          customClassName="text-[14px] w-[200px] mr-4"
+          placeholder="Language"
+        />
         <div>Select Day</div>
         <DatePicker
           hasFromTo={false}

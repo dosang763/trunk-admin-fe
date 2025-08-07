@@ -60,7 +60,8 @@ export interface IUserStatsData {
 export interface IUserStatsHourlyData {
   data: IUserStatsHourly[];
   total: number;
-  queryInfo: IQueryDate;
+  date: string;
+  language: string;
 }
 export interface IUserStatsMonthlyData {
   data: IUserStatsMonthly[];
@@ -112,14 +113,22 @@ export interface IUserStats {
   signupRate: number;
   deleteAccount: number;
 }
-
 export interface IUserStatsHourly {
-  hour: string;
-  totalViews: number;
-  userActive: number;
-  signup: number;
-  signupRate: number;
-  deleteAccount: number;
+  date: string;
+  hour: number;
+  language: string;
+  activeUsers: number;
+  newRegistrations: number;
+  deletedAccounts: number;
+  loginCount: number;
+  uniqueLogins: number;
+  adultVerifiedCount: number;
+  firtPurchaseCount: number;
+  firstPurchaseAttemptCount: number;
+  firstPurchaseAmount: number;
+  rePurchaseCount: number;
+  rePurchaseAttemptCount: number;
+  rePurchaseAmount: number;
 }
 export interface IUserStatsMonthly {
   month: string;
@@ -165,7 +174,7 @@ export type IUserStatsDailyDataResponse = IResponseData<IUserStatsData>;
 export type IUserStatsDailyDataRequest = IQueryInfo;
 
 export type IUserStatsHourlyDataResponse = IResponseData<IUserStatsHourlyData>;
-export type IUserStatsHourlyDataRequest = { date: string };
+export type IUserStatsHourlyDataRequest = { date: string; language: string };
 
 export type IUserStatsMonthlyDataResponse = IResponseData<IUserStatsMonthlyData>;
 export type IUserStatsMonthlyDataRequest = IQueryMonth;

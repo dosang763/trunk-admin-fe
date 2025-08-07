@@ -7,6 +7,7 @@ import {
   TNotificationsFilter,
 } from "./notificationsSlice";
 import { TNotificationsBody } from "./notificationsAPI1";
+import { removeEmptyElementFromObj } from "@/app/utils/utils";
 
 const useNotifications = () => {
   const dispatch = useAppDispatch();
@@ -20,32 +21,37 @@ const useNotifications = () => {
     },
     [dispatch]
   );
-  const fetchSystemNotifications = useCallback(async () => {
-    setIsLoading(true);
-    await dispatch(
-      adminNotificationsAsyncActions.fetchSystemNotifications({
-        page: systemfilters.page,
-        limit: systemfilters.limit,
-      })
-    );
-    setIsLoading(false);
-  }, [dispatch, systemfilters]);
+  const fetchSystemNotifications = useCallback(
+    async (params?: Partial<TNotificationsFilter>) => {
+      setIsLoading(true);
+      const paramsObj = removeEmptyElementFromObj({
+        page: params?.page ?? systemfilters.page,
+        limit: params?.limit ?? systemfilters.limit,
+        status: params?.status ?? systemfilters.status,
+      });
+      await dispatch(adminNotificationsAsyncActions.fetchSystemNotifications(paramsObj));
+      setIsLoading(false);
+    },
+    [dispatch, systemfilters]
+  );
   const fetchUserNotifications = useCallback(async () => {
     setIsLoading(true);
-    await dispatch(
-      adminNotificationsAsyncActions.fetchUserNotifications({
-        page: userfilters.page,
-        limit: userfilters.limit,
-      })
-    );
+    const params = removeEmptyElementFromObj({
+      page: userfilters.page,
+      limit: userfilters.limit,
+      status: userfilters.status,
+    });
+    await dispatch(adminNotificationsAsyncActions.fetchUserNotifications(params));
     setIsLoading(false);
   }, [dispatch, userfilters]);
   const updateSystemFilters = useCallback(
     (data: Partial<TNotificationsFilter>) => {
       dispatch(
         adminNotificationsActions.handleChangeFilter({
-          ...systemfilters,
-          ...data,
+          limit: data.limit ?? systemfilters.limit,
+          page: data.page ?? systemfilters.page,
+          status: data.status ?? systemfilters.status,
+          total: data.total ?? systemfilters.total,
         })
       );
     },
@@ -55,8 +61,10 @@ const useNotifications = () => {
     (data: Partial<TNotificationsFilter>) => {
       dispatch(
         adminNotificationsActions.handleChangeUserFilter({
-          ...userfilters,
-          ...data,
+          limit: data.limit ?? userfilters.limit,
+          page: data.page ?? userfilters.page,
+          status: data.status ?? userfilters.status,
+          total: data.total ?? userfilters.total,
         })
       );
     },

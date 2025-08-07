@@ -16,6 +16,8 @@ const InquiryDescription = () => {
   //   saveAs(image, arrSplitUrl[arrSplitUrl.length - 1]);
   // }, []);
 
+  console.log(questionAndAnswerDetail.files);
+
   return (
     <div>
       <div className="flex flex-row items-center justify-between mb-4">

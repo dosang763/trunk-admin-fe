@@ -54,7 +54,7 @@ const _fetchUserStatsHourly: TRequest<IUserStatsHourlyDataResponse, IUserStatsHo
   requestCreator<IUserStatsHourlyDataResponse, IUserStatsHourlyDataRequest>((params) => {
     return new Promise((resolve) => {
       resolve(
-        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/hourly`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/hourly-v2`, {
           params,
         })
       );
