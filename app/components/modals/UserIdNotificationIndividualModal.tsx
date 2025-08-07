@@ -8,13 +8,14 @@ import {
 } from "../../features/customerService/notifications/notificationsSlice";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
-import { useAppDispatch, useAppSelector } from "../../hooks/common";
+import { useAppDispatch } from "../../hooks/common";
 import { shortenString } from "../../utils/format";
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
 import Tooltip from "../bases/Tooltip";
 import SearchTerm from "../commons/SearchTerm";
 import Table, { IColumn } from "../commons/Table";
+import useNotifications from "@/app/features/customerService/notifications/useNotifications";
 
 export interface IUserIdNotificationIndividualModalProps {
   container: HTMLElement;
@@ -36,7 +37,7 @@ const UserIdNotificationIndividualModal = ({
     userfilters,
     userListId,
     listUserIdRegistrationIndividual,
-  } = useAppSelector((state) => state.adminNotifications);
+  } = useNotifications();
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [filtersId, setFiltersId] = useState({
@@ -96,7 +97,9 @@ const UserIdNotificationIndividualModal = ({
             dispatch(modalSliceActions.shiftFromQueue());
             dispatch(adminNotificationsActions.handleSetLoading(true));
             const { total, status, ...paramsNoti } = userfilters;
-            await dispatch(adminNotificationsAsyncActions.fetchUserNotifications(paramsNoti));
+            await dispatch(
+              adminNotificationsAsyncActions.fetchUserNotifications({ ...paramsNoti, status })
+            );
             setIsDeleting(false);
           }
         } else {

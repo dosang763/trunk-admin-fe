@@ -10,6 +10,7 @@ import Table, { IColumn } from "../../../../components/commons/Table";
 import useNotifications from "../useNotifications";
 import { typeOptions } from "../helper";
 import { formatDateByTimestamp } from "@/app/utils/formatDate";
+import { STATUS } from "@/app/utils/enum";
 
 const NotificationsUserTable = () => {
   const router = useRouter();
@@ -55,7 +56,7 @@ const NotificationsUserTable = () => {
 
   const handleChangeType = useCallback(
     (value: string | number) => {
-      updateUserFilters({ status: `${value}`, page: 1 });
+      updateUserFilters({ status: value as STATUS, page: 1 });
     },
     [updateUserFilters]
   );
