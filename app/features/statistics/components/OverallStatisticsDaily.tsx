@@ -1,11 +1,15 @@
+import SelectBox from "@/app/components/bases/SelectBox";
+import classNames from "classnames";
+import { sum } from "lodash";
+import moment from "moment";
+import Link from "next/link";
 import { useCallback, useEffect } from "react";
 import { Button } from "../../../components/bases/Button";
 import CustomTable, { CustomTableColumnDef } from "../../../components/commons/CustomTable";
 import DatePicker from "../../../components/commons/DatePicker";
-import SelectBox from "@/app/components/bases/SelectBox";
 import useLanguage from "../../admin/useLanguage";
-import useStatistics from "../useStatistics";
 import { IUserStats, IUserStatsDailyDataRequest } from "../types";
+import useStatistics from "../useStatistics";
 
 const OverallStatisticsDaily = () => {
   const { languageManagementList, getLanguage } = useLanguage();
@@ -45,7 +49,36 @@ const OverallStatisticsDaily = () => {
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
-      bodyAlign: "right",
+      bodyAlign: "center",
+      isStickyHeader: true,
+      classNameCell: "!min-w-[162px] ",
+      render: (rowItem) => {
+        if (!rowItem.date) return "";
+        return (
+          <div className="flex items-center gap-2 justify-center">
+            <div>{moment(rowItem.date).format("YYYY.MM.DD")}</div>
+            <Link
+              href={{
+                pathname: "/statistics/overall-stats",
+                query: {
+                  date: moment(rowItem.date).format("YYYY-MM-DD"),
+                },
+              }}
+            >
+              <a
+                className={classNames(
+                  "text-[#000]",
+                  moment(rowItem.date).format("ddd") === "Sat" && "!text-[#006dff]",
+                  moment(rowItem.date).format("ddd") === "Sun" && "!text-[#DC413A]"
+                )}
+                target="_blank"
+              >
+                ({moment(rowItem.date).format("ddd")})
+              </a>
+            </Link>
+          </div>
+        );
+      },
     },
     {
       field: "totalViews",
@@ -271,7 +304,17 @@ const OverallStatisticsDaily = () => {
       },
     },
   ];
-
+  const renderTotal = useCallback(() => {
+    return [
+      () => <div>Total</div>,
+      (data: IUserStats[]) => sum(data.map((i) => i.totalViews)),
+      (data: IUserStats[]) => sum(data.map((i) => i.userActive)),
+      () => <></>,
+      (data: IUserStats[]) => sum(data.map((i) => i.signup)),
+      (data: IUserStats[]) => sum(data.map((i) => i.signupRate)),
+      (data: IUserStats[]) => sum(data.map((i) => i.deleteAccount)),
+    ];
+  }, []);
   return (
     <>
       <div className="flex items-center">
@@ -314,9 +357,10 @@ const OverallStatisticsDaily = () => {
         classNameRoot="mt-5"
         columns={STATS_COLUMNS}
         rows={userStatList.map((i, index) => ({ ...i, id: `${index}-${i.date}` }))}
-        // customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
-        // customClassTable="!border-separate !border-spacing-0 !border-0"
-        // hoverLineTable={true}
+        customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
+        customClassTable="!border-separate !border-spacing-0 !border-0"
+        hoverLineTable={true}
+        rowEndDecorator={renderTotal()}
       />
       {/* <CustomTable
           listHeader={listHeader}

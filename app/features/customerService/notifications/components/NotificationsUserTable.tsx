@@ -41,6 +41,13 @@ const NotificationsUserTable = () => {
             );
           }
           break;
+        case "Submit":
+          if (listCheckbox && listCheckbox.length > 0) {
+            // Redirect to register individual page with selected notification IDs
+            const selectedIds = listCheckbox.join(",");
+            router.push("/customer-service/notifications/individual-registration");
+          }
+          break;
       }
     },
     [router, dispatch, onDeleteUserNotification, currentType]
@@ -208,7 +215,7 @@ const NotificationsUserTable = () => {
         isBorderForNo={false}
         isRevertIndexNumber={true}
         displayCheckbox={true}
-        listBtnCheckbox={["Delete"]}
+        listBtnCheckbox={["Submit", "Delete"]}
         handleClickBtnCheckbox={handleBtnNotifications}
         getListCheckbox={true}
         loading={loading}

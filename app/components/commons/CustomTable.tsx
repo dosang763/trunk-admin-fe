@@ -22,6 +22,8 @@ export interface Column<TData> {
   format?: (value: string | number) => React.ReactNode;
   colSpan?: number;
   rowSpan?: number;
+  isStickyHeader?: boolean;
+  classNameCell?: string;
 }
 
 export type TableCellAlign = "center" | "inherit" | "right" | "left" | "justify" | undefined;
@@ -104,7 +106,9 @@ const CustomTable = <TData,>({
                     key={item.headerName + indexThead}
                     className={classNames(
                       "border py-2 bg-[#f8f8f8] text-sm text-[#17171780] font-[600]",
-                      "min-w-[80px]"
+                      "min-w-[80px]",
+                      item.isStickyHeader && "sticky left-0 z-[4] ",
+                      item.classNameCell
                     )}
                     align={item.align || "center"}
                     colSpan={item.colSpan}
@@ -147,10 +151,11 @@ const CustomTable = <TData,>({
                         onMouseEnter={() => setIndexHovered(i)}
                         onMouseLeave={() => setIndexHovered(-1)}
                         className={classNames(
-                          "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0"
+                          "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0",
+                          col.isStickyHeader && "sticky left-0 z-[4] bg-white",
                           // ele.Date === "Total" && "bg-[#fff] h-[33px] border-t-[1px]",
                           // index === 0 && "bg-[#fff] z-[1]",
-                          // className
+                          col.classNameCell
                         )}
                       >
                         {col.render
@@ -181,7 +186,8 @@ const CustomTable = <TData,>({
                   <td
                     key={colIndex}
                     className={classNames(
-                      "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0"
+                      "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0",
+                      colIndex === 0 && "sticky left-0 z-[4] bg-white"
                     )}
                   >
                     {rowEndDecorator[colIndex]?.(rows, colIndex)}
