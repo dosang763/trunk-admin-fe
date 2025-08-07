@@ -54,6 +54,13 @@ const AccessOnOffSetting = () => {
     try {
       setUpdating(true);
       await Promise.all([handleUpdateAccessPage(), handleUpdateImage()]);
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "All your changes have been saved.",
+          type: "success",
+        })
+      );
     } catch (err) {
       console.log(err);
     } finally {

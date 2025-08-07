@@ -12,6 +12,7 @@ import RadioButton from "./bases/RadioButton";
 import LoadingIcon from "./icons/LoadingIcon";
 import { ROLE_ADMIN, STATUS } from "../utils/enum";
 import useAuth from "../features/auth/hooks/useAuth";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 
 const MenuManagementComponent = () => {
   const router = useRouter();
@@ -50,6 +51,13 @@ const MenuManagementComponent = () => {
           role: adminRole,
         })
       );
+    dispatch(
+      toastMessageActions.addToastMessage({
+        title: "Successfully",
+        description: "Permissions updated successfully",
+        type: "success",
+      })
+    );
     await dispatch(
       menuManagementAsyncActions.updateStatusMenu({ adminId: Number(adminId), menus: statusMenu })
     );
