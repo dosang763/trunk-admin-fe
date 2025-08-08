@@ -128,3 +128,52 @@ const a = {
 export const sum = (...args: (number | string)[]) => {
   return args.reduce((a, b) => new BigNumber(a).plus(new BigNumber(b)).toNumber(), 0);
 };
+export const formatIntBalance = (num: string | number, decimal = 4, fillZero = 0) => {
+  let balanceSplit = String(num).split(".");
+
+  balanceSplit[1] = balanceSplit.length > 1 ? balanceSplit[1].slice(0, decimal) : "0";
+  num = new BigNumber(`${balanceSplit[0]}.${balanceSplit[1]}`).toFixed();
+  balanceSplit = String(num).split(".");
+
+  if (balanceSplit.length === 1 || balanceSplit[1] === "0") {
+    const formatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: fillZero,
+    });
+
+    return formatter.format(Number(balanceSplit[0]) || 0);
+  } else {
+    const formatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 0,
+    });
+    return `${formatter.format(Number(balanceSplit[0]))}.${balanceSplit[1]}`;
+  }
+};
+export function toFixedDecimal(val: string | number, decimals = 18): string {
+  val = String(val);
+  const split = val.split(".");
+  if (split.length > 1) {
+    if (decimals) {
+      return split[0] + "." + split[1].substr(0, decimals);
+    } else {
+      return split[0];
+    }
+  } else {
+    return val;
+  }
+}
+
+export const shortenString = (str: string, maxLength = 30, isNumber?: boolean) => {
+  if (!str) return "";
+  if (str.length > maxLength) {
+    if (isNumber) {
+      const replaceAll = str.replaceAll(",", "");
+      let num = replaceAll.slice(0, maxLength);
+      if (num.includes(".")) {
+        num = replaceAll.slice(0, maxLength + 1);
+      }
+      return `${formatIntBalance(num)}...`;
+    }
+    return `${str.slice(0, maxLength)}...`;
+  }
+  return str;
+};

@@ -1,13 +1,14 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { useAppDispatch } from "@/app/hooks/common";
 import { Button } from "@/app/components/bases/Button";
 import DatePicker from "@/app/components/commons/DatePicker";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import { IUserStatsHourly, IUserStatsHourlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { sum } from "@/app/utils/utils";
 import SelectBox from "@/app/components/bases/SelectBox";
 import useLanguage from "../../admin/useLanguage";
+import { formatIntBalance, shortenString } from "@/app/utils/format";
+import { sum } from "lodash";
 
 const OverallStatisticsHourly = () => {
   const dispatch = useAppDispatch();
@@ -17,9 +18,12 @@ const OverallStatisticsHourly = () => {
     updateUserHourlyFilter,
     fetchUserStatsHourly,
   } = useStatistics();
-  const { languageManagementList, getLanguage } = useLanguage();
 
-  console.log(userStatHourlyList);
+  const { languageManagementList, getLanguage } = useLanguage();
+  const userStatHourlyListSort = useMemo(() => {
+    if (userStatHourlyList?.length === 0) return [];
+    return [...userStatHourlyList].sort((a, b) => b.hour - a.hour);
+  }, [userStatHourlyList]);
 
   const handleSearch = useCallback(
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
@@ -47,6 +51,9 @@ const OverallStatisticsHourly = () => {
       lineRow: 1,
       bodyAlign: "right",
       isStickyHeader: true,
+      render(rowItem) {
+        return <>{`${rowItem.hour}~${rowItem.hour + 1}`}</>;
+      },
     },
     {
       field: "date",
@@ -66,6 +73,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "",
@@ -76,14 +86,14 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
-      field: "date",
+      field: "newRegistrations",
       headerName: "Sign-ups",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -93,8 +103,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0.00%</>;
+      render(rowItem) {
+        const value = ((+rowItem.newRegistrations / 1) * 100).toFixed(2);
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -104,6 +115,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "",
@@ -120,6 +134,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "adultVerifiedCount",
@@ -128,8 +145,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      render(rowItem) {
+        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -147,6 +165,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "firtPurchaseCount",
@@ -155,6 +176,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "firstPurchaseAmount",
@@ -163,6 +187,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "firstPurchaseAmount",
@@ -171,8 +198,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0.00%</>;
+      render(rowItem) {
+        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -190,6 +218,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "rePurchaseAmount",
@@ -198,6 +229,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "rePurchaseAmount",
@@ -206,8 +240,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      render(rowItem) {
+        const value = (+rowItem.rePurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -225,8 +260,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      render(rowItem) {
+        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -236,8 +272,9 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      render(rowItem) {
+        const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -247,46 +284,93 @@ const OverallStatisticsHourly = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <>0.00%</>;
+      render(rowItem) {
+        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
   ];
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.loginCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => 0)),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => 0)),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => i.deletedAccounts)),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.adultVerifiedCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firstPurchaseAttemptCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firtPurchaseCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.firstPurchaseAmount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseAmount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(i.rePurchaseAttemptCount))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
-      (data: IUserStatsHourly[]) => sum(...data.map((i) => sum(0))),
+      (data: IUserStatsHourly[]) => sum(data.map((i) => 0)), //Views
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.loginCount)), //Login
+      (data: IUserStatsHourly[]) => sum(data.map((i) => 0)), //Sign-ups
+      (data: IUserStatsHourly[]) => {
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        const totalViewers = 0 || 1;
+        return `${shortenString(
+          ((totalRegister / totalViewers) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Sign-up Rate
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.deletedAccounts)), //Account Deletions
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.adultVerifiedCount)), //Verified
+      (data: IUserStatsHourly[]) => {
+        const totalVerified = sum(data.map((i) => i.adultVerifiedCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalVerified / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Verification Rate
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firtPurchaseCount)), //Purchase
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
+      (data: IUserStatsHourly[]) => {
+        const totalPurchase = sum(data.map((i) => i.firtPurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.rePurchaseCount)), //Purchase
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStatsHourly[]) => {
+        const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStatsHourly[]) =>
+        sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+      (data: IUserStatsHourly[]) =>
+        sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStatsHourly[]) => {
+        const totalPurchase =
+          sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
     ];
   }, []);
   useEffect(() => {
     getLanguage();
   }, [getLanguage]);
+  useEffect(() => {
+    fetchUserStatsHourly();
+  }, []);
 
   return (
     <>
       <div className="flex items-center">
         <SelectBox
           defaultValue={userStatsHourlyFilter.language}
-          options={[{ value: "All", id: "" }, ...languageManagementList].map((i) => ({
-            label: i.value,
-            value: i.id,
+          options={[{ language: "All", value: "" }, ...languageManagementList].map((i) => ({
+            label: i.language,
+            value: i.value,
           }))}
           onChange={(value) => updateUserHourlyFilter?.({ language: value })}
           customClassName="text-[14px] w-[200px] mr-4"
@@ -314,18 +398,10 @@ const OverallStatisticsHourly = () => {
       </div>
 
       <div className="mt-5">
-        {/* <CustomTable
-          listHeader={listHeader}
-          listBody={listBody}
-          isStickyHeader={true}
-          customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
-          customClassTable="!border-separate !border-spacing-0 !border-0"
-          hoverLineTable={true}
-        /> */}
         <CustomTable
           classNameRoot="mt-5"
           columns={STATS_COLUMNS}
-          rows={userStatHourlyList.map((i, index) => ({ ...i, id: `${index}-${i.hour}` }))}
+          rows={userStatHourlyListSort.map((i, index) => ({ ...i, id: `${index}-${i.hour}` }))}
           rowEndDecorator={renderTotal()}
           hoverLineTable
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"

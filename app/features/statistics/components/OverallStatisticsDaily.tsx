@@ -10,6 +10,8 @@ import DatePicker from "../../../components/commons/DatePicker";
 import useLanguage from "../../admin/useLanguage";
 import { IUserStats, IUserStatsDailyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { formatIntBalance, shortenString } from "@/app/utils/format";
+import { HOURLY } from "@/app/constants/constant";
 
 const OverallStatisticsDaily = () => {
   const { languageManagementList, getLanguage } = useLanguage();
@@ -61,6 +63,7 @@ const OverallStatisticsDaily = () => {
               href={{
                 pathname: "/statistics/overall-stats",
                 query: {
+                  tab: HOURLY,
                   date: moment(rowItem.date).format("YYYY-MM-DD"),
                 },
               }}
@@ -81,30 +84,36 @@ const OverallStatisticsDaily = () => {
       },
     },
     {
-      field: "totalViews",
+      field: "date",
       headerName: "Views",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      render() {
+        return <>0</>;
+      },
     },
     {
-      field: "totalViews",
+      field: "activeUsers",
       headerName: "DAU",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
-      field: "date",
+      field: "loginCount",
       headerName: "Login",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -116,28 +125,38 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
     },
     {
-      field: "signup",
+      field: "newRegistrations",
       headerName: "Sign-ups",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
-      field: "signupRate",
+      field: "date",
       headerName: "Sign-up Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        const value = ((+rowItem.newRegistrations / 1) * 100).toFixed(2);
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
     },
     {
-      field: "deleteAccount",
+      field: "deletedAccounts",
       headerName: "Account Deletions",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "",
@@ -148,14 +167,14 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
     },
     {
-      field: "date",
+      field: "adultVerifiedCount",
       headerName: "Verified",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -165,8 +184,9 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -178,36 +198,36 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
     },
     {
-      field: "date",
+      field: "firstPurchaseAttemptCount",
       headerName: "Purchase Attempt",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "date",
+      field: "firtPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "date",
+      field: "firstPurchaseAmount",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -217,8 +237,9 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -230,25 +251,25 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
     },
     {
-      field: "date",
+      field: "rePurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "date",
+      field: "rePurchaseAmount",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -258,8 +279,9 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.rePurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -277,8 +299,9 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -288,8 +311,9 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -299,20 +323,77 @@ const OverallStatisticsDaily = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
   ];
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStats[]) => sum(data.map((i) => i.totalViews)),
-      (data: IUserStats[]) => sum(data.map((i) => i.userActive)),
-      () => <></>,
-      (data: IUserStats[]) => sum(data.map((i) => i.signup)),
-      (data: IUserStats[]) => sum(data.map((i) => i.signupRate)),
-      (data: IUserStats[]) => sum(data.map((i) => i.deleteAccount)),
+      (data: IUserStats[]) => sum(data.map((i) => 0)),
+      (data: IUserStats[]) => sum(data.map((i) => i.activeUsers)),
+      (data: IUserStats[]) => sum(data.map((i) => i.loginCount)),
+      (data: IUserStats[]) => sum(data.map((i) => i.newRegistrations)),
+      (data: IUserStats[]) => {
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        const totalViewers = 0 || 1;
+        return `${shortenString(
+          ((totalRegister / totalViewers) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Sign-up Rate
+      (data: IUserStats[]) => sum(data.map((i) => i.deletedAccounts)), //Account Deletions
+      (data: IUserStats[]) => sum(data.map((i) => i.adultVerifiedCount)), //Verified
+      (data: IUserStats[]) => {
+        const totalVerified = sum(data.map((i) => i.adultVerifiedCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalVerified / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Verification Rate
+      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
+      (data: IUserStats[]) => sum(data.map((i) => i.firtPurchaseCount)), //Purchase
+      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
+      (data: IUserStats[]) => {
+        const totalPurchase = sum(data.map((i) => i.firtPurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStats[]) => sum(data.map((i) => i.rePurchaseCount)), //Purchase
+      (data: IUserStats[]) => sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStats[]) => {
+        const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStats[]) =>
+        sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+      (data: IUserStats[]) =>
+        sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStats[]) => {
+        const totalPurchase =
+          sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
     ];
   }, []);
   return (
@@ -320,11 +401,11 @@ const OverallStatisticsDaily = () => {
       <div className="flex items-center">
         <SelectBox
           defaultValue={userStatsFilter.language}
-          options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
-            label: i.value,
-            value: i.id,
+          options={[{ language: "All", value: "" }, ...languageManagementList].map((i) => ({
+            label: i.language,
+            value: i.value,
           }))}
-          onChange={(value) => updateUserDailyFilter?.({ language: value as number })}
+          onChange={(value) => updateUserDailyFilter?.({ language: value })}
           customClassName="text-[14px] w-[200px] mr-4"
           placeholder="Language"
         />

@@ -55,7 +55,9 @@ export interface IUsageStatsData {
 export interface IUserStatsData {
   data: IUserStats[];
   total: number;
-  queryInfo: IQueryDate;
+  startDate: string;
+  endDate: string;
+  language: string;
 }
 export interface IUserStatsHourlyData {
   data: IUserStatsHourly[];
@@ -107,11 +109,19 @@ export interface IQueryContentStatsRanking {
 
 export interface IUserStats {
   date: string;
-  totalViews: number;
-  userActive: number;
-  signup: number;
-  signupRate: number;
-  deleteAccount: number;
+  language: string;
+  activeUsers: number;
+  newRegistrations: number;
+  deletedAccounts: number;
+  loginCount: number;
+  uniqueLogins: number;
+  adultVerifiedCount: number;
+  firtPurchaseCount: number;
+  firstPurchaseAttemptCount: number;
+  firstPurchaseAmount: number;
+  rePurchaseCount: number;
+  rePurchaseAttemptCount: number;
+  rePurchaseAmount: number;
 }
 export interface IUserStatsHourly {
   date: string;
