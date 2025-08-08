@@ -44,7 +44,7 @@ const _fetchUserStatsDaily: TRequest<IUserStatsDailyDataResponse, IUserStatsDail
   requestCreator<IUserStatsDailyDataResponse, IUserStatsDailyDataRequest>((params) => {
     return new Promise((resolve) => {
       resolve(
-        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/daily`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/daily-v2`, {
           params,
         })
       );
