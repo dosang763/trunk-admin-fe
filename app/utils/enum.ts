@@ -77,4 +77,5 @@ export enum SERIES {
 export enum LEGAL_TYPE {
   TERM_OF_USE = "terms_of_use",
   PRIVACY_POLICY = "privacy_policy",
+  COOKIE_SETTINGS = "cookie_policy",
 }
