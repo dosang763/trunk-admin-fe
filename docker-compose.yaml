@@ -6,8 +6,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        BUILD_ENV: dev
     ports:
       - "3002:3005"
     environment:
       NODE_ENV: production
     restart: unless-stopped
+    env_file:
+      - .env.dev

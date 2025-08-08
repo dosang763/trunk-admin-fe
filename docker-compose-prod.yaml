@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  trunk-webapp:
+    working_dir: /app
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_ENV: prod
+    ports:
+      - "3004:3005"
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped
+    env_file:
+      - .env.prod
