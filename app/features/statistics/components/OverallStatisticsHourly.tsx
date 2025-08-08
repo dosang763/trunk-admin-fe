@@ -9,8 +9,10 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import useLanguage from "../../admin/useLanguage";
 import { formatIntBalance, shortenString } from "@/app/utils/format";
 import { sum } from "lodash";
+import { useRouter } from "next/router";
 
 const OverallStatisticsHourly = () => {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const {
     userStatHourlyList,
@@ -360,8 +362,11 @@ const OverallStatisticsHourly = () => {
     getLanguage();
   }, [getLanguage]);
   useEffect(() => {
-    fetchUserStatsHourly();
-  }, []);
+    fetchUserStatsHourly({
+      date: (router.query.date as string) || "",
+    });
+    updateUserHourlyFilter({ date: (router.query.date as string) || "" });
+  }, [router.query.date]);
 
   return (
     <>
