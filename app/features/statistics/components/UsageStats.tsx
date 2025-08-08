@@ -8,6 +8,8 @@ import useLanguage from "../../admin/useLanguage";
 import { IUsageStats } from "../types";
 import { formatDate } from "@/app/utils/formatDate";
 import { sum } from "@/app/utils/utils";
+import classNames from "classnames";
+import moment from "moment";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
@@ -44,7 +46,22 @@ const UsageStats = () => {
       format(value) {
         return (
           <div className="whitespace-nowrap">
-            {value ? formatDate(value as string, "YYYY.MM.DD (ddd)") : "-"}
+            {value ? (
+              <>
+                {formatDate(value as string, "YYYY.MM.DD")}{" "}
+                <span
+                  className={classNames(
+                    "text-[#000]",
+                    moment(value).format("ddd") === "Sat" && "!text-[#006dff]",
+                    moment(value).format("ddd") === "Sun" && "!text-[#DC413A]"
+                  )}
+                >
+                  ({moment(value).format("ddd")})
+                </span>
+              </>
+            ) : (
+              "-"
+            )}
           </div>
         );
       },
