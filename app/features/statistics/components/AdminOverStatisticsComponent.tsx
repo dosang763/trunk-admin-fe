@@ -1,10 +1,7 @@
-import moment from "moment";
-import { useRouter } from "next/router";
-import { useCallback, useEffect } from "react";
+import { useCallback, useLayoutEffect } from "react";
 import { DAILY, HOURLY, MONTHLY } from "../../../constants/constant";
 import {
   adminOverallStatisticsActions,
-  adminOverallStatisticsAsyncActions,
   TTypeAdminStatisticsHeader,
 } from "../../overallStatistics/overallStatisticSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
@@ -12,6 +9,7 @@ import SystemHeader from "../../../components/commons/PageHeader";
 import OverallStatisticsDaily from "./OverallStatisticsDaily";
 import OverallStatisticsHourly from "./OverallStatisticsHourly";
 import OverallStatisticsMonthly from "./OverallStatisticsMonthly";
+import { useRouter } from "next/router";
 
 const tabOptions = [
   {
@@ -31,102 +29,34 @@ const tabOptions = [
 const AdminOverStatisticsComponent = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const { headerTab, filtersDaily, filtersHourly, filtersMonthly, isSearching } = useAppSelector(
-    (state) => state.adminOverallStatistics
-  );
+  const { headerTab } = useAppSelector((state) => state.adminOverallStatistics);
 
   const handleClickChangeHeaderTab = useCallback(
     (tab: string) => {
-      if (tab === headerTab) return;
       dispatch(
         adminOverallStatisticsActions.changeHeaderTab({
           tab: tab as TTypeAdminStatisticsHeader,
         })
       );
       dispatch(adminOverallStatisticsActions.handleChangeStateSearch(true));
+      window.history.pushState({}, "", `/statistics/overall-stats?tab=${tab}`);
     },
-    [dispatch, headerTab]
+    [dispatch]
   );
 
-  const handleGenerateDateObj = useCallback(
-    (tab: TTypeAdminStatisticsHeader) => {
-      switch (tab) {
-        case DAILY:
-          return {
-            startDate: filtersDaily.from,
-            endDate: filtersDaily.to,
-          };
-        case HOURLY:
-          return {
-            startDate: filtersHourly.from,
-            endDate: filtersHourly.from,
-          };
-
-        case MONTHLY:
-          return {
-            startDate: moment(filtersMonthly.from.toString()).startOf("month").format("YYYY-MM-DD"),
-            endDate: moment(filtersMonthly.to.toString()).endOf("month").format("YYYY-MM-DD"),
-          };
-      }
-    },
-    [filtersDaily.from, filtersDaily.to, filtersHourly.from, filtersMonthly.from, filtersMonthly.to]
-  );
-
-  const handleGetData = useCallback(
-    (dateObject?: { startDate: string; endDate: string }) => {
-      const dateObj = dateObject ? dateObject : handleGenerateDateObj(headerTab);
-      const body = {
-        ...dateObj,
-        type: headerTab,
-      };
-      dispatch(adminOverallStatisticsAsyncActions.fetchOverallStatistics(body));
-    },
-    [dispatch, handleGenerateDateObj, headerTab]
-  );
-
-  useEffect(() => {
-    if (isSearching) {
-      handleGetData();
-    }
-  }, [headerTab, isSearching]);
-
-  useEffect(() => {
-    const { date, month } = router.query;
-    if (date) {
+  useLayoutEffect(() => {
+    if (typeof router.query.tab === "string") {
       dispatch(
-        adminOverallStatisticsActions.handleChangeFilterHourly({
-          from: date.toString(),
+        adminOverallStatisticsActions.changeHeaderTab({
+          tab: router.query.tab as TTypeAdminStatisticsHeader,
         })
       );
-      handleClickChangeHeaderTab(HOURLY);
-      return;
     }
-
-    if (month) {
-      const objDate = {
-        from: moment(month.toString()).startOf("month").format("YYYY-MM-DD"),
-        to: moment(month.toString()).endOf("month").format("YYYY-MM-DD"),
-      };
-      dispatch(adminOverallStatisticsActions.handleChangeFilterDaily({ ...objDate }));
-      const dateObj = {
-        startDate: objDate.from,
-        endDate: objDate.to,
-      };
-      handleGetData(dateObj);
-      return;
-    }
-
-    setTimeout(() => {
-      if (!date && !month) {
-        dispatch(adminOverallStatisticsActions.handleChangeStateSearch(true));
-      }
-    }, 50);
-  }, [router.query, dispatch]);
-
+  }, [router.query.tab]);
   return (
     <div className="h-full pb-7">
       <SystemHeader
-        tab={headerTab}
+        tab={headerTab as string}
         onSetTab={handleClickChangeHeaderTab}
         tabOptions={tabOptions}
         pageTitle="Overall Stats"

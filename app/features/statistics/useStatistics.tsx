@@ -17,6 +17,7 @@ import {
   IUserStatsHourlyDataRequest,
   IUserStatsMonthlyDataRequest,
 } from "./types";
+import { removeEmptyElementFromObj } from "@/app/utils/utils";
 
 const useStatistics = () => {
   const dispatch = useAppDispatch();
@@ -114,25 +115,22 @@ const useStatistics = () => {
   );
   const fetchUserStatsDaily = useCallback(
     (params?: Partial<IUserStatsDailyDataRequest>) => {
-      dispatch(
-        statisticsAsyncActions.fetchUserStatsDaily({
-          startDate: formatDate(userStatsFilter.from, "YYYY-MM-DD"),
-          endDate: formatDate(userStatsFilter.to, "YYYY-MM-DD"),
-          language: userStatsFilter.language > -1 ? userStatsFilter.language.toString() : "all",
-          ...params,
-        })
-      );
+      const paramsObj = removeEmptyElementFromObj({
+        startDate: formatDate(params?.startDate ?? userStatsFilter.from, "YYYY/MM/DD"),
+        endDate: formatDate(params?.endDate ?? userStatsFilter.to, "YYYY/MM/DD"),
+        language: params?.language ?? userStatsFilter.language,
+      });
+      dispatch(statisticsAsyncActions.fetchUserStatsDaily(paramsObj));
     },
     [dispatch, userStatsFilter]
   );
   const fetchUserStatsHourly = useCallback(
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
-      dispatch(
-        statisticsAsyncActions.fetchUserStatsHourly({
-          date: formatDate(params?.date ?? userStatsHourlyFilter.date, "YYYY/MM/DD"),
-          language: params?.language ?? userStatsHourlyFilter.language,
-        })
-      );
+      const paramsObj = removeEmptyElementFromObj({
+        date: formatDate(params?.date ?? userStatsHourlyFilter.date, "YYYY/MM/DD"),
+        language: params?.language ?? userStatsHourlyFilter.language,
+      });
+      dispatch(statisticsAsyncActions.fetchUserStatsHourly(paramsObj));
     },
     [dispatch, userStatsHourlyFilter]
   );

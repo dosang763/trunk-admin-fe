@@ -20,10 +20,10 @@ export const statusOption = [
     label: "Unanswered",
     value: "unanswered",
   },
-  {
-    label: "Pending",
-    value: "pending",
-  },
+  // {
+  //   label: "Pending",
+  //   value: "pending",
+  // },
   {
     label: "Processing",
     value: "processing",
@@ -32,14 +32,14 @@ export const statusOption = [
     label: "Complete",
     value: "complete",
   },
-  {
-    label: "Complete (Add)",
-    value: "complete_add",
-  },
-  {
-    label: "Automated Reply",
-    value: "automated_reply",
-  },
+  // {
+  //   label: "Complete (Add)",
+  //   value: "complete_add",
+  // },
+  // {
+  //   label: "Automated Reply",
+  //   value: "automated_reply",
+  // },
 ];
 
 export const searchByOptions = [
@@ -90,10 +90,7 @@ export const statusOptions = [
     label: "Unanswered",
     value: "unanswered",
   },
-  {
-    label: "Pending",
-    value: "pending",
-  },
+
   {
     label: "Processing",
     value: "processing",
@@ -101,13 +98,5 @@ export const statusOptions = [
   {
     label: "Complete",
     value: "complete",
-  },
-  {
-    label: "Complete (Add)",
-    value: "complete_add",
-  },
-  {
-    label: "Automated Reply",
-    value: "automated_reply",
   },
 ];
