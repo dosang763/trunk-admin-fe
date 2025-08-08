@@ -181,7 +181,7 @@ const CookieSettingsForm = ({ dataForm, onSubmit }: CookieSettingsFormProps) => 
       <div className="col-span-1 border-t">
         <FormWithEditor
           dataDescription={dataForm?.content || ""}
-          onCancel={() => router.push("/customer-service/privacy-policy")}
+          onCancel={() => router.push("/customer-service/cookie-settings")}
           columns={cols}
           onPreview={handlePreview}
           onSubmit={handleSubmit}

@@ -153,7 +153,7 @@ const SearchFilters = () => {
       <div className="relative flex items-center px-[48px] mt-5 gap-5">
         <SelectBox
           options={statusOption}
-          customClassName="w-full max-w-[316px] text-[14px]"
+          customClassName="w-full min-w-[156px] text-[14px]"
           defaultValue={filters.status}
           onChange={(value) => updateFilter({ status: value })}
         />
