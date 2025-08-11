@@ -14,6 +14,7 @@ const nextConfig = {
       "random.imagecdn.app",
       "example.com",
       "image.webtoon.sotatek.works",
+      "image.smiletoon.com",
     ],
   },
   // webpack(config, { dev, isServer }) {
