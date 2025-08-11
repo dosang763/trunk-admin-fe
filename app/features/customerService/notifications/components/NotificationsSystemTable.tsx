@@ -76,7 +76,7 @@ const NotificationsSystemTable = () => {
       render: (text, item) => {
         return (
           <div
-            className="cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[25vw]"
+            className="cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[25vw] text-sky-600"
             title={item?.title}
             onClick={() => {
               router.push(`/customer-service/notifications/details?id=${item?.id}`);

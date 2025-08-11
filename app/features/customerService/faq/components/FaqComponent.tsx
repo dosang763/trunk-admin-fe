@@ -56,7 +56,7 @@ const FAQComponent = () => {
       render: (text, item) => {
         return (
           <pre
-            className="font-primary text-center cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[25vw]"
+            className="font-primary text-center cursor-pointer text-ellipsis overflow-hidden whitespace-nowrap max-w-[25vw] text-sky-600"
             title={text?.toString()}
             onClick={() => {
               router.push(`/customer-service/faq/detail?id=${item?.id}`);

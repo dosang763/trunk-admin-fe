@@ -26,16 +26,17 @@ const AccessOnOffSetting = () => {
   const { uploadImage } = FileService;
   const [updating, setUpdating] = useState<boolean>(false);
   const imageSrc = useMemo(() => {
-    if (imageAccessPage.value) return `${process.env.NEXT_PUBLIC_API_URL}/${imageAccessPage.value}`;
-  }, [imageAccessPage.value]);
+    if (imageAccessPage?.value)
+      return `${process.env.NEXT_PUBLIC_API_URL}/${imageAccessPage.value}`;
+  }, [imageAccessPage?.value]);
 
   const handleUpdateAccessPage = useCallback(async () => {
     await dispatch(
       accessOnOffSettingAsyncActions.updateAdminSetting({
         settings: [
           {
-            key: accessOnOffSetting.key,
-            status: accessOnOffSetting.status as STATUS,
+            key: accessOnOffSetting?.key,
+            status: accessOnOffSetting?.status as STATUS,
           },
         ],
       })
@@ -63,6 +64,12 @@ const AccessOnOffSetting = () => {
       );
     } catch (err) {
       console.log(err);
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Something went wrong",
+          type: "danger",
+        })
+      );
     } finally {
       setUpdating(false);
     }
@@ -163,7 +170,7 @@ const AccessOnOffSetting = () => {
   );
 
   const handleClickDeleteBtn = useCallback(() => {
-    if (!imageAccessPage.value && !fileImageLocal) return;
+    if (!imageAccessPage?.value && !fileImageLocal) return;
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/confirm",
@@ -194,14 +201,14 @@ const AccessOnOffSetting = () => {
           <div className="text-left">Access page</div>
           <div className="flex flex-row items-center gap-6">
             <RadioButton
-              checked={accessOnOffSetting.status === STATUS.ACTIVE}
+              checked={accessOnOffSetting?.status === STATUS.ACTIVE}
               data-value={STATUS.ACTIVE}
               onClick={(e) => handleChangeStats(e.currentTarget.getAttribute("data-value") || "")}
             >
               ON
             </RadioButton>
             <RadioButton
-              checked={accessOnOffSetting.status !== STATUS.ACTIVE}
+              checked={accessOnOffSetting?.status !== STATUS.ACTIVE}
               data-value={STATUS.INACTIVE}
               onClick={(e) => handleChangeStats(e.currentTarget.getAttribute("data-value") || "")}
             >
@@ -224,7 +231,7 @@ const AccessOnOffSetting = () => {
             <div className="flex items-center justify-center w-[68px] h-[78px]">
               <ImageAccessOnOffSetting src={imageSrc} file={fileImageLocal} />
             </div>
-            {(imageAccessPage.value || fileImageLocal) && (
+            {(imageAccessPage?.value || fileImageLocal) && (
               <button
                 type="button"
                 onClick={() => handleClickDeleteBtn()}

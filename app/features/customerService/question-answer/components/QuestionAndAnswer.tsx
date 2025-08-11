@@ -168,7 +168,7 @@ const QuestionAndAnswer = () => {
       customWrapper: "flex justify-center",
       render: (text, item) => {
         return (
-          <div>
+          <div className="text-sky-600">
             <AppTextWithTooltip className="cursor-pointer" text={item?.title}>
               <span
                 onClick={() => {

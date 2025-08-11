@@ -97,13 +97,13 @@ const AccessOnOffSettingSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchAdminSettingByGroup.fulfilled, (state, action) => {
-        state.accessOnOffSetting = action.payload.data;
+        state.accessOnOffSetting = { ...initialState.accessOnOffSetting, ...action.payload.data };
       })
       .addCase(otherStatAsyncActions.fetchOtherStat.rejected, (state) => {
         state.accessOnOffSetting = initialState.accessOnOffSetting;
       })
       .addCase(fetchImageAccessPage.fulfilled, (state, action) => {
-        state.imageAccessPage = action.payload.data;
+        state.imageAccessPage = { ...initialState.imageAccessPage, ...action.payload.data };
       })
       .addCase(fetchImageAccessPage.rejected, (state) => {
         state.imageAccessPage = initialState.imageAccessPage;

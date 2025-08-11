@@ -42,8 +42,16 @@ const MenuDisplaySetting = () => {
             type: "success",
           })
         );
-        setUpdating(false);
-      });
+      })
+      .catch(() => {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Something went wrong",
+            type: "danger",
+          })
+        );
+      })
+      .finally(() => setUpdating(false));
   }, [dispatch, userMenu]);
 
   const handleOnUpdateBtnClicked = useCallback(() => {
