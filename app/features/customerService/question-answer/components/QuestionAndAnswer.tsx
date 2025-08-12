@@ -78,7 +78,7 @@ const QuestionAndAnswer = () => {
       dataIndex: "id",
       sortable: false,
       customClassTd: "text-center",
-      render: (text, item, index) => {
+      render: (text) => {
         return <>{text?.toString().padStart(2, "0")}</>;
       },
     },

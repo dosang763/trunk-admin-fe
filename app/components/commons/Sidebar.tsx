@@ -99,7 +99,7 @@ export default function Sidebar() {
                   <Link href="/" passHref>
                     <a className="block w-full h-full relative">
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
+                        src={"/images/logo-trunk-1.svg"}
                         layout="fill"
                         alt="logo-sm"
                         className="cursor-pointer"
