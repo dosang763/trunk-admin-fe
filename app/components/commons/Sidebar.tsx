@@ -86,7 +86,7 @@ export default function Sidebar() {
                   <Link href="/" passHref>
                     <a className="block w-full h-full relative">
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
+                        src={"/images/logo-trunk.svg"}
                         layout="fill"
                         alt="logo"
                         className="cursor-pointer"
