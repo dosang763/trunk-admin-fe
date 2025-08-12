@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { NUMBER_OF_ROWS } from "../config/decentralize";
 import {
   menuManagementActions,
@@ -18,13 +18,17 @@ const MenuManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { user } = useAuth();
-  const [selectAll, setSelectAll] = useState<boolean>(true);
-
   const { menuManagement, statusMenu, adminRole, adminInfo, bMenuUpdating } = useAppSelector(
     (state) => state.menuManagement
   );
 
+  const menuActive = statusMenu.filter((item) => item.status === STATUS.ACTIVE);
+  // const [selectAll, setSelectAll] = useState<boolean>(true);
+  const selectAll = useMemo(() => {
+    return statusMenu.length === menuActive.length;
+  }, [statusMenu, menuActive]);
   const { adminId, role } = router.query;
+  console.log(menuActive, menuManagement, selectAll);
 
   const handleChangeChecked = useCallback(
     (menuId: number) => {
@@ -73,7 +77,6 @@ const MenuManagementComponent = () => {
   );
 
   const handleClickSelectAll = useCallback(() => {
-    setSelectAll(selectAll ? false : true);
     dispatch(menuManagementActions.setSelectAll(selectAll ? false : true));
   }, [dispatch, selectAll]);
 
@@ -89,23 +92,9 @@ const MenuManagementComponent = () => {
     dispatch(menuManagementActions.setAdminRole(role as ROLE_ADMIN));
   }, [dispatch, role]);
 
-  // Set all menus as active when selectAll is true on component mount
-  useEffect(() => {
-    if (selectAll && menuManagement.length > 0) {
-      dispatch(menuManagementActions.setSelectAll(true));
-    }
-  }, [dispatch, selectAll, menuManagement]);
-
   const isActive = (id: number) => {
     return statusMenu.find((item) => item.menuId === id)?.status === STATUS.ACTIVE;
   };
-
-  useEffect(() => {
-    if (role === ROLE_ADMIN.ADMIN) {
-      setSelectAll(false);
-    }
-  }, [role, adminRole]);
-
   return (
     <div className="grid grid-cols-none grid-rows-[150px_1fr]">
       <div className="flex flex-col gap-5 items-start justify-center px-9">

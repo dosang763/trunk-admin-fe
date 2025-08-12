@@ -111,7 +111,7 @@ export default function Sidebar() {
             </div>
             <div className="flex flex-col">
               {menuAllowAdminAccess
-                .filter((i) => i.status === STATUS.ACTIVE)
+                .filter((i) => i.status === STATUS.ACTIVE && !!i.children?.length)
                 .map((menu) => {
                   return (
                     <SideBarSection
