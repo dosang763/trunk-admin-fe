@@ -237,7 +237,10 @@ const LanguageManagement = () => {
   };
 
   const handleOpenConfirmChangeStatus = (id: number, status: STATUS) => {
-    if (status === STATUS.INACTIVE) return;
+    if (status === STATUS.INACTIVE) {
+      onChangeValue(id, STATUS.ACTIVE, "status");
+      return;
+    }
     dispatch(
       modalSliceActions.addToQueue({
         type: "popup/confirm",
