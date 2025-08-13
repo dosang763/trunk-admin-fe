@@ -60,8 +60,8 @@ export function useLetteringPage() {
 
       const res = await LetteringService.getListLettering(params);
       if (res.data) {
-        setDataLettering(res.data.data);
-        setTotalPage(res.data.total);
+        setDataLettering(res.data.data.data);
+        setTotalPage(res.data.data.total);
       }
     } catch (error) {
       console.error("Error fetching story list:", error);
