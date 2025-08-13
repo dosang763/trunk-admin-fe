@@ -78,11 +78,13 @@ export interface LetteringItem {
   aiLetteringType: AiLetteringType;
 }
 export interface IResLettering {
-  data: LetteringItem[];
-  page: number;
-  size: number;
-  totalPage: number;
-  total: number;
+  data: {
+    data: LetteringItem[];
+    page: number;
+    size: number;
+    totalPage: number;
+    total: number;
+  };
 }
 
 export interface IResDataDetailLettering {

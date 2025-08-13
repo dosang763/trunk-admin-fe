@@ -18,7 +18,7 @@ export function useLetteringManagerPage() {
   const fetchLetteringLanguages = useCallback(async () => {
     try {
       const { data } = await LetteringService.getLetteringLanguage();
-      setLanguages(data);
+      setLanguages(data.data);
     } catch (err) {
       dispatch(
         toastMessageActions.addToastMessage({
@@ -32,7 +32,7 @@ export function useLetteringManagerPage() {
   const fetchLetteringTypes = useCallback(async () => {
     try {
       const { data } = await LetteringService.getLetteringType();
-      setLetteringTypes(data);
+      setLetteringTypes(data.data);
     } catch (err) {
       dispatch(
         toastMessageActions.addToastMessage({

@@ -1,3 +1,9 @@
+import { IMeta } from "@/app/shared/types/type";
+
+export interface IResponse<T> extends IMeta {
+  data: T;
+}
+
 export interface GenreInfo {
   id: number;
   title: string;

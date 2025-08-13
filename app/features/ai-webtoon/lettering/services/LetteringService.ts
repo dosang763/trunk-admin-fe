@@ -6,7 +6,7 @@ import {
   TFormValuesEditLettering,
   TFormValuesUpload,
 } from "./LetteringService.type";
-import { GenreInfo } from "@/app/features/content/genre/genreType";
+import { GenreInfo, IResponse } from "@/app/features/content/genre/genreType";
 
 export const LetteringService = {
   getListLettering: (params: LetteringQueryParams, config?: AxiosRequestConfig) => {
@@ -26,9 +26,12 @@ export const LetteringService = {
   },
 
   getLetteringLanguage: (config?: AxiosRequestConfig) => {
-    return axios.get<GenreInfo[]>(`${process.env.NEXT_PUBLIC_API_URL}/ai-lettering-language`, {
-      ...config,
-    });
+    return axios.get<IResponse<GenreInfo[]>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-lettering-language`,
+      {
+        ...config,
+      }
+    );
   },
 
   addLetteringLanguage: (
@@ -55,9 +58,12 @@ export const LetteringService = {
   },
 
   getLetteringType: (config?: AxiosRequestConfig) => {
-    return axios.get<GenreInfo[]>(`${process.env.NEXT_PUBLIC_API_URL}/ai-lettering-type`, {
-      ...config,
-    });
+    return axios.get<IResponse<GenreInfo[]>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-lettering-type`,
+      {
+        ...config,
+      }
+    );
   },
 
   addLetteringType: (
