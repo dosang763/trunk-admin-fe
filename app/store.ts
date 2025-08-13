@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { combineReducers } from "redux";
 import { createTransform, persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+import storage from "./storage";
 import accessibilityReducer from "./features/accessibility/accessibilitySlice";
 import userActivityTracingReducer from "./features/activityTracking/userTrackingSlice";
 import adminActivityTrackingReducer from "./features/activityTracking/adminTrackingSlice";
@@ -65,6 +65,8 @@ import authorReducer from "./features/content/author/authorSlice";
 import subscriptionReducer from "./features/SubscriptionManagement/subscriptionSlice";
 import transactionReducer from "./features/Transaction/transactionSlice";
 import statisticsReducer from "./features/statistics/statisticsSlice";
+import previewReducer from "./features/ai-webtoon/preview/previewSlice";
+import preview3Reducer from "./features/ai-webtoon/preview3/preview3Slice";
 
 const rootReducer = combineReducers({
   route: routeReducer,
@@ -126,6 +128,8 @@ const rootReducer = combineReducers({
   subscription: subscriptionReducer,
   transaction: transactionReducer,
   statistics: statisticsReducer,
+  preview: previewReducer,
+  preview3: preview3Reducer,
 });
 
 const authTransform = createTransform<TAuthState, TAuthState>(

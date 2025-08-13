@@ -227,10 +227,11 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
           }
           params = await FileService.uploadImage({
             file: fileImageLocal,
+            folder: "badge",
           })
             .then((res) => {
-              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
-              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
+              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.path}`;
+              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.thumbnailPath}`;
               const response = {
                 ...params,
                 benefitType: distributeStats.benefitType,

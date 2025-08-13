@@ -60,7 +60,7 @@ const GenreManagementComponent = () => {
         setGenreError(`This genre is the same as the one in line ${genres.indexOf(checkName) + 1}`);
         return;
       }
-      const res = await genreApi.createGenre({ name: genreNewName });
+      const res = await genreApi.createGenre({ title: genreNewName });
       if (res.status === 201) {
         dispatch(
           toastMessageActions.addToastMessage({
@@ -200,7 +200,7 @@ const GenreManagementComponent = () => {
                                 "flex-1"
                               )}
                             >
-                              {index + 1}. {item.name}
+                              {index + 1}. {item.title}
                             </div>
                             <div className="opacity-30">
                               <div

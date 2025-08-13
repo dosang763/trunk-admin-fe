@@ -15,6 +15,7 @@ import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
 import { PersistGate } from "redux-persist/integration/react";
 import "../styles/globals.css";
+import "cropperjs/dist/cropper.css";
 import { injectStore } from "@/app/features/configuration/AxiosSetup";
 
 injectStore(store);

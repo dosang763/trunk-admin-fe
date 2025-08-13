@@ -1,0 +1,149 @@
+import axios, { AxiosRequestConfig } from "axios";
+import {
+  IReqGenCollection,
+  IReqPrepareCharacter,
+  IReqSaveGeneratedPrepareCharacter,
+  IResDataPrepareCharacter,
+  IResListGeneratedPrepare,
+  IResListPrepareCharacter,
+  IResListRefinedPrepareCharacter,
+  IResponseListPrepareCharacter,
+  IResPrepareCharacter,
+  IResPrepareCharacterAllItem,
+} from "../types/ListPrepareCharacterTypes";
+import axiosInstance from "@/app/features/configuration/AxiosSetup";
+
+export const AiCharacterService = {
+  getListCharacterCreated: (params: IReqPrepareCharacter, config?: AxiosRequestConfig) => {
+    return axiosInstance.get<IResponseListPrepareCharacter>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character",
+      {
+        params: params,
+        ...config,
+      }
+    );
+  },
+
+  getCharacterCreatedId: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResListPrepareCharacter>(
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
+      {
+        ...config,
+      }
+    );
+  },
+  addPrepareCharacter: (data: IResPrepareCharacter, config?: AxiosRequestConfig) => {
+    return axios.post<{ id: number }>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character",
+      data,
+      config
+    );
+  },
+  updateNote: (
+    id: number,
+    data: {
+      note?: string;
+      name?: string;
+      gender?: string;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.put<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
+      data,
+      config
+    );
+  },
+  // #region gen character
+  genCollectionImages: (id: number, data: IReqGenCollection, config?: AxiosRequestConfig) => {
+    return axios.post<{ aiWebtoonPrepareCharacterGeneratedId: number }>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character/generate-collection-images/${id}`,
+      data,
+      config
+    );
+  },
+
+  getPrepareCharacterGenerated: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResDataPrepareCharacter>(
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
+      {
+        ...config,
+      }
+    );
+  },
+
+  // #region generated character
+  getListGeneratedPrepareCharacter: (prepareCharacterId: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResListGeneratedPrepare[]>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-generated/list-by-prepare-character/${prepareCharacterId}`,
+      {
+        ...config,
+      }
+    );
+  },
+  saveGeneratedPrepareCharacter: (
+    id: number,
+    data: IReqSaveGeneratedPrepareCharacter,
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.post<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
+      data,
+      config
+    );
+  },
+
+  // #region cut character
+  genCutImages: (id: number, collectionImage: string, config?: AxiosRequestConfig) => {
+    return axios.post<{ message: string }>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-generated/generate-cut-images/${id}`,
+      {
+        collectionImage,
+      },
+      config
+    );
+  },
+  saveCutImages: (id: number, cutImages: string[], config?: AxiosRequestConfig) => {
+    return axios.post<boolean>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-generated/save-cut-images/${id}`,
+      {
+        cutImages,
+      },
+      config
+    );
+  },
+
+  // #region list refine
+  getListRefinePrepareCharacter: (prepareCharacterId: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResListRefinedPrepareCharacter>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-refine/list-by-prepare-character/${prepareCharacterId}`,
+      {
+        ...config,
+      }
+    );
+  },
+
+  // #region delete character
+  deleteCharacter: (id: number, config?: AxiosRequestConfig) => {
+    return axios.delete<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
+      config
+    );
+  },
+
+  // #region get list prepare character
+
+  getPrepareCharacterAll: (config?: AxiosRequestConfig) => {
+    return axios.get<IResPrepareCharacterAllItem[]>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character/all",
+      {
+        ...config,
+      }
+    );
+  },
+};

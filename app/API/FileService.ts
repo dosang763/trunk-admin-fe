@@ -1,5 +1,4 @@
 import axios, { AxiosResponse } from "axios";
-import { IResponseData } from "../shared/types/type";
 
 export type UploadFolder =
   | "badge"
@@ -8,15 +7,20 @@ export type UploadFolder =
   | "common"
   | "event"
   | "webtoon"
-  | "ai_webtoon";
+  | "ai_webtoon"
+  | "ai_lettering";
 
-export type TReturnUploadImage = IResponseData<string>;
+export type TReturnUploadImage = AxiosResponse<{ path: string; thumbnailPath: string }>;
 export type TReturnMultiUploadImage = AxiosResponse<{
   listPath: string[];
   listPathThumbnail: string[];
 }>;
 export type TReturnUploadMultiFile = AxiosResponse<{
   listPath: string[];
+}>;
+export type TReturnCombineFile = AxiosResponse<{
+  merge_url: string;
+  crop_url: string;
 }>;
 
 export type TReturnGenerateUploadSignature = AxiosResponse<{
@@ -25,12 +29,33 @@ export type TReturnGenerateUploadSignature = AxiosResponse<{
 }>;
 
 export type TUploadOptions = {
+  folder: UploadFolder;
   file: File;
 };
 
 export type TMultiUploadOptions = {
   folder: UploadFolder;
   files: FileList;
+};
+
+export type TCombineImagesOptions = {
+  frontImage: string;
+  backImage: string;
+  imageCenterPointX: number;
+  imageCenterPointY: number;
+  // scaleX: number;
+  // scaleY: number;
+  rotate: number;
+  topLeft?: number[] | null;
+  bottomRight?: number[] | null;
+
+  resizeWidth: number;
+  resizeHeight: number;
+
+  borderType: string;
+  borderColor: string;
+  borderWeight: number;
+  frameHeightImageContainer?: number;
 };
 
 export type TGenerateUploadSignatureOptions = {
@@ -44,7 +69,7 @@ export const FileService = {
       const formData = new FormData();
       formData.append("image", options.file);
       axios
-        .post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/upload-image`, formData)
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/file/image/${options.folder}`, formData)
         .then((data) => {
           resolve(data);
         })
@@ -100,18 +125,10 @@ export const FileService = {
         });
     });
   },
-  uploadImageSettings: (options: TUploadOptions): Promise<TReturnUploadImage> => {
-    return new Promise((resolve, reject) => {
-      const formData = new FormData();
-      formData.append("image", options.file);
-      axios
-        .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/setting-image`, formData)
-        .then((data) => {
-          resolve(data);
-        })
-        .catch((err) => {
-          reject(err);
-        });
-    });
+  combineImages: (options: TCombineImagesOptions): Promise<TReturnCombineFile> => {
+    return axios.post(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter3/combine-images`,
+      options
+    );
   },
 };

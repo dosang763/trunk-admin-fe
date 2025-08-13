@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useMemo } from "react";
-import SelectBox from "@/app/components/bases/SelectBox";
-import SearchTerm from "@/app/components/commons/SearchTerm";
 import { Button } from "@/app/components/bases/Button";
-import useStatistics from "../useStatistics";
-import useLanguage from "../../admin/useLanguage";
-import { comicsType, seriesOption } from "../helper";
-import { COMICS_TYPE, SERIES } from "@/app/utils/enum";
-import useGenre from "../../content/genre/useGenre";
+import SelectBox, { TOption } from "@/app/components/bases/SelectBox";
 import DatePicker from "@/app/components/commons/DatePicker";
-import { IContentStatsRankingDataRequest } from "../types";
-import statisticsAPI from "../statisticsAPI";
+import SearchTerm from "@/app/components/commons/SearchTerm";
+import { COMICS_TYPE, SERIES } from "@/app/utils/enum";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import { useCallback, useEffect, useMemo } from "react";
+import useLanguage from "../../admin/useLanguage";
+import useGenre from "../../content/genre/useGenre";
+import { comicsType, seriesOption } from "../helper";
+import statisticsAPI from "../statisticsAPI";
+import { IContentStatsRankingDataRequest } from "../types";
+import useStatistics from "../useStatistics";
 
 const SearchFilterRanking = () => {
   const {
@@ -25,7 +25,7 @@ const SearchFilterRanking = () => {
     return [
       { label: "All", value: undefined },
       ...genres.map((genre) => ({
-        label: genre.name,
+        label: genre.title,
         value: genre.id,
       })),
     ];
@@ -149,19 +149,19 @@ const SearchFilterRanking = () => {
           />
           <SelectBox
             defaultValue={filter.type}
-            options={comicsType}
+            options={comicsType as TOption[]}
             onChange={(value) => updateRankingFilter({ type: value as COMICS_TYPE })}
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
             defaultValue={filter.series}
-            options={seriesOption}
+            options={seriesOption as TOption[]}
             onChange={(value) => updateRankingFilter({ series: value as SERIES })}
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
             defaultValue={filter.genre.id}
-            options={genreOptions}
+            options={genreOptions as TOption[]}
             onChange={(value) =>
               updateRankingFilter({
                 genre: {
