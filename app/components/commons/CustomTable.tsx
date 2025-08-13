@@ -1,9 +1,9 @@
 import { get } from "@/app/utils/utils";
 import classNames from "classnames";
-import Pagination from "./Pagination";
 import { useMemo, useState } from "react";
 import FolderIcon from "../icons/FolderIcon";
 import LoadingIcon from "../icons/LoadingIcon";
+import Pagination from "./Pagination";
 
 export type TableFilterParams = {
   page?: number;

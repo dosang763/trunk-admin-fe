@@ -46,7 +46,7 @@ export function toFixedDecimal(val: string | number, decimals = 18): string {
 export const formatBalance = (value: ethers.BigNumberish, decimals = 18, maxFraction = 0) => {
   let formatted = ethers.utils.formatUnits(
     Number(value) ? toFixedDecimal(new BN(value.toString()).toFixed(), 0) : BigNumber.from("0"),
-    decimals,
+    decimals
   );
   formatted = new BN(formatted).toFixed();
 
@@ -119,4 +119,10 @@ export const convertWithdrawStatusWebtoonAuthor = (text: string) => {
     default:
       return "-";
   }
+};
+
+export const roundToNearestEightAndValidate = (num: number, max: number, min: number): number => {
+  if (num <= 0) return 8; // If 0 or negative, return minimum valid value
+  const rounded = Math.round(num / 8) * 8;
+  return Math.min(max, Math.max(min, rounded));
 };

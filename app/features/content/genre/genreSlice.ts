@@ -19,7 +19,7 @@ export const getGenres = createAsyncThunk("content/getGenres", (_, { rejectWithV
   const res = genreApi
     .getGenres({})
     .then((response) => {
-      return response.data.data;
+      return response.data;
     })
     .catch((err) => {
       const error: TError = {

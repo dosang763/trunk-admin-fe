@@ -1,11 +1,11 @@
 import { useAppSelector } from "@/app/hooks/common";
-import React, { useMemo } from "react";
-import SelectBox from "../../bases/SelectBox";
-import { Input } from "../../bases/Input";
-import { Button } from "../../bases/Button";
-import { ComicFilter } from "../../../features/content/comic/comicSlice";
 import moment from "moment";
-import { TDatePicker } from "./type";
+import { useMemo } from "react";
+import { ComicFilter } from "../../../features/content/comic/comicSlice";
+import { Button } from "../../bases/Button";
+import { Input } from "../../bases/Input";
+import SelectBox from "../../bases/SelectBox";
+import { paymentFormatOptions } from "./ComicsManagementComponent";
 import {
   classificationOptions,
   dateOptions,
@@ -13,7 +13,7 @@ import {
   searchOptions,
   statusOptions,
 } from "./helper";
-import { paymentFormatOptions } from "./ComicsManagementComponent";
+import { TDatePicker } from "./type";
 
 interface ISearchFilter {
   filter: ComicFilter;
@@ -29,7 +29,7 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
     return [
       { label: "Genre", value: 0 },
       ...genres.map((genre) => ({
-        label: genre.name,
+        label: genre.title,
         value: genre.id,
       })),
     ];

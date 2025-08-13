@@ -16,6 +16,7 @@ interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   headerNode?: React.ReactNode;
   footerNode?: React.ReactNode;
   bFooterOn?: boolean;
+  showSidebar?: boolean;
 }
 
 export default function DefaultLayout({
@@ -23,6 +24,7 @@ export default function DefaultLayout({
   description,
   footerNode,
   bFooterOn = false,
+  showSidebar = true,
   children,
 }: Props): React.ReactElement {
   const renderFooter = useCallback(() => {
@@ -58,7 +60,7 @@ export default function DefaultLayout({
             <title>{title}</title>
             <meta name="description" content={description} />
           </Head>
-          <DynamicSidebar />
+          {showSidebar && <DynamicSidebar />}
           <div className="relative flex flex-col grow overflow-auto">
             <LoadingWrapper>
               {renderMain()}

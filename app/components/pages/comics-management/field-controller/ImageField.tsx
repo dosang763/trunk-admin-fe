@@ -57,8 +57,11 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       onProgressUploading?.(true);
       await validateImageSize(file);
       setUploadingImage(true);
-      const res = await FileService.uploadImage({ file });
-      const imageData = `${baseURL}/${res.data?.data}`;
+      const res = await FileService.uploadImage({
+        file,
+        folder: "common",
+      });
+      const imageData = `${baseURL}/${res.data}`;
       setImageUrl(imageData);
       clearErrors(name);
       return imageData;

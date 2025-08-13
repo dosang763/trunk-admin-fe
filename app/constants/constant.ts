@@ -1,3 +1,5 @@
+import { EAiBaseModelInpaintType } from "../API/AIChapterService3.type";
+
 export type TToken = "0" | "1";
 
 export type TDenom = {
@@ -88,3 +90,14 @@ export enum EpisodeManagementTypeError {
 export const REG_EXP = {
   DECIMAL_NUMBER: /^\d*\.?\d*$/,
 };
+
+export const PAGE_LIMIT_ADMIN_COMPANY = 50;
+
+export const BASE_MODEL_OPTIONS = [
+  { label: "Flux Normal", value: EAiBaseModelInpaintType.FLUX_NORMAL },
+  { label: "Flux Adult", value: EAiBaseModelInpaintType.FLUX_ADULT },
+  { label: "SDXL", value: EAiBaseModelInpaintType.SDXL_ADULT },
+  { label: "Animagine XL 4.0 opt", value: EAiBaseModelInpaintType.SDXL_4_OPT },
+] as const;
+
+export const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";

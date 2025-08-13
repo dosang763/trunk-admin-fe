@@ -2,8 +2,8 @@ import cn from "classnames";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "../bases/Button";
 import DropDownIcon from "../icons/DropDownIcon";
-import UpdatingIcon from "../icons/UpdatingIcon";
 import LoadingIcon from "../icons/LoadingIcon";
+import UpdatingIcon from "../icons/UpdatingIcon";
 
 interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   title: string;
@@ -16,6 +16,9 @@ interface Props extends React.BaseHTMLAttributes<HTMLDivElement> {
   isUpdating?: boolean;
   isLoading?: boolean;
   contentProps?: React.BaseHTMLAttributes<HTMLDivElement>;
+  onToggle?: (isOpen: boolean) => void;
+  showBtnDropdown?: boolean;
+  btnRigntCutomerNode?: React.ReactNode;
 }
 
 function ConfigurationSection({
@@ -30,14 +33,22 @@ function ConfigurationSection({
   isUpdating,
   isLoading = false,
   contentProps,
+  onToggle,
+  showBtnDropdown = true,
+  btnRigntCutomerNode,
 }: Props) {
   const [bIsOpen, setbIsOpen] = useState<boolean>(expand);
   const rfConfigurationSection = useRef<HTMLElement>(null);
 
-  const onExpansionToggleClicked = useCallback((e: React.MouseEvent<HTMLElement>) => {
-    e.stopPropagation();
-    setbIsOpen((state) => !state);
-  }, []);
+  const onExpansionToggleClicked = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      e.stopPropagation();
+      const newIsOpen = !bIsOpen;
+      setbIsOpen(newIsOpen);
+      onToggle?.(newIsOpen);
+    },
+    [bIsOpen, onToggle]
+  );
 
   const handleOnUpdateBtnClicked = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
@@ -93,14 +104,17 @@ function ConfigurationSection({
                 ))}
             </>
           )}
-          <div
-            className={cn("transition-transform duration-300 rotate-0 cursor-pointer", {
-              "rotate-[180deg]": bIsOpen,
-            })}
-            onClick={onExpansionToggleClicked}
-          >
-            <DropDownIcon className="w-[24px] h-[24px]" />
-          </div>
+          {btnRigntCutomerNode}
+          {showBtnDropdown && (
+            <div
+              className={cn("transition-transform duration-300 rotate-0 cursor-pointer", {
+                "rotate-[180deg]": bIsOpen,
+              })}
+              onClick={onExpansionToggleClicked}
+            >
+              <DropDownIcon className="w-[24px] h-[24px]" />
+            </div>
+          )}
         </div>
       </div>
       <div
@@ -117,7 +131,7 @@ function ConfigurationSection({
           <>
             <div className="flex justify-center items-center min-h-[30vh]">
               <div className="w-[34px] h-[37px] animate-spin ">
-                <LoadingIcon className="w-full h-full" />
+                <LoadingIcon />
               </div>
             </div>
           </>

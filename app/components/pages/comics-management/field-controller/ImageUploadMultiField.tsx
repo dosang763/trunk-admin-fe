@@ -110,8 +110,11 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
 
   const uploadSingleImage = async (file: File): Promise<string> => {
     await validateImageSize(file);
-    const res = await FileService.uploadImage({ file });
-    return `${baseURL}/${res.data?.data}`;
+    const res = await FileService.uploadImage({
+      file,
+      folder: "common",
+    });
+    return `${baseURL}/${res.data}`;
   };
 
   const handleDeleteEpisodeImages = (value: string[]) => {
