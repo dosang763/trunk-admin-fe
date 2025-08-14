@@ -12,6 +12,7 @@ import {
   IResPrepareCharacterAllItem,
 } from "../types/ListPrepareCharacterTypes";
 import axiosInstance from "@/app/features/configuration/AxiosSetup";
+import { IData } from "@/app/shared/types/type";
 
 export const AiCharacterService = {
   getListCharacterCreated: (params: IReqPrepareCharacter, config?: AxiosRequestConfig) => {
@@ -56,7 +57,7 @@ export const AiCharacterService = {
   },
   // #region gen character
   genCollectionImages: (id: number, data: IReqGenCollection, config?: AxiosRequestConfig) => {
-    return axios.post<{ aiWebtoonPrepareCharacterGeneratedId: number }>(
+    return axios.post<IData<{ aiWebtoonPrepareCharacterGeneratedId: number }>>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character/generate-collection-images/${id}`,
       data,
@@ -65,7 +66,7 @@ export const AiCharacterService = {
   },
 
   getPrepareCharacterGenerated: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDataPrepareCharacter>(
+    return axios.get<IData<IResDataPrepareCharacter>>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
       {
         ...config,

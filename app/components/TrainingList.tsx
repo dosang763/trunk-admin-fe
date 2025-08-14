@@ -473,14 +473,11 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
         name: searchKeyword,
       };
       const res = await CharacterService.getListTraining(params);
-
-      console.log(res);
-
-      setListTraining(res.data.data);
-      setDataWaitingAndOrderNumber(res.data.dataWaitingAndOrderNumber);
+      setListTraining(res.data.data.data);
+      setDataWaitingAndOrderNumber(res.data.data.dataWaitingAndOrderNumber);
       setFilters((prev) => ({
         ...prev,
-        total: res.data.total,
+        total: res.data.data.total,
       }));
     } catch (error) {
       console.error("Error fetching story list:", error);
@@ -511,11 +508,11 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
         name: searchKeyword,
       };
       const res = await CharacterService.getListTraining(params);
-      setListTraining(res.data.data);
-      setDataWaitingAndOrderNumber(res.data.dataWaitingAndOrderNumber);
+      setListTraining(res.data.data.data);
+      setDataWaitingAndOrderNumber(res.data.data.dataWaitingAndOrderNumber);
       setFilters((prev) => ({
         ...prev,
-        total: res.data.total,
+        total: res.data.data.total,
       }));
     } catch (error) {
       console.error("Error fetching story list:", error);

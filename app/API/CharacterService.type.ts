@@ -23,14 +23,15 @@ export interface IResCharacter {
   type: TypeTraining;
 }
 
-export type IResponseListCharacter = {
+export interface IResListCharacter {
   data: IResDetailCharacter[];
   dataWaitingAndOrderNumber: DataWaitingAndOrderNumber[];
   total: number;
   totalPage: number;
   page: number;
   size: number;
-};
+}
+export type IResponseListCharacter = IData<IResListCharacter>;
 
 export interface IResDetailCharacter {
   id: number;

@@ -105,7 +105,7 @@ const CutCharacterPage = () => {
             Number(selectedItemId)
           );
           if (prepareResponse) {
-            const allCuts = prepareResponse.data.cutImages;
+            const allCuts = prepareResponse.data.data.cutImages;
 
             if (allCuts.length > previousCutLength) {
               clearInterval(intervalId);
