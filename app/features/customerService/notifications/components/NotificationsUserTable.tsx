@@ -44,6 +44,9 @@ const NotificationsUserTable = () => {
           break;
         case "Submit":
           if (listCheckbox && listCheckbox.length > 0) {
+            // Reset state before navigating to registration
+            dispatch(adminNotificationsActions.resetBodyDetail());
+            dispatch(adminNotificationsActions.resetNotificationsDetail());
             // Redirect to register individual page with selected notification IDs
             const selectedIds = listCheckbox.join(",");
             router.push("/customer-service/notifications/individual-registration");
@@ -201,7 +204,11 @@ const NotificationsUserTable = () => {
 
   useEffect(() => {
     fetchUserNotifications();
-  }, [fetchUserNotifications]);
+    return () => {
+      // Reset state when component unmounts
+      dispatch(adminNotificationsActions.resetNotificationsDetail());
+    };
+  }, [fetchUserNotifications, dispatch]);
 
   return (
     <div className="col-span-1 border-t">

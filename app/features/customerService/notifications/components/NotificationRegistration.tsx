@@ -100,6 +100,7 @@ const NotificationRegistration = () => {
   const handleResetFormData = useCallback(() => {
     reset();
     dispatch(adminNotificationsActions.resetBodyDetail());
+    dispatch(adminNotificationsActions.resetNotificationsDetail());
   }, [dispatch, reset]);
 
   const onSubmit = useCallback(
@@ -125,6 +126,7 @@ const NotificationRegistration = () => {
           onAddSystemNotification(body as TNotificationsBody);
         }
         handleResetFormData();
+        dispatch(adminNotificationsActions.resetNotificationsDetail());
       }
     },
     [getValues, dispatch, notificationsDetail, handleResetFormData]
@@ -150,12 +152,22 @@ const NotificationRegistration = () => {
   const handleCancel = useCallback(() => {
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
+    dispatch(adminNotificationsActions.resetNotificationsDetail());
   }, [router, dispatch]);
 
   useEffect(() => {
-    if (id) fetchSystemNotificationsDetail(+id);
-    return () => resetNoficationDetail();
-  }, [id]);
+    if (id) {
+      fetchSystemNotificationsDetail(+id);
+    } else {
+      // Reset state when creating new notification (no id)
+      resetNoficationDetail();
+      dispatch(adminNotificationsActions.resetBodyDetail());
+    }
+    return () => {
+      resetNoficationDetail();
+      dispatch(adminNotificationsActions.resetBodyDetail());
+    };
+  }, [id, fetchSystemNotificationsDetail, resetNoficationDetail, dispatch]);
 
   useEffect(() => {
     if (id && notificationsDetail) {

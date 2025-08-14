@@ -38,6 +38,7 @@ const NotificationsDetail = () => {
     onChangeHeaderTab(type ? (type as TCurrentType) : NOTIFICATION_TYPE.ALL);
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
+    dispatch(adminNotificationsActions.resetNotificationsDetail());
   }, [router, dispatch, type]);
 
   useEffect(() => {
@@ -48,7 +49,11 @@ const NotificationsDetail = () => {
         fetchSystemNotificationsDetail(+id);
       }
     }
-  }, [id, type, fetchSystemNotificationsDetail, fetchIndividualNotificationsDetail]);
+    return () => {
+      // Reset state when component unmounts
+      dispatch(adminNotificationsActions.resetNotificationsDetail());
+    };
+  }, [id, type, fetchSystemNotificationsDetail, fetchIndividualNotificationsDetail, dispatch]);
 
   return (
     <div className="h-full pb-7">

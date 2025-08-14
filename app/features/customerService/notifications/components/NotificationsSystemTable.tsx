@@ -31,6 +31,9 @@ const NotificationsSystemTable = () => {
     (key: string, listCheckbox?: boolean[]) => {
       switch (key) {
         case "Register":
+          // Reset state before navigating to registration
+          dispatch(adminNotificationsActions.resetBodyDetail());
+          dispatch(adminNotificationsActions.resetNotificationsDetail());
           router.push(
             `/customer-service/notifications/${
               currentType === NOTIFICATION_TYPE.ALL ? "" : "individual-"
@@ -169,7 +172,11 @@ const NotificationsSystemTable = () => {
 
   useEffect(() => {
     fetchSystemNotifications();
-  }, []);
+    return () => {
+      // Reset state when component unmounts
+      dispatch(adminNotificationsActions.resetNotificationsDetail());
+    };
+  }, [dispatch]);
 
   // useEffect(() => {
   //   return () => {
