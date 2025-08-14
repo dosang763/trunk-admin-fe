@@ -270,7 +270,7 @@ const ListPrepareCharacter = () => {
                       gender: value.toString(),
                     }))
                   }
-                  defaultValue=""
+                  defaultValue={searchParams.gender}
                   customClassName="text-[14px] !w-[150px] !border-[1px]"
                 />
                 <SelectBox

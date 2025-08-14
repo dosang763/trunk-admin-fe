@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
-import { IResListGeneratedPrepare } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import { IGeneratedPrepare } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -21,7 +21,7 @@ const CutCharacterPage = () => {
   const { idCharacter } = router.query;
   const [loading, setLoading] = useState(false);
   const [characterName, setCharacterName] = useState<string>("");
-  const [listGenerated, setListGenerated] = useState<IResListGeneratedPrepare[]>([]);
+  const [listGenerated, setListGenerated] = useState<IGeneratedPrepare[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isModalSliderOpen, setIsModalSliderOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -53,7 +53,7 @@ const CutCharacterPage = () => {
 
   const getListGenerated = useCallback(async () => {
     const res = await AiCharacterService.getListGeneratedPrepareCharacter(Number(idCharacter));
-    setListGenerated(res.data);
+    setListGenerated(res.data.data);
   }, [idCharacter]);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ const CutCharacterPage = () => {
       try {
         const res = await AiCharacterService.getCharacterCreatedId(Number(idCharacter));
         if (res) {
-          setCharacterName(res.data.name);
+          setCharacterName(res.data.data.name);
         }
       } catch (error) {
         console.error("Error fetching character name:", error);

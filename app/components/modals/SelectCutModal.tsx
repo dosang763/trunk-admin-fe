@@ -1,4 +1,4 @@
-import { IResListGeneratedPrepare } from "@/app/features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import { IGeneratedPrepare } from "@/app/features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import moment from "moment";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -11,7 +11,7 @@ import FolderIcon from "../icons/FolderIcon";
 interface ASelectCutModalProps {
   isOpen: boolean;
   onClose: (image?: string, itemId?: string) => void;
-  listGenerated: IResListGeneratedPrepare[];
+  listGenerated: IGeneratedPrepare[];
   resetSelection: () => void;
   modalResetTrigger: boolean;
 }

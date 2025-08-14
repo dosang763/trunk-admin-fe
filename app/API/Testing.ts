@@ -6,7 +6,7 @@ import {
   IResSamplePrompt,
   IResTested,
 } from "./Testing.type";
-import { Character } from "./CharacterService.type";
+import { Character, IResCharacterList } from "./CharacterService.type";
 
 export const TestingService = {
   saveTesting: (data: IReqSaveTesting, config?: AxiosRequestConfig) => {
@@ -67,7 +67,7 @@ export const TestingService = {
   },
 
   allCharacterTrainedByType: (type: EAiWebtoonCharacterType, config?: AxiosRequestConfig) => {
-    return axios.get<Character[]>(
+    return axios.get<IResCharacterList>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-character/all-have-been-trained-by-type?type=${type}`,
       {
