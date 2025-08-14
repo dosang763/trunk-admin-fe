@@ -2,7 +2,7 @@ import axios from "axios";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
-import { IResListPrepareCharacter } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import { IPrepareCharacter } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
 import { Button } from "./bases/Button";
@@ -15,7 +15,7 @@ const DetailCharacterPage = () => {
   const dispatch = useAppDispatch();
 
   const { idCharacter } = router.query;
-  const [characterDetails, setCharacterDetails] = useState<IResListPrepareCharacter | null>(null);
+  const [characterDetails, setCharacterDetails] = useState<IPrepareCharacter | null>(null);
 
   const [characterGender, setCharacterGender] = useState<string>();
   const [characterName, setCharacterName] = useState<string>("");
@@ -30,10 +30,11 @@ const DetailCharacterPage = () => {
       if (!idCharacter) return;
       try {
         const res = await AiCharacterService.getCharacterCreatedId(Number(idCharacter));
-        if (res) {
-          setCharacterDetails(res.data);
-          setCharacterName(res.data.name);
-          setCharacterGender(res.data.gender);
+        const data = res.data.data;
+        if (data) {
+          setCharacterDetails(data);
+          setCharacterName(data.name);
+          setCharacterGender(data.gender);
         }
       } catch (error) {
         console.error("Error fetching character name:", error);

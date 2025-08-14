@@ -4,8 +4,8 @@ import {
   IReqPrepareCharacter,
   IReqSaveGeneratedPrepareCharacter,
   IResDataPrepareCharacter,
+  IResDetailPrepareCharacter,
   IResListGeneratedPrepare,
-  IResListPrepareCharacter,
   IResListRefinedPrepareCharacter,
   IResponseListPrepareCharacter,
   IResPrepareCharacter,
@@ -25,7 +25,7 @@ export const AiCharacterService = {
   },
 
   getCharacterCreatedId: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResListPrepareCharacter>(
+    return axios.get<IResDetailPrepareCharacter>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
       {
         ...config,
@@ -75,7 +75,7 @@ export const AiCharacterService = {
 
   // #region generated character
   getListGeneratedPrepareCharacter: (prepareCharacterId: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResListGeneratedPrepare[]>(
+    return axios.get<IResListGeneratedPrepare>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-generated/list-by-prepare-character/${prepareCharacterId}`,
       {

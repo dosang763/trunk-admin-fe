@@ -40,7 +40,7 @@ const NewCharacterPage = () => {
     try {
       setLoading(true);
       const res = await TestingService.allCharacterTrainedByType(EAiWebtoonCharacterType.FLUX);
-      const data = res.data;
+      const data = res.data.data;
       const characterOptions = data
         .map((char: Character) => ({
           label: `${char.name} (${char.gender === "female" ? "F" : "M"}: ${char.countImage})`,
@@ -64,7 +64,6 @@ const NewCharacterPage = () => {
       setSelectCharacter(undefined);
     } else {
       const selectedChar = characterOptions.find((option) => option.value === Number(value));
-
       if (selectedChar) {
         setSelectCharacter({
           id: Number(selectedChar.value),
@@ -223,7 +222,7 @@ const NewCharacterPage = () => {
       if (!idCharacter) return;
       try {
         const res = await AiCharacterService.getCharacterCreatedId(Number(idCharacter));
-        setCharacterName(res.data.name);
+        setCharacterName(res.data.data.name);
       } catch (error) {
         console.error("Error fetching character name:", error);
         if (

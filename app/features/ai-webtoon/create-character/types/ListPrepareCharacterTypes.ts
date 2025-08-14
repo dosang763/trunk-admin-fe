@@ -1,3 +1,5 @@
+import { IData } from "@/app/shared/types/type";
+
 export type IReqPrepareCharacter = {
   page: number;
   take: number;
@@ -29,6 +31,19 @@ export interface IResListPrepareCharacter {
   aiWebtoonCharacterId: number;
   admin: Admin | null;
 }
+export interface IPrepareCharacter {
+  id: number;
+  name: string;
+  gender: string;
+  note: null;
+  status: string;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  aiWebtoonCharacterId: number;
+  admin: Admin | null;
+}
+export type IResDetailPrepareCharacter = IData<IPrepareCharacter>;
 
 export interface IResPrepareCharacter {
   name: string;
@@ -64,7 +79,8 @@ export interface IResDataPrepareCharacter {
 }
 
 /// type generated
-export interface IResListGeneratedPrepare {
+export type IResListGeneratedPrepare = IData<IGeneratedPrepare[]>;
+export interface IGeneratedPrepare {
   id: number;
   aiWebtoonPrepareCharacterId: number;
   aiWebtoonCharacterId: number;

@@ -5,8 +5,8 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
+  IGeneratedPrepare,
   IReqSaveGeneratedPrepareCharacter,
-  IResListGeneratedPrepare,
 } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -25,7 +25,7 @@ const GeneratedCharacter = () => {
   const { idCharacter } = router.query;
 
   const [loading, setLoading] = useState(false);
-  const [listGenerated, setListGenerated] = useState<IResListGeneratedPrepare[]>([]);
+  const [listGenerated, setListGenerated] = useState<IGeneratedPrepare[]>([]);
   const [characterName, setCharacterName] = useState<string>("");
   const [isDataChanged, setIsDataChanged] = useState(false);
   const [isModalSliderOpen, setIsModalSliderOpen] = useState(false);
@@ -34,7 +34,7 @@ const GeneratedCharacter = () => {
 
   const getListGenerated = useCallback(async () => {
     const res = await AiCharacterService.getListGeneratedPrepareCharacter(Number(idCharacter));
-    setListGenerated(res.data);
+    setListGenerated(res.data.data);
   }, [idCharacter]);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ const GeneratedCharacter = () => {
       if (!idCharacter) return;
       try {
         const res = await AiCharacterService.getCharacterCreatedId(Number(idCharacter));
-        setCharacterName(res.data.name);
+        setCharacterName(res.data.data.name);
       } catch (error) {
         console.error("Error fetching character name:", error);
         if (

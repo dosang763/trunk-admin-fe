@@ -51,7 +51,6 @@ export const useListPrepareCharacter = () => {
     keyword: searchInput,
     gender: selectedGender,
   });
-
   // Navigation handlers
   const goToDetailPage = useCallback(
     (recordCharacterId: number) => {
@@ -110,6 +109,111 @@ export const useListPrepareCharacter = () => {
     [handleResizeTextarea]
   );
 
+  // Data fetching
+  const fetchListCharacter = useCallback(async () => {
+    try {
+      setLoading(true);
+      const params: IReqPrepareCharacter = {
+        page: currentPage,
+        take: takePage,
+        search: searchParams.keyword,
+        gender: searchParams.gender === "" ? undefined : searchParams.gender,
+        fromTime: searchParams.fromDate,
+        toTime: searchParams.toDate,
+        searchBy: searchParams.searchType || "character_name",
+      };
+      const res = await AiCharacterService.getListCharacterCreated({ ...params });
+
+      if (res.data) {
+        const data = res.data.data.data;
+        setDataStory(data);
+        setFilters((prev) => ({
+          ...prev,
+          total: res.data.data.total,
+        }));
+      }
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Error",
+            description: (error.response?.data as any).message,
+            type: "danger",
+          })
+        );
+      } else {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Error",
+            description: "Update failed",
+            type: "danger",
+          })
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [
+    currentPage,
+    dispatch,
+    takePage,
+    searchKeyword,
+    selectedGender,
+    fromDate,
+    toDate,
+    searchParams,
+  ]);
+
+  const fetchListCharacterInterval = useCallback(async () => {
+    try {
+      const params: IReqPrepareCharacter = {
+        page: currentPage,
+        take: takePage,
+        search: searchParams.keyword,
+        gender: searchParams.gender === "" ? undefined : searchParams.gender,
+        fromTime: searchParams.fromDate,
+        toTime: searchParams.toDate,
+        searchBy: searchParams.searchType || "character_name",
+      };
+      const res = await AiCharacterService.getListCharacterCreated({ ...params });
+      if (res.data) {
+        const data = res.data.data.data;
+        setDataStory(data);
+        setFilters((prev) => ({
+          ...prev,
+          total: res.data.data.total,
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching story list:", error);
+    }
+  }, [
+    currentPage,
+    fromDate,
+    searchKeyword,
+    selectedGender,
+    selectedSearchType,
+    takePage,
+    toDate,
+    searchParams,
+  ]);
+
+  // Search handlers
+  const handleSearch = useCallback(() => {
+    // setSelectedSearchType(searchParams.searchType);
+    // setSelectedGender(searchParams.gender);
+    // setFromDate(searchParams.fromDate);
+    // setToDate(searchParams.toDate);
+    // setSearchKeyword(searchParams.keyword.trim());
+    // setCurrentPage(1);
+    // setFilters((prev) => ({
+    //   ...prev,
+    //   page: 1,
+    // }));
+    // router.replace("/ai-management/create-character");
+    fetchListCharacter();
+  }, [searchParams, fetchListCharacter]);
+
   // Row interaction handlers
   const handleMouseEnter = useCallback((id: number) => {
     setHoveredRow(id);
@@ -119,21 +223,6 @@ export const useListPrepareCharacter = () => {
   const handleMouseLeave = useCallback(() => {
     setHoveredRow(null);
   }, []);
-
-  // Search handlers
-  const handleSearch = useCallback(() => {
-    setSelectedSearchType(searchParams.searchType);
-    setSelectedGender(searchParams.gender);
-    setFromDate(searchParams.fromDate);
-    setToDate(searchParams.toDate);
-    setSearchKeyword(searchParams.keyword.trim());
-    setCurrentPage(1);
-    setFilters((prev) => ({
-      ...prev,
-      page: 1,
-    }));
-    router.replace("/ai-management/create-character");
-  }, [searchParams, router]);
 
   const handleKeyPress = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -191,86 +280,6 @@ export const useListPrepareCharacter = () => {
     },
     [fromDate, toDate]
   );
-
-  // Data fetching
-  const fetchListCharacter = useCallback(async () => {
-    try {
-      setLoading(true);
-      const params: IReqPrepareCharacter = {
-        page: currentPage,
-        take: takePage,
-        search: searchKeyword,
-        gender: selectedGender === "" ? undefined : selectedGender,
-        fromTime: fromDate,
-        toTime: toDate,
-        searchBy: selectedSearchType,
-      };
-      const res = await AiCharacterService.getListCharacterCreated({ ...params });
-
-      if (res.data) {
-        const data = res.data.data.data;
-        setDataStory(data);
-        setFilters((prev) => ({
-          ...prev,
-          total: res.data.data.total,
-        }));
-      }
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Error",
-            description: (error.response?.data as any).message,
-            type: "danger",
-          })
-        );
-      } else {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Error",
-            description: "Update failed",
-            type: "danger",
-          })
-        );
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [
-    currentPage,
-    dispatch,
-    takePage,
-    searchKeyword,
-    selectedGender,
-    fromDate,
-    toDate,
-    selectedSearchType,
-  ]);
-
-  const fetchListCharacterInterval = useCallback(async () => {
-    try {
-      const params: IReqPrepareCharacter = {
-        page: currentPage,
-        take: takePage,
-        search: searchKeyword,
-        gender: selectedGender === "" ? undefined : selectedGender,
-        fromTime: fromDate,
-        toTime: toDate,
-        searchBy: selectedSearchType,
-      };
-      const res = await AiCharacterService.getListCharacterCreated({ ...params });
-      if (res.data) {
-        const data = res.data.data.data;
-        setDataStory(data);
-        setFilters((prev) => ({
-          ...prev,
-          total: res.data.data.total,
-        }));
-      }
-    } catch (error) {
-      console.error("Error fetching story list:", error);
-    }
-  }, [currentPage, fromDate, searchKeyword, selectedGender, selectedSearchType, takePage, toDate]);
 
   // Character deletion
   const handleDeleteCharacter = useCallback(
@@ -502,7 +511,7 @@ export const useListPrepareCharacter = () => {
 
   useEffect(() => {
     fetchListCharacter();
-  }, [fetchListCharacter]);
+  }, []);
 
   useEffect(() => {
     const intervalId = setInterval(() => {

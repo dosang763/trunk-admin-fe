@@ -1,3 +1,5 @@
+import { IData } from "../shared/types/type";
+
 export enum TypeTraining {
   SDXL = "sdxl",
   FLUX = "flux",
@@ -115,6 +117,7 @@ export interface Character {
   countStory2Used?: number;
   countStory3Used?: number;
 }
+export type IResCharacterList = IData<Character[]>;
 export interface DataWaitingAndOrderNumber {
   id: number;
   orderNumber: number;
