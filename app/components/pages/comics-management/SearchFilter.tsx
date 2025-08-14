@@ -29,7 +29,7 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
     return [
       { label: "Genre", value: 0 },
       ...genres.map((genre) => ({
-        label: genre.title,
+        label: genre.name,
         value: genre.id,
       })),
     ];

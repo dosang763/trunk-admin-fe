@@ -1,8 +1,12 @@
+<<<<<<< Updated upstream
 import { IMeta } from "@/app/shared/types/type";
 
 export interface IResponse<T> extends IMeta {
   data: T;
 }
+=======
+import { IResponseData } from "@/app/shared/types/type";
+>>>>>>> Stashed changes
 
 export interface GenreInfo {
   id: number;
@@ -12,11 +16,10 @@ export interface GenreInfo {
   updatedAt: string;
   deletedAt: string | null;
   isDefault?: boolean;
+  name: string;
 }
 
-export type TGenreResponse = {
-  data: GenreInfo[];
-};
+export type TGenreResponse = IResponseData<GenreInfo[]>;
 
 export type GenreCreateRequest = {
   title: string;

@@ -25,7 +25,7 @@ const SearchFilterRanking = () => {
     return [
       { label: "All", value: undefined },
       ...genres.map((genre) => ({
-        label: genre.title,
+        label: genre.name,
         value: genre.id,
       })),
     ];
