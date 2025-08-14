@@ -127,7 +127,7 @@ const ChooseCharacterPage3 = () => {
     try {
       setLoading(true);
       const res = await TestingService.allCharacterTrainedByType(EAiWebtoonCharacterType.FLUX);
-      setAllCharactersFlux(res.data);
+      setAllCharactersFlux(res.data.data);
     } catch (error: unknown) {
       console.error("Error fetching character list:", error);
     } finally {
@@ -140,7 +140,7 @@ const ChooseCharacterPage3 = () => {
     try {
       setLoading(true);
       const res = await TestingService.allCharacterTrainedByType(EAiWebtoonCharacterType.SDXL);
-      setAllCharactersSDXL(res.data);
+      setAllCharactersSDXL(res.data.data);
     } catch (error: unknown) {
       console.error("Error fetching character list:", error);
     } finally {

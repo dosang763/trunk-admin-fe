@@ -125,10 +125,10 @@ const FormImage: React.FC<FormImageProps> = ({
 
       const res = await LetteringService.getListLettering(params);
       if (res.data) {
-        setDataLettering(res.data.data);
+        setDataLettering(res.data.data.data);
         setFilterTable((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {
@@ -159,10 +159,10 @@ const FormImage: React.FC<FormImageProps> = ({
 
       const res = await LetteringService.getListLettering(params);
       if (res.data) {
-        setImagesChecked(res.data.data);
+        setImagesChecked(res.data.data.data);
         setFilterImagesSelected((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {

@@ -1,3 +1,5 @@
+import LogoSmiletoonIcon from "@/public/svg/logo-smiletoon.svg";
+
 import cn from "classnames";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +13,7 @@ import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { useProfileUser } from "../../hooks/useProfileUser";
 import { useWindowResizeMobile } from "../../hooks/useWindowReiszeMobile";
 import ExpiredTimeClock from "../ExpiredTimeClock";
-import HalfArrowLeftIcon from "../icons/HalfArrowLeftIcon";
+// import HalfArrowLeftIcon from "../icons/HalfArrowLeftIcon";
 import LogoutIcon from "../icons/LogoutIcon";
 import { rolesOption } from "../modals/CreateAdminAccountModal";
 import SideBarSection from "./SideBarSection";
@@ -63,7 +65,7 @@ export default function Sidebar() {
   return (
     <div
       className={cn(
-        "w-[270px] h-screen relative top-0 left-0 z-50 shrink-0 grow-0",
+        "w-[270px] h-screen sticky top-0 left-0 z-50 shrink-0 grow-0",
         "flex flex-col justify-between items-stretch",
         "transition-[width] duration-500",
         {
@@ -80,17 +82,18 @@ export default function Sidebar() {
             ref={rSideBar}
             className={cn("flex flex-col overflow-x-hidden overflow-y-auto scrollbar-thin")}
           >
-            <div className="flex justify-center py-5">
+            <div className="flex justify-center py-5 bg-[#F44336]">
               {accessibilityState.bSidebarOn ? (
                 <div className="max-w-[225px] w-[210px] h-[62px] relative">
                   <Link href="/" passHref>
-                    <a className="block w-full h-full relative">
-                      <Image
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/TOO3-banner.png`}
+                    <a className="flex justify-center items-center w-full h-full relative">
+                      {/* <Image
+                        src={LogoSmiletoonIcon}
                         layout="fill"
                         alt="logo"
                         className="cursor-pointer"
-                      />
+                      /> */}
+                      <LogoSmiletoonIcon />
                     </a>
                   </Link>
                 </div>
@@ -176,7 +179,7 @@ export default function Sidebar() {
           </div>
         </div>
       )}
-      <div
+      {/* <div
         onClick={handleOnCloseBtnClicked}
         className={cn(
           "absolute right-0 top-10 -mr-[13px] w-[26px] h-[26px] rounded-full grow-0 shrink-0 cursor-pointer",
@@ -191,7 +194,7 @@ export default function Sidebar() {
         >
           <HalfArrowLeftIcon className="fill-icon-primary w-full h-full" />
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

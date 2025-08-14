@@ -473,6 +473,9 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
         name: searchKeyword,
       };
       const res = await CharacterService.getListTraining(params);
+
+      console.log(res);
+
       setListTraining(res.data.data);
       setDataWaitingAndOrderNumber(res.data.dataWaitingAndOrderNumber);
       setFilters((prev) => ({

@@ -51,7 +51,7 @@ const TestingNew = ({ type = EAiWebtoonCharacterType.SDXL }: { type: EAiWebtoonC
     try {
       setLoading(true);
       const res = await TestingService.allCharacterTrainedByType(type);
-      const data = res.data;
+      const data = res.data.data;
       const options: TOption[] = data
         .map((char: Character) => ({
           label: `${char.name} (${char.gender === "female" ? "F" : "M"}: ${char.countImage})`,

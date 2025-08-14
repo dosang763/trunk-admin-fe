@@ -1,13 +1,8 @@
-<<<<<<< Updated upstream
 import { IMeta } from "@/app/shared/types/type";
-
 export interface IResponse<T> extends IMeta {
   data: T;
 }
-=======
 import { IResponseData } from "@/app/shared/types/type";
->>>>>>> Stashed changes
-
 export interface GenreInfo {
   id: number;
   title: string;
