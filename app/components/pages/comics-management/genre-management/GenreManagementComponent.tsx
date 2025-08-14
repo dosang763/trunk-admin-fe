@@ -200,7 +200,7 @@ const GenreManagementComponent = () => {
                                 "flex-1"
                               )}
                             >
-                              {index + 1}. {item.title}
+                              {index + 1}. {item.name}
                             </div>
                             <div className="opacity-30">
                               <div

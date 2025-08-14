@@ -14,7 +14,7 @@ const GenresField = ({ control }: GenresFieldProps) => {
 
   const genreOptions = useMemo(() => {
     return genres.map((genre) => ({
-      label: genre.title,
+      label: genre.name,
       value: genre.id,
     }));
   }, [genres]);

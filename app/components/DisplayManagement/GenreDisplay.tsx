@@ -70,7 +70,7 @@ export const GenreDisplay = () => {
     return [
       { label: "Genre", value: 0 },
       ...genres.map((genre) => ({
-        label: genre.title,
+        label: genre.name,
         value: genre.id,
       })),
     ];
