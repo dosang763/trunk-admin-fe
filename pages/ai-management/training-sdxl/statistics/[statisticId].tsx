@@ -1,14 +1,11 @@
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import TrainingStatisticsList from "@/app/components/TrainingStatisticsList";
 
 const StatisticsById = () => {
   return (
-    <Protector>
-      <DefaultLayout title="Training Statistics " description="Training Statistics">
-        <TrainingStatisticsList />
-      </DefaultLayout>
-    </Protector>
+    <DefaultLayout title="Training Statistics " description="Training Statistics">
+      <TrainingStatisticsList />
+    </DefaultLayout>
   );
 };
 

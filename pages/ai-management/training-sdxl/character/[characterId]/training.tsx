@@ -10,7 +10,6 @@ import FolderIcon from "@/app/components/icons/FolderIcon";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import TrainingIcon from "@/app/components/icons/TrainingIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
@@ -351,62 +350,60 @@ const TrainCharacter: NextPage = () => {
   );
 
   return (
-    <Protector>
-      <DefaultLayout title={"Training " + nameCharacter}>
-        <PageHeaderWithoutState
-          tab={tab}
-          onSetTab={(tab) => setTab(tab)}
-          tabOptions={[
-            { label: "Trained", value: "Trained" },
-            { label: "New", value: "New" },
-          ]}
-          additionalClass="mt-0"
-          pageTitle={
-            <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
-              Admin {">"} AI Webtoon {">"} Training {">"} Training {nameCharacter}
-            </div>
-          }
-        />
+    <DefaultLayout title={"Training " + nameCharacter}>
+      <PageHeaderWithoutState
+        tab={tab}
+        onSetTab={(tab) => setTab(tab)}
+        tabOptions={[
+          { label: "Trained", value: "Trained" },
+          { label: "New", value: "New" },
+        ]}
+        additionalClass="mt-0"
+        pageTitle={
+          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
+            Admin {">"} AI Webtoon {">"} Training {">"} Training {nameCharacter}
+          </div>
+        }
+      />
 
-        <div className="h-full  px-9">
-          {loading ? (
-            <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
-              <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
-            </div>
-          ) : tab === "Trained" ? (
-            <TrainTrained characterId={characterId as string} />
-          ) : (
-            <TrainNew
-              handleUpload2={handleUpload2}
-              isUploading={isUploading}
-              isTraining={isTraining}
-              hasImages={hasImages}
-              handleGoBack={handleGoBack}
-              handleTrainAI={handleTrainAI}
-              images={images}
-              handleRemoveImage={handleRemoveImage}
-              handleEditDescription={handleEditDescription}
-              listGenerated={listGenerated}
-              isSelectModalOpen={isSelectModalOpen}
-              handleSelectImageClick={handleSelectImageClick}
-              handleCloseModal={handleCloseModal}
-              selectedImages={selectedImages}
-              modalResetTrigger={modalResetTrigger}
-              isProcessing={isProcessing}
-              status={status}
-              prompt={prompt}
-              setPrompt={setPrompt}
-              handleGenerateLabel={handleGenerateLabel}
-              loadingRows={loadingRows}
-              setImages={setImages}
-              prepareCharacterAll={prepareCharacterAll}
-              setIdPrepCharacter={setIdPrepCharacter}
-              idPrepCharacter={idPrepCharacter}
-            />
-          )}
-        </div>
-      </DefaultLayout>
-    </Protector>
+      <div className="h-full  px-9">
+        {loading ? (
+          <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
+            <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
+          </div>
+        ) : tab === "Trained" ? (
+          <TrainTrained characterId={characterId as string} />
+        ) : (
+          <TrainNew
+            handleUpload2={handleUpload2}
+            isUploading={isUploading}
+            isTraining={isTraining}
+            hasImages={hasImages}
+            handleGoBack={handleGoBack}
+            handleTrainAI={handleTrainAI}
+            images={images}
+            handleRemoveImage={handleRemoveImage}
+            handleEditDescription={handleEditDescription}
+            listGenerated={listGenerated}
+            isSelectModalOpen={isSelectModalOpen}
+            handleSelectImageClick={handleSelectImageClick}
+            handleCloseModal={handleCloseModal}
+            selectedImages={selectedImages}
+            modalResetTrigger={modalResetTrigger}
+            isProcessing={isProcessing}
+            status={status}
+            prompt={prompt}
+            setPrompt={setPrompt}
+            handleGenerateLabel={handleGenerateLabel}
+            loadingRows={loadingRows}
+            setImages={setImages}
+            prepareCharacterAll={prepareCharacterAll}
+            setIdPrepCharacter={setIdPrepCharacter}
+            idPrepCharacter={idPrepCharacter}
+          />
+        )}
+      </div>
+    </DefaultLayout>
   );
 };
 

@@ -291,7 +291,6 @@ const AddCharacterPage: NextPage = () => {
   );
 
   return (
-    // <Protector>
     <DefaultLayout title={isEdit ? "Detail " + (characterDetail?.name ?? "...") : "Add Character"}>
       <div className="h-full pb-7 px-9">
         <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
@@ -433,7 +432,6 @@ const AddCharacterPage: NextPage = () => {
         )}
       </div>
     </DefaultLayout>
-    // </Protector>
   );
 };
 

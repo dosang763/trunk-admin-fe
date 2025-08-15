@@ -79,14 +79,14 @@ export const AIChapterService3 = {
 
   generateImageBackground: (id: number, config?: AxiosRequestConfig) => {
     return axios.post<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}//ai-webtoon-scene-chapter/generate-images/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/generate-images/${id}`,
       config
     );
   },
 
   deleteImageBackground: (id: number, body: { index: number }, config?: AxiosRequestConfig) => {
     return axios.delete<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}//ai-webtoon-scene-chapter/remove-image/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/remove-image/${id}`,
       { data: body, ...config }
     );
   },

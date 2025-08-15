@@ -2,7 +2,6 @@ import { AIChapterService3 } from "@/app/API/AIChapterService3";
 import { Character3, Cut, IResGetByIDChapter3 } from "@/app/API/AIChapterService3.type";
 import { Button } from "@/app/components/bases/Button";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import ModalDownImage from "@/app/components/ModalDownImage";
 import { PreviewItem } from "@/app/components/PreviewItem";
 import { SceneConstant } from "@/app/constants/scene";
@@ -257,71 +256,66 @@ const PreviewPage = () => {
   );
 
   return (
-    <Protector>
-      <DefaultLayout title="Admin List" description="Admin List" showSidebar={false}>
+    <DefaultLayout title="Admin List" description="Admin List" showSidebar={false}>
+      <div
+        className="relative mx-auto w-full min-h-screen h-fit flex flex-col justify-start items-stretch light bg-[#000000]"
+        style={{ backgroundColor: bgColor }}
+      >
         <div
-          className="relative mx-auto w-full min-h-screen h-fit flex flex-col justify-start items-stretch light bg-[#000000]"
-          style={{ backgroundColor: bgColor }}
+          className={`fixed top-0 left-0 transition-all duration-300 ease-in-out flex items-center bg-[rgba(47,47,47,1)] h-[69px] w-full text-white justify-center transform ${
+            isHiddenHeaderFooter ? "-translate-y-full" : "translate-y-0"
+          }`}
+          style={{ zIndex: 9 }}
         >
-          <div
-            className={`fixed top-0 left-0 transition-all duration-300 ease-in-out flex items-center bg-[rgba(47,47,47,1)] h-[69px] w-full text-white justify-center transform ${
-              isHiddenHeaderFooter ? "-translate-y-full" : "translate-y-0"
-            }`}
-            style={{ zIndex: 9 }}
-          >
-            {data?.aiWebtoonStory?.title}&nbsp;|&nbsp;Chapter {parseInt(data?.chapter || "1")}
-          </div>
-          <div
-            className="grid h-full mb-20 mt-16 p-0  mx-auto"
-            style={{ backgroundColor: bgColor }}
-          >
-            <ul className="flex flex-col gap-[100px] py-5">
-              {listOrderFrame.map((item) => (
-                <PreviewItem
-                  key={item.id.toString()}
-                  item={item}
-                  bgColor={bgColor}
-                  onToggleHeaderFooter={() => setIsHiddenHeaderFooter((prev) => !prev)}
-                  handleSaveOneCut={handleSaveOneCut}
-                />
-              ))}
-            </ul>
-          </div>
-          <div
-            className={`fixed bottom-0 left-0 right-0 transition-all duration-300 ease-in-out flex justify-center items-center gap-[10px] bg-[rgba(47,47,47,1)] h-[44px] lg:h-[66px] w-full transform z-50 ${
-              isHiddenHeaderFooter ? "translate-y-full" : "translate-y-0"
-            }`}
-          >
-            <Button
-              onClick={() => handleExportClick("jpg")}
-              className="btn btn-md btn-primary"
-              disabled={isExporting}
-            >
-              {"JPG Download"}
-            </Button>
-            <Button
-              onClick={() => handleExportClick("png")}
-              className="btn btn-md btn-primary"
-              disabled={isExporting}
-            >
-              {"PNG Download"}
-            </Button>
-          </div>
-
-          {showExportModal && (
-            <ModalDownImage
-              isOpen={showExportModal}
-              onClose={() => setShowExportModal(false)}
-              onConfirm={async (selectedOption) => {
-                await exportToImage(selectedOption);
-              }}
-              type={exportType}
-              isLoading={isExporting || isDownloading}
-            />
-          )}
+          {data?.aiWebtoonStory?.title}&nbsp;|&nbsp;Chapter {parseInt(data?.chapter || "1")}
         </div>
-      </DefaultLayout>
-    </Protector>
+        <div className="grid h-full mb-20 mt-16 p-0  mx-auto" style={{ backgroundColor: bgColor }}>
+          <ul className="flex flex-col gap-[100px] py-5">
+            {listOrderFrame.map((item) => (
+              <PreviewItem
+                key={item.id.toString()}
+                item={item}
+                bgColor={bgColor}
+                onToggleHeaderFooter={() => setIsHiddenHeaderFooter((prev) => !prev)}
+                handleSaveOneCut={handleSaveOneCut}
+              />
+            ))}
+          </ul>
+        </div>
+        <div
+          className={`fixed bottom-0 left-0 right-0 transition-all duration-300 ease-in-out flex justify-center items-center gap-[10px] bg-[rgba(47,47,47,1)] h-[44px] lg:h-[66px] w-full transform z-50 ${
+            isHiddenHeaderFooter ? "translate-y-full" : "translate-y-0"
+          }`}
+        >
+          <Button
+            onClick={() => handleExportClick("jpg")}
+            className="btn btn-md btn-primary"
+            disabled={isExporting}
+          >
+            {"JPG Download"}
+          </Button>
+          <Button
+            onClick={() => handleExportClick("png")}
+            className="btn btn-md btn-primary"
+            disabled={isExporting}
+          >
+            {"PNG Download"}
+          </Button>
+        </div>
+
+        {showExportModal && (
+          <ModalDownImage
+            isOpen={showExportModal}
+            onClose={() => setShowExportModal(false)}
+            onConfirm={async (selectedOption) => {
+              await exportToImage(selectedOption);
+            }}
+            type={exportType}
+            isLoading={isExporting || isDownloading}
+          />
+        )}
+      </div>
+    </DefaultLayout>
   );
 };
 

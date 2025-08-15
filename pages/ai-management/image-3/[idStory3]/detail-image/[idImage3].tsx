@@ -23,7 +23,6 @@ import SceneOnly3 from "@/app/components/download-scene3/SceneOnly3";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import PlusIconWhite from "@/app/components/icons/PlusIconWhite";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import { FontSettings, measureTextWidth } from "@/app/components/ListChapById3";
 import AddCutDetailModal from "@/app/components/modals/modal-image3/AddCutDetailModal";
 import AddCutModal from "@/app/components/modals/modal-image3/AddCutModal";
@@ -1161,132 +1160,117 @@ const AIImagePage3 = () => {
   if (isNotFound) return <NotFound linkGoBack={`/ai-management/image-3/${idStory3}`} />;
 
   return (
-    <Protector>
-      <DefaultLayout title="Admin List" description="Admin List">
-        <div className="h-full pb-7 px-9 bg-white">
-          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
-            {`Admin > AI Webtoon > Generate Image >  ${
-              data?.aiWebtoonStory.title ?? ""
-            } > Chapter Listing > Generate Image`}
-          </div>
-          <div className="col-span-2 border-t">
-            {/* Header */}
-            <div className="flex justify-end mt-[10px] mb-[10px]">
-              <div
-                className={classNames("flex gap-2", {
-                  "items-end": statusChapter === Status.Generating,
-                })}
+    <DefaultLayout title="Admin List" description="Admin List">
+      <div className="h-full pb-7 px-9 bg-white">
+        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
+          {`Admin > AI Webtoon > Generate Image >  ${
+            data?.aiWebtoonStory.title ?? ""
+          } > Chapter Listing > Generate Image`}
+        </div>
+        <div className="col-span-2 border-t">
+          {/* Header */}
+          <div className="flex justify-end mt-[10px] mb-[10px]">
+            <div
+              className={classNames("flex gap-2", {
+                "items-end": statusChapter === Status.Generating,
+              })}
+            >
+              <Button
+                className="btn btn-primary px-3 py-[10px] rounded-lg "
+                disabled={loading}
+                onClick={() => setIsOpenSetColor(true)}
+              >
+                BG Color
+              </Button>
+              <a
+                href={`/ai-management/image-3/${idStory3}/detail-image/preview/${idImage3}`}
+                target="_blank"
+                rel="noreferrer"
               >
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg "
-                  disabled={loading}
-                  onClick={() => setIsOpenSetColor(true)}
+                  disabled={
+                    loading ||
+                    listCut?.length === 0 ||
+                    // isGenerateButtonDisabled ||
+                    // listCut.some((cut) => cut.statusGenerateImage === Status.Generating) ||
+                    !listCut.some((cut) => cut.isPreview)
+                  }
                 >
-                  BG Color
+                  Preview
                 </Button>
-                <a
-                  href={`/ai-management/image-3/${idStory3}/detail-image/preview/${idImage3}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Button
-                    className="btn btn-primary px-3 py-[10px] rounded-lg "
-                    disabled={
-                      loading ||
-                      listCut?.length === 0 ||
-                      // isGenerateButtonDisabled ||
-                      // listCut.some((cut) => cut.statusGenerateImage === Status.Generating) ||
-                      !listCut.some((cut) => cut.isPreview)
-                    }
-                  >
-                    Preview
-                  </Button>
-                </a>
+              </a>
 
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg "
-                  disabled={loading}
-                  onClick={() => router.back()}
-                >
-                  Go Back
-                </Button>
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg w-[100px]"
-                  disabled={isDisableSaveAll}
-                  onClick={handleSaveAllCutNormal}
-                >
-                  Save
-                </Button>
+              <Button
+                className="btn btn-primary px-3 py-[10px] rounded-lg "
+                disabled={loading}
+                onClick={() => router.back()}
+              >
+                Go Back
+              </Button>
+              <Button
+                className="btn btn-primary px-3 py-[10px] rounded-lg w-[100px]"
+                disabled={isDisableSaveAll}
+                onClick={handleSaveAllCutNormal}
+              >
+                Save
+              </Button>
 
-                {isShowStopGenerate ? (
-                  <Button
-                    className="btn btn-primary px-3 py-[10px] rounded-lg"
-                    disabled={loadingStop}
-                    onClick={handleStopGenerateAll}
-                  >
-                    Stop Generate
-                  </Button>
-                ) : (
-                  <Button
-                    disabled={isDisableGenerateImageAll}
-                    className="btn btn-primary px-3 py-[10px] rounded-lg"
-                    onClick={handleGenerateAllCutNormal}
-                  >
-                    Generate Image
-                  </Button>
-                )}
+              {isShowStopGenerate ? (
+                <Button
+                  className="btn btn-primary px-3 py-[10px] rounded-lg"
+                  disabled={loadingStop}
+                  onClick={handleStopGenerateAll}
+                >
+                  Stop Generate
+                </Button>
+              ) : (
+                <Button
+                  disabled={isDisableGenerateImageAll}
+                  className="btn btn-primary px-3 py-[10px] rounded-lg"
+                  onClick={handleGenerateAllCutNormal}
+                >
+                  Generate Image
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {!isRendered ? (
+            <div className={cn("h-screen justify-center items-center flex")}>
+              <div className="w-[54px] h-[57px] animate-spin ">
+                <LoadingIcon />
               </div>
             </div>
+          ) : (
+            <>
+              <div className="flex justify-between mt-[10px] mb-[10px]">
+                <div>
+                  <p className="font-bold text-[#171717]/90  text-[18px] ">{data?.title}</p>
+                  <div className="flex gap-[10px]">
+                    {useCharacter?.map((char, index) => {
+                      const avatarCharacter = allCharactersCombined.find(
+                        (c) => c.id === Number(char.characterId)
+                      );
 
-            {!isRendered ? (
-              <div className={cn("h-screen justify-center items-center flex")}>
-                <div className="w-[54px] h-[57px] animate-spin ">
-                  <LoadingIcon />
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="flex justify-between mt-[10px] mb-[10px]">
-                  <div>
-                    <p className="font-bold text-[#171717]/90  text-[18px] ">{data?.title}</p>
-                    <div className="flex gap-[10px]">
-                      {useCharacter?.map((char, index) => {
-                        const avatarCharacter = allCharactersCombined.find(
-                          (c) => c.id === Number(char.characterId)
-                        );
+                      const textWidth = measureTextWidth(char?.character, "14px Arial"); // Adjust font as needed
 
-                        const textWidth = measureTextWidth(char?.character, "14px Arial"); // Adjust font as needed
-
-                        return (
-                          <div key={index} className="flex flex-col items-center gap-[10px]">
-                            <img
-                              src={avatarCharacter?.avatar}
-                              alt={char?.character}
-                              width="50px"
-                              height="50px"
-                              className="rounded-full object-cover w-[50px] h-[50px]"
-                            />
-                            {textWidth > 50 ? (
-                              <Tooltip
-                                message={char?.character}
-                                className="text-[12px] overflow-visible z-50"
-                                suffixClassName=" !w-2 !h-2"
-                                contentClassName="!mb-6"
-                              >
-                                <p
-                                  className="text-[14px] truncate"
-                                  style={{
-                                    maxWidth: "50px",
-                                    display: "inline-block",
-                                    overflow: "hidden",
-                                    whiteSpace: "nowrap",
-                                    textOverflow: "ellipsis",
-                                  }}
-                                >
-                                  {char?.character}
-                                </p>
-                              </Tooltip>
-                            ) : (
+                      return (
+                        <div key={index} className="flex flex-col items-center gap-[10px]">
+                          <img
+                            src={avatarCharacter?.avatar}
+                            alt={char?.character}
+                            width="50px"
+                            height="50px"
+                            className="rounded-full object-cover w-[50px] h-[50px]"
+                          />
+                          {textWidth > 50 ? (
+                            <Tooltip
+                              message={char?.character}
+                              className="text-[12px] overflow-visible z-50"
+                              suffixClassName=" !w-2 !h-2"
+                              contentClassName="!mb-6"
+                            >
                               <p
                                 className="text-[14px] truncate"
                                 style={{
@@ -1299,251 +1283,264 @@ const AIImagePage3 = () => {
                               >
                                 {char?.character}
                               </p>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between">
-                  <div></div>
-                  <Button
-                    className="btn btn-primary px-3 py-[10px] rounded-lg"
-                    onClick={() => setIsAddSceneModalOpen(true)}
-                  >
-                    <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                    Add Scene
-                  </Button>
-                  <Button
-                    className="btn btn-primary px-3 py-[10px] rounded-lg"
-                    onClick={toggleAllSections}
-                  >
-                    {areAllSectionsOpen ? "Close All" : "Show All"}
-                  </Button>
-                </div>
-
-                <div className="flex justify-center mb-4"></div>
-
-                {/* List Frame */}
-
-                <div className=" mt-[10px] mb-[10px]">
-                  {listFrame?.length > 0 &&
-                    listFrame?.map((item, index) => {
-                      const isOpen = openSections[index] || false;
-
-                      return (
-                        <ConfigurationSection2
-                          key={item.order}
-                          title={`Scene ${index + 1}: ${item.title}`}
-                          isButtonUpdate={false}
-                          onEditIconClick={() => openEditSceneModal(index, item.title)}
-                          contentProps={{
-                            className: "bg-none",
-                          }}
-                          isLoading={loading}
-                          onToggle={() => handleToggleSection(index)}
-                          isOpen={isOpen}
-                          isBulkExpand={areAllSectionsOpen}
-                        >
-                          <SceneFrameAll
-                            index={index}
-                            item={item}
-                            onChange={handleChangeFrame}
-                            onSave={handleSaveScene}
-                            fetchListFrame={fetchListFrame}
-                            onSaveForDelete={handleOpenConfirmApply}
-                            sceneId={item.id}
-                            isCollapseOpen={isOpen}
-                            listFrame={listFrame}
-                          />
-                          <div className="flex justify-center gap-[10px] mb-[50px]">
-                            <Button
-                              className="btn btn-primary btn-md w-[124px]"
-                              onClick={() => {
-                                setSelectedSceneIndex(index);
-                                setIsAddSceneDetailModalOpen(true);
-                                setIsFirstCut(true);
+                            </Tooltip>
+                          ) : (
+                            <p
+                              className="text-[14px] truncate"
+                              style={{
+                                maxWidth: "50px",
+                                display: "inline-block",
+                                overflow: "hidden",
+                                whiteSpace: "nowrap",
+                                textOverflow: "ellipsis",
                               }}
                             >
-                              <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                              Add Scene
-                            </Button>
-                            <Button
-                              className="btn btn-primary btn-md w-[124px]"
-                              onClick={() => {
-                                setIsAddCutModalOpen(true);
-                                setSelectedOrderOfCut(item.id);
-                                setAddCutOfScene(item.id);
-                              }}
-                            >
-                              <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                              Add Cut
-                            </Button>
-                          </div>
-
-                          <div ref={scrollRef}>
-                            {listCut
-                              ?.filter((cut) => cut.aiWebtoonSceneChapterId === item.id)
-                              .map((itemCut, indexCut) => {
-                                return (
-                                  <div
-                                    key={indexCut}
-                                    ref={(instance) =>
-                                      (indexCutRef.current[itemCut.order] = instance)
-                                    }
-                                    id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
-                                  >
-                                    {itemCut.type === EAiCutChapter3Type.NORMAL ? (
-                                      <SceneFrameItem3
-                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
-                                        index={indexCut}
-                                        item={itemCut}
-                                        listCharacter={listCharacter}
-                                        onChange={handleChangeCut}
-                                        onSave={handleSaveOneCut}
-                                        onGen={handleGenerateCutNormal}
-                                        fetchListFrame={fetchListFrame}
-                                        onDelete={handleDeleteCut}
-                                        onStopGenerate={handleStopGenerateCut}
-                                        stoppingIndices={stoppingIndices}
-                                        uploadedEffectsRef={uploadedEffectsRef}
-                                        fontSettings={fontSettings}
-                                        chapterId={data?.id}
-                                        isCollapseOpen={isOpen}
-                                        useCharacter={useCharacter}
-                                        allCharactersCombined={allCharactersCombined}
-                                        characterFlux={allCharactersFlux}
-                                        aiWebtoonStory={data?.aiWebtoonStory}
-                                        configBorderDefault={configBorderDefault}
-                                      />
-                                    ) : (
-                                      <SceneFrameInpaint
-                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
-                                        itemCut={itemCut}
-                                        itemScene={item}
-                                        useCharacter={useCharacter}
-                                        isCollapseOpen={isOpen}
-                                        index={indexCut}
-                                        listCharacter={listCharacter}
-                                        onChange={handleChangeCut}
-                                        fetchListFrame={fetchListFrame}
-                                        uploadedEffectsRef={uploadedEffectsRef}
-                                        chapterId={data?.id}
-                                        onDelete={handleDeleteCut}
-                                        fontSettings={fontSettings}
-                                        onStopInpaint={handleStopInpaintImages}
-                                        aiWebtoonStory={data?.aiWebtoonStory}
-                                        configBorderDefault={configBorderDefault}
-                                      />
-                                    )}
-                                    <div className="flex justify-center gap-[10px] mb-[50px]">
-                                      <Button
-                                        className="btn btn-primary btn-md w-[124px]"
-                                        onClick={() => {
-                                          setSelectedSceneIndex(index);
-                                          setSelectedCutIndex(indexCut);
-                                          setIsAddSceneDetailModalOpen(true);
-                                          setIsFirstCut(false);
-                                        }}
-                                      >
-                                        <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                                        Add Scene
-                                      </Button>
-                                      <Button
-                                        className="btn btn-primary btn-md w-[124px]"
-                                        onClick={() => {
-                                          setIsAddCutDetailModalOpen(true);
-                                          setSelectedOrderOfCut(item.id);
-                                          setCutIndexAdd(itemCut.order);
-                                          setAddCutOfScene(item.id);
-                                        }}
-                                      >
-                                        <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                                        Add Cut
-                                      </Button>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                          </div>
-                        </ConfigurationSection2>
+                              {char?.character}
+                            </p>
+                          )}
+                        </div>
                       );
                     })}
+                  </div>
                 </div>
-              </>
-            )}
-            {listCut && listFrame && (
-              <ModalPreview3
-                isOpen={isOpenPreview}
-                useCharacter={useCharacter}
-                listFrame={listCut}
-                color={data?.bgColor || "#FFFFFF"}
-                data={data}
-                onClose={() => setIsOpenPreview(false)}
-                setIsOpenSetColor={setIsOpenSetColor}
-              />
-            )}
-            <ModalSetColor
-              isOpen={isOpenSetColor}
-              color={bgColor}
-              onClose={() => setIsOpenSetColor(false)}
-              onConfirm={handleSetBackground}
+              </div>
+              <div className="flex justify-between">
+                <div></div>
+                <Button
+                  className="btn btn-primary px-3 py-[10px] rounded-lg"
+                  onClick={() => setIsAddSceneModalOpen(true)}
+                >
+                  <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                  Add Scene
+                </Button>
+                <Button
+                  className="btn btn-primary px-3 py-[10px] rounded-lg"
+                  onClick={toggleAllSections}
+                >
+                  {areAllSectionsOpen ? "Close All" : "Show All"}
+                </Button>
+              </div>
+
+              <div className="flex justify-center mb-4"></div>
+
+              {/* List Frame */}
+
+              <div className=" mt-[10px] mb-[10px]">
+                {listFrame?.length > 0 &&
+                  listFrame?.map((item, index) => {
+                    const isOpen = openSections[index] || false;
+
+                    return (
+                      <ConfigurationSection2
+                        key={item.order}
+                        title={`Scene ${index + 1}: ${item.title}`}
+                        isButtonUpdate={false}
+                        onEditIconClick={() => openEditSceneModal(index, item.title)}
+                        contentProps={{
+                          className: "bg-none",
+                        }}
+                        isLoading={loading}
+                        onToggle={() => handleToggleSection(index)}
+                        isOpen={isOpen}
+                        isBulkExpand={areAllSectionsOpen}
+                      >
+                        <SceneFrameAll
+                          index={index}
+                          item={item}
+                          onChange={handleChangeFrame}
+                          onSave={handleSaveScene}
+                          fetchListFrame={fetchListFrame}
+                          onSaveForDelete={handleOpenConfirmApply}
+                          sceneId={item.id}
+                          isCollapseOpen={isOpen}
+                          listFrame={listFrame}
+                        />
+                        <div className="flex justify-center gap-[10px] mb-[50px]">
+                          <Button
+                            className="btn btn-primary btn-md w-[124px]"
+                            onClick={() => {
+                              setSelectedSceneIndex(index);
+                              setIsAddSceneDetailModalOpen(true);
+                              setIsFirstCut(true);
+                            }}
+                          >
+                            <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                            Add Scene
+                          </Button>
+                          <Button
+                            className="btn btn-primary btn-md w-[124px]"
+                            onClick={() => {
+                              setIsAddCutModalOpen(true);
+                              setSelectedOrderOfCut(item.id);
+                              setAddCutOfScene(item.id);
+                            }}
+                          >
+                            <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                            Add Cut
+                          </Button>
+                        </div>
+
+                        <div ref={scrollRef}>
+                          {listCut
+                            ?.filter((cut) => cut.aiWebtoonSceneChapterId === item.id)
+                            .map((itemCut, indexCut) => {
+                              return (
+                                <div
+                                  key={indexCut}
+                                  ref={(instance) =>
+                                    (indexCutRef.current[itemCut.order] = instance)
+                                  }
+                                  id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
+                                >
+                                  {itemCut.type === EAiCutChapter3Type.NORMAL ? (
+                                    <SceneFrameItem3
+                                      id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
+                                      index={indexCut}
+                                      item={itemCut}
+                                      listCharacter={listCharacter}
+                                      onChange={handleChangeCut}
+                                      onSave={handleSaveOneCut}
+                                      onGen={handleGenerateCutNormal}
+                                      fetchListFrame={fetchListFrame}
+                                      onDelete={handleDeleteCut}
+                                      onStopGenerate={handleStopGenerateCut}
+                                      stoppingIndices={stoppingIndices}
+                                      uploadedEffectsRef={uploadedEffectsRef}
+                                      fontSettings={fontSettings}
+                                      chapterId={data?.id}
+                                      isCollapseOpen={isOpen}
+                                      useCharacter={useCharacter}
+                                      allCharactersCombined={allCharactersCombined}
+                                      characterFlux={allCharactersFlux}
+                                      aiWebtoonStory={data?.aiWebtoonStory}
+                                      configBorderDefault={configBorderDefault}
+                                    />
+                                  ) : (
+                                    <SceneFrameInpaint
+                                      id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
+                                      itemCut={itemCut}
+                                      itemScene={item}
+                                      useCharacter={useCharacter}
+                                      isCollapseOpen={isOpen}
+                                      index={indexCut}
+                                      listCharacter={listCharacter}
+                                      onChange={handleChangeCut}
+                                      fetchListFrame={fetchListFrame}
+                                      uploadedEffectsRef={uploadedEffectsRef}
+                                      chapterId={data?.id}
+                                      onDelete={handleDeleteCut}
+                                      fontSettings={fontSettings}
+                                      onStopInpaint={handleStopInpaintImages}
+                                      aiWebtoonStory={data?.aiWebtoonStory}
+                                      configBorderDefault={configBorderDefault}
+                                    />
+                                  )}
+                                  <div className="flex justify-center gap-[10px] mb-[50px]">
+                                    <Button
+                                      className="btn btn-primary btn-md w-[124px]"
+                                      onClick={() => {
+                                        setSelectedSceneIndex(index);
+                                        setSelectedCutIndex(indexCut);
+                                        setIsAddSceneDetailModalOpen(true);
+                                        setIsFirstCut(false);
+                                      }}
+                                    >
+                                      <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                                      Add Scene
+                                    </Button>
+                                    <Button
+                                      className="btn btn-primary btn-md w-[124px]"
+                                      onClick={() => {
+                                        setIsAddCutDetailModalOpen(true);
+                                        setSelectedOrderOfCut(item.id);
+                                        setCutIndexAdd(itemCut.order);
+                                        setAddCutOfScene(item.id);
+                                      }}
+                                    >
+                                      <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                                      Add Cut
+                                    </Button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                        </div>
+                      </ConfigurationSection2>
+                    );
+                  })}
+              </div>
+            </>
+          )}
+          {listCut && listFrame && (
+            <ModalPreview3
+              isOpen={isOpenPreview}
+              useCharacter={useCharacter}
+              listFrame={listCut}
+              color={data?.bgColor || "#FFFFFF"}
+              data={data}
+              onClose={() => setIsOpenPreview(false)}
+              setIsOpenSetColor={setIsOpenSetColor}
             />
-            <AddSceneModal
-              isOpen={isAddSceneModalOpen}
-              onClose={() => setIsAddSceneModalOpen(false)}
-              onSave={(sceneName) => handleAddScene(listFrame?.length, sceneName)}
-            />
-            <AddSceneDetailModal
-              isOpen={isAddSceneDetailModalOpen}
-              onClose={() => setIsAddSceneDetailModalOpen(false)}
-              onSave={(sceneName) =>
-                handleAddSceneBetweenCut(
-                  Number(selectedSceneIndex),
-                  sceneName,
-                  Number(selectedCutIndex)
-                )
+          )}
+          <ModalSetColor
+            isOpen={isOpenSetColor}
+            color={bgColor}
+            onClose={() => setIsOpenSetColor(false)}
+            onConfirm={handleSetBackground}
+          />
+          <AddSceneModal
+            isOpen={isAddSceneModalOpen}
+            onClose={() => setIsAddSceneModalOpen(false)}
+            onSave={(sceneName) => handleAddScene(listFrame?.length, sceneName)}
+          />
+          <AddSceneDetailModal
+            isOpen={isAddSceneDetailModalOpen}
+            onClose={() => setIsAddSceneDetailModalOpen(false)}
+            onSave={(sceneName) =>
+              handleAddSceneBetweenCut(
+                Number(selectedSceneIndex),
+                sceneName,
+                Number(selectedCutIndex)
+              )
+            }
+          />
+          <EditTitleScene
+            isOpen={isEditSceneModalOpen}
+            onClose={() => setIsEditSceneModalOpen(false)}
+            onSave={(newTitle) => {
+              if (selectedSceneIndex !== null) {
+                const sceneItem = listFrame[selectedSceneIndex];
+                handleSaveSceneTitle(selectedSceneIndex, sceneItem, newTitle);
               }
-            />
-            <EditTitleScene
-              isOpen={isEditSceneModalOpen}
-              onClose={() => setIsEditSceneModalOpen(false)}
-              onSave={(newTitle) => {
-                if (selectedSceneIndex !== null) {
-                  const sceneItem = listFrame[selectedSceneIndex];
-                  handleSaveSceneTitle(selectedSceneIndex, sceneItem, newTitle);
-                }
-              }}
-              currentTitle={currentSceneTitle}
-            />
-            <AddCutDetailModal
-              isOpen={isAddCutDetailModalOpen}
-              onClose={() => setIsAddCutDetailModalOpen(false)}
-              handleAddCut={handleAddCutDetail}
-              sceneId={Number(selectedOrderOfCut)}
-              fetchListFrame={fetchListFrame}
-              order={cutIndexAdd}
-              scrollRef={scrollRef}
-            />
-            <AddCutModal
-              isOpen={isAddCutModalOpen}
-              onClose={() => setIsAddCutModalOpen(false)}
-              handleAddCut={handleAddCut}
-              sceneId={Number(selectedOrderOfCut)}
-              fetchListFrame={fetchListFrame}
-              order={lastCutOrder}
-              scrollRef={scrollRef}
-            />
-            <SceneOnly3 useCharacter={useCharacter} />
-            <DownloadSceneEdited3 />
-            <PreviewSceneEditedOnly color={bgColor} />
-            <PreviewScene useCharacter={useCharacter} color={bgColor} />
-            <PreviewSceneWithoutItem color={bgColor} />
-          </div>
+            }}
+            currentTitle={currentSceneTitle}
+          />
+          <AddCutDetailModal
+            isOpen={isAddCutDetailModalOpen}
+            onClose={() => setIsAddCutDetailModalOpen(false)}
+            handleAddCut={handleAddCutDetail}
+            sceneId={Number(selectedOrderOfCut)}
+            fetchListFrame={fetchListFrame}
+            order={cutIndexAdd}
+            scrollRef={scrollRef}
+          />
+          <AddCutModal
+            isOpen={isAddCutModalOpen}
+            onClose={() => setIsAddCutModalOpen(false)}
+            handleAddCut={handleAddCut}
+            sceneId={Number(selectedOrderOfCut)}
+            fetchListFrame={fetchListFrame}
+            order={lastCutOrder}
+            scrollRef={scrollRef}
+          />
+          <SceneOnly3 useCharacter={useCharacter} />
+          <DownloadSceneEdited3 />
+          <PreviewSceneEditedOnly color={bgColor} />
+          <PreviewScene useCharacter={useCharacter} color={bgColor} />
+          <PreviewSceneWithoutItem color={bgColor} />
         </div>
-      </DefaultLayout>
-    </Protector>
+      </div>
+    </DefaultLayout>
   );
 };
 

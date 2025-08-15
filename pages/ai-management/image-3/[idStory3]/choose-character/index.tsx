@@ -12,7 +12,6 @@ import EditSumIcon from "@/app/components/icons/EditSumIcon";
 import PlusIconWhite from "@/app/components/icons/PlusIconWhite";
 import RandomIcon from "@/app/components/icons/RandomIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import AddCharacterModal from "@/app/components/modals/AddCharacterModal";
 import EditCharacterModal from "@/app/components/modals/EditCharacterModal";
 import ModalChooseCharacter3 from "@/app/components/modals/ModalChooseCharacter3";
@@ -105,7 +104,7 @@ const ChooseCharacterPage3 = () => {
   const fetchDataStory = useCallback(async (id: number) => {
     try {
       const response = await AiImage3Service.getStoryById3(id);
-      setDataStory(response.data);
+      setDataStory(response.data.data);
     } catch (err) {
       console.error(err);
     }
@@ -115,7 +114,7 @@ const ChooseCharacterPage3 = () => {
     if (!id) return;
     try {
       const response = await AiImage3Service.getChapter3(id); // Call the API
-      setChapterDetails(response.data);
+      setChapterDetails(response.data.data);
     } catch (error) {
       console.error(error);
     }
@@ -551,176 +550,174 @@ const ChooseCharacterPage3 = () => {
     return 0;
   };
   return (
-    <Protector>
-      <DefaultLayout title="Admin List" description="Admin List">
-        <div className="h-full pb-7 px-9">
-          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 py-[30px] pb-[10px]">
-            Admin {">"} AI Webtoon {">"} Generate Storyboard {">"} {dataStory?.title} {">"} Chapter
-            Listing {">"} Choose Character
-          </div>
+    <DefaultLayout title="Admin List" description="Admin List">
+      <div className="h-full pb-7 px-9">
+        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 py-[30px] pb-[10px]">
+          Admin {">"} AI Webtoon {">"} Generate Storyboard {">"} {dataStory?.title} {">"} Chapter
+          Listing {">"} Choose Character
+        </div>
 
-          <div className="mt-[30px]">
-            <Table
-              loading={loading}
-              columns={columns}
-              data={chapterDetails}
-              displayIndexNumber={false}
-              textNoDataSearch="No admin account found for this search"
-              isDisplayHeaderCenter={true}
-              customDisplayData="flex flex-row items-center justify-center "
-              showPagination={false}
-              customClassForWrapper="max-h-[300px] overflow-y-auto"
+        <div className="mt-[30px]">
+          <Table
+            loading={loading}
+            columns={columns}
+            data={chapterDetails}
+            displayIndexNumber={false}
+            textNoDataSearch="No admin account found for this search"
+            isDisplayHeaderCenter={true}
+            customDisplayData="flex flex-row items-center justify-center "
+            showPagination={false}
+            customClassForWrapper="max-h-[300px] overflow-y-auto"
+          />
+        </div>
+        <div className="flex justify-between items-center">
+          <div>
+            <div className="flex gap-[20px] items-center">
+              <div className="text-[22px] font-bold">Choose Characters</div>
+              <Button
+                className="btn btn-primary px-3 py-[10px] rounded-lg h-[30px]"
+                onClick={() => setIsModalAddOpen(true)}
+              >
+                <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
+                <div className="text-sm">Add Character</div>
+              </Button>
+            </div>
+
+            <p>Number of characters: {filteredCharacters.length}</p>
+          </div>
+          <div className="flex gap-[20px] justify-end">
+            <SelectBox
+              options={MODEL_OPTIONS.map((opt) => ({
+                label: opt.label,
+                value: opt.value,
+              }))}
+              defaultValue={modelFilter}
+              onChange={handleFilterChange}
+              customClassName="text-[14px] !w-[150px] !border-[1px]"
             />
           </div>
-          <div className="flex justify-between items-center">
-            <div>
-              <div className="flex gap-[20px] items-center">
-                <div className="text-[22px] font-bold">Choose Characters</div>
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg h-[30px]"
-                  onClick={() => setIsModalAddOpen(true)}
-                >
-                  <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-                  <div className="text-sm">Add Character</div>
-                </Button>
-              </div>
+        </div>
 
-              <p>Number of characters: {filteredCharacters.length}</p>
-            </div>
-            <div className="flex gap-[20px] justify-end">
-              <SelectBox
-                options={MODEL_OPTIONS.map((opt) => ({
-                  label: opt.label,
-                  value: opt.value,
-                }))}
-                defaultValue={modelFilter}
-                onChange={handleFilterChange}
-                customClassName="text-[14px] !w-[150px] !border-[1px]"
-              />
-            </div>
-          </div>
+        <div className="flex gap-[50px] mt-[20px] flex-wrap">
+          {filteredCharacters.map((item) => {
+            const allCharactersCombined = [...allCharactersFlux, ...allCharactersSDXL];
+            const characterDetails = allCharactersCombined.find(
+              (c) => c.id === Number(item.characterId)
+            );
+            const textWidth = measureTextWidth(item.character, "14px Arial");
 
-          <div className="flex gap-[50px] mt-[20px] flex-wrap">
-            {filteredCharacters.map((item) => {
-              const allCharactersCombined = [...allCharactersFlux, ...allCharactersSDXL];
-              const characterDetails = allCharactersCombined.find(
-                (c) => c.id === Number(item.characterId)
-              );
-              const textWidth = measureTextWidth(item.character, "14px Arial");
-
-              return (
-                <div
-                  key={`${item.characterId}-${item.originalIndex}`}
-                  className="text-center relative"
-                >
-                  {item.img || characterDetails?.avatar ? (
-                    <img
-                      src={item.img || characterDetails?.avatar}
-                      alt=""
-                      onClick={() => openModal(item, item.character, item.originalIndex)}
-                      className="rounded-full w-[164px] h-[172px] cursor-pointer"
-                    />
-                  ) : (
-                    <div
-                      onClick={() => openModal(item, item.character, item.originalIndex)}
-                      className="w-[164px] h-[172px] flex items-center justify-center cursor-pointer"
-                    >
-                      <RandomIcon />
-                    </div>
-                  )}
-                  <Button
-                    onClick={() => handleOpenConfirmApplyDelete(item.originalIndex)}
-                    className="absolute top-0 right-0 text-white rounded-full w-6 h-6 flex items-center justify-center"
+            return (
+              <div
+                key={`${item.characterId}-${item.originalIndex}`}
+                className="text-center relative"
+              >
+                {item.img || characterDetails?.avatar ? (
+                  <img
+                    src={item.img || characterDetails?.avatar}
+                    alt=""
+                    onClick={() => openModal(item, item.character, item.originalIndex)}
+                    className="rounded-full w-[164px] h-[172px] cursor-pointer"
+                  />
+                ) : (
+                  <div
+                    onClick={() => openModal(item, item.character, item.originalIndex)}
+                    className="w-[164px] h-[172px] flex items-center justify-center cursor-pointer"
                   >
-                    <CloseIcon className="fill-icon" />
-                  </Button>
+                    <RandomIcon />
+                  </div>
+                )}
+                <Button
+                  onClick={() => handleOpenConfirmApplyDelete(item.originalIndex)}
+                  className="absolute top-0 right-0 text-white rounded-full w-6 h-6 flex items-center justify-center"
+                >
+                  <CloseIcon className="fill-icon" />
+                </Button>
 
-                  <div className="flex justify-center mt-[15px] gap-[10px] h-[34px]">
+                <div className="flex justify-center mt-[15px] gap-[10px] h-[34px]">
+                  <div className="flex justify-center items-center gap-[10px]">
                     <div className="flex justify-center items-center gap-[10px]">
-                      <div className="flex justify-center items-center gap-[10px]">
-                        {textWidth > 70 ? (
-                          <Tooltip
-                            message={item.character}
-                            className="text-[12px] overflow-visible z-50"
-                            suffixClassName=" !w-2 !h-2"
-                            contentClassName="!mb-6"
-                          >
-                            <span
-                              className="text-[16px] truncate"
-                              style={{
-                                maxWidth: "70px",
-                                display: "inline-block",
-                                overflow: "hidden",
-                                whiteSpace: "nowrap",
-                                textOverflow: "ellipsis",
-                              }}
-                            >
-                              {item.character}
-                            </span>
-                          </Tooltip>
-                        ) : (
-                          <span className="text-[16px] truncate">{item.character}</span>
-                        )}
-
-                        <Button
-                          onClick={() =>
-                            handleOpenEditModal(item.character, item.gender, item.originalIndex)
-                          }
+                      {textWidth > 70 ? (
+                        <Tooltip
+                          message={item.character}
+                          className="text-[12px] overflow-visible z-50"
+                          suffixClassName=" !w-2 !h-2"
+                          contentClassName="!mb-6"
                         >
-                          <EditSumIcon />
-                        </Button>
-                      </div>
+                          <span
+                            className="text-[16px] truncate"
+                            style={{
+                              maxWidth: "70px",
+                              display: "inline-block",
+                              overflow: "hidden",
+                              whiteSpace: "nowrap",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
+                            {item.character}
+                          </span>
+                        </Tooltip>
+                      ) : (
+                        <span className="text-[16px] truncate">{item.character}</span>
+                      )}
+
+                      <Button
+                        onClick={() =>
+                          handleOpenEditModal(item.character, item.gender, item.originalIndex)
+                        }
+                      >
+                        <EditSumIcon />
+                      </Button>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
-          <ModalChooseCharacter3
-            isOpen={isModalOpen}
-            onClose={closeModal}
-            onSelect={handleSelectCharacter}
-            characters={availableCharacters}
-            chapterId={Number(idStory3)}
-            defaultSelectedCharacter={defaultSelectedCharacter}
-            indexCharacter={currentEditingIndex ?? 0}
-            modelFilter={modelFilter}
-          />
-
-          {/* Conditional buttons and content based on current step */}
-          <div className="flex justify-center mt-10 gap-[30px]">
-            <div className="flex gap-4">
-              <Button
-                className="btn btn-primary px-3 py-[10px] rounded-lg h-[40px] "
-                onClick={() => router.back()}
-              >
-                Go Back
-              </Button>
-              <Button
-                className="btn btn-primary px-3 py-[10px] rounded-lg h-[40px] "
-                onClick={handleOpenConfirmApply}
-              >
-                Apply Character
-              </Button>
-            </div>
-          </div>
-
-          <AddCharacterModal
-            isOpen={isModalAddOpen}
-            onClose={() => setIsModalAddOpen(false)}
-            onSave={handleAddCharacter}
-          />
-          <EditCharacterModal
-            isOpen={isEditModalOpen}
-            onClose={() => setIsEditModalOpen(false)}
-            onSave={handleSaveEditCharacter}
-            characterName={editingCharacter?.name || ""}
-            characterGender={editingCharacter?.gender || ""}
-          />
+              </div>
+            );
+          })}
         </div>
-      </DefaultLayout>
-    </Protector>
+
+        <ModalChooseCharacter3
+          isOpen={isModalOpen}
+          onClose={closeModal}
+          onSelect={handleSelectCharacter}
+          characters={availableCharacters}
+          chapterId={Number(idStory3)}
+          defaultSelectedCharacter={defaultSelectedCharacter}
+          indexCharacter={currentEditingIndex ?? 0}
+          modelFilter={modelFilter}
+        />
+
+        {/* Conditional buttons and content based on current step */}
+        <div className="flex justify-center mt-10 gap-[30px]">
+          <div className="flex gap-4">
+            <Button
+              className="btn btn-primary px-3 py-[10px] rounded-lg h-[40px] "
+              onClick={() => router.back()}
+            >
+              Go Back
+            </Button>
+            <Button
+              className="btn btn-primary px-3 py-[10px] rounded-lg h-[40px] "
+              onClick={handleOpenConfirmApply}
+            >
+              Apply Character
+            </Button>
+          </div>
+        </div>
+
+        <AddCharacterModal
+          isOpen={isModalAddOpen}
+          onClose={() => setIsModalAddOpen(false)}
+          onSave={handleAddCharacter}
+        />
+        <EditCharacterModal
+          isOpen={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          onSave={handleSaveEditCharacter}
+          characterName={editingCharacter?.name || ""}
+          characterGender={editingCharacter?.gender || ""}
+        />
+      </div>
+    </DefaultLayout>
   );
 };
 

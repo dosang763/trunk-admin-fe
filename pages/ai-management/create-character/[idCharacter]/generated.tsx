@@ -1,14 +1,11 @@
-// import Protector from "@/app/components/layouts/Protector";
-import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import GeneratedCharacter from "@/app/components/GenerateId";
+import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 
 const NewPage = () => {
   return (
-    // <Protector>
     <DefaultLayout title="Generate New" description="Generate New">
       <GeneratedCharacter />
     </DefaultLayout>
-    // </Protector>
   );
 };
 

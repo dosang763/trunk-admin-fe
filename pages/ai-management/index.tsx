@@ -1,5 +1,4 @@
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import LoadingFullScreen from "@/app/components/LoadingFullScreen";
 import NotAllowAccess from "@/app/components/NotAllowAccess";
 import { useAppSelector } from "@/app/hooks/common";
@@ -25,7 +24,7 @@ const AIManagement: NextPage = () => {
   }, [router, menuAllowAdminAccess]);
 
   return (
-    <Protector>
+    <>
       {(() => {
         if (menuAllowAdminAccess.length === 0) {
           return <LoadingFullScreen />;
@@ -39,7 +38,7 @@ const AIManagement: NextPage = () => {
           return <NotAllowAccess />;
         }
       })()}
-    </Protector>
+    </>
   );
 };
 

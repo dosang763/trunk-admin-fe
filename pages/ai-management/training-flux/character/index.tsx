@@ -10,7 +10,6 @@ import Table, { IColumn } from "@/app/components/commons/Table";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-import Protector from "@/app/components/layouts/Protector";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -232,142 +231,135 @@ const AddCharacterFluxPage: NextPage = () => {
     }
   }, [characterFluxId, fetchListStoryUsed]);
   return (
-    <Protector>
-      <DefaultLayout
-        title={isEdit ? "Detail " + (characterDetail?.name ?? "...") : "Add Character"}
-      >
-        <div className="h-full pb-7 px-9">
-          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
-            Admin {">"} AI Webtoon {">"} Training {">"}{" "}
-            {isEdit ? <span>{characterDetail?.name}</span> : <span> Add Character Flux</span>}
+    <DefaultLayout title={isEdit ? "Detail " + (characterDetail?.name ?? "...") : "Add Character"}>
+      <div className="h-full pb-7 px-9">
+        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
+          Admin {">"} AI Webtoon {">"} Training {">"}{" "}
+          {isEdit ? <span>{characterDetail?.name}</span> : <span> Add Character Flux</span>}
+        </div>
+        {loading ? (
+          <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
+            <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
           </div>
-          {loading ? (
-            <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
-              <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-2 gap-6 mt-[30px]">
-                <div>
-                  {/* Character Name */}
-                  <label className="block text-[16px] font-bold text-gray-700 mb-2">
-                    Character Name
-                  </label>
-                  <Input
-                    type="text"
-                    value={nameCharacter}
-                    className="w-[332px] border rounded-lg px-4 py-2 mb-2"
-                    placeholder="Enter character name"
-                    onChange={(e) => setNameCharacter(e.target.value)}
-                  />
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-6 mt-[30px]">
+              <div>
+                {/* Character Name */}
+                <label className="block text-[16px] font-bold text-gray-700 mb-2">
+                  Character Name
+                </label>
+                <Input
+                  type="text"
+                  value={nameCharacter}
+                  className="w-[332px] border rounded-lg px-4 py-2 mb-2"
+                  placeholder="Enter character name"
+                  onChange={(e) => setNameCharacter(e.target.value)}
+                />
 
-                  {/* Gender */}
-                  <label className="block text-[16px] font-bold text-gray-700 mb-2">Gender</label>
-                  <SelectBox
-                    options={listTypeDate}
-                    defaultValue={selectedGender}
-                    onChange={handleGenderChange} // Correct usage
-                    customClassName="!w-[240px]"
-                    placeholder="Select Gender"
-                  />
-                </div>
-
-                {/* Avatar Upload with Preview */}
-                <div className="flex flex-col">
-                  <label className="block text-[16px] font-bold text-gray-700 mb-2">
-                    Character Avatar
-                  </label>
-                  <div className="relative">
-                    {avatarPreview ? (
-                      <div className="relative">
-                        <img
-                          src={avatarPreview}
-                          alt="Avatar Preview"
-                          className="w-[296px] h-[296px] object-cover rounded-lg mb-2"
-                        />
-                      </div>
-                    ) : (
-                      <label className="flex flex-col items-center justify-center w-[296px] h-[319px] border-[1px] border-solid border-[#0000004D] rounded-lg cursor-pointer bg-[#E7E7E7]">
-                        <UploadLargeIcon />
-                        <span className="mt-2 text-sm text-[#1E1E1E]">Upload image</span>
-                        <p className="text-[15px] text-[#A9ACB4] mt-[18px]">JPG, PNG up to 50MB</p>
-                      </label>
-                    )}
-                    <input
-                      type="file"
-                      onChange={handleFileChange}
-                      ref={fileInputRef}
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      accept=".jpg,.jpeg,.png"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="col-span-1">
-                <Table
-                  columns={columns}
-                  data={dataStoriesUsed}
-                  displayIndexNumber={false}
-                  textNoDataSearch="No admin account found for this search"
-                  loading={loading}
-                  isDisplayHeaderCenter={true}
-                  customDisplayData="flex flex-row items-center justify-center"
-                  showPagination={false}
-                  customClassForWrapper="max-h-[245px] overflow-y-auto"
-                  customNoData="!py-[40px]"
+                {/* Gender */}
+                <label className="block text-[16px] font-bold text-gray-700 mb-2">Gender</label>
+                <SelectBox
+                  options={listTypeDate}
+                  defaultValue={selectedGender}
+                  onChange={handleGenderChange} // Correct usage
+                  customClassName="!w-[240px]"
+                  placeholder="Select Gender"
                 />
               </div>
 
-              {/* Submit Button */}
-              <div className="flex justify-center mt-[50px] gap-[30px]">
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
-                  onClick={() => router.back()}
-                >
-                  Go Back
-                </Button>
-                <Button
-                  type="submit"
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
-                  disabled={
-                    !nameCharacter ||
-                    !avatarPreview ||
-                    !selectedGender ||
-                    (isEdit && !hasDataChanged)
-                  }
-                  onClick={handleAddCharacter}
-                >
-                  Save
-                </Button>
-
-                {characterFluxId && (
-                  <>
-                    <Button
-                      className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
-                      onClick={() =>
-                        router.push(
-                          `/ai-management/training-flux/character/${characterFluxId}/training`
-                        )
-                      }
-                    >
-                      Train AI
-                    </Button>
-                    <Button
-                      className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
-                      onClick={() => {
-                        router.push(`/ai-management/training-flux/statistics/${characterFluxId}`);
-                      }}
-                    >
-                      Statistics
-                    </Button>
-                  </>
-                )}
+              {/* Avatar Upload with Preview */}
+              <div className="flex flex-col">
+                <label className="block text-[16px] font-bold text-gray-700 mb-2">
+                  Character Avatar
+                </label>
+                <div className="relative">
+                  {avatarPreview ? (
+                    <div className="relative">
+                      <img
+                        src={avatarPreview}
+                        alt="Avatar Preview"
+                        className="w-[296px] h-[296px] object-cover rounded-lg mb-2"
+                      />
+                    </div>
+                  ) : (
+                    <label className="flex flex-col items-center justify-center w-[296px] h-[319px] border-[1px] border-solid border-[#0000004D] rounded-lg cursor-pointer bg-[#E7E7E7]">
+                      <UploadLargeIcon />
+                      <span className="mt-2 text-sm text-[#1E1E1E]">Upload image</span>
+                      <p className="text-[15px] text-[#A9ACB4] mt-[18px]">JPG, PNG up to 50MB</p>
+                    </label>
+                  )}
+                  <input
+                    type="file"
+                    onChange={handleFileChange}
+                    ref={fileInputRef}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    accept=".jpg,.jpeg,.png"
+                  />
+                </div>
               </div>
-            </>
-          )}
-        </div>
-      </DefaultLayout>
-    </Protector>
+            </div>
+            <div className="col-span-1">
+              <Table
+                columns={columns}
+                data={dataStoriesUsed}
+                displayIndexNumber={false}
+                textNoDataSearch="No admin account found for this search"
+                loading={loading}
+                isDisplayHeaderCenter={true}
+                customDisplayData="flex flex-row items-center justify-center"
+                showPagination={false}
+                customClassForWrapper="max-h-[245px] overflow-y-auto"
+                customNoData="!py-[40px]"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <div className="flex justify-center mt-[50px] gap-[30px]">
+              <Button
+                className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
+                onClick={() => router.back()}
+              >
+                Go Back
+              </Button>
+              <Button
+                type="submit"
+                className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
+                disabled={
+                  !nameCharacter || !avatarPreview || !selectedGender || (isEdit && !hasDataChanged)
+                }
+                onClick={handleAddCharacter}
+              >
+                Save
+              </Button>
+
+              {characterFluxId && (
+                <>
+                  <Button
+                    className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
+                    onClick={() =>
+                      router.push(
+                        `/ai-management/training-flux/character/${characterFluxId}/training`
+                      )
+                    }
+                  >
+                    Train AI
+                  </Button>
+                  <Button
+                    className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]"
+                    onClick={() => {
+                      router.push(`/ai-management/training-flux/statistics/${characterFluxId}`);
+                    }}
+                  >
+                    Statistics
+                  </Button>
+                </>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </DefaultLayout>
   );
 };
 
