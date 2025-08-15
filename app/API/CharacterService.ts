@@ -8,6 +8,7 @@ import {
   IResponseListCharacter,
   TypeTraining,
 } from "./CharacterService.type";
+import { IData } from "../shared/types/type";
 
 export const CharacterService = {
   addCharacter: (data: IResCharacter, config?: AxiosRequestConfig) => {
@@ -44,7 +45,7 @@ export const CharacterService = {
   },
 
   getAllCharacter: (type: TypeTraining, config?: AxiosRequestConfig) => {
-    return axios.get<Character[]>(
+    return axios.get<IData<Character[]>>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-character/all?type=${type}`,
       {
         ...config,

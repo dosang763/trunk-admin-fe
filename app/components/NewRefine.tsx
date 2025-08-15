@@ -37,7 +37,7 @@ const NewRefinePage = () => {
       if (!idRefine) return;
       try {
         const res = await AiCharacterService.getCharacterCreatedId(Number(idRefine));
-        setCharacterName(res.data.name);
+        setCharacterName(res.data.data.name);
       } catch (error) {
         console.error("Error fetching character name:", error);
       }

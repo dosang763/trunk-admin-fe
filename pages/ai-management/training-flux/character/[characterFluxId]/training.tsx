@@ -15,7 +15,7 @@ import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
-  IResListGeneratedPrepare,
+  IGeneratedPrepare,
   IResPrepareCharacterAllItem,
 } from "@/app/features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
@@ -73,7 +73,7 @@ const TrainCharacterFlux: NextPage = () => {
   const [isTraining, setTraining] = useState(false);
   const [tab, setTab] = useState(queryTab === "New" ? "New" : "Trained");
   const [idPrepCharacter, setIdPrepCharacter] = useState<number | null>(null);
-  const [listGenerated, setListGenerated] = useState<IResListGeneratedPrepare[]>([]);
+  const [listGenerated, setListGenerated] = useState<IGeneratedPrepare[]>([]);
   const [isSelectModalOpen, setSelectModalOpen] = useState(false);
   const [selectedImages, setSelectedImages] = useState<ImageItem[]>([]);
   const [modalResetTrigger, setModalResetTrigger] = useState(false);
@@ -280,7 +280,7 @@ const TrainCharacterFlux: NextPage = () => {
 
   const getListGenerated = useCallback(async () => {
     const res = await AiCharacterService.getListGeneratedPrepareCharacter(Number(idPrepCharacter));
-    setListGenerated(res.data);
+    setListGenerated(res.data.data);
   }, [idPrepCharacter]);
 
   const getListPrepareCharacter = useCallback(async () => {
@@ -451,7 +451,7 @@ const TrainNew = memo(
     images: ImageItem[];
     handleRemoveImage: (id: string) => void;
     handleEditDescription: (id: string, newDescription: string) => void;
-    listGenerated: IResListGeneratedPrepare[];
+    listGenerated: IGeneratedPrepare[];
     isSelectModalOpen: boolean;
     handleSelectImageClick: () => void;
     handleCloseModal: (selectedImageUrls?: string[]) => void;

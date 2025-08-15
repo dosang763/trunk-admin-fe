@@ -133,8 +133,7 @@ const TrainingStatisticsList = () => {
       setLoading(true);
       const res = await CharacterService.getAllCharacter(TypeTraining.SDXL);
       const data = res;
-
-      const originalOptions: TOption[] = data.data.map((char: Character) => ({
+      const originalOptions: TOption[] = data.data.data.map((char: Character) => ({
         label: char.name,
         value: char.id,
       }));
@@ -148,7 +147,9 @@ const TrainingStatisticsList = () => {
       setCharacterOptions(sortedOptions);
 
       if (statisticId) {
-        const foundCharacter = data.data.find((char: Character) => char.id === Number(statisticId));
+        const foundCharacter = data.data.data.find(
+          (char: Character) => char.id === Number(statisticId)
+        );
 
         if (foundCharacter) {
           setSelectCharacter(foundCharacter.id);
@@ -177,6 +178,8 @@ const TrainingStatisticsList = () => {
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
+      console.log(res);
+
       if (res.data) {
         const data = res.data.data;
         setDataStatistic(data);
@@ -200,6 +203,8 @@ const TrainingStatisticsList = () => {
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
+      console.log(res);
+
       if (res.data) {
         const data = res.data.data;
         setDataStatistic(data);

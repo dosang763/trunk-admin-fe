@@ -116,25 +116,22 @@ const NewCharacterPage = () => {
         characterId: characterId ?? null,
       });
       let hasToastDisplayed = false;
-
       const pollInterval = setInterval(async () => {
         try {
           const resImg = await AiCharacterService.getPrepareCharacterGenerated(
-            Number(result.data.aiWebtoonPrepareCharacterGeneratedId)
+            Number(result.data.data.aiWebtoonPrepareCharacterGeneratedId)
           );
-
-          if (resImg?.data) {
+          if (resImg?.data.data) {
             setImageResult((prevImages) => {
-              const newImages = (resImg.data.collectionImages ?? []).filter(
+              const newImages = (resImg.data.data.collectionImages ?? []).filter(
                 (img) => !prevImages.includes(img)
               );
               const updatedImages = [...prevImages, ...newImages];
 
               return updatedImages.slice(0, Number(numberOfImages));
             });
-
             if (
-              resImg.data.collectionImages.length >= Number(numberOfImages) &&
+              resImg.data.data.collectionImages.length >= Number(numberOfImages) &&
               !hasToastDisplayed
             ) {
               clearInterval(pollInterval);
@@ -282,7 +279,7 @@ const NewCharacterPage = () => {
             >
               {loading && (
                 <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
-                  <LoadingIcon className="fill-icon-disabled animate-spin" />
+                  <LoadingIcon className="fill-icon-disabled animate-spin w-full h-full" />
                 </div>
               )}
               Generate
