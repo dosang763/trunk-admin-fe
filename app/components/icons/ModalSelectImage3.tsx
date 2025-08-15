@@ -221,12 +221,11 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
 
         try {
           setIsLoading(true);
-          const resUpload = await FileService.uploadMultiImage({
-            files,
-            folder: "ai_webtoon",
+          const resUpload = await FileService.uploadContentImage({
+            file: files[0],
           });
 
-          const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${resUpload.data.listPath}`;
+          const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${resUpload.data.data.filePath}`;
           const res = await AIChapterService3.addImageSelectCut(Number(cutId), {
             image: imageUrl,
             imageHeight: height,

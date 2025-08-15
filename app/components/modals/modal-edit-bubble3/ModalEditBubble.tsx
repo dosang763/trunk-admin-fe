@@ -341,12 +341,22 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
     );
     const dataTransfer = new DataTransfer();
     listFile.forEach((file) => dataTransfer.items.add(file));
-    const resUpload = await FileService.uploadMultiImage({
-      files: dataTransfer.files,
-      folder: "ai_webtoon",
-    });
-    const urls = resUpload.data.listPath;
-    const urlsSave = urls.map((key) => `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${key}`);
+
+    const responses = (
+      await Promise.all(
+        listFile?.map(async (file) => {
+          try {
+            const { data } = await FileService.uploadContentImage({ file });
+            return data?.data?.filePath;
+          } catch (err) {
+            console.error("Upload failed", file.name, err);
+            return null;
+          }
+        })
+      )
+    ).filter((res): res is NonNullable<typeof res> => res !== null);
+
+    const urlsSave = responses.map((key) => `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${key}`);
     console.log("uploadFile-----data-------:", "data");
     console.log("uploadFile-----urlsSave---:", urlsSave);
     return urlsSave;

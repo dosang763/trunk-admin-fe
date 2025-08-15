@@ -12,6 +12,18 @@ export type UploadFolder =
   | "ai_lettering";
 
 export type TReturnUploadImage = AxiosResponse<IData<{ path: string }>>;
+
+export type TReUploadContentImag = AxiosResponse<
+  IData<{
+    success: boolean;
+    uploadId: number;
+    filePath: string;
+    thumbnailPath: string;
+    publicUrl: string;
+    externalUploadStatus: "processing" | "completed" | "failed";
+    externalUploadJobId: string;
+  }>
+>;
 export type TReturnMultiUploadImage = AxiosResponse<{
   listPath: string[];
   listPathThumbnail: string[];
@@ -148,7 +160,7 @@ export const FileService = {
     });
   },
 
-  uploadContentImage: (options: TUploadOptions): Promise<TReturnUploadImage> => {
+  uploadContentImage: (options: TUploadOptions): Promise<TReUploadContentImag> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append("image", options.file);

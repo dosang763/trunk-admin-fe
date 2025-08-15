@@ -242,29 +242,38 @@ const SceneFrameAll = memo(
           formData.append("images", file);
         });
 
-        // Call your API here
-        const response = await FileService.uploadMultiImage({
-          files: files,
-          folder: "ai_webtoon",
-        });
-        const imageUrls = response.data.listPath;
-
-        // Get dimensions for each image
-        const urlsSave = await Promise.all(
-          imageUrls.map(async (url) => {
-            const img = new Image();
-            const fullUrl = `${IMAGE_PATH}/${url}`;
-
-            return new Promise<IReqUploadImageBackground>((resolve) => {
+        const fileDimensions = await Promise.all(
+          Array.from(files).map((file) => {
+            return new Promise<{ file: File; width: number; height: number }>((resolve, reject) => {
+              const img = new Image();
               img.onload = () => {
-                resolve({
-                  url: fullUrl,
-                  width: img.width,
-                  height: img.height,
-                });
+                resolve({ file, width: img.width, height: img.height });
               };
-              img.src = fullUrl;
+              img.onerror = reject;
+              img.src = URL.createObjectURL(file);
             });
+          })
+        );
+
+        const responses = (
+          await Promise.all(
+            fileDimensions.map(async ({ file, width, height }) => {
+              try {
+                const { data } = await FileService.uploadContentImage({ file });
+                return { filePath: data?.data?.filePath, width, height };
+              } catch (err) {
+                console.error("Upload failed", file.name, err);
+                return null;
+              }
+            })
+          )
+        ).filter((res): res is NonNullable<typeof res> => res !== null);
+
+        const urlsSave: IReqUploadImageBackground[] = responses.map(
+          ({ filePath, width, height }) => ({
+            url: `${IMAGE_PATH}${filePath}`,
+            width,
+            height,
           })
         );
 
@@ -275,8 +284,8 @@ const SceneFrameAll = memo(
         // Update the item with the new image URLs
         onChange(index, {
           ...item,
-          images: imageUrls.map((key) => ({
-            image: `${IMAGE_PATH}/${key}`,
+          images: urlsSave.map((item) => ({
+            image: `${item.url}`,
             width: 688,
             height: 720,
             imageSizeType: "default",

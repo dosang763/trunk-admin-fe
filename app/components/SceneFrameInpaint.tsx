@@ -380,11 +380,10 @@ const SceneFrameInpaint = memo(
           setIsUploading(true); // Start loading
 
           try {
-            const resUpload = await FileService.uploadMultiImage({
-              files,
-              folder: "ai_webtoon",
+            const resUpload = await FileService.uploadContentImage({
+              file: files[0],
             });
-            const avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath;
+            const avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + resUpload.data.data.filePath;
 
             // Use the passed cutId directly here
             const res = await AIChapterService3.selectBackgroundInpaint(cutId, {

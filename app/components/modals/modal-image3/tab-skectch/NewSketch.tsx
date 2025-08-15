@@ -81,13 +81,12 @@ const NewSketch: React.FC<NewSketchProps> = ({
             dataTransfer.items.add(resizedFile);
 
             try {
-              const resUpload = await FileService.uploadMultiImage({
-                files: dataTransfer.files,
-                folder: "ai_webtoon",
+              const resUpload = await FileService.uploadContentImage({
+                file: dataTransfer.files[0],
               });
 
               const linkUploadUrl =
-                process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath;
+                process.env.NEXT_PUBLIC_IMAGE_SERVER + resUpload.data.data.filePath;
               setLinkUploadUrl(linkUploadUrl);
               setImageDimensions({ height, width });
             } catch (error) {
