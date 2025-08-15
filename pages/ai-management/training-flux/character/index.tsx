@@ -141,7 +141,7 @@ const AddCharacterFluxPage: NextPage = () => {
           avatar: avatarUrl,
           type: TypeTraining.FLUX,
         });
-        const newCharacterId = response.data.id;
+        const newCharacterId = response.data.data.id;
         if (response) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -169,8 +169,8 @@ const AddCharacterFluxPage: NextPage = () => {
   const fetchDetailCharacter = async (id: number) => {
     try {
       const resCharacter = await CharacterService.getCharacterById(id);
-      const characterInfo = resCharacter.data;
-      setCharacterDetail(resCharacter.data);
+      const characterInfo = resCharacter.data.data;
+      setCharacterDetail(resCharacter.data.data);
       setNameCharacter(characterInfo?.name || "");
       setSelectedGender(characterInfo.gender || "");
       setAvatarPreview(characterInfo.avatar);
@@ -212,7 +212,7 @@ const AddCharacterFluxPage: NextPage = () => {
       setLoading(true);
       const res = await AiImage3Service.getStoryUsedByCharacter3(Number(characterFluxId));
       if (res) {
-        setDataStoriesUsed(res.data); // Wrap res.data in array to match expected type
+        setDataStoriesUsed(res.data.data); // Wrap res.data in array to match expected type
       }
     } catch (error) {
       console.error("Error fetching story list:", error);

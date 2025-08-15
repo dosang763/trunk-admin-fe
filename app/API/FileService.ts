@@ -11,9 +11,8 @@ export type UploadFolder =
   | "ai_webtoon"
   | "ai_lettering";
 
-export type TReturnUploadImage = AxiosResponse<IData<{ path: string }>>;
-
-export type TReUploadContentImag = AxiosResponse<
+export type TReturnUploadImage = AxiosResponse<IData<string>>;
+export type TReUploadContentImage = AxiosResponse<
   IData<{
     success: boolean;
     uploadId: number;
@@ -160,7 +159,7 @@ export const FileService = {
     });
   },
 
-  uploadContentImage: (options: TUploadOptions): Promise<TReUploadContentImag> => {
+  uploadContentImage: (options: TUploadOptions): Promise<TReUploadContentImage> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append("image", options.file);

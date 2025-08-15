@@ -118,8 +118,8 @@ const TrainCharacterFlux: NextPage = () => {
       setLoading(true);
       const resCharacter = await CharacterService.getCharacterById(id);
 
-      setNameCharacter(resCharacter.data?.name || "");
-      setStatus(resCharacter.data?.status || "");
+      setNameCharacter(resCharacter.data?.data.name || "");
+      setStatus(resCharacter.data?.data.status || "");
     } catch (err) {
       console.error("Error fetching character detail:", err);
       if (
@@ -235,7 +235,7 @@ const TrainCharacterFlux: NextPage = () => {
         descriptionPrompt: prompt,
       });
 
-      if (r.data === true) {
+      if (r.data.data === true) {
         // Refresh the Trained tab data
 
         dispatch(

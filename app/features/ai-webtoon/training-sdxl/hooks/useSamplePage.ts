@@ -32,8 +32,8 @@ export const useSamplePage = () => {
   const fetchDetailCharacter = useCallback(async () => {
     try {
       const resCharacter = await CharacterService.getCharacterById(characterId);
-      setIsReadyToApply(resCharacter.data.status === "ready");
-      setIsSyncing(resCharacter.data.status === "syncing");
+      setIsReadyToApply(resCharacter.data.data.status === "ready");
+      setIsSyncing(resCharacter.data.data.status === "syncing");
     } catch (err) {
       console.error("Error fetching character detail:", err);
     }

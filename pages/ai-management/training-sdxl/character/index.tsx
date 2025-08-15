@@ -11,6 +11,7 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import SampleTable from "@/app/components/SampleTable";
+import { baseURL } from "@/app/constants/env";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import type { NextPage } from "next";
@@ -89,7 +90,7 @@ const AddCharacterPage: NextPage = () => {
       setLoading(true);
       const res = await AiImage3Service.getStoryUsedByCharacter3(Number(characterId));
       if (res) {
-        setDataStoriesUsed(res.data); // Wrap res.data in array to match expected type
+        setDataStoriesUsed(res.data.data); // Wrap res.data in array to match expected type
       }
     } catch (error) {
       console.error("Error fetching story list:", error);
@@ -116,11 +117,10 @@ const AddCharacterPage: NextPage = () => {
     let avatarUrl = avatarPreview;
 
     if (filesUpload) {
-      const resUpload = await FileService.uploadMultiImage({
-        files: filesUpload,
-        folder: "ai_webtoon",
+      const resUpload = await FileService.uploadImage({
+        file: filesUpload[0],
       });
-      avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath[0];
+      avatarUrl = baseURL + "/" + resUpload.data.data;
     }
     try {
       if (isEdit) {
@@ -152,10 +152,10 @@ const AddCharacterPage: NextPage = () => {
         const response = await CharacterService.addCharacter({
           name: nameCharacter,
           gender: selectedGender,
-          avatar: avatarUrl,
+          avatar: encodeURI(avatarUrl),
           type: TypeTraining.SDXL,
         });
-        const newCharacterId = response.data.id;
+        const newCharacterId = response.data.data.id;
         if (response) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -183,8 +183,8 @@ const AddCharacterPage: NextPage = () => {
   const fetchDetailCharacter = useCallback(async (id: number) => {
     try {
       const resCharacter = await CharacterService.getCharacterById(id);
-      const characterInfo = resCharacter.data;
-      setCharacterDetail(resCharacter.data);
+      const characterInfo = resCharacter.data.data;
+      setCharacterDetail(resCharacter.data.data);
       setNameCharacter(characterInfo?.name || "");
       setSelectedGender(characterInfo.gender || "");
       setAvatarPreview(characterInfo.avatar);

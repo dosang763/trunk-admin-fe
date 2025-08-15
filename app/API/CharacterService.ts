@@ -12,14 +12,14 @@ import { IData } from "../shared/types/type";
 
 export const CharacterService = {
   addCharacter: (data: IResCharacter, config?: AxiosRequestConfig) => {
-    return axios.post<{ id: number }>(
+    return axios.post<IData<{ id: number }>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character",
       data,
       config
     );
   },
   getCharacterById: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDetailCharacter>(
+    return axios.get<IData<IResDetailCharacter>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-character/${id}`,
       {
         ...config,
@@ -54,7 +54,7 @@ export const CharacterService = {
   },
 
   getStatistics: (params: IReqTraining, config?: AxiosRequestConfig) => {
-    return axios.get<IResListStatistics>(
+    return axios.get<IData<IResListStatistics>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/list-training-session-by-character",
       {
         params: params,
@@ -80,7 +80,7 @@ export const CharacterService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean | { message: string[] }>(
+    return axios.post<IData<boolean>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/order-training",
       data,
       config

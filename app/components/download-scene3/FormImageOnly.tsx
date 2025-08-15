@@ -28,8 +28,8 @@ const FormImage: React.FC<FormImageProps> = ({
     };
     const response = await FileService.uploadImage(params);
 
-    const { path } = response.data;
-    const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${path}`;
+    const { data } = response.data;
+    const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${data}`;
     await AiImage3Service.updateEffects3(Number(idStory3), {
       effects: [...uploadedEffectsRef.current, image],
     });

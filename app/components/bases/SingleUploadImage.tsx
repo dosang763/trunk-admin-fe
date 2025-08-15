@@ -41,7 +41,7 @@ function SingleUploadImage({
         })
       );
       if (response && response.length > 0) {
-        const cloneArr: string[] = response.map((ele) => ele.data?.path);
+        const cloneArr: string[] = response.map((ele) => ele.data?.data);
         onUpload && onUpload([...cloneArr]);
       }
     }
