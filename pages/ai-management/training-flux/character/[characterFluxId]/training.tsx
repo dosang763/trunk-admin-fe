@@ -235,7 +235,7 @@ const TrainCharacterFlux: NextPage = () => {
         descriptionPrompt: prompt,
       });
 
-      if (r.data === true) {
+      if (r.data.data === true) {
         // Refresh the Trained tab data
 
         dispatch(

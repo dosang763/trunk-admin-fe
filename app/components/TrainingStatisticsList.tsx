@@ -178,14 +178,12 @@ const TrainingStatisticsList = () => {
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
-      console.log(res);
-
       if (res.data) {
-        const data = res.data.data;
+        const data = res.data.data.data;
         setDataStatistic(data);
         setFilters((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {
@@ -203,14 +201,12 @@ const TrainingStatisticsList = () => {
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
-      console.log(res);
-
       if (res.data) {
-        const data = res.data.data;
+        const data = res.data.data.data;
         setDataStatistic(data);
         setFilters((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {

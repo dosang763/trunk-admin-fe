@@ -234,7 +234,7 @@ const TrainCharacter: NextPage = () => {
         descriptionPrompt: prompt || "",
       });
 
-      if (r.data === true) {
+      if (r.data.data === true) {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Success",
@@ -582,7 +582,7 @@ const TrainTrained = ({ characterId }: { characterId: string }) => {
         aiWebtoonCharacterId: Number(characterId),
       };
       const res = await CharacterService.getStatistics(params);
-      setListTraining(res.data.data);
+      setListTraining(res.data.data.data);
     } catch (error) {
       console.error("Error fetching story list:", error);
     } finally {
