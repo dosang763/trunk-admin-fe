@@ -6,8 +6,6 @@ export default function Document() {
       <Head>
         <meta name="robots" content="noindex" />
 
-        <meta name="viewport" content="width=1280, initial-scale=0.25, minimum-scale=0.25" />
-
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
