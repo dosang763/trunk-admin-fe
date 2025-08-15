@@ -270,13 +270,12 @@ const GenImage3 = () => {
         }),
       };
       const res = await AiImage3Service.getListStoryImage3({ ...params });
-
       if (res.data) {
-        const data = res.data.data;
+        const data = res.data.data.data;
         setDataStory(data);
         setFilters((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {

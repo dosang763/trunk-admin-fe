@@ -1,9 +1,10 @@
 import { IImageState } from "../components/modals/modal-edit-bubble/EditArea";
 import { FONT_STYLE_NAME } from "../constants/font";
+import { IMeta } from "../shared/types/type";
 import { Status } from "./CharacterService.type";
 export interface IResGetByIDChapter3 {
   id: number;
-  aiWebtoonStory3Id: number;
+  aiWebtoonStoryId: number;
   title: string;
   chapter: string;
   file: string;
@@ -20,6 +21,9 @@ export interface IResGetByIDChapter3 {
   bgColor: string;
   adminId: number;
   characters: Character3[];
+}
+export interface IAIWebtoonChapterById<IResGetByIDChapter3> extends IMeta {
+  data: IResGetByIDChapter3;
 }
 
 export interface SceneFrame3 {
@@ -50,7 +54,7 @@ export interface SceneFrame3 {
 }
 export interface Cut {
   id: number;
-  aiWebtoonSceneChapter3Id: number;
+  aiWebtoonSceneChapterId: number;
   type: string;
   description: string;
   generalPrompt: string | null;

@@ -484,7 +484,7 @@ const ListChapById3 = () => {
 
     try {
       const response = await AiImage3Service.getStoryById3(id);
-      setStoryDetails(response.data);
+      setStoryDetails(response.data.data);
     } catch (err: any) {
       console.error(err);
     } finally {
@@ -530,7 +530,7 @@ const ListChapById3 = () => {
 
         const response = await AiImage3Service.getChapter3(id, params);
         if (response) {
-          setChapterDetails(response.data);
+          setChapterDetails(response.data.data);
         }
       } catch (error) {
         console.error(error);
@@ -557,7 +557,7 @@ const ListChapById3 = () => {
 
         const response = await AiImage3Service.getChapter3(id, params);
         if (response) {
-          setChapterDetails(response.data);
+          setChapterDetails(response.data.data);
           setIsNotFoundChapter(false);
         }
       } catch (error: any) {

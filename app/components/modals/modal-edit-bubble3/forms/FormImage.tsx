@@ -149,7 +149,7 @@ const FormImage: React.FC<FormImageProps> = ({
       const params: LetteringQueryParams = {
         page: filterImagesSelected.page || 1,
         take: filterImagesSelected.size || 10,
-        aiWebtoonStory3Id: Number(idStory3),
+        aiWebtoonStoryId: Number(idStory3),
         ...(name && { name }),
         ...(classification && { classification }),
         ...(aiLetteringLanguageId && { aiLetteringLanguageId: Number(aiLetteringLanguageId) }),

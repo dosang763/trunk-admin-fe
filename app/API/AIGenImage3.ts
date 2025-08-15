@@ -3,19 +3,24 @@ import axios, { AxiosRequestConfig } from "axios";
 import { FontSettings } from "../components/ListChapById3";
 import {
   IReqStoryList3,
+  IResAIWebtoonStoryId,
   IResChapter3,
   IResImage3,
   IResListImage3,
+  IResStoryById,
   IResStoryUsedByCharacter,
 } from "./AIGenImage3.type";
 import { CharactersGeneral3, IBorderConfig } from "./AIChapterService3.type";
 
 export const AiImage3Service = {
   getListStoryImage3: (params?: IReqStoryList3, config?: AxiosRequestConfig) => {
-    return axios.get<IResImage3>(process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story", {
-      params: params,
-      ...config,
-    });
+    return axios.get<IResImage3<IResListImage3>>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story",
+      {
+        params: params,
+        ...config,
+      }
+    );
   },
   titleNewStory3: (
     data: {
@@ -44,12 +49,8 @@ export const AiImage3Service = {
     );
   },
 
-  getStoryById3: (
-    id: number,
-
-    config?: AxiosRequestConfig
-  ) => {
-    return axios.get<IResListImage3>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`, {
+  getStoryById3: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResStoryById>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`, {
       ...config,
     });
   },
@@ -67,8 +68,8 @@ export const AiImage3Service = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.get<IResChapter3[]>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter3?aiWebtoonStory3Id=${id}`,
+    return axios.get<IResAIWebtoonStoryId<IResChapter3>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter?aiWebtoonStoryId=${id}`,
       { params: params, ...config }
     );
   },
@@ -110,7 +111,7 @@ export const AiImage3Service = {
   },
 
   deleteChapter3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter3/${id}`, {
+    return axios.delete<boolean>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/${id}`, {
       ...config,
     });
   },
@@ -138,7 +139,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-chapter3/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-chapter/${id}`,
       data,
       config
     );
@@ -232,7 +233,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.post<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter3/upload-file-google-drive-by-chapter/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/upload-file-google-drive-by-chapter/${id}`,
       data,
       {
         ...config,

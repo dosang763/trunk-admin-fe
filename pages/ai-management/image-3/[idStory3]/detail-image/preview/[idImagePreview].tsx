@@ -171,10 +171,10 @@ const PreviewPage = () => {
   useEffect(() => {
     if (idImagePreview) {
       AIChapterService3.getById3(Number(idImagePreview)).then((res) => {
-        setData(res.data);
-        setUseCharacter(res.data.characters);
-        setBgColor(res.data.bgColor || "#FFFFFF");
-        const frames = [...res.data.scenes.flatMap((scene) => scene.cuts)].sort((a, b) => {
+        setData(res.data.data);
+        setUseCharacter(res.data.data.characters);
+        setBgColor(res.data.data.bgColor || "#FFFFFF");
+        const frames = [...res.data.data.scenes.flatMap((scene) => scene.cuts)].sort((a, b) => {
           if (a.orderByPreview === null) return 1;
           if (b.orderByPreview === null) return -1;
           return a.orderByPreview - b.orderByPreview;

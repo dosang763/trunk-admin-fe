@@ -127,7 +127,7 @@ export const FileService = {
   },
   combineImages: (options: TCombineImagesOptions): Promise<TReturnCombineFile> => {
     return axios.post(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter3/combine-images`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/combine-images`,
       options
     );
   },

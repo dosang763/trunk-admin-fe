@@ -151,15 +151,15 @@ const AIImagePage3 = () => {
 
       const [res] = await Promise.all([AIChapterService3.getById3(Number(idImage3))]);
 
-      uploadedEffectsRef.current = res.data.aiWebtoonStory.effects;
+      uploadedEffectsRef.current = res.data.data.aiWebtoonStory.effects;
 
       setConfigBorderDefault({
-        borderColor: res.data.aiWebtoonStory.borderColor,
-        borderType: res.data.aiWebtoonStory.borderType,
-        borderWeight: res.data.aiWebtoonStory.borderWeight,
+        borderColor: res.data.data.aiWebtoonStory.borderColor,
+        borderType: res.data.data.aiWebtoonStory.borderType,
+        borderWeight: res.data.data.aiWebtoonStory.borderWeight,
       });
 
-      if (res.data.scenes.length === 0) {
+      if (res.data.data.scenes.length === 0) {
         setIsRendered(true);
       }
 
@@ -167,7 +167,7 @@ const AIImagePage3 = () => {
         setIsNotFound(false);
         setListFrame((prevFrames) => {
           if (prevFrames.length > 0) {
-            return res.data.scenes.map((itemBE) => {
+            return res.data.data.scenes.map((itemBE) => {
               const itemLocal = prevFrames.find((newFrame) => newFrame.id === itemBE.id);
 
               return {
@@ -194,11 +194,11 @@ const AIImagePage3 = () => {
               };
             });
           }
-          return res.data.scenes;
+          return res.data.data.scenes;
         });
 
         setListCut((prevCuts) => {
-          const newCuts = res.data.scenes.flatMap((scene) =>
+          const newCuts = res.data.data.scenes.flatMap((scene) =>
             scene.cuts.map((itemBE) => {
               const itemLocal = prevCuts.find((cut) => cut.id === itemBE.id);
 
@@ -254,16 +254,16 @@ const AIImagePage3 = () => {
           return initializedCuts;
         });
 
-        setData(res.data);
-        setDataOriginal(JSON.parse(JSON.stringify(res.data)));
-        setStatusChapter(res.data.statusGenerateImage);
-        setUseCharacter(res.data.characters);
-        setListCharacter(res.data.aiWebtoonStory.characters);
+        setData(res.data.data);
+        setDataOriginal(JSON.parse(JSON.stringify(res.data.data)));
+        setStatusChapter(res.data.data.statusGenerateImage);
+        setUseCharacter(res.data.data.characters);
+        setListCharacter(res.data.data.aiWebtoonStory.characters);
         setFontSettings({
-          fontFamily: String(res.data.aiWebtoonStory.fontFamily),
-          fontStyle: String(res.data.aiWebtoonStory.fontStyle),
-          fontSize: Number(res.data.aiWebtoonStory.fontSize),
-          fontWeight: String(res.data.aiWebtoonStory.fontWeight),
+          fontFamily: String(res.data.data.aiWebtoonStory.fontFamily),
+          fontStyle: String(res.data.data.aiWebtoonStory.fontStyle),
+          fontSize: Number(res.data.data.aiWebtoonStory.fontSize),
+          fontWeight: String(res.data.data.aiWebtoonStory.fontWeight),
         });
       }
       prevRes.current = res;
@@ -782,7 +782,7 @@ const AIImagePage3 = () => {
           );
           // Keep the current section open state
           const currentSectionIndex = listFrame.findIndex(
-            (scene) => scene.id === item.aiWebtoonSceneChapter3Id
+            (scene) => scene.id === item.aiWebtoonSceneChapterId
           );
           if (currentSectionIndex !== -1) {
             setOpenSections((prev) => ({
@@ -1384,7 +1384,7 @@ const AIImagePage3 = () => {
 
                           <div ref={scrollRef}>
                             {listCut
-                              ?.filter((cut) => cut.aiWebtoonSceneChapter3Id === item.id)
+                              ?.filter((cut) => cut.aiWebtoonSceneChapterId === item.id)
                               .map((itemCut, indexCut) => {
                                 return (
                                   <div
@@ -1392,11 +1392,11 @@ const AIImagePage3 = () => {
                                     ref={(instance) =>
                                       (indexCutRef.current[itemCut.order] = instance)
                                     }
-                                    id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapter3Id}`}
+                                    id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
                                   >
                                     {itemCut.type === EAiCutChapter3Type.NORMAL ? (
                                       <SceneFrameItem3
-                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapter3Id}`}
+                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
                                         index={indexCut}
                                         item={itemCut}
                                         listCharacter={listCharacter}
@@ -1419,7 +1419,7 @@ const AIImagePage3 = () => {
                                       />
                                     ) : (
                                       <SceneFrameInpaint
-                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapter3Id}`}
+                                        id={`cut-${itemCut.id}-${itemCut.aiWebtoonSceneChapterId}`}
                                         itemCut={itemCut}
                                         itemScene={item}
                                         useCharacter={useCharacter}

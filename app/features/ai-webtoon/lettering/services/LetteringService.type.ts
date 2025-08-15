@@ -9,7 +9,7 @@ export interface LetteringQueryParams {
   aiLetteringTypeId?: number;
   startTime?: string;
   endTime?: string;
-  aiWebtoonStory3Id?: number;
+  aiWebtoonStoryId?: number;
 }
 export type IResponseLetteringLanguageList = {
   data: GenreInfo[];

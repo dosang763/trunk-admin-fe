@@ -1,3 +1,5 @@
+import { IMeta } from "../shared/types/type";
+
 export type IReqStoryList3 = {
   page: number;
   take: number;
@@ -10,12 +12,18 @@ export type IReqStoryList3 = {
   sortBy?: string;
   direction?: "ASC" | "DESC";
 };
-export interface IResImage3 {
-  data: IResListImage3[];
-  page: number;
-  size: number;
-  totalPage: number;
-  total: number;
+export interface IResImage3<IResListImage3> extends IMeta {
+  data: {
+    data: IResListImage3[];
+    limit: number;
+    page: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface IResStoryById extends IMeta {
+  data: IResListImage3;
 }
 
 export interface IResListImage3 {
@@ -60,9 +68,10 @@ export interface CharacterImages3 {
   uuid?: string;
   type?: string;
 }
+
 export interface IResChapter3 {
   id: number;
-  aiWebtoonStory3Id: number;
+  aiWebtoonStoryId: number;
   title: string;
   chapter: string;
   file: string;
@@ -81,6 +90,10 @@ export interface IResChapter3 {
   adminId: number;
   admin: Admin;
   latestChapterUpdatedAt: Date;
+}
+
+export interface IResAIWebtoonStoryId<IResChapter3> extends IMeta {
+  data: IResChapter3[];
 }
 
 export interface Admin {
