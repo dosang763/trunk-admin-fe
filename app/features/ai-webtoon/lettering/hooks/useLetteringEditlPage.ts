@@ -10,7 +10,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { uuid } from "uuidv4";
 import { LetteringService } from "../services/LetteringService";
-import { IResDataDetailLettering } from "../services/LetteringService.type";
+import { DataDetailLettering } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
 
 const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
@@ -20,7 +20,7 @@ export function useLetteringEditPage() {
   const router = useRouter();
   const { query } = router;
   const id = query.idLettering;
-  const [dataDetailLetting, setDataDetailLetting] = useState<IResDataDetailLettering>();
+  const [dataDetailLetting, setDataDetailLetting] = useState<DataDetailLettering>();
   const { languages, letteringTypes } = useLetteringManagerPage();
 
   const [image, setImage] = useState<{
@@ -124,21 +124,21 @@ export function useLetteringEditPage() {
   const fetchDetailLettering = useCallback(async () => {
     if (id) {
       try {
-        const res = await LetteringService.getDetaillettering(Number(id));
+        const res = await LetteringService.getDetailLettering(Number(id));
         if (res.status === 200) {
-          setDataDetailLetting(res.data);
+          setDataDetailLetting(res.data.data);
           setImage({
-            name: res.data.name,
-            extension: res.data.extension,
-            url: res.data.url,
-            thumbnailUrl: res.data.thumbnailUrl,
+            name: res.data.data.name,
+            extension: res.data.data.extension,
+            url: res.data.data.url,
+            thumbnailUrl: res.data.data.thumbnailUrl,
           });
 
           reset({
-            aiLetteringTypeId: String(res.data.aiLetteringTypeId),
-            classification: res.data.classification,
-            aiLetteringLanguageId: String(res.data.aiLetteringLanguageId),
-            name: String(res.data.name),
+            aiLetteringTypeId: String(res.data.data.aiLetteringTypeId),
+            classification: res.data.data.classification,
+            aiLetteringLanguageId: String(res.data.data.aiLetteringLanguageId),
+            name: String(res.data.data.name),
           });
         }
       } catch (err) {
@@ -167,7 +167,7 @@ export function useLetteringEditPage() {
       aiLetteringTypeId: dataDetailLetting.aiLetteringTypeId,
     };
     try {
-      const res = await LetteringService.putUpdateDetaillettering(Number(id), body);
+      const res = await LetteringService.putUpdateDetailLettering(Number(id), body);
       if (res.status === 200) {
         dispatch(
           toastMessageActions.addToastMessage({ title: "Edit Successfully!", type: "success" })
@@ -196,7 +196,7 @@ export function useLetteringEditPage() {
   };
 
   useEffect(() => {
-    const updates: Partial<IResDataDetailLettering> = {};
+    const updates: Partial<DataDetailLettering> = {};
 
     if (isCheckedSFX) {
       if (dataDetailLetting?.classification === EAiLetteringClassificationType.ALL) {
@@ -210,7 +210,7 @@ export function useLetteringEditPage() {
     if (Object.keys(updates).length > 0) {
       setDataDetailLetting((prev) => {
         if (!prev) return undefined;
-        return { ...prev, ...updates } as IResDataDetailLettering;
+        return { ...prev, ...updates } as DataDetailLettering;
       });
     }
   }, [

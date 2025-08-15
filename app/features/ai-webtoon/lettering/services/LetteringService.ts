@@ -1,5 +1,6 @@
 import axios, { AxiosRequestConfig } from "axios";
 import {
+  DataDetailLettering,
   IResDataDetailLettering,
   IResLettering,
   LetteringQueryParams,
@@ -99,23 +100,23 @@ export const LetteringService = {
       ...config,
     });
   },
-  getDetaillettering: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDataDetailLettering>(
+  getDetailLettering: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResDataDetailLettering<DataDetailLettering>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-lettering/${id}`,
       {
         ...config,
       }
     );
   },
-  updateDetaillettering: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDataDetailLettering>(
+  updateDetailLettering: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResDataDetailLettering<DataDetailLettering>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-lettering/${id}`,
       {
         ...config,
       }
     );
   },
-  putUpdateDetaillettering: (
+  putUpdateDetailLettering: (
     id: number,
     body: TFormValuesEditLettering,
     config?: AxiosRequestConfig

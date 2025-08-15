@@ -1,4 +1,5 @@
 import { GenreInfo } from "@/app/features/content/genre/genreType";
+import { IMeta } from "@/app/shared/types/type";
 
 export interface LetteringQueryParams {
   page: number;
@@ -87,7 +88,11 @@ export interface IResLettering {
   };
 }
 
-export interface IResDataDetailLettering {
+export interface IResDataDetailLettering<DataDetailLettering> extends IMeta {
+  data: DataDetailLettering;
+}
+
+export interface DataDetailLettering {
   id: number;
   name: string;
   classification: string;

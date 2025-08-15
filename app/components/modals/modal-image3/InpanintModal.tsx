@@ -359,12 +359,28 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
     dataTransfer.items.add(maskFile);
 
     // Upload the mask image
-    const response = await FileService.uploadMultiImage({
-      files: dataTransfer.files,
-      folder: "ai_webtoon",
-    });
+    // const response = await FileService.uploadMultiImage({
+    //   files: dataTransfer.files,
+    //   folder: "ai_webtoon",
+    // });
 
-    const maskImageLink = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + response.data.listPath[0];
+    // const maskImageLink = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + response.data.listPath[0];
+
+    const responses = (
+      await Promise.all(
+        Array.from(dataTransfer.files || []).map(async (file) => {
+          try {
+            const { data } = await FileService.uploadContentImage({ file });
+            return data?.data?.publicUrl;
+          } catch (err) {
+            console.error("Upload failed", file.name, err);
+            return null;
+          }
+        })
+      )
+    ).filter((res): res is NonNullable<typeof res> => res !== null);
+
+    const maskImageLink = responses[0];
 
     try {
       const res = await AIChapterService3.inpaintImage3(cut?.id, {
@@ -794,7 +810,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
                           options={listCharacter
                             .filter((p) =>
                               selectedModel === EAiBaseModelInpaintType.SDXL_ADULT ||
-                              selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
+                                selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
                                 ? p.type === "sdxl"
                                 : p.type === "flux"
                             )
