@@ -12,14 +12,14 @@ import { IData } from "../shared/types/type";
 
 export const CharacterService = {
   addCharacter: (data: IResCharacter, config?: AxiosRequestConfig) => {
-    return axios.post<{ id: number }>(
+    return axios.post<IData<{ id: number }>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character",
       data,
       config
     );
   },
   getCharacterById: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDetailCharacter>(
+    return axios.get<IData<IResDetailCharacter>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-character/${id}`,
       {
         ...config,

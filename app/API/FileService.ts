@@ -11,7 +11,7 @@ export type UploadFolder =
   | "ai_webtoon"
   | "ai_lettering";
 
-export type TReturnUploadImage = AxiosResponse<IData<{ path: string }>>;
+export type TReturnUploadImage = AxiosResponse<IData<string>>;
 export type TReturnMultiUploadImage = AxiosResponse<{
   listPath: string[];
   listPathThumbnail: string[];

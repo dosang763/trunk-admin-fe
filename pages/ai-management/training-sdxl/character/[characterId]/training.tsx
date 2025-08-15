@@ -108,9 +108,9 @@ const TrainCharacter: NextPage = () => {
       setLoading(true);
       const resCharacter = await CharacterService.getCharacterById(id);
 
-      setNameCharacter(resCharacter.data?.name || "");
-      setStatus(resCharacter.data?.status || "");
-      const aiWebtoonPrepareCharacterId = resCharacter.data?.aiWebtoonPrepareCharacter?.id;
+      setNameCharacter(resCharacter.data?.data.name || "");
+      setStatus(resCharacter.data?.data.status || "");
+      const aiWebtoonPrepareCharacterId = resCharacter.data?.data?.aiWebtoonPrepareCharacter?.id;
       if (aiWebtoonPrepareCharacterId) {
         setIdPrepCharacter(aiWebtoonPrepareCharacterId);
       }

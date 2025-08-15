@@ -230,8 +230,8 @@ const DistributeNftModal = ({ container, userId }: IDistributeNftModalProps) => 
             folder: "badge",
           })
             .then((res) => {
-              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.path}`;
-              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.thumbnailPath}`;
+              const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
+              const thumbnailUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${res.data.data}`;
               const response = {
                 ...params,
                 benefitType: distributeStats.benefitType,

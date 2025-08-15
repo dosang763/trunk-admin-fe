@@ -65,7 +65,7 @@ export default function Sidebar() {
   return (
     <div
       className={cn(
-        "w-[270px] h-screen relative top-0 left-0 z-50 shrink-0 grow-0",
+        "w-[270px] h-screen sticky top-0 left-0 z-50 shrink-0 grow-0",
         "flex flex-col justify-between items-stretch",
         "transition-[width] duration-500",
         {

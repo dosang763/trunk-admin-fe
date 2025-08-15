@@ -11,6 +11,7 @@ import {
   IResStoryUsedByCharacter,
 } from "./AIGenImage3.type";
 import { CharactersGeneral3, IBorderConfig } from "./AIChapterService3.type";
+import { IData } from "../shared/types/type";
 
 export const AiImage3Service = {
   getListStoryImage3: (params?: IReqStoryList3, config?: AxiosRequestConfig) => {
@@ -190,7 +191,7 @@ export const AiImage3Service = {
   },
 
   getStoryUsedByCharacter3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResStoryUsedByCharacter[]>(
+    return axios.get<IData<IResStoryUsedByCharacter[]>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/stories-used-by-character/${id}`,
       {
         ...config,
