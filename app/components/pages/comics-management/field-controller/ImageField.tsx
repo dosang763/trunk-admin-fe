@@ -59,9 +59,8 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       setUploadingImage(true);
       const res = await FileService.uploadImage({
         file,
-        folder: "common",
       });
-      const imageData = `${baseURL}/${res.data}`;
+      const imageData = `${baseURL}/${res.data.data}`;
       setImageUrl(imageData);
       clearErrors(name);
       return imageData;

@@ -225,7 +225,7 @@ const CutCharacterPage = () => {
           >
             {loading && (
               <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
-                <LoadingIcon className="fill-icon-disabled animate-spin" />
+                <LoadingIcon className="fill-icon-disabled animate-spin w-full h-full" />
               </div>
             )}
             Cut
