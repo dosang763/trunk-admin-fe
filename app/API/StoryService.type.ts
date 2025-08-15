@@ -1,6 +1,6 @@
 export type IReqStoryList = {
   page?: number;
-  take?: number;
+  limit?: number;
   screen?: string;
   aiWebtoonStoryId?: number | string;
 };

@@ -711,12 +711,12 @@ const SceneFrameItem3 = memo(
       const filteredCharacters = isDreamBooth
         ? []
         : listCharacter
-            .filter((char) => item.characters.includes(char.uuid))
-            .filter((char) =>
-              selectedModel === EAiBaseModelGenImageType.SDXL_4_OPT
-                ? char.type === "sdxl"
-                : char.type === "flux"
-            );
+          .filter((char) => item.characters.includes(char.uuid))
+          .filter((char) =>
+            selectedModel === EAiBaseModelGenImageType.SDXL_4_OPT
+              ? char.type === "sdxl"
+              : char.type === "flux"
+          );
 
       setSelectedCharactersWithAvatar(filteredCharacters);
       onChange({
@@ -1193,8 +1193,8 @@ const SceneFrameItem3 = memo(
         <div
           className="grid gap-3 w-full mb-[20px]"
           style={{ gridTemplateColumns: `${SceneConstant.originalWidth}px 1fr` }}
-          // {...props}
-          // ref={ref}
+        // {...props}
+        // ref={ref}
         >
           <>
             {editingImage ? (
@@ -1606,11 +1606,10 @@ const SceneFrameItem3 = memo(
                     {listCharacter.length > 0 && (
                       <SelectMultiple
                         disabled={selectedModel === EAiBaseModelGenImageType.DREAM_BOOTH}
-                        customClassName={`text-[14px] !w-[250px] !border-[1px] mb-1 ${
-                          selectedModel === EAiBaseModelGenImageType.DREAM_BOOTH
+                        customClassName={`text-[14px] !w-[250px] !border-[1px] mb-1 ${selectedModel === EAiBaseModelGenImageType.DREAM_BOOTH
                             ? "hover:cursor-default"
                             : ""
-                        }`}
+                          }`}
                         defaultValue={selectedCharactersWithAvatar.map((fc) => fc.uuid)}
                         options={listCharacter
                           .filter((listItem) =>
@@ -1889,19 +1888,19 @@ const SceneFrameItem3 = memo(
                       options={
                         item.controlNetDepthIndex !== null || item.controlNetCannyIndex !== null
                           ? [
-                              {
-                                label: "Controlnet Canny",
-                                value: EAiFrameImageSize3Type.CONTROLNET_CANNY,
-                              },
-                              {
-                                label: "Controlnet Depth",
-                                value: EAiFrameImageSize3Type.CONTROLNET_DEPTH,
-                              },
-                            ]
+                            {
+                              label: "Controlnet Canny",
+                              value: EAiFrameImageSize3Type.CONTROLNET_CANNY,
+                            },
+                            {
+                              label: "Controlnet Depth",
+                              value: EAiFrameImageSize3Type.CONTROLNET_DEPTH,
+                            },
+                          ]
                           : IMAGE_SIZE_OPTIONS.map((opt) => ({
-                              label: opt.label,
-                              value: opt.value,
-                            }))
+                            label: opt.label,
+                            value: opt.value,
+                          }))
                       }
                       defaultValue={imageSizeType}
                       disabled={
@@ -2012,10 +2011,10 @@ const SceneFrameItem3 = memo(
                           imageSizeType === EAiFrameImageSize3Type.DEFAULT
                             ? 720
                             : roundToNearestEightAndValidate(
-                                parseInt(tempImageHeight, 10),
-                                Infinity,
-                                200
-                              );
+                              parseInt(tempImageHeight, 10),
+                              Infinity,
+                              200
+                            );
                         const widthToUse =
                           imageSizeType === EAiFrameImageSize3Type.DEFAULT
                             ? 1280

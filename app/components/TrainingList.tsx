@@ -56,7 +56,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const dispatch = useAppDispatch();
 
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(Number(query.page) || 1);
   const [listTraining, setListTraining] = useState<IResDetailCharacter[]>([]);
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -121,7 +121,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
     {
       title: "No.",
       render: (text, _item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <pre className="font-primary text-[14px]">{formattedIndex}</pre>;
       },
@@ -205,9 +205,8 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
 
         return (
           <div
-            className={`p-1 text-white rounded-lg w-[110px] text-center text-[14px] ${style} ${
-              String(text) === "waiting" ? "cursor-pointer" : ""
-            }`}
+            className={`p-1 text-white rounded-lg w-[110px] text-center text-[14px] ${style} ${String(text) === "waiting" ? "cursor-pointer" : ""
+              }`}
             onClick={() => {
               if (String(text) === "waiting") {
                 setSelectedCharacterId(item?.id || null);
@@ -330,7 +329,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
                   router.push(`/ai-management/training-${type}/sample/${item.id}`);
                 }
               }}
-              // disabled={checkTesting === false}
+            // disabled={checkTesting === false}
             >
               Details
             </Button>
@@ -388,8 +387,8 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
       if (!user) return;
       setCurrentPage(page);
       sessionStorage.setItem("trainingListPage", String(page));
-      if (page > 1 && takePage !== PAGE_LIMIT_ADMIN_COMPANY) {
-        router.push(`/ai-management/training-${type}?page=${page}&size=${takePage}`);
+      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+        router.push(`/ai-management/training-${type}?page=${page}&size=${limitPage}`);
       } else {
         router.push(`/ai-management/training-${type}`);
       }
@@ -398,14 +397,14 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
         page,
       }));
     },
-    [router, takePage, type, user]
+    [router, limitPage, type, user]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       if (!user) return;
 
-      setTakePage(size);
+      setLimitPage(size);
       setCurrentPage(page);
       Cookies.set(`perPageTraining_${user.id}`, String(size));
       if (size !== PAGE_LIMIT_ADMIN_COMPANY) {
@@ -430,14 +429,14 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
     // Read values from user-specific cookies when component initializes
     const savedSize = Cookies.get(`perPageTraining_${user.id}`);
     if (savedSize) {
-      setTakePage(Number(savedSize));
+      setLimitPage(Number(savedSize));
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: Number(savedSize),
         page: Number(query.page),
       }));
     } else {
-      setTakePage(PAGE_LIMIT_ADMIN_COMPANY);
+      setLimitPage(PAGE_LIMIT_ADMIN_COMPANY);
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: PAGE_LIMIT_ADMIN_COMPANY,
@@ -465,7 +464,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
     try {
       setLoading(true);
       const params = {
-        take: takePage,
+        limit: limitPage,
         page: currentPage,
         type,
         gender: selectedSearchGender,
@@ -484,7 +483,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
     } finally {
       setLoading(false);
     }
-  }, [takePage, currentPage, type, selectedSearchGender, selectedSearchStatus, searchKeyword]);
+  }, [limitPage, currentPage, type, selectedSearchGender, selectedSearchStatus, searchKeyword]);
 
   const handleSearch = useCallback(() => {
     setSelectedSearchGender(searchParams.gender);
@@ -500,7 +499,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
   const fetchListTrainingInterval = useCallback(async () => {
     try {
       const params = {
-        take: takePage,
+        limit: limitPage,
         page: currentPage,
         type,
         gender: selectedSearchGender,
@@ -517,7 +516,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
     } catch (error) {
       console.error("Error fetching story list:", error);
     }
-  }, [currentPage, searchKeyword, selectedSearchGender, selectedSearchStatus, takePage, type]);
+  }, [currentPage, searchKeyword, selectedSearchGender, selectedSearchStatus, limitPage, type]);
 
   const handleDeleteCharacterTraining = useCallback(
     async (id: number) => {
@@ -587,7 +586,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
 
   useEffect(() => {
     fetchListTraining();
-  }, [currentPage, fetchListTraining, takePage, type]);
+  }, [currentPage, fetchListTraining, limitPage, type]);
 
   useEffect(() => {
     sessionStorage.removeItem("trainingId");

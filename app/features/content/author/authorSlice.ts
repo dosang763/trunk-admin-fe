@@ -17,7 +17,7 @@ export enum SearchPaymentStatus {
 
 export type AuthorFilter = {
   page: number;
-  take: number;
+  limit: number;
   paymentStatus?: SearchPaymentStatus;
   paymentFormat?: EWebtoonComicsPaymentFormatFilter;
   fromTime?: string;
@@ -38,7 +38,7 @@ type AuthorState = {
 const initialState: AuthorState = {
   searchFilter: {
     page: 1,
-    take: 10,
+    limit: 10,
     paymentStatus: SearchPaymentStatus.ALL,
     paymentFormat: EWebtoonComicsPaymentFormatFilter.ALL,
     fromTime: "",

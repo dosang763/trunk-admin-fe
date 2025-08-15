@@ -66,7 +66,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
         detailBasicInfoActions.setFilterLoginHistory({
           ...loginHistoryFilter,
           page,
-          take: size,
+          limit: size,
         }),
       );
     },
@@ -80,7 +80,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
         userId: Number(userId),
       }),
     );
-  }, [dispatch, userId, loginHistoryFilter.page, loginHistoryFilter.take]);
+  }, [dispatch, userId, loginHistoryFilter.page, loginHistoryFilter.limit]);
 
   return (
     <Modal
@@ -98,7 +98,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
           customBodyTable="text-[15px] text-center"
           isDisplayHeaderCenter={true}
           handleChangePage={handleChangePage}
-          filter={{ ...loginHistoryFilter, size: loginHistoryFilter.take }}
+          filter={{ ...loginHistoryFilter, size: loginHistoryFilter.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
         />
       </div>

@@ -7,7 +7,7 @@ export interface IFiltersEventDetailList {
   totalPage?: number;
   id?: number;
   page: number;
-  take: number;
+  limit: number;
   email?: string;
   fromTime?: string;
   toTime?: string;
@@ -22,7 +22,7 @@ const initialState: TEventDetailListState = {
   eventDetailList: [],
   filters: {
     page: 1,
-    take: 20,
+    limit: 20,
   },
 };
 
@@ -69,7 +69,7 @@ const eventDetailListSlice = createSlice({
         state.filters.total = action.payload.total;
         state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
         state.eventDetailList = action.payload.data;
       })
       .addCase(fetchEventDetailList.rejected, (state) => {

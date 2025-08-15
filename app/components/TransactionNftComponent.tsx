@@ -314,7 +314,7 @@ const TransactionNftComponent = () => {
       setLoading(true);
       const params = removeEmptyElementFromObj({
         ...nftHistoryFilter,
-        take: nftHistoryFilter.size,
+        limit: nftHistoryFilter.size,
       });
       await dispatch(
         userAsyncActions.getNFTHistory({
@@ -332,7 +332,7 @@ const TransactionNftComponent = () => {
     try {
       const res = await userAPI.getNFTHistory({
         page: 1,
-        take: nftHistoryFilter.size,
+        limit: nftHistoryFilter.size,
         collection: nftHistoryFilter.collection,
         search: nftHistoryFilter.search,
         searchBy: nftHistoryFilter.searchBy,
@@ -363,7 +363,7 @@ const TransactionNftComponent = () => {
       setLoading(true);
       const params = removeEmptyElementFromObj({
         ...nftHistoryFilter,
-        take: nftHistoryFilter.size,
+        limit: nftHistoryFilter.size,
       });
       await dispatch(userAsyncActions.getNFTHistory({ ...params }));
       setLoading(false);
@@ -459,8 +459,8 @@ const TransactionNftComponent = () => {
                 nftHistoryFilter.collection === "characters"
                   ? nftHistoryFilter.rarity
                   : nftHistoryFilter.collection === "equipment"
-                  ? nftHistoryFilter.item
-                  : nftHistoryFilter.benefit
+                    ? nftHistoryFilter.item
+                    : nftHistoryFilter.benefit
               }
               options={listEachCollectionType}
               onChange={(value) =>
@@ -469,10 +469,10 @@ const TransactionNftComponent = () => {
                   nftHistoryFilter.collection === "all"
                     ? null
                     : nftHistoryFilter.collection === "characters"
-                    ? "rarity"
-                    : nftHistoryFilter.collection === "equipment"
-                    ? "item"
-                    : "benefit"
+                      ? "rarity"
+                      : nftHistoryFilter.collection === "equipment"
+                        ? "item"
+                        : "benefit"
                 )
               }
               customClassName="text-[14px]"

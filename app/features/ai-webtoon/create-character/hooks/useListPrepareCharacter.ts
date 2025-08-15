@@ -25,7 +25,7 @@ export const useListPrepareCharacter = () => {
   });
   const [loading, setLoading] = useState<boolean>(false);
   const [dataStory, setDataStory] = useState<IResListPrepareCharacter[]>([]);
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(Number(query.page) || 1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -115,7 +115,7 @@ export const useListPrepareCharacter = () => {
       setLoading(true);
       const params: IReqPrepareCharacter = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         search: searchParams.keyword,
         gender: searchParams.gender === "" ? undefined : searchParams.gender,
         fromTime: searchParams.fromDate,
@@ -156,7 +156,7 @@ export const useListPrepareCharacter = () => {
   }, [
     currentPage,
     dispatch,
-    takePage,
+    limitPage,
     searchKeyword,
     selectedGender,
     fromDate,
@@ -168,7 +168,7 @@ export const useListPrepareCharacter = () => {
     try {
       const params: IReqPrepareCharacter = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         search: searchParams.keyword,
         gender: searchParams.gender === "" ? undefined : searchParams.gender,
         fromTime: searchParams.fromDate,
@@ -193,7 +193,7 @@ export const useListPrepareCharacter = () => {
     searchKeyword,
     selectedGender,
     selectedSearchType,
-    takePage,
+    limitPage,
     toDate,
     searchParams,
   ]);
@@ -396,8 +396,8 @@ export const useListPrepareCharacter = () => {
     (page: number) => {
       if (!user) return;
       setCurrentPage(page);
-      if (page > 1 && takePage !== PAGE_LIMIT_ADMIN_COMPANY) {
-        router.push(`/ai-management/create-character?page=${page}&size=${takePage}`);
+      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+        router.push(`/ai-management/create-character?page=${page}&size=${limitPage}`);
       } else {
         router.push("/ai-management/create-character");
       }
@@ -406,13 +406,13 @@ export const useListPrepareCharacter = () => {
         page,
       }));
     },
-    [router, takePage, user]
+    [router, limitPage, user]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       if (!user) return;
-      setTakePage(size);
+      setLimitPage(size);
       setCurrentPage(page);
       Cookies.set(`perPageCharacter_${user.id}`, String(size));
       if (size !== PAGE_LIMIT_ADMIN_COMPANY) {
@@ -494,14 +494,14 @@ export const useListPrepareCharacter = () => {
     // Read values from user-specific cookies when component initializes
     const savedSize = Cookies.get(`perPageCharacter_${user.id}`);
     if (savedSize) {
-      setTakePage(Number(savedSize));
+      setLimitPage(Number(savedSize));
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: Number(savedSize),
         page: Number(query.page),
       }));
     } else {
-      setTakePage(PAGE_LIMIT_ADMIN_COMPANY);
+      setLimitPage(PAGE_LIMIT_ADMIN_COMPANY);
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: PAGE_LIMIT_ADMIN_COMPANY,
@@ -546,7 +546,7 @@ export const useListPrepareCharacter = () => {
     filters,
     loading,
     dataStory,
-    takePage,
+    limitPage,
     currentPage,
     isModalOpen,
     noteRef,

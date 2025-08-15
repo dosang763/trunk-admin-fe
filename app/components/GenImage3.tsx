@@ -55,7 +55,7 @@ const GenImage3 = () => {
   });
   const [loading, setLoading] = useState<boolean>(false);
   const [dataStory, setDataStory] = useState<IResListImage3[]>([]);
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(Number(query.page) || 1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchInput, setSearchInput] = useState<string>("");
@@ -78,7 +78,7 @@ const GenImage3 = () => {
   });
 
   const goToDetailPage = (storyboardId: number) => {
-    Cookies.set("perPage3", String(takePage));
+    Cookies.set("perPage3", String(limitPage));
     sessionStorage.setItem("pageImage3", String(currentPage));
     sessionStorage.setItem("selectedRowImage3", String(storyboardId));
     router.push(`/ai-management/image-3/${storyboardId}`);
@@ -89,7 +89,7 @@ const GenImage3 = () => {
       title: "No.",
       dataIndex: "id",
       render: (text, item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <pre className="font-primary text-[14px]">{formattedIndex}</pre>;
       },
@@ -179,11 +179,10 @@ const GenImage3 = () => {
                                 flex items-center justify-center
                                 w-[34px] h-[18px] rounded-full
                                 focus:outline-none
-                                ${
-                                  isActive
-                                    ? "bg-red-500 hover:bg-red-600"
-                                    : "bg-gray-300 hover:bg-gray-400"
-                                }
+                                ${isActive
+                  ? "bg-red-500 hover:bg-red-600"
+                  : "bg-gray-300 hover:bg-gray-400"
+                }
                                 `}
             >
               <div
@@ -210,9 +209,8 @@ const GenImage3 = () => {
         return (
           <div className="flex flex-row items-center gap-2">
             <Button
-              className={`btn btn-md h-[30px] text-[13px] w-[70px] text-white ${
-                item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"
-              } !hover:${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"}`}
+              className={`btn btn-md h-[30px] text-[13px] w-[70px] text-white ${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"
+                } !hover:${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"}`}
               onClick={() => changeStatus(item.id)}
             >
               {statusRecord}
@@ -257,7 +255,7 @@ const GenImage3 = () => {
       setLoading(true);
       const params: IReqStoryList3 = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         search: searchKeyword,
         fromTime: fromDate,
         toTime: toDate,
@@ -285,7 +283,7 @@ const GenImage3 = () => {
     }
   }, [
     currentPage,
-    takePage,
+    limitPage,
     searchKeyword,
     fromDate,
     toDate,
@@ -410,8 +408,8 @@ const GenImage3 = () => {
 
       setCurrentPage(page);
 
-      if (page > 1 && takePage !== PAGE_LIMIT_ADMIN_COMPANY) {
-        router.push(`/ai-management/image-3?page=${page}&size=${takePage}`);
+      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+        router.push(`/ai-management/image-3?page=${page}&size=${limitPage}`);
       } else {
         router.replace("/ai-management/image-3");
       }
@@ -421,14 +419,14 @@ const GenImage3 = () => {
         page,
       }));
     },
-    [router, takePage, user]
+    [router, limitPage, user]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       if (!user) return;
 
-      setTakePage(size);
+      setLimitPage(size);
       setCurrentPage(page);
 
       Cookies.set(`perPage3_${user.id}`, String(size));
@@ -458,14 +456,14 @@ const GenImage3 = () => {
     const savedSize = Cookies.get(`perPage3_${user.id}`);
     const savedStatus = Cookies.get(`status3_${user.id}`);
     if (savedSize) {
-      setTakePage(Number(savedSize));
+      setLimitPage(Number(savedSize));
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: Number(savedSize),
         page: Number(query.page),
       }));
     } else {
-      setTakePage(PAGE_LIMIT_ADMIN_COMPANY);
+      setLimitPage(PAGE_LIMIT_ADMIN_COMPANY);
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: PAGE_LIMIT_ADMIN_COMPANY,

@@ -18,7 +18,7 @@ export type TNotificationsDetailReturn = IResponseData<INotificationDetail>;
 
 export type TNotificationsParams = {
   page: number;
-  take: number;
+  limit: number;
   status: string;
 };
 

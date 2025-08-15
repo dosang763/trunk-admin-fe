@@ -58,7 +58,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
   //       userId: Number(userId),
   //     })
   //   );
-  // }, [dispatch, userId, userPartnerHistoryFilter.page, userPartnerHistoryFilter.take]);
+  // }, [dispatch, userId, userPartnerHistoryFilter.page, userPartnerHistoryFilter.limit]);
 
   return (
     <Modal

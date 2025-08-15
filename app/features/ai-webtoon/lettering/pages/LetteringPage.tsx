@@ -13,7 +13,7 @@ const LetteringPage = () => {
   const router = useRouter();
   const {
     loading,
-    takePage,
+    limitPage,
     currentPage,
     searchParams,
     setSearchParams,
@@ -35,7 +35,7 @@ const LetteringPage = () => {
       title: "No.",
       dataIndex: "id",
       render: (_text, _item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <div className="text-center">{formattedIndex}</div>;
       },

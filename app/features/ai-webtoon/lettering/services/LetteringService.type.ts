@@ -2,7 +2,7 @@ import { GenreInfo } from "@/app/features/content/genre/genreType";
 
 export interface LetteringQueryParams {
   page: number;
-  take: number;
+  limit: number;
   name?: string;
   classification?: string;
   aiLetteringLanguageId?: number;

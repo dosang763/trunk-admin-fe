@@ -34,7 +34,7 @@ export const TestingService = {
   characterTested: (
     data: {
       page: number;
-      take: number;
+      limit: number;
       type: EAiWebtoonCharacterType;
     },
     config?: AxiosRequestConfig

@@ -31,8 +31,10 @@ export type TReturnUploadMultiFile = AxiosResponse<{
   listPath: string[];
 }>;
 export type TReturnCombineFile = AxiosResponse<{
-  merge_url: string;
-  crop_url: string;
+  data: {
+    merge_url: string;
+    crop_url: string;
+  };
 }>;
 
 export type TReturnGenerateUploadSignature = AxiosResponse<{

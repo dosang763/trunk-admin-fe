@@ -55,7 +55,7 @@ export default function ConfirmRejectClaimRequestWebtoonAuthorModal({
         filters.page === 1 ||
         new BigNumber(filters.page || 1)
           .minus(1)
-          .times(filters.take || 1)
+          .times(filters.limit || 1)
           .plus(1)
           .lt(filters.total || 1)
       ) {

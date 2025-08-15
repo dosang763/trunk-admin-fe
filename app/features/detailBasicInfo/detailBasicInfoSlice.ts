@@ -23,7 +23,7 @@ export interface IUserPartnerHistoryList {
 export interface IFilterHistory {
   total: number;
   page: number;
-  take: number;
+  limit: number;
 }
 
 type TDetailBasicInfoState = {
@@ -42,17 +42,17 @@ const initialState: TDetailBasicInfoState = {
   loginHistoryFilter: {
     total: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   },
   walletHistoryFilter: {
     total: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   },
   userPartnerHistoryFilter: {
     total: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   },
 };
 
@@ -69,7 +69,7 @@ const fetchLoginHistoryList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchWalletHistoryList = createAsyncThunk(
@@ -85,7 +85,7 @@ const fetchWalletHistoryList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchUserPartnerHistoryList = createAsyncThunk(
@@ -101,12 +101,12 @@ const fetchUserPartnerHistoryList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilterLoginHistory: CaseReducer<TDetailBasicInfoState, PayloadAction<IFilterHistory>> = (
   state,
-  action,
+  action
 ) => {
   state.loginHistoryList = initialState.loginHistoryList;
   state.loginHistoryFilter = action.payload;
@@ -114,7 +114,7 @@ const _setFilterLoginHistory: CaseReducer<TDetailBasicInfoState, PayloadAction<I
 
 const _setFilterWalletHistory: CaseReducer<TDetailBasicInfoState, PayloadAction<IFilterHistory>> = (
   state,
-  action,
+  action
 ) => {
   state.walletHistoryList = initialState.walletHistoryList;
   state.walletHistoryFilter = action.payload;

@@ -191,7 +191,7 @@ const TransactionWalletComponent = () => {
         transactionWalletActions.setFilter({
           ...filters,
           page,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -202,7 +202,7 @@ const TransactionWalletComponent = () => {
     try {
       const res = await transactionWalletAPI.getTransactionWalletList({
         page: 1,
-        take: filters.take,
+        limit: filters.limit,
         search: filters.search,
         searchBy: filters.searchBy,
       });
@@ -276,7 +276,7 @@ const TransactionWalletComponent = () => {
   useEffect(() => {
     const args = removeEmptyElementFromObj({ ...filters });
     dispatch(transactionWalletAsyncActions.fetchTransactionWalletList(args));
-  }, [dispatch, filters.page, filters.take]);
+  }, [dispatch, filters.page, filters.limit]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
@@ -350,7 +350,7 @@ const TransactionWalletComponent = () => {
           isQuery={!!filters.search}
           textNoDataSearch="No user account found for this search"
           handleChangePage={handleChangePage}
-          filter={{ ...filters, size: filters.take }}
+          filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           isRevertIndexNumber={true}
           isDisplayHeaderCenter={true}

@@ -6,7 +6,7 @@ import transactionWalletAPI, { TTransactionWalletRequest } from "./transactionWa
 export interface IFiltersTransactionWallet {
   total: number;
   page: number;
-  take: number;
+  limit: number;
   fromTime: string;
   toTime: string;
   walletType: "all" | "Metamask Wallet" | "TOO3 Wallet";
@@ -48,7 +48,7 @@ const initialState: TTransactionWalletState = {
   filters: {
     total: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     fromTime: "",
     toTime: "",
     walletType: "all",
@@ -73,12 +73,12 @@ const fetchTransactionWalletList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TTransactionWalletState, PayloadAction<IFiltersTransactionWallet>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -101,7 +101,7 @@ const transactionWalletSlice = createSlice({
         state.filters.total = action.payload.total;
         // state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
         state.transactionWalletList = action.payload.data;
       })
       .addCase(fetchTransactionWalletList.rejected, (state) => {

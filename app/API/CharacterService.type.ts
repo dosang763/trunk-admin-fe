@@ -8,7 +8,7 @@ export enum TypeTraining {
 }
 
 export type IReqTraining = {
-  take?: number;
+  limit?: number;
   page?: number;
   aiWebtoonCharacterId?: number | null;
   type?: TypeTraining;

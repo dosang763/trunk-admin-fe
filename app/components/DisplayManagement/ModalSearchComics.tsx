@@ -161,7 +161,7 @@ export default function ModalSearchComics({
   }, []);
 
   const handleChangeSize = useCallback((size: number) => {
-    setSearchFilter((f) => ({ ...f, page: 1, take: size }));
+    setSearchFilter((f) => ({ ...f, page: 1, limit: size }));
   }, []);
 
   const searchComics = useCallback((searchFilter: ComicFilter) => {

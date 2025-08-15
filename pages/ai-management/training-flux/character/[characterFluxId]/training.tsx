@@ -325,10 +325,10 @@ const TrainCharacterFlux: NextPage = () => {
             prevImages.map((img) =>
               promptMap[img.url]
                 ? {
-                    ...img,
-                    prompt: promptMap[img.url],
-                    isGenerated: true,
-                  }
+                  ...img,
+                  prompt: promptMap[img.url],
+                  isGenerated: true,
+                }
                 : img
             )
           );
@@ -596,12 +596,12 @@ const TrainTrained = ({ characterId }: { characterId: string }) => {
     try {
       setLoading(true);
       const params = {
-        take: 999999,
+        limit: 999999,
         page: 1,
         aiWebtoonCharacterId: Number(characterId),
       };
       const res = await CharacterService.getStatistics(params);
-      setListTraining(res.data.data);
+      setListTraining(res.data.data.data);
     } catch (error) {
       console.error("Error fetching story list:", error);
     } finally {
@@ -634,9 +634,8 @@ const TrainTrained = ({ characterId }: { characterId: string }) => {
           listTraining.map((item, index) => (
             <ConfigurationSection
               key={item.id}
-              title={`${index + 1}) ${moment(item.createdAt).format("DD-MM-YYYY")} (Total ${
-                item.images.length
-              } images)`}
+              title={`${index + 1}) ${moment(item.createdAt).format("DD-MM-YYYY")} (Total ${item.images.length
+                } images)`}
               isLoading={loading}
               isButtonUpdate={false}
               contentProps={{

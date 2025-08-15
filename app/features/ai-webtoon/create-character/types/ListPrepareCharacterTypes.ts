@@ -2,7 +2,7 @@ import { IData } from "@/app/shared/types/type";
 
 export type IReqPrepareCharacter = {
   page: number;
-  take: number;
+  limit: number;
   search?: string;
   fromTime?: string;
   toTime?: string;

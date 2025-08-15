@@ -103,8 +103,8 @@ const AuthorPaymentDetailComponent = () => {
                 item?.status === WITHDRAW_STATUS.APPROVED
                   ? "text-[#149709] bg-[#B8DEB5]"
                   : item?.status === WITHDRAW_STATUS.DONE
-                  ? "text-[#0075FF] bg-[#CBE3FF]"
-                  : "text-[#DC413A]/90 bg-[#DC413A]/10"
+                    ? "text-[#0075FF] bg-[#CBE3FF]"
+                    : "text-[#DC413A]/90 bg-[#DC413A]/10"
               )}
             >
               {convertWithdrawStatusWebtoonAuthor(String(item?.status))}
@@ -199,7 +199,7 @@ const AuthorPaymentDetailComponent = () => {
 
       const args = removeEmptyElementFromObj({
         page: filters.page,
-        take: filters.take,
+        limit: filters.limit,
         webtoonAuthorId: Number(router.query.id),
       });
 
@@ -207,7 +207,7 @@ const AuthorPaymentDetailComponent = () => {
       dispatch(claimRequestsAsyncActions.fetchClaimRequestWebtoonAuthorList(args));
       setIsRefeshData(false);
     }
-  }, [dispatch, filters.page, filters.take, router.query.id, isRefeshData]);
+  }, [dispatch, filters.page, filters.limit, router.query.id, isRefeshData]);
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
@@ -215,7 +215,7 @@ const AuthorPaymentDetailComponent = () => {
         claimRequestsActions.handleChangeFilterWebtoonAuthor({
           ...filters,
           page,
-          take: size,
+          limit: size,
         })
       );
     },

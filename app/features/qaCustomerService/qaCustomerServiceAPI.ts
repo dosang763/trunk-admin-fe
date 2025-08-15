@@ -40,7 +40,7 @@ export type TQaByUserIdReturn = {
 export type TQaByUserIdRequest = {
   id: number;
   page: number;
-  take: number;
+  limit: number;
 };
 
 const _getQAByUserId: TRequest<TQaByUserIdReturn, TQaByUserIdRequest> = requestCreator<

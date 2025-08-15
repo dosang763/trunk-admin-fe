@@ -15,7 +15,7 @@ export type TTransactionWalletReturn = {
 
 export type TTransactionWalletRequest = {
   page: number;
-  take: number;
+  limit: number;
   walletType?: "all" | "Metamask Wallet" | "TOO3 Wallet";
   typeDateFilter?: "all" | "wallet_register_date" | "signup_date";
   searchBy: "user_id" | "wallet_address";

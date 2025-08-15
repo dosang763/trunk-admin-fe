@@ -56,7 +56,7 @@ export type TUserPartnerHistoryReturn = {
 
 export type THistoryRequest = {
   page: number;
-  take: number;
+  limit: number;
   userId: number;
 };
 
@@ -68,7 +68,7 @@ const _getLoginHistoryByUserId: TRequest<TLoginHistoryReturn, THistoryRequest> =
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-login-history`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
@@ -81,7 +81,7 @@ const _getWalletHistoryByUserId: TRequest<TWalletHistoryReturn, THistoryRequest>
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-wallet-history`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
@@ -94,19 +94,19 @@ const _getUserPartnerHistory: TRequest<TUserPartnerHistoryReturn, THistoryReques
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/user-toomics-histories`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
 
 const getLoginHistoryByUserId = attachAbortController<TLoginHistoryReturn, THistoryRequest>(
-  _getLoginHistoryByUserId,
+  _getLoginHistoryByUserId
 );
 const getWalletHistoryByUserId = attachAbortController<TWalletHistoryReturn, THistoryRequest>(
-  _getWalletHistoryByUserId,
+  _getWalletHistoryByUserId
 );
 const getUserPartnerHistory = attachAbortController<TUserPartnerHistoryReturn, THistoryRequest>(
-  _getUserPartnerHistory,
+  _getUserPartnerHistory
 );
 
 const detailBasicInfoAPI = {

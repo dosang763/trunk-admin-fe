@@ -134,11 +134,11 @@ const EventUserListComponent = () => {
               onClick={() =>
                 user.email
                   ? router.push(
-                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
-                    )
+                    `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
+                  )
                   : router.push(
-                      `/user-management/member-list/member-details?id=${user?.social?.userId}`
-                    )
+                    `/user-management/member-list/member-details?id=${user?.social?.userId}`
+                  )
               }
             >
               {user?.social && (
@@ -191,7 +191,7 @@ const EventUserListComponent = () => {
         id: Number(id),
       })
     );
-  }, [dispatch, filters.page, filters.take]);
+  }, [dispatch, filters.page, filters.limit]);
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersEventUserList) => {
@@ -225,8 +225,8 @@ const EventUserListComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
-      dispatch(eventUserListActions.setFilter({ ...filters, id: Number(id), take, page }));
+    (limit: number, page: number) => {
+      dispatch(eventUserListActions.setFilter({ ...filters, id: Number(id), limit, page }));
     },
     [dispatch, filters]
   );
@@ -236,7 +236,7 @@ const EventUserListComponent = () => {
       const res: any = await eventAPI.getEventUserList({
         id: Number(id),
         page: 1,
-        take: 5,
+        limit: 5,
         email: filters.email,
       });
       return {
@@ -280,7 +280,7 @@ const EventUserListComponent = () => {
             <SelectBox
               defaultValue={"id"}
               options={searchType}
-              onChange={() => {}}
+              onChange={() => { }}
               customClassName="text-[14px] !min-w-[160px]"
             />
             <SearchTerm
@@ -317,7 +317,7 @@ const EventUserListComponent = () => {
             isQuery={!!filters.email || !!filters.fromTime || !!filters.toTime}
             textNoDataSearch="No user found for this search"
             handleChangePage={handleChangePage}
-            filter={{ ...filters, size: filters.take }}
+            filter={{ ...filters, size: filters.limit }}
             handleChangeItemPerPage={handleChangeItemPerPage}
             isRevertIndexNumber={true}
             isDisplayHeaderCenter={true}

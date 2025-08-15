@@ -25,7 +25,7 @@ const genderOptions = [
 const ListPrepareCharacter = () => {
   const {
     // State
-    takePage,
+    limitPage,
     filters,
     loading,
     dataStory,
@@ -67,7 +67,7 @@ const ListPrepareCharacter = () => {
       title: "No.",
       dataIndex: "id",
       render: (text, item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <pre className="font-primary text-[14px]">{formattedIndex}</pre>;
       },

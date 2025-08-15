@@ -26,7 +26,7 @@ export interface IFiltersTransMint {
   total: number;
   totalPage: number;
   page: number;
-  take: number;
+  limit: number;
   fromTime: string;
   toTime: string;
   searchBy: "user_id";
@@ -44,7 +44,7 @@ const initialState: TTransMintState = {
     total: 0,
     totalPage: 1,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     fromTime: "",
     toTime: "",
     searchBy: "user_id",
@@ -95,7 +95,7 @@ const transMintSlice = createSlice({
         state.filters.total = action.payload.total;
         state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
         const list = action.payload.data.map((item) => {
           let rarityAction1 = "";
           let rarityAction2 = "";

@@ -27,7 +27,7 @@ export type TQuestionAndAnswerParams = {
   searchType: string;
   keyword: string;
   page: number;
-  take: number;
+  limit: number;
   isRead: string;
 };
 

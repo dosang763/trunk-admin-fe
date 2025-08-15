@@ -17,7 +17,7 @@ export function useLetteringPage() {
   const { user } = useAppSelector((state) => state.auth);
   const savedSize = user ? Cookies.get(`perPage3_${user.id}`) : null;
   const [loading, setLoading] = useState(false);
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(Number(query.page) || 1);
   const [totalPage, setTotalPage] = useState(1);
   const [dataLettering, setDataLettering] = useState<LetteringItem[]>([]);
@@ -48,7 +48,7 @@ export function useLetteringPage() {
 
       const params: LetteringQueryParams = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         ...(name && { name }),
         ...(classification && { classification }),
         ...(aiLetteringLanguageId && { aiLetteringLanguageId: Number(aiLetteringLanguageId) }),
@@ -68,16 +68,16 @@ export function useLetteringPage() {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, searchParams, takePage]);
+  }, [currentPage, searchParams, limitPage]);
 
   useEffect(() => {
     setFilters((prev) => ({
       ...prev,
       page: currentPage,
-      size: takePage,
+      size: limitPage,
       total: totalPage,
     }));
-  }, [takePage, currentPage, totalPage]);
+  }, [limitPage, currentPage, totalPage]);
 
   useEffect(() => {
     fetchListLettering();
@@ -101,7 +101,7 @@ export function useLetteringPage() {
 
   const handleChangeItemPerPage = (size: number, page: number) => {
     if (!user) return;
-    setTakePage(size);
+    setLimitPage(size);
     setCurrentPage(page);
     Cookies.set(`perPage3_${user.id}`, String(size));
 
@@ -181,8 +181,8 @@ export function useLetteringPage() {
   return {
     loading,
     setLoading,
-    takePage,
-    setTakePage,
+    limitPage,
+    setLimitPage,
     currentPage,
     setCurrentPage,
     searchParams,

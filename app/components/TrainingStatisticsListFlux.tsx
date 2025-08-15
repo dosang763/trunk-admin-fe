@@ -26,7 +26,7 @@ const TrainingStatisticsListFlux = () => {
     size: Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY,
     total: 0,
   });
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectCharacter, setSelectCharacter] = useState<number | null>(null);
   const [characterOptions, setCharacterOptions] = useState<TOption[]>([]);
@@ -50,7 +50,7 @@ const TrainingStatisticsListFlux = () => {
       title: "No.",
       dataIndex: "id",
       render: (text, item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <pre className="font-primary text-[14px]">{formattedIndex}</pre>;
       },
@@ -176,16 +176,16 @@ const TrainingStatisticsListFlux = () => {
 
       const params = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
       if (res.data) {
-        const data = res.data.data;
+        const data = res.data.data.data;
         setDataStatistic(data);
         setFilters((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {
@@ -193,28 +193,28 @@ const TrainingStatisticsListFlux = () => {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, takePage, selectCharacter]);
+  }, [currentPage, limitPage, selectCharacter]);
 
   const fetchStatisticsInterval = useCallback(async () => {
     try {
       const params = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
       if (res.data) {
-        const data = res.data.data;
+        const data = res.data.data.data;
         setDataStatistic(data);
         setFilters((prev) => ({
           ...prev,
-          total: res.data.total,
+          total: res.data.data.total,
         }));
       }
     } catch (error) {
       console.error("Error fetching story list:", error);
     }
-  }, [currentPage, selectCharacter, takePage]);
+  }, [currentPage, selectCharacter, limitPage]);
 
   useEffect(() => {
     fetchAllCharacters();
@@ -225,8 +225,8 @@ const TrainingStatisticsListFlux = () => {
       if (!user) return;
 
       setCurrentPage(page);
-      if (page > 1 && takePage !== PAGE_LIMIT_ADMIN_COMPANY) {
-        router.push(`/ai-management/training-flux/statistics?page=${page}&size=${takePage}`);
+      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+        router.push(`/ai-management/training-flux/statistics?page=${page}&size=${limitPage}`);
       } else {
         router.replace("/ai-management/training-flux/statistics");
       }
@@ -235,13 +235,13 @@ const TrainingStatisticsListFlux = () => {
         page,
       }));
     },
-    [router, takePage, user]
+    [router, limitPage, user]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       if (!user) return;
-      setTakePage(size);
+      setLimitPage(size);
       setCurrentPage(page);
       Cookies.set(`perPageStatistics_${user.id}`, String(size));
       if (size !== PAGE_LIMIT_ADMIN_COMPANY) {
@@ -268,14 +268,14 @@ const TrainingStatisticsListFlux = () => {
     // Read values from user-specific cookies when component initializes
     const savedSize = Cookies.get(`perPageStatistics_${user.id}`);
     if (savedSize) {
-      setTakePage(Number(savedSize));
+      setLimitPage(Number(savedSize));
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: Number(savedSize),
         page: Number(query.page),
       }));
     } else {
-      setTakePage(PAGE_LIMIT_ADMIN_COMPANY);
+      setLimitPage(PAGE_LIMIT_ADMIN_COMPANY);
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: PAGE_LIMIT_ADMIN_COMPANY,

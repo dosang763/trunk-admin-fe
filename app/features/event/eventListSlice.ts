@@ -11,7 +11,7 @@ export interface IFiltersEventList {
   total?: number;
   totalPage?: number;
   page: number;
-  take: number;
+  limit: number;
   name?: string;
   type?: "all" | "content";
   status?: "all" | "upcoming" | "ongoing" | "ended";
@@ -50,7 +50,7 @@ const initialState: TEventListState = {
   eventList: [],
   filters: {
     page: 1,
-    take: 10,
+    limit: 10,
   },
 };
 
@@ -69,12 +69,12 @@ const fetchEventList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _setFilter: CaseReducer<TEventListState, PayloadAction<IFiltersEventList>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = action.payload;
 };
@@ -97,7 +97,7 @@ const eventListSlice = createSlice({
         state.filters.total = action.payload.total;
         state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
         state.eventList = action.payload.data;
       })
       .addCase(fetchEventList.rejected, (state) => {

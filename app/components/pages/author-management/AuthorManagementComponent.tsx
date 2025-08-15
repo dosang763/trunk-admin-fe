@@ -23,7 +23,7 @@ const AuthorManagementComponent = () => {
   const transformSearchFilter = useCallback(() => {
     const transformFilter: AuthorParams = {
       page: searchFilter.page,
-      limit: searchFilter.take,
+      limit: searchFilter.limit,
       dateFilterStart: searchFilter.fromTime,
       dateFilterEnd: searchFilter.toTime,
       name: searchFilter.search,
@@ -103,14 +103,14 @@ const AuthorManagementComponent = () => {
         authorActions.setSearchFilter({
           ...searchFilter,
           isSearchAbsolute: false,
-          take: size,
+          limit: size,
         })
       );
       const transformFilter = transformSearchFilter();
       dispatch(
         getAuthors({
           ...transformFilter,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -248,7 +248,7 @@ const AuthorManagementComponent = () => {
             data={authors}
             filter={{
               page: searchFilter.page,
-              size: searchFilter.take,
+              size: searchFilter.limit,
               total: authorTotal,
             }}
             handleChangePage={handleChangePage}

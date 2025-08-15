@@ -25,7 +25,7 @@ const TrainingStatisticsList = () => {
     size: Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY,
     total: 0,
   });
-  const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
+  const [limitPage, setLimitPage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectCharacter, setSelectCharacter] = useState<number | null>(null);
   const [characterOptions, setCharacterOptions] = useState<TOption[]>([]);
@@ -49,7 +49,7 @@ const TrainingStatisticsList = () => {
       title: "No.",
       dataIndex: "id",
       render: (text, item, index) => {
-        const itemIndex = (currentPage - 1) * takePage + Number(index) + 1;
+        const itemIndex = (currentPage - 1) * limitPage + Number(index) + 1;
         const formattedIndex = itemIndex.toString().padStart(2, "0");
         return <pre className="font-primary text-[14px]">{formattedIndex}</pre>;
       },
@@ -174,7 +174,7 @@ const TrainingStatisticsList = () => {
 
       const params = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
@@ -191,13 +191,13 @@ const TrainingStatisticsList = () => {
     } finally {
       setLoading(false);
     }
-  }, [currentPage, takePage, selectCharacter]);
+  }, [currentPage, limitPage, selectCharacter]);
 
   const fetchStatisticsInterval = useCallback(async () => {
     try {
       const params = {
         page: currentPage,
-        take: takePage,
+        limit: limitPage,
         aiWebtoonCharacterId: selectCharacter,
       };
       const res = await CharacterService.getStatistics(params);
@@ -212,7 +212,7 @@ const TrainingStatisticsList = () => {
     } catch (error) {
       console.error("Error fetching story list:", error);
     }
-  }, [currentPage, selectCharacter, takePage]);
+  }, [currentPage, selectCharacter, limitPage]);
 
   useEffect(() => {
     fetchAllCharacters();
@@ -223,8 +223,8 @@ const TrainingStatisticsList = () => {
       if (!user) return;
 
       setCurrentPage(page);
-      if (page > 1 && takePage !== PAGE_LIMIT_ADMIN_COMPANY) {
-        router.push(`/ai-management/training-sdxl/statistics?page=${page}&size=${takePage}`);
+      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+        router.push(`/ai-management/training-sdxl/statistics?page=${page}&size=${limitPage}`);
       } else {
         router.replace("/ai-management/training-sdxl/statistics");
       }
@@ -233,13 +233,13 @@ const TrainingStatisticsList = () => {
         page,
       }));
     },
-    [router, takePage, user]
+    [router, limitPage, user]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       if (!user) return;
-      setTakePage(size);
+      setLimitPage(size);
       setCurrentPage(page);
       Cookies.set(`perPageStatistics_${user.id}`, String(size));
       if (size !== PAGE_LIMIT_ADMIN_COMPANY) {
@@ -266,14 +266,14 @@ const TrainingStatisticsList = () => {
     // Read values from user-specific cookies when component initializes
     const savedSize = Cookies.get(`perPageStatisticsSDXL_${user.id}`);
     if (savedSize) {
-      setTakePage(Number(savedSize));
+      setLimitPage(Number(savedSize));
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: Number(savedSize),
         page: Number(query.page),
       }));
     } else {
-      setTakePage(PAGE_LIMIT_ADMIN_COMPANY);
+      setLimitPage(PAGE_LIMIT_ADMIN_COMPANY);
       setFilters((prevFilters) => ({
         ...prevFilters,
         size: PAGE_LIMIT_ADMIN_COMPANY,

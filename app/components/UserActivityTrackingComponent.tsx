@@ -57,7 +57,7 @@ export type TDatePicker = {
   maxDate: string;
 };
 
-interface IColumnTableData extends Omit<TUserActivityTrackingData, "type">, TUserWalletActivity {}
+interface IColumnTableData extends Omit<TUserActivityTrackingData, "type">, TUserWalletActivity { }
 
 const UserActivityTrackingComponent = () => {
   const dispatch = useAppDispatch();
@@ -116,14 +116,11 @@ const UserActivityTrackingComponent = () => {
           const amountGT = formatIntBalance(item.GTSpending);
           const amounSRT = formatIntBalance(item.RTSpending);
           return {
-            shorten: `${
-              new BigNumber(amountGT).isZero() ? "" : `${shortenString(amountGT, 10)} FLKZ`
-            } ${
-              !new BigNumber(amountGT).isZero() && !new BigNumber(amounSRT).isZero() ? "&" : ""
-            } ${new BigNumber(amounSRT).isZero() ? "" : `${shortenString(amounSRT, 10)} EP`}`,
-            full: `${new BigNumber(amountGT).isZero() ? "" : `${amountGT} FLKZ`} ${
-              !new BigNumber(amountGT).isZero() && !new BigNumber(amounSRT).isZero() ? "&" : ""
-            } ${new BigNumber(amounSRT).isZero() ? "" : `${amounSRT} EP`}`,
+            shorten: `${new BigNumber(amountGT).isZero() ? "" : `${shortenString(amountGT, 10)} FLKZ`
+              } ${!new BigNumber(amountGT).isZero() && !new BigNumber(amounSRT).isZero() ? "&" : ""
+              } ${new BigNumber(amounSRT).isZero() ? "" : `${shortenString(amounSRT, 10)} EP`}`,
+            full: `${new BigNumber(amountGT).isZero() ? "" : `${amountGT} FLKZ`} ${!new BigNumber(amountGT).isZero() && !new BigNumber(amounSRT).isZero() ? "&" : ""
+              } ${new BigNumber(amounSRT).isZero() ? "" : `${amounSRT} EP`}`,
           };
         }
         case "earning": {
@@ -150,9 +147,8 @@ const UserActivityTrackingComponent = () => {
     if (record.tx)
       return (
         <a
-          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${
-            record.tx
-          }`}
+          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${record.tx
+            }`}
           target="blank"
           className="text-[#00A0F2]"
         >
@@ -266,11 +262,10 @@ const UserActivityTrackingComponent = () => {
             dataIndex: "describe",
             render: (describe) =>
               (describe as { readingTime: number })?.readingTime
-                ? `${formatIntBalance((describe as { readingTime: number }).readingTime / 60, 2)} ${
-                    (describe as { readingTime: number }).readingTime / 60 === 1
-                      ? "minute"
-                      : "minutes"
-                  }`
+                ? `${formatIntBalance((describe as { readingTime: number }).readingTime / 60, 2)} ${(describe as { readingTime: number }).readingTime / 60 === 1
+                  ? "minute"
+                  : "minutes"
+                }`
                 : "-",
           },
           {
@@ -476,7 +471,7 @@ const UserActivityTrackingComponent = () => {
         userActivityTracingActions.handleChangeFilter({
           ...filters,
           page,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -570,7 +565,7 @@ const UserActivityTrackingComponent = () => {
     }
   }, [earningList, headerTab, spendingList, walletList]);
 
-  const fetchSuggestList = useCallback(async (email: string, _page = 1, _take?: number) => {
+  const fetchSuggestList = useCallback(async (email: string, _page = 1, _limit?: number) => {
     try {
       const res = await userActivityTrackingApi.getUserActivityTrackingSuggest({
         email,
@@ -591,13 +586,13 @@ const UserActivityTrackingComponent = () => {
   const paramsQuery = useMemo(() => {
     return removeEmptyElementFromObj({
       page: filters.page,
-      take: filters.take,
+      limit: filters.limit,
       type: headerTab,
       email: filters.email,
       from: filters.from,
       to: filters.to,
     });
-  }, [filters.email, filters.from, filters.page, filters.take, filters.to, headerTab]);
+  }, [filters.email, filters.from, filters.page, filters.limit, filters.to, headerTab]);
 
   const paramsDebounce = useDebounce(paramsQuery, 400);
 
@@ -660,7 +655,7 @@ const UserActivityTrackingComponent = () => {
           isQuery={!!filters.email}
           filter={{
             ...filters,
-            size: filters.take,
+            size: filters.limit,
           }}
           isDisplayHeaderCenter={true}
           handleChangeItemPerPage={handleChangeItemPerPage}

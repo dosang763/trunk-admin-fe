@@ -132,7 +132,7 @@ export type TUserListOption = {
   // is_verify?: "yes" | "no";
   // keyword?: string;
   // page?: number;
-  // take?: number;
+  // limit?: number;
   // sortBy?: TUserSortBy;
   // direction?: "ASC" | "DESC";
   // filter_type?: "all" | "sgt" | "srt" | "sanctions" | "deleted";
@@ -162,13 +162,13 @@ export type TParamsPermission = {
 
 export type TParamsNftOrSaleTransHistory = {
   page: string | number;
-  take: string | number;
+  limit: string | number;
   userId: string | number | string[];
 };
 
 export type TStaminaHpHistoryParams = {
   page: string | number;
-  take: string | number;
+  limit: string | number;
   userId: string | number | string[];
   type: "stamina" | "hp";
 };
@@ -343,7 +343,7 @@ export type TNFTHistoryReturn = {
 
 export type TNFTHistoryRequest = {
   page: number;
-  take: number;
+  limit: number;
   collection: "all" | TCollection;
   searchBy?: "id" | "owner";
   rarity?: RARITY;

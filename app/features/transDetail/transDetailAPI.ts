@@ -45,7 +45,7 @@ export type TTransDetailReturn = {
 
 export type TTransDetailRequest = {
   page: number;
-  take: number;
+  limit: number;
   tokenType?: "all" | "sgt" | "srt";
   typeNft?: "all" | "badge" | "characters" | "equipment";
   searchBy: "nft" | "rarity" | "level" | "mint-count" | "owner" | "seller";
@@ -62,13 +62,13 @@ const _getTransDetail: TRequest<TTransDetailReturn, TTransDetailRequest> = reque
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
 
 const getTransDetail = attachAbortController<TTransDetailReturn, TTransDetailRequest>(
-  _getTransDetail,
+  _getTransDetail
 );
 
 const transDetailAPI = { getTransDetail };

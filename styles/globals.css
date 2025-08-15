@@ -3,6 +3,259 @@
 @tailwind utilities;
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
+/* @font-face {
+    font-family: "Anime Ace";
+    font-style: normal;
+    font-weight: 100;
+    font-display: swap;
+    src: local("Anime Ace"), url("https://fonts.cdnfonts.com/s/54590/animeace.woff") format("woff");
+}
+@font-face {
+    font-family: "Anime Ace";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local("Anime Ace"), url("https://fonts.cdnfonts.com/s/54590/animeace.woff") format("woff");
+}
+@font-face {
+    font-family: "Anime Ace";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: local("Anime Ace"),
+        url("https://fonts.cdnfonts.com/s/54590/animeace_i.woff") format("woff");
+}
+@font-face {
+    font-family: "Anime Ace";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: local("Anime Ace"),
+        url("https://fonts.cdnfonts.com/s/54590/animeace_b.woff") format("woff");
+} */
+@font-face {
+  font-family: "AppleSDGothicNeoBold";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoBold.ttf");
+}
+@font-face {
+  font-family: "AppleSDGothicNeoExtraBold";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoExtraBold.ttf");
+}
+/* @font-face {
+    font-family: "AppleSDGothicNeoH";
+    src: url("/fonts/SD/AppleSDGothicNeoH.ttf");
+} */
+@font-face {
+  font-family: "AppleSDGothicNeoLight";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoLight.ttf");
+}
+@font-face {
+  font-family: "AppleSDGothicNeoMedium";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoMedium.ttf");
+}
+@font-face {
+  font-family: "AppleSDGothicNeoRegular";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoRegular.ttf");
+}
+/* @font-face {
+    font-family: "AppleSDGothicNeo";
+    src: url("/fonts/SD/AppleSDGothicNeoSB.ttf");
+}
+@font-face {
+    font-family: "AppleSDGothicNeo";
+    src: url("/fonts/SD/AppleSDGothicNeoT.ttf");
+} */
+@font-face {
+  font-family: "AppleSDGothicNeoUltraLight";
+  font-display: swap;
+  src: url("/fonts/SD/AppleSDGothicNeoUltraLight.ttf");
+}
+@font-face {
+  font-family: "BaedalMinjokDohyunFont";
+  font-display: swap;
+  src: url("/fonts/BMDOHYEON_ttf.ttf");
+}
+@font-face {
+  font-family: "BaedalMinjokDohyunFont";
+  font-display: swap;
+  src: url("/fonts/BMDOHYEON_otf.otf");
+}
+@font-face {
+  font-family: "Eulyoo1945Regular";
+  font-display: swap;
+  src: url("/fonts/Eulyu-1945/Eulyoo1945Regular.otf");
+}
+@font-face {
+  font-family: "Eulyoo1945SemiBold";
+  font-display: swap;
+  src: url("/fonts/Eulyu-1945/Eulyoo1945SemiBold.otf");
+}
+@font-face {
+  font-family: "BMHANNA11yrRegular";
+  font-display: swap;
+  src: url("/fonts/BMHANNA11yrRegular.otf");
+}
+@font-face {
+  font-family: "BMHANNA11yrRegular";
+  font-display: swap;
+  src: url("/fonts/BMHANNA11yrRegular.ttf");
+}
+@font-face {
+  font-family: "HS봄바람체Regular";
+  font-display: swap;
+  src: url("/fonts/Bombaram/HS봄바람체Regular.otf");
+}
+@font-face {
+  font-family: "HS봄바람체Regular";
+  font-display: swap;
+  src: url("/fonts/Bombaram/HS봄바람체Regular.ttf");
+}
+@font-face {
+  font-family: "LightSuccessorBold";
+  font-display: swap;
+  src: url("/fonts/LightSuccessor/LightSuccessorBold.ttf");
+}
+@font-face {
+  font-family: "LightSuccessorBold";
+  font-display: swap;
+  src: url("/fonts/LightSuccessor/LightSuccessorBold.otf");
+}
+@font-face {
+  font-family: "LightSuccessorRegular";
+  font-display: swap;
+  src: url("/fonts/LightSuccessor/LightSuccessorRegular.otf");
+}
+@font-face {
+  font-family: "LightSuccessorRegular";
+  font-display: swap;
+  src: url("/fonts/LightSuccessor/LightSuccessorRegular.ttf");
+}
+@font-face {
+  font-family: "YoonsonRegular";
+  font-display: swap;
+  src: url("/fonts/Yoonson/YoonsonRegular.ttf");
+}
+@font-face {
+  font-family: "CCWildWordsBoldItalic";
+  font-display: swap;
+  src: url("/fonts/WildWords/CCWildWordsBoldItalic.ttf");
+}
+@font-face {
+  font-family: "CCWildWordsItalic";
+  font-display: swap;
+  src: url("/fonts/WildWords/CCWildWordsItalic.ttf");
+}
+@font-face {
+  font-family: "CCWildWordsRomanRegular";
+  font-display: swap;
+  src: url("/fonts/WildWords/CCWildWordsRomanRegular.ttf");
+}
+@font-face {
+  font-family: "NanumPen";
+  font-display: swap;
+  src: url("/fonts/NanumPen/NanumPen.otf");
+}
+@font-face {
+  font-family: "NanumPen";
+  font-display: swap;
+  src: url("/fonts/NanumPen/NanumPen.ttf");
+}
+@font-face {
+  font-family: "BadaboomRegular";
+  font-display: swap;
+  src: url("/fonts/Badaboom/BadaboomBBRegular.otf");
+}
+@font-face {
+  font-family: "AnimeAce2BoldItalic";
+  font-display: swap;
+  src: url("/fonts/AnimeAce/AnimeAce2BoldItalic.otf");
+}
+@font-face {
+  font-family: "AnimeAce2Italic";
+  font-display: swap;
+  src: url("/fonts/AnimeAce/AnimeAce2Italic.otf");
+}
+@font-face {
+  font-family: "Anime Ace";
+  font-display: swap;
+  src: url("/fonts/AnimeAce/AnimeAce2Regular.otf");
+}
+@font-face {
+  font-family: "KotraHopeRegular";
+  font-display: swap;
+  src: url("/fonts/KotraHope/KotraHopeRegular.otf");
+}
+@font-face {
+  font-family: "KotraHopeRegular";
+  font-display: swap;
+  src: url("/fonts/KotraHope/KotraHopeRegular.ttf");
+}
+@font-face {
+  font-family: "SeoulNamsanMedium";
+  font-display: swap;
+  src: url("/fonts/SeoulNamsan/SeoulNamsanMedium.ttf");
+}
+@font-face {
+  font-family: "SeoulNamsanLight";
+  font-display: swap;
+  src: url("/fonts/SeoulNamsan/SeoulNamsanLight.ttf");
+}
+@font-face {
+  font-family: "SeoulNamsanBold";
+  font-display: swap;
+  src: url("/fonts/SeoulNamsan/SeoulNamsanBold.ttf");
+}
+@font-face {
+  font-family: "SeoulNamsanExtraBold";
+  font-display: swap;
+  src: url("/fonts/SeoulNamsan/SeoulNamsanExtraBold.ttf");
+}
+
+@font-face {
+  font-family: "NanumGothicRegular";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicRegular.otf");
+}
+@font-face {
+  font-family: "NanumGothicRegular";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicRegular.ttf");
+}
+@font-face {
+  font-family: "NanumGothicBold";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicBold.ttf");
+}
+@font-face {
+  font-family: "NanumGothicBold";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicBold.otf");
+}
+@font-face {
+  font-family: "NanumGothicExtraBold";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicExtraBold.ttf");
+}
+@font-face {
+  font-family: "NanumGothicExtraBold";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicExtraBold.otf");
+}
+@font-face {
+  font-family: "NanumGothicLight";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicLight.ttf");
+}
+@font-face {
+  font-family: "NanumGothicLight";
+  font-display: swap;
+  src: url("/fonts/NanumGothic/NanumGothicLight.otf");
+}
 @layer base {
   img {
     @apply inline-block;
@@ -10,7 +263,7 @@
   html {
     font-size: 16px;
   }
-  /* input::-webkit-inner-spin-button {
+  input::-webkit-inner-spin-button {
     -webkit-appearance: none;
   }
   input[type="date"]:required:invalid::-webkit-datetime-edit {
@@ -22,7 +275,7 @@
   input[type="date"]:not(.has-value):before {
     color: rgb(168, 162, 162);
     content: attr(placeholder);
-  } */
+  }
 }
 
 /* CKEditor */
@@ -136,4 +389,96 @@
 
 .ck-content .image.image_resized img {
   width: 100%;
+}
+
+/* Scrollbar */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.transparent-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.transparent-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transparent-scrollbar::-webkit-scrollbar-track {
+  background-color: #ccc;
+}
+
+.transparent-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 10px;
+}
+
+/* Bubble */
+.comic-panel {
+  width: 100%;
+}
+
+.comic-panel::selection {
+  background: transparent;
+}
+
+#panel {
+  position: relative;
+}
+
+.dialogue {
+  position: absolute;
+  text-align: center;
+  padding: 2%;
+  overflow: hidden;
+}
+
+.dialogue .dialogue-content {
+  position: relative;
+}
+
+.dialogue .scaffold {
+  opacity: 1;
+}
+
+svg.comical-generated {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+svg.comical-generated g path {
+  stroke-width: 1.5px;
+  stroke: #472203;
+}
+
+svg.comical-generated g {
+  stroke-width: 1.5px;
+  stroke: #472203;
+}
+.slick-prev,
+.slick-next {
+  top: 47%;
+}
+.slick-prev:before,
+.slick-next:before {
+  display: none;
+}
+
+#panel canvas:first-child {
+  z-index: 20;
+}
+
+#panel div[id^="bubble"] {
+  z-index: 20;
+}
+
+.slider-bg .slick-slide {
+  margin: 0 10px;
 }

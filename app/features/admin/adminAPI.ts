@@ -58,7 +58,7 @@ export type TRegisterOption = {
   delay?: number;
 };
 export type TDeleteOption = { id: string; delay?: number };
-export type TAdminListOption = { keyword?: string; page?: number; take?: number };
+export type TAdminListOption = { keyword?: string; page?: number; limit?: number };
 export type TAdminRequestOptions = {
   user_id?: number;
   category: TCategoryAdminReq;
@@ -89,13 +89,13 @@ const _getAdminList: TRequest<TAdminListReturn, TAdminListOption> = requestCreat
   TAdminListOption
 >((options) => {
   return new Promise((resolve) => {
-    const { keyword, page, take } = options;
+    const { keyword, page, limit } = options;
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/admin`, {
         params: {
           search: keyword,
           page,
-          limit: take,
+          limit: limit,
         },
       })
     );

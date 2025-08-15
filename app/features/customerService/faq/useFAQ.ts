@@ -37,7 +37,7 @@ const useFAQ = () => {
     (params?: TFaqRequestOption) => {
       const paramsValue = removeEmptyElementFromObj({
         page: filters.page,
-        limit: filters.take,
+        limit: filters.limit,
         categoryId: filters.categoryId === -1 ? undefined : filters.categoryId,
         startDate: filters.fromTime,
         endDate: filters.toTime,

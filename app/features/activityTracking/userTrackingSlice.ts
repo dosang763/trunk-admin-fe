@@ -30,7 +30,7 @@ export enum TX_HISTORY_TYPE {
   WITHDRAW_NFT = "withdraw_nft",
 }
 
-export type TKeyFilter = "take" | "page" | "email" | "status";
+export type TKeyFilter = "limit" | "page" | "email" | "status";
 
 export enum ACTIVITY_SUBTYPE {
   BUY_CHARACTER = "BUY_CHARACTER",
@@ -141,6 +141,7 @@ export interface TUserActivityFilters extends TRequestOption {
   from?: string;
   to?: string;
   total?: number;
+  limit?: number;
 }
 
 type TUserActivityTracingState = {
@@ -172,7 +173,7 @@ const initialState: TUserActivityTracingState = {
   filters: {
     email: "",
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     from: moment().format("YYYY-MM-DD"),
     to: moment().format("YYYY-MM-DD"),
     type: "earning",
@@ -196,7 +197,7 @@ const fetchUserActivityTrackingList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const fetchUserActivityTrackingTotalAmount = createAsyncThunk(
@@ -214,7 +215,7 @@ const fetchUserActivityTrackingTotalAmount = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _changeTabHeader: CaseReducer<
@@ -225,13 +226,13 @@ const _changeTabHeader: CaseReducer<
   state.filters = {
     ...state.filters,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   };
 };
 
 const _handleChangeFilter: CaseReducer<TUserActivityTracingState, PayloadAction<TRequestOption>> = (
   state,
-  action,
+  action
 ) => {
   state.filters = {
     ...state.filters,
@@ -262,7 +263,7 @@ const userActivityTrackingSlice = createSlice({
       const list = action.payload.data.map(
         (item: TUserActivityTrackingData | TUserWalletActivity) => {
           return { ...item };
-        },
+        }
       );
 
       switch (state.headerTab) {

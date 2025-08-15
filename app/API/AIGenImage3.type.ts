@@ -2,7 +2,7 @@ import { IMeta } from "../shared/types/type";
 
 export type IReqStoryList3 = {
   page: number;
-  take: number;
+  limit: number;
   hidden?: string;
   search?: string;
   fromTime?: string;

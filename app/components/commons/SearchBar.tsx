@@ -25,7 +25,7 @@ interface IProps {
   callbackApi?: (
     keyword: string,
     page?: number,
-    take?: number,
+    limit?: number,
     sortBy?: TUserSortBy,
     direction?: "ASC" | "DESC"
   ) => Promise<{

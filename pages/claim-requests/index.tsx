@@ -20,7 +20,7 @@ const ClaimRequestPage = () => {
         email: "",
         page: 1,
         status: "0",
-        take: DEFAULT_PAGE_LIMIT,
+        limit: DEFAULT_PAGE_LIMIT,
       }),
     );
     const firstTab = findFirstTab("claim", menuAllowAdminAccess);

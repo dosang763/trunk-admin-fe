@@ -37,7 +37,7 @@ export type TEventListResponse = {
 
 export type TEventListRequest = {
   page: number;
-  take: number;
+  limit: number;
   name?: string;
   type?: "content";
   status?: "upcoming" | "ongoing" | "ended";
@@ -47,7 +47,7 @@ export type TEventListRequest = {
 export type TEventUserListRequest = {
   id?: number;
   page: number;
-  take: number;
+  limit: number;
   email?: string;
   fromTime?: string;
   toTime?: string;
@@ -56,7 +56,7 @@ export type TEventUserListRequest = {
 export type TEventDetailListRequest = {
   id?: number;
   page: number;
-  take: number;
+  limit: number;
   email?: string;
   fromTime?: string;
   toTime?: string;
@@ -73,7 +73,7 @@ const _getEventList: TRequest<TEventListResponse, TEventListRequest> = requestCr
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event`, {
         params: { ...payload },
-      }),
+      })
     );
   });
 });
@@ -117,7 +117,7 @@ const _getEventUserList: TRequest<{}, TEventUserListRequest> = requestCreator<
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event/user-list/${options.id}`, {
         params: { ...payload },
-      }),
+      })
     );
   });
 });
@@ -135,7 +135,7 @@ const _getEventDetailList: TRequest<{}, TEventDetailListRequest> = requestCreato
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event/describe-list/${options.id}`, {
         params: { ...payload },
-      }),
+      })
     );
   });
 });

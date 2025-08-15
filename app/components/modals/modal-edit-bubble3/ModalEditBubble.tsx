@@ -347,7 +347,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
         listFile?.map(async (file) => {
           try {
             const { data } = await FileService.uploadContentImage({ file });
-            return data?.data?.filePath;
+            return data?.data?.publicUrl;
           } catch (err) {
             console.error("Upload failed", file.name, err);
             return null;
@@ -356,10 +356,12 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
       )
     ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-    const urlsSave = responses.map((key) => `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${key}`);
-    console.log("uploadFile-----data-------:", "data");
-    console.log("uploadFile-----urlsSave---:", urlsSave);
-    return urlsSave;
+
+    // const urlsSave = responses.map((key) => `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${key}`);
+    // const urlsSave = responses;
+    // console.log("uploadFile-----data-------:", "data");
+    // console.log("uploadFile-----urlsSave---:", urlsSave);
+    return responses;
   }, []);
 
   const extractTextsWithPositions = (
@@ -442,7 +444,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
       frameHeightImageContainer: editState?.frameHeightImageContainer,
     });
 
-    return response.data;
+    return response.data.data;
   };
 
   const buildEditConfig = (
