@@ -3,7 +3,6 @@ import Cookies from "js-cookie";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { IReqStoryList2, IResListImage2 } from "../API/AIGenImage2.type";
 import { AiImage3Service } from "../API/AIGenImage3";
 import { StoryService } from "../API/StoryService";
 import { IResStoryDetail } from "../API/StoryService.type";
@@ -19,6 +18,7 @@ import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import PlusIconWhite from "./icons/PlusIconWhite";
 import SearchIcon2 from "./icons/SearchIcon2";
 import NewStoryModal from "./modals/NewStoryModal";
+import { IReqStoryList3, IResListImage3 } from "../API/AIGenImage3.type";
 
 const PAGE_LIMIT_ADMIN_COMPANY = 50;
 
@@ -54,7 +54,7 @@ const GenImage3 = () => {
     direction: "ASC",
   });
   const [loading, setLoading] = useState<boolean>(false);
-  const [dataStory, setDataStory] = useState<IResListImage2[]>([]);
+  const [dataStory, setDataStory] = useState<IResListImage3[]>([]);
   const [takePage, setTakePage] = useState(Number(savedSize) || PAGE_LIMIT_ADMIN_COMPANY);
   const [currentPage, setCurrentPage] = useState(Number(query.page) || 1);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -84,7 +84,7 @@ const GenImage3 = () => {
     router.push(`/ai-management/image-3/${storyboardId}`);
   };
 
-  const columns: IColumn<IResListImage2>[] = [
+  const columns: IColumn<IResListImage3>[] = [
     {
       title: "No.",
       dataIndex: "id",
@@ -255,7 +255,7 @@ const GenImage3 = () => {
   const fetchListStory = useCallback(async () => {
     try {
       setLoading(true);
-      const params: IReqStoryList2 = {
+      const params: IReqStoryList3 = {
         page: currentPage,
         take: takePage,
         search: searchKeyword,

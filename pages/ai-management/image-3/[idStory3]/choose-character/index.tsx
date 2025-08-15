@@ -1,4 +1,3 @@
-import { CharacterImages2 } from "@/app/API/AIGenImage2.type";
 import { AiImage3Service } from "@/app/API/AIGenImage3";
 import { CharacterImages3, IResChapter3, IResListImage3 } from "@/app/API/AIGenImage3.type";
 import { Character } from "@/app/API/CharacterService.type";
@@ -90,7 +89,7 @@ const ChooseCharacterPage3 = () => {
         }
         return (
           <div className="flex flex-wrap gap-[5px]">
-            {item?.characters.map((character: CharacterImages2, index: number) => (
+            {item?.characters.map((character: CharacterImages3, index: number) => (
               <div key={index} className="flex items-center space-x-2 font-normal">
                 {character.character}
                 {index < item.characters.length - 1 ? ", " : ""}

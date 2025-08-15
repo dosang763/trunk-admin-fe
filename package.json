@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3005",
     "lint": "next lint",
-    "format": "prettier --write '**/*.{js,jsx,ts,tsx,json,css,scss,md}'"
+    "format": "prettier --write '**/*.{js,jsx,ts,tsx,json,css,scss,md}'",
+    "check-unused-exports": "ts-prune"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-alignment": "^45.0.0",
@@ -101,6 +102,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-unused-imports": "^4.1.4",
     "postcss": "^8.4.16",
+    "ts-prune": "^0.10.3",
     "typescript": "^4.7.4",
     "typescript-eslint": "^8.32.1"
   }

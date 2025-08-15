@@ -1,5 +1,5 @@
-import { IResStoryUsedByCharacter } from "@/app/API/AIGenImage2.type";
 import { AiImage3Service } from "@/app/API/AIGenImage3";
+import { IResStoryUsedByCharacter } from "@/app/API/AIGenImage3.type";
 import { CharacterService } from "@/app/API/CharacterService";
 import { IResDetailCharacter, TypeTraining } from "@/app/API/CharacterService.type";
 import { FileService } from "@/app/API/FileService";

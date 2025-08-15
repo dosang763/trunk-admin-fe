@@ -1,13 +1,18 @@
 import axios, { AxiosRequestConfig } from "axios";
 
-import { IResStoryUsedByCharacter } from "./AIGenImage2.type";
 import { FontSettings } from "../components/ListChapById3";
-import { IReqStoryList3, IResChapter3, IResImage3, IResListImage3 } from "./AIGenImage3.type";
+import {
+  IReqStoryList3,
+  IResChapter3,
+  IResImage3,
+  IResListImage3,
+  IResStoryUsedByCharacter,
+} from "./AIGenImage3.type";
 import { CharactersGeneral3, IBorderConfig } from "./AIChapterService3.type";
 
 export const AiImage3Service = {
   getListStoryImage3: (params?: IReqStoryList3, config?: AxiosRequestConfig) => {
-    return axios.get<IResImage3>(process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story3", {
+    return axios.get<IResImage3>(process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story", {
       params: params,
       ...config,
     });
@@ -19,7 +24,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.post<{ id: number }>(
-      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story3",
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story",
       data,
       config
     );
@@ -33,7 +38,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/${id}`,
       data,
       config
     );
@@ -44,7 +49,7 @@ export const AiImage3Service = {
 
     config?: AxiosRequestConfig
   ) => {
-    return axios.get<IResListImage3>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/${id}`, {
+    return axios.get<IResListImage3>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`, {
       ...config,
     });
   },
@@ -76,7 +81,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/${id}`,
       data,
       config
     );
@@ -84,7 +89,7 @@ export const AiImage3Service = {
 
   updateStatus3: (id: number, config?: AxiosRequestConfig) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/update-hidden/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/update-hidden/${id}`,
       config
     );
   },
@@ -98,7 +103,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.post<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/create-chapter/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/create-chapter/${id}`,
       data,
       config
     );
@@ -119,7 +124,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/add-character/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/add-character/${id}`,
       data,
       config
     );
@@ -147,7 +152,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(
-      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story3/choose-character/${id}`,
+      process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/choose-character/${id}`,
       data,
       config
     );
@@ -155,7 +160,7 @@ export const AiImage3Service = {
 
   removeCharacter3: (id: number, body: { characterUuid: string }, config?: AxiosRequestConfig) => {
     return axios.put<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/remove-character/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/remove-character/${id}`,
       body,
       config
     );
@@ -163,7 +168,7 @@ export const AiImage3Service = {
 
   updateEffects3: (id: number, body: { effects: string[] }, config?: AxiosRequestConfig) => {
     return axios.put<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/update-effects/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/update-effects/${id}`,
       body,
       config
     );
@@ -171,21 +176,21 @@ export const AiImage3Service = {
 
   updateFont3: (id: number, data: FontSettings) => {
     return axios.put<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/update-font-config/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/update-font-config/${id}`,
       data
     );
   },
 
   updateBorderConfig: (id: number, data: IBorderConfig) => {
     return axios.put<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/update-border-config/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/update-border-config/${id}`,
       data
     );
   },
 
   getStoryUsedByCharacter3: (id: number, config?: AxiosRequestConfig) => {
     return axios.get<IResStoryUsedByCharacter[]>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/stories-used-by-character/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/stories-used-by-character/${id}`,
       {
         ...config,
       }
@@ -193,7 +198,7 @@ export const AiImage3Service = {
   },
 
   deleteStoryImage3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/${id}`, {
+    return axios.delete<boolean>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`, {
       ...config,
     });
   },
@@ -203,7 +208,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.post<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/add-ai-letterings/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/add-ai-letterings/${id}`,
       body,
       config
     );
@@ -214,7 +219,7 @@ export const AiImage3Service = {
     config?: AxiosRequestConfig
   ) => {
     return axios.delete<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story3/remove-ai-letterings/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/remove-ai-letterings/${id}`,
       {
         data,
         ...config,

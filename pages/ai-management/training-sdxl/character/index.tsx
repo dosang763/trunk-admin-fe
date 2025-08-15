@@ -1,5 +1,5 @@
-import { IResStoryUsedByCharacter } from "@/app/API/AIGenImage2.type";
 import { AiImage3Service } from "@/app/API/AIGenImage3";
+import { IResStoryUsedByCharacter } from "@/app/API/AIGenImage3.type";
 import { CharacterService } from "@/app/API/CharacterService";
 import { IResDetailCharacter, ISamplePrompts, TypeTraining } from "@/app/API/CharacterService.type";
 import { FileService } from "@/app/API/FileService";
@@ -10,7 +10,6 @@ import Table, { IColumn } from "@/app/components/commons/Table";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
-// import Protector from "@/app/components/layouts/Protector";
 import SampleTable from "@/app/components/SampleTable";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";

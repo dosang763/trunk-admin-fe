@@ -1,10 +1,10 @@
-import React, { useCallback, useRef } from "react";
-import { useRouter } from "next/router";
-import CloseChatIcon from "@/app/components/icons/CloseChatIcon";
+import { AiImage3Service } from "@/app/API/AIGenImage3";
 import { FileService, TUploadOptions } from "@/app/API/FileService";
 import { Button } from "@/app/components/bases/Button";
-import { AiImage2Service } from "@/app/API/AIGenImage2";
+import CloseChatIcon from "@/app/components/icons/CloseChatIcon";
 import PlusIconWhite from "@/app/components/icons/PlusIconWhite";
+import { useRouter } from "next/router";
+import React, { useCallback, useRef } from "react";
 
 interface FormImageProps {
   isGenerating: boolean;
@@ -32,7 +32,7 @@ const FormImage: React.FC<FormImageProps> = ({
 
     const { path } = response.data;
     const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${path}`;
-    await AiImage2Service.updateEffects(Number(idStory), {
+    await AiImage3Service.updateEffects3(Number(idStory), {
       effects: [...uploadedEffectsRef.current, image],
     });
     if (inputRef.current) inputRef.current.value = "";
@@ -48,7 +48,7 @@ const FormImage: React.FC<FormImageProps> = ({
   };
 
   const handleRemoveItem = async (idx: number) => {
-    await AiImage2Service.updateEffects(Number(idStory), {
+    await AiImage3Service.updateEffects3(Number(idStory), {
       effects: [
         ...uploadedEffectsRef.current.slice(0, idx),
         ...uploadedEffectsRef.current.slice(idx + 1),

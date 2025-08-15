@@ -135,7 +135,7 @@ const TrainingStatisticsListFlux = () => {
       const res = await CharacterService.getAllCharacter(TypeTraining.FLUX);
       const data = res;
 
-      const originalOptions: TOption[] = data.data.map((char: Character) => ({
+      const originalOptions: TOption[] = data.data.data.map((char: Character) => ({
         label: char.name,
         value: char.id,
       }));
@@ -149,7 +149,7 @@ const TrainingStatisticsListFlux = () => {
       setCharacterOptions(sortedOptions);
 
       if (statisticFluxId) {
-        const foundCharacter = data.data.find(
+        const foundCharacter = data.data.data.find(
           (char: Character) => char.id === Number(statisticFluxId)
         );
 
