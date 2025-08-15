@@ -1,4 +1,5 @@
 import axios, { AxiosResponse } from "axios";
+import { IData } from "../shared/types/type";
 
 export type UploadFolder =
   | "badge"
@@ -10,7 +11,7 @@ export type UploadFolder =
   | "ai_webtoon"
   | "ai_lettering";
 
-export type TReturnUploadImage = AxiosResponse<{ path: string; thumbnailPath: string }>;
+export type TReturnUploadImage = AxiosResponse<IData<{ path: string }>>;
 export type TReturnMultiUploadImage = AxiosResponse<{
   listPath: string[];
   listPathThumbnail: string[];
@@ -29,7 +30,7 @@ export type TReturnGenerateUploadSignature = AxiosResponse<{
 }>;
 
 export type TUploadOptions = {
-  folder: UploadFolder;
+  folder?: UploadFolder;
   file: File;
 };
 

@@ -16,6 +16,7 @@ const nextConfig = {
       "image.webtoon.sotatek.works",
       "image.smiletoon.com",
       "dev-image.smiletoon.com",
+      "dev-api.smiletoon.com",
     ],
   },
   // webpack(config, { dev, isServer }) {
