@@ -249,7 +249,7 @@ const LoginForm = () => {
         <title>Login</title>
       </Head>
       <div className="max-w-[245px] w-[245px] h-[97px] mb-10 relative">
-        <Image src={"/images/TOO3-banner.webp"} layout="fill" alt="logo" />
+        <Image src={"/images/logo-login.svg"} layout="fill" alt="logo" />
       </div>
       <form
         ref={rfForm}

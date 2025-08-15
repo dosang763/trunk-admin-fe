@@ -65,7 +65,7 @@ export default function Sidebar() {
   return (
     <div
       className={cn(
-        "w-[270px] h-screen sticky top-0 left-0 z-50 shrink-0 grow-0",
+        "w-[270px] h-screen relative top-0 left-0 z-50 shrink-0 grow-0",
         "flex flex-col justify-between items-stretch",
         "transition-[width] duration-500",
         {
@@ -102,7 +102,7 @@ export default function Sidebar() {
                   <Link href="/" passHref>
                     <a className="block w-full h-full relative">
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/star-icon.svg`}
+                        src={"/images/logo-trunk-1.svg"}
                         layout="fill"
                         alt="logo-sm"
                         className="cursor-pointer"

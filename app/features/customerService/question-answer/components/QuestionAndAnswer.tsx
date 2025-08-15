@@ -74,6 +74,15 @@ const QuestionAndAnswer = () => {
 
   const columns: IColumn<TDataListQuestion>[] = [
     {
+      title: "No.",
+      dataIndex: "id",
+      sortable: false,
+      customClassTd: "text-center",
+      render: (text) => {
+        return <>{text?.toString().padStart(2, "0")}</>;
+      },
+    },
+    {
       title: "Submitted Date",
       dataIndex: "createdAt",
       sortable: false,
@@ -282,9 +291,9 @@ const QuestionAndAnswer = () => {
   const handleChangePages = useCallback(
     (value: number | string) => {
       updateFilter({ page: value as number });
-      dispatch(adminQuestionAndAnswerActions.setCurrentPage(+value));
+      fetchQuestionAndAnswer({ page: value as number });
     },
-    [dispatch, updateFilter]
+    [fetchQuestionAndAnswer, updateFilter]
   );
 
   const handleChangeSize = useCallback(
@@ -334,7 +343,7 @@ const QuestionAndAnswer = () => {
             handleChangeItemPerPage={handleChangeSize}
             isDisplayHeaderCenter={true}
             isBorderForNo={false}
-            isRevertIndexNumber={true}
+            displayIndexNumber={false}
             loading={loading}
             propertiesCheckForActiveTr="isRead"
           />

@@ -47,7 +47,7 @@ export class UploadAdapter {
         return reject(response && response.error ? response.error.message : errorText);
       }
       resolve({
-        default: `${process.env.NEXT_PUBLIC_API_URL}${response.data?.filePath}`,
+        default: `${response.data?.publicUrl}`,
       });
 
       if (xhr.upload) {
