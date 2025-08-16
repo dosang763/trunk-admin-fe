@@ -22,6 +22,7 @@ deploy:
 	--exclude .vscode \
 	--exclude .idea \
 	--exclude .env \
+	--exclude .env.dev \
 	--exclude .env.prod \
 	--exclude .env.stg \
 	--exclude node_modules \
@@ -35,6 +36,7 @@ deploy-stg:
 	--exclude .vscode \
 	--exclude .idea \
 	--exclude .env \
+	--exclude .env.dev \
 	--exclude .env.prod \
 	--exclude .env.stg \
 	--exclude node_modules \
@@ -48,6 +50,7 @@ deploy-prod:
 	--exclude .vscode \
 	--exclude .idea \
 	--exclude .env \
+	--exclude .env.dev \
 	--exclude .env.prod \
 	--exclude .env.stg \
 	--exclude node_modules \
@@ -55,7 +58,7 @@ deploy-prod:
 	. sotatek@211.110.64.88:/home/sotatek/trunk/fe-admin-prod/
 	ssh sotatek@211.110.64.88 "cd /home/sotatek/trunk/fe-admin-prod/ && docker compose -f docker-compose-prod.yaml up --build -d"
 
-build: 
+build:
 	git pull
 	docker compose build
 	docker compose up -d
