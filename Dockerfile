@@ -2,14 +2,21 @@
 FROM node:18-alpine AS builder
 WORKDIR /app
 
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    cairo-dev \
+    pango-dev \
+    jpeg-dev \
+    giflib-dev
+
 # Add build argument for environment
 ARG BUILD_ENV=dev
 
 # Copy package files first to leverage Docker cache
 COPY package*.json ./
 RUN npm i -f
-
-
 
 # Copy rest of the code
 COPY . .
