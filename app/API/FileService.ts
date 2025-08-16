@@ -175,4 +175,21 @@ export const FileService = {
         });
     });
   },
+
+  uploadFile: (options: { files: FileList }): Promise<TReturnUploadImage> => {
+    return new Promise((resolve, reject) => {
+      const formData = new FormData();
+      Array.from(options.files).forEach((file) => formData.append("files", file));
+
+      console.log(formData);
+      axios
+        .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/bulk-upload`, formData)
+        .then((data) => {
+          resolve(data);
+        })
+        .catch((err) => {
+          reject(err);
+        });
+    });
+  },
 };

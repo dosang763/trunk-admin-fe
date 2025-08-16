@@ -88,15 +88,16 @@ const UploadFileModal3: React.FC<UploadFileModalProps> = ({
     setIsLoading(true);
     let files: Material[] = [];
     if (filesUpload) {
-      const resUpload = await FileService.uploadMultiFile({
+      const resUpload = await FileService.uploadFile({
         files: filesUpload,
-        folder: "ai_webtoon",
       });
 
-      files = resUpload.data.listPath.map((path: string, index: number) => ({
-        url: process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + path,
-        name: fileNames[index],
-      }));
+      console.log(resUpload);
+
+      // files = resUpload.data.listPath.map((path: string, index: number) => ({
+      //   url: process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + path,
+      //   name: fileNames[index],
+      // }));
     }
 
     const firstFileUrl = files[0]?.url;

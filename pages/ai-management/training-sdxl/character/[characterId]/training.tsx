@@ -247,7 +247,7 @@ const TrainCharacter: NextPage = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Failed",
-            description: (error.response?.data?.message as string[]).join("\n"),
+            description: error.response?.data?.message,
             type: "danger",
           })
         );
