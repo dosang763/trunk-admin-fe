@@ -1,4 +1,4 @@
-import { IData } from "@/app/shared/types/type";
+import { IData, IMeta } from "@/app/shared/types/type";
 
 export type IReqPrepareCharacter = {
   page: number;
@@ -138,6 +138,10 @@ export interface IResListRefined {
 export interface Admin {
   id: number;
   username: string;
+}
+
+export interface IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem> extends IMeta {
+  data: IResPrepareCharacterAllItem[];
 }
 export interface IResPrepareCharacterAllItem {
   id: number;

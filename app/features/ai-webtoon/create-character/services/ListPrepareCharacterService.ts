@@ -8,6 +8,7 @@ import {
   IResListGeneratedPrepare,
   IResListRefinedPrepareCharacter,
   IResponseListPrepareCharacter,
+  IResponseListPrepareCharacterAll,
   IResPrepareCharacter,
   IResPrepareCharacterAllItem,
 } from "../types/ListPrepareCharacterTypes";
@@ -140,7 +141,7 @@ export const AiCharacterService = {
   // #region get list prepare character
 
   getPrepareCharacterAll: (config?: AxiosRequestConfig) => {
-    return axios.get<IResPrepareCharacterAllItem[]>(
+    return axios.get<IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character/all",
       {
         ...config,

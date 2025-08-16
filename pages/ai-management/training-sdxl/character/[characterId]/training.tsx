@@ -274,7 +274,7 @@ const TrainCharacter: NextPage = () => {
 
   const getListPrepareCharacter = useCallback(async () => {
     const res = await AiCharacterService.getPrepareCharacterAll();
-    setPrepareCharacterAll(res.data);
+    setPrepareCharacterAll(res.data.data);
   }, []);
   useEffect(() => {
     getListPrepareCharacter();
