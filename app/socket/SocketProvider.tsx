@@ -1,7 +1,7 @@
 import { useRef, useEffect, PropsWithChildren, useState } from "react";
 import { SocketContext } from "./SocketContext";
-import { Socket } from "socket.io-client";
 import socketInit from "../API/socket";
+import { Socket } from "socket.io-client";
 
 export const SocketProvider = ({ children }: PropsWithChildren) => {
   const socketRef = useRef<Socket | null>(null);

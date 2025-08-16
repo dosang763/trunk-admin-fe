@@ -6,7 +6,7 @@ const socketInit = (token: string): Socket | undefined => {
   if (!token) return; // Return undefined if there is no token
 
   // Initialize the socket connection with configuration options
-  const socket: Socket = io(process.env.NEXT_PUBLIC_SOCKET_URL, {
+  const socket: Socket = io(process.env.NEXT_PUBLIC_API_URL, {
     auth: {
       token: token.startsWith("Bearer ") ? token : `Bearer ${token}`,
     },
