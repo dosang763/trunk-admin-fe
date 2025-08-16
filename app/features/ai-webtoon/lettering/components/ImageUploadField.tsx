@@ -6,7 +6,7 @@ import { Button } from "@/app/components/bases/Button";
 import { Input } from "@/app/components/bases/Input";
 import cn from "classnames";
 import { ImageItem } from "../hooks/useLetteringUploadPage";
-import Image from "next/image";
+// import ImageNext from "next/image";
 
 interface Props {
   images: ImageItem[];
@@ -33,13 +33,20 @@ export const ImageUploadField: React.FC<Props> = ({
         {images.map((image, index) => (
           <div key={index}>
             <div className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]">
-              <Image
+              <img
                 src={image.thumbnailUrl}
                 alt=""
                 style={{ objectFit: "cover", position: "absolute", top: 0, left: 0 }}
-                width={"100%"}
-                height={"100%"}
+                className="w-full h-full"
               />
+
+              {/* <ImageNext
+                className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
+                src={image.thumbnailUrl}
+                width={74}
+                height={74}
+                objectFit="cover"
+              /> */}
               <Input
                 type="checkbox"
                 value={image.thumbnailUrl}

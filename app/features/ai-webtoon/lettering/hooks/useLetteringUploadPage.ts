@@ -115,7 +115,10 @@ export const useLetteringUploadPage = () => {
       // ]);
 
       const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
-      const thumbnailUrls = responses.map((key) => `${IMAGE_PATH}${key.thumbnailPath}`);
+      // const thumbnailUrls = responses.map((key) => `${IMAGE_PATH}${key.thumbnailPath}`); // Todo
+      const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
+
+      console.log(thumbnailUrls);
 
       setSelectedImages((prev) => [
         ...prev,
