@@ -102,12 +102,6 @@ const AddCharacterFluxPage: NextPage = () => {
     let avatarUrl = avatarPreview;
 
     if (filesUpload) {
-      // const resUpload = await FileService.uploadMultiImage({
-      //   files: filesUpload,
-      //   folder: "ai_webtoon",
-      // });
-      // avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath[0];
-
       const responses = (
         await Promise.all(
           Array.from(filesUpload || []).map(async (file) => {

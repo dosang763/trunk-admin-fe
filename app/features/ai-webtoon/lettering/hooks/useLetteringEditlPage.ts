@@ -1,14 +1,14 @@
 import { FileService } from "@/app/API/FileService";
 import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import { resizeImageWithCanvas } from "@/app/utils/utils";
-import axios from "axios";
+// import { resizeImageWithCanvas } from "@/app/utils/utils";
+// import axios from "axios";
 import { find } from "lodash";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { uuid } from "uuidv4";
+// import { uuid } from "uuidv4";
 import { LetteringService } from "../services/LetteringService";
 import { DataDetailLettering } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
@@ -66,35 +66,31 @@ export function useLetteringEditPage() {
     try {
       setIsUploading(true);
       clearError();
-
-      const thumbnail = await resizeImageWithCanvas(file, 500, 1000, "file");
-
-      const key = `${uuid()}-${file.name.replace(/\s+/g, "")}`;
       const name = file.name.split(".").slice(0, -1).join(".");
       const extension = file.name.split(".").pop() || "";
 
-      const { data } = await FileService.generateUploadSignature({
-        keys: [key],
-        folder: "ai_lettering",
-      });
+      const responses = (
+        await Promise.all(
+          Array.from([file]).map(async (file) => {
+            try {
+              const { data } = await FileService.uploadContentImage({ file });
+              return data?.data;
+            } catch (err) {
+              console.error("Upload failed", file.name, err);
+              return null;
+            }
+          })
+        )
+      ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      await Promise.all([
-        axios.put(data.urls[0], file, {
-          headers: { "Content-Type": "image/jpeg" },
-        }),
-        axios.put(data.thumbnailUrls[0], thumbnail, {
-          headers: { "Content-Type": "image/jpeg" },
-        }),
-      ]);
-
-      const imageUrl = `${IMAGE_PATH}/ai_lettering/${key}`;
-      const thumbnailUrl = `${IMAGE_PATH}/ai_lettering/thumbnail/${key}`;
+      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
+      const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
 
       const imageData = {
         name,
         extension,
-        url: imageUrl,
-        thumbnailUrl,
+        url: imageUrls[0],
+        thumbnailUrl: thumbnailUrls[0],
       };
 
       setImage(imageData);
