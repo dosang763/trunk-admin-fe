@@ -719,12 +719,17 @@ const TrainingTable = memo(
                   setIsModalOpen(true);
                 }}
               >
-                <Image
+                {/* <Image
                   src={item.url || ""}
                   alt=""
                   width={100}
                   height={100}
                   className="object-cover rounded"
+                /> */}
+
+                <div
+                  className="w-[100px] h-[100px] bg-cover bg-center bg-no-repeat"
+                  style={{ backgroundImage: `url(${item.url})` }}
                 />
               </div>
             );

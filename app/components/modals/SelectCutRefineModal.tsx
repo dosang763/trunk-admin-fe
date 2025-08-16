@@ -72,6 +72,8 @@ const SelectCutRefineModal: React.FC<SelectCutRefineModalProps> = ({
   if (!isOpen) return null;
   let displayIndex = 0;
 
+  console.log(listGenerated);
+
   return (
     <ModalUI
       isOpen={isOpen}
