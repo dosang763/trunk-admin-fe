@@ -21,7 +21,7 @@ import {
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { resizeTextareaByContent } from "@/app/utils/utils";
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
 import cn from "classnames";
 import Cookies from "js-cookie";
 import moment from "moment";
@@ -157,30 +157,22 @@ const TrainCharacter: NextPage = () => {
           setIsUploading(false);
           return;
         }
-        // Gen link S3 from BE
-        const keys = Array.from(files).map((e) => {
-          const fileName = e.name.replace(/\s+/g, "");
-          return uuidv4() + "-" + fileName;
-        });
-        const res = await FileService.generateUploadSignature({
-          keys,
-          folder: "ai_webtoon",
-        });
 
-        const urls = res.data.urls;
-
-        // Upload to S3
-        await Promise.all(
-          urls.map((url, index) =>
-            axios.put(url, files[index], {
-              headers: {
-                "Content-Type": "image/jpeg",
-              },
+        const responses = (
+          await Promise.all(
+            Array.from(files).map(async (file) => {
+              try {
+                const { data } = await FileService.uploadContentImage({ file });
+                return data?.data;
+              } catch (err) {
+                console.error("Upload failed", file.name, err);
+                return null;
+              }
             })
           )
-        );
+        ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-        const urlsSave = keys.map((key) => `${IMAGE_PATH}/ai_webtoon/${key}`);
+        const urlsSave = responses.map((key) => `${key.publicUrl}`);
 
         const newImages = urlsSave.map<ImageItem>((path) => ({
           id: uuidv4(),

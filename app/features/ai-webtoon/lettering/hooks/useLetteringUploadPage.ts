@@ -73,11 +73,6 @@ export const useLetteringUploadPage = () => {
 
     try {
       setIsUploading(true);
-      // const thumbnails = await Promise.all(
-      //   fileArray.map((file) => resizeImageWithCanvas(file, 500, 1000, "file"))
-      // );
-
-      // const keys = fileArray.map((file) => `${uuid()}-${file.name.replace(/\s+/g, "")}`);
       const names = fileArray.map((file) => file.name.split(".").slice(0, -1).join("."));
       const extensions = fileArray.map((file) => file.name.split(".").pop() || "");
       clearError();
@@ -96,26 +91,8 @@ export const useLetteringUploadPage = () => {
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      // const { data } = await FileService.generateUploadSignature({
-      //   keys,
-      //   folder: "ai_lettering",
-      // });
-
-      // await Promise.all([
-      //   ...data.urls.map((url: string, i: number) =>
-      //     axios.put(url, fileArray[i], {
-      //       headers: { "Content-Type": "image/jpeg" },
-      //     })
-      //   ),
-      //   ...data.thumbnailUrls.map((url: string, i: number) =>
-      //     axios.put(url, thumbnails[i], {
-      //       headers: { "Content-Type": "image/jpeg" },
-      //     })
-      //   ),
-      // ]);
-
       const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
-      const thumbnailUrls = responses.map((key) => `${IMAGE_PATH}${key.thumbnailPath}`);
+      const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
 
       setSelectedImages((prev) => [
         ...prev,

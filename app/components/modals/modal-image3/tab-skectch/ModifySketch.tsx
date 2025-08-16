@@ -359,14 +359,6 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
     const dataTransfer = new DataTransfer();
     dataTransfer.items.add(maskFile);
 
-    // Upload the mask image
-    // const response = await FileService.uploadMultiImage({
-    //   files: dataTransfer.files,
-    //   folder: "ai_webtoon",
-    // });
-
-    // const maskImageLink = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + response.data.listPath[0];
-
     const responses = (
       await Promise.all(
         Array.from(dataTransfer.files || []).map(async (file) => {

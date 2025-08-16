@@ -124,35 +124,6 @@ const ListSketch: React.FC<ListSketchProps> = ({
         }
       });
 
-      // Convert DataTransfer to FileList
-      // const fileList = dataTransfer.files;
-
-      // // Use fileList in your upload function
-      // const response = await FileService.uploadMultiImage({
-      //   files: fileList,
-      //   folder: "ai_webtoon",
-      // });
-      // const imageUrls = response.data.listPath;
-
-      // // Get dimensions for each image
-      // const urlsSave = await Promise.all(
-      //   imageUrls.map(async (url) => {
-      //     const img = new Image();
-      //     const fullUrl = `${IMAGE_PATH}/${url}`;
-
-      //     return new Promise<ISaveSketchImageRequest>((resolve) => {
-      //       img.onload = () => {
-      //         resolve({
-      //           image: fullUrl,
-      //           imageHeight: img.height,
-      //           imageWidth: img.width,
-      //         });
-      //       };
-      //       img.src = fullUrl;
-      //     });
-      //   })
-      // );
-
       const fileDimensions = await Promise.all(
         Array.from(files).map((file) => {
           return new Promise<{ file: File; width: number; height: number }>((resolve, reject) => {
@@ -179,15 +150,11 @@ const ListSketch: React.FC<ListSketchProps> = ({
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const urlsSave: ISaveSketchImageRequest[] = responses.map(
-        ({ filePath, width, height }) => ({
-          image: `${IMAGE_PATH}${filePath}`,
-          imageWidth: width,
-          imageHeight: height,
-        })
-      );
-
-
+      const urlsSave: ISaveSketchImageRequest[] = responses.map(({ filePath, width, height }) => ({
+        image: `${IMAGE_PATH}${filePath}`,
+        imageWidth: width,
+        imageHeight: height,
+      }));
 
       const responseSave = await AIChapterService3.saveSketchImage(cutId, {
         images: urlsSave,
@@ -242,10 +209,11 @@ const ListSketch: React.FC<ListSketchProps> = ({
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Selection Success",
-              description: `${sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? "Controlnet Canny"
-                : "Controlnet Depth"
-                } image selected successfully`,
+              description: `${
+                sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+                  ? "Controlnet Canny"
+                  : "Controlnet Depth"
+              } image selected successfully`,
               type: "success",
             })
           );
@@ -290,10 +258,11 @@ const ListSketch: React.FC<ListSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Success",
-            description: `${sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-              ? "Controlnet Canny"
-              : "Controlnet Depth"
-              } image deleted successfully`,
+            description: `${
+              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+                ? "Controlnet Canny"
+                : "Controlnet Depth"
+            } image deleted successfully`,
             type: "success",
           })
         );
@@ -332,8 +301,9 @@ const ListSketch: React.FC<ListSketchProps> = ({
         {listSketchImage.map((item, index) => (
           <div key={item.image} className={"cursor-pointer  group relative"}>
             <div
-              className={`relative border rounded-md overflow-hidden ${selectedImage === item.image ? "border-primary" : "border-[#171717/20]"
-                }`}
+              className={`relative border rounded-md overflow-hidden ${
+                selectedImage === item.image ? "border-primary" : "border-[#171717/20]"
+              }`}
             >
               <img
                 src={item.image}
@@ -368,8 +338,9 @@ const ListSketch: React.FC<ListSketchProps> = ({
           ref={inputRef}
         />
         <Button
-          className={`cursor-pointer btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] text-[14px] font-bold ${isLoading ? "opacity-50 cursor-not-allowed" : ""
-            }`}
+          className={`cursor-pointer btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] text-[14px] font-bold ${
+            isLoading ? "opacity-50 cursor-not-allowed" : ""
+          }`}
           onClick={() => inputRef.current?.click()}
           disabled={isLoading}
         >

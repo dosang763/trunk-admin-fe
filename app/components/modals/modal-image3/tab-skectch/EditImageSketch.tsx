@@ -391,12 +391,6 @@ const EditImageSketch: React.FC<EditImageSketchProps> = ({
           });
           const dataTransfer = new DataTransfer();
           dataTransfer.items.add(editSketchFile);
-          // upload image s3
-          // const resUpload = await FileService.uploadMultiImage({
-          //   files: dataTransfer.files,
-          //   folder: "ai_webtoon",
-          // });
-          // const linkEditUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath;
 
           const responses = (
             await Promise.all(
@@ -413,7 +407,7 @@ const EditImageSketch: React.FC<EditImageSketchProps> = ({
           ).filter((res): res is NonNullable<typeof res> => res !== null);
 
           const maskImageLink = responses[0];
-          // save image to db          
+          // save image to db
           const resSave = await AIChapterService3.saveSketchImage(cutId, {
             images: [
               {
