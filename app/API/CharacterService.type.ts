@@ -46,7 +46,7 @@ export interface IResDetailCharacter {
   percent?: string;
   countImage?: number;
   isTesting?: boolean;
-  images?: any[];
+  imagesTraineds?: any[];
   aiWebtoonPrepareCharacter?: AIWebtoonPrepareCharacter;
   //add
   storiesIdUsed?: number[];
@@ -111,7 +111,7 @@ export interface Character {
   countImage?: number;
   type?: string;
   stories2IdUsed?: null;
-  stories3IdUsed?: null;
+  storiesIdUsed?: null;
   imagesPreparingTraining?: string;
   descriptionPromptPreparingTraining?: string;
   trainingOrderTime?: Date;
