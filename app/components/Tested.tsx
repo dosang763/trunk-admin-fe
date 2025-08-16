@@ -8,6 +8,7 @@ import {
   EAiWebtoonCharacterType,
   IResTested,
 } from "../API/Testing.type";
+import { MAX_LIMIT } from "../constants/constant";
 import { modalSliceActions } from "../features/modal/modal";
 import { useAppDispatch } from "../hooks/common";
 import ConfigurationSection from "./commons/ConfigurationSection";
@@ -26,7 +27,7 @@ const Tested = ({ type }: { type: EAiWebtoonCharacterType }) => {
   const getListTested = useCallback(async () => {
     const res = await TestingService.characterTested({
       page: 1,
-      limit: 99999,
+      limit: MAX_LIMIT,
       type,
     });
     setListTested(res.data.data);
@@ -90,8 +91,9 @@ const Tested = ({ type }: { type: EAiWebtoonCharacterType }) => {
             listTested.map((item, index) => (
               <ConfigurationSection
                 key={item.id}
-                title={`${index + 1}) ${moment(item.createdAt).format("DD/MM/YYYY h:mm A")} - ${item.administrator.username
-                  } (Total ${item.images.length} images)`}
+                title={`${index + 1}) ${moment(item.createdAt).format("DD/MM/YYYY h:mm A")} - ${
+                  item.administrator.username
+                } (Total ${item.images.length} images)`}
                 isLoading={loading}
                 isButtonUpdate={false}
                 contentProps={{

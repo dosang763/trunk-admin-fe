@@ -1,14 +1,11 @@
-import axios from "axios";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { uuid } from "uuidv4";
 
 import { FileService } from "@/app/API/FileService";
 import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import { resizeImageWithCanvas } from "@/app/utils/utils";
 import { find } from "lodash";
 import { LetteringService } from "../services/LetteringService";
 import { TFormValuesUpload } from "../services/LetteringService.type";
@@ -76,36 +73,49 @@ export const useLetteringUploadPage = () => {
 
     try {
       setIsUploading(true);
-      const thumbnails = await Promise.all(
-        fileArray.map((file) => resizeImageWithCanvas(file, 500, 1000, "file"))
-      );
+      // const thumbnails = await Promise.all(
+      //   fileArray.map((file) => resizeImageWithCanvas(file, 500, 1000, "file"))
+      // );
 
-      const keys = fileArray.map((file) => `${uuid()}-${file.name.replace(/\s+/g, "")}`);
+      // const keys = fileArray.map((file) => `${uuid()}-${file.name.replace(/\s+/g, "")}`);
       const names = fileArray.map((file) => file.name.split(".").slice(0, -1).join("."));
       const extensions = fileArray.map((file) => file.name.split(".").pop() || "");
-
       clearError();
 
-      const { data } = await FileService.generateUploadSignature({
-        keys,
-        folder: "ai_lettering",
-      });
-
-      await Promise.all([
-        ...data.urls.map((url: string, i: number) =>
-          axios.put(url, fileArray[i], {
-            headers: { "Content-Type": "image/jpeg" },
+      const responses = (
+        await Promise.all(
+          Array.from(fileArray).map(async (file) => {
+            try {
+              const { data } = await FileService.uploadContentImage({ file });
+              return data?.data;
+            } catch (err) {
+              console.error("Upload failed", file.name, err);
+              return null;
+            }
           })
-        ),
-        ...data.thumbnailUrls.map((url: string, i: number) =>
-          axios.put(url, thumbnails[i], {
-            headers: { "Content-Type": "image/jpeg" },
-          })
-        ),
-      ]);
+        )
+      ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const imageUrls = keys.map((key) => `${IMAGE_PATH}/ai_lettering/${key}`);
-      const thumbnailUrls = keys.map((key) => `${IMAGE_PATH}/ai_lettering/thumbnail/${key}`);
+      // const { data } = await FileService.generateUploadSignature({
+      //   keys,
+      //   folder: "ai_lettering",
+      // });
+
+      // await Promise.all([
+      //   ...data.urls.map((url: string, i: number) =>
+      //     axios.put(url, fileArray[i], {
+      //       headers: { "Content-Type": "image/jpeg" },
+      //     })
+      //   ),
+      //   ...data.thumbnailUrls.map((url: string, i: number) =>
+      //     axios.put(url, thumbnails[i], {
+      //       headers: { "Content-Type": "image/jpeg" },
+      //     })
+      //   ),
+      // ]);
+
+      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
+      const thumbnailUrls = responses.map((key) => `${IMAGE_PATH}${key.thumbnailPath}`);
 
       setSelectedImages((prev) => [
         ...prev,

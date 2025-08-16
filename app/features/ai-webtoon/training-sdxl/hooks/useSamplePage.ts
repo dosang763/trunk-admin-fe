@@ -45,7 +45,7 @@ export const useSamplePage = () => {
       if (showLoading) setLoading(true);
       try {
         const res = await SamplePageService.getDetailSampleById(characterId);
-        setSampleDetails(res.data);
+        setSampleDetails(res.data.data);
       } catch (err) {
         console.error("Error fetching sample details:", err);
       } finally {

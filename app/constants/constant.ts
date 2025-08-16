@@ -92,6 +92,7 @@ export const REG_EXP = {
 };
 
 export const PAGE_LIMIT_ADMIN_COMPANY = 50;
+export const MAX_LIMIT = 100;
 
 export const BASE_MODEL_OPTIONS = [
   { label: "Flux Normal", value: EAiBaseModelInpaintType.FLUX_NORMAL },

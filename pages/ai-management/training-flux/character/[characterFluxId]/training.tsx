@@ -12,6 +12,7 @@ import TrainingIcon from "@/app/components/icons/TrainingIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
+import { MAX_LIMIT } from "@/app/constants/constant";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
   IGeneratedPrepare,
@@ -325,10 +326,10 @@ const TrainCharacterFlux: NextPage = () => {
             prevImages.map((img) =>
               promptMap[img.url]
                 ? {
-                  ...img,
-                  prompt: promptMap[img.url],
-                  isGenerated: true,
-                }
+                    ...img,
+                    prompt: promptMap[img.url],
+                    isGenerated: true,
+                  }
                 : img
             )
           );
@@ -596,7 +597,7 @@ const TrainTrained = ({ characterId }: { characterId: string }) => {
     try {
       setLoading(true);
       const params = {
-        limit: 999999,
+        limit: MAX_LIMIT,
         page: 1,
         aiWebtoonCharacterId: Number(characterId),
       };
@@ -634,8 +635,9 @@ const TrainTrained = ({ characterId }: { characterId: string }) => {
           listTraining.map((item, index) => (
             <ConfigurationSection
               key={item.id}
-              title={`${index + 1}) ${moment(item.createdAt).format("DD-MM-YYYY")} (Total ${item.images.length
-                } images)`}
+              title={`${index + 1}) ${moment(item.createdAt).format("DD-MM-YYYY")} (Total ${
+                item.images.length
+              } images)`}
               isLoading={loading}
               isButtonUpdate={false}
               contentProps={{

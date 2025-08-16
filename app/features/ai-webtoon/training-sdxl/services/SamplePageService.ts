@@ -1,9 +1,9 @@
 import axios, { AxiosRequestConfig } from "axios";
-import { AiWebtoonModel } from "../types/SampleTypes";
+import { AiWebtoonModel, IResAiWebtoonModel } from "../types/SampleTypes";
 
 export const SamplePageService = {
   getDetailSampleById: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<AiWebtoonModel[]>(
+    return axios.get<IResAiWebtoonModel<AiWebtoonModel>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-character/list-log-model-training-by-character/${id}`,
       {
         ...config,
