@@ -1,17 +1,30 @@
+import { IMeta } from "@/app/shared/types/type";
+
+export interface IResponse<T> extends IMeta {
+  data: T;
+}
+
 import { IResponseData } from "@/app/shared/types/type";
 
+export interface IResponse<T> extends IMeta {
+  data: T;
+}
+
 export interface GenreInfo {
-  createdAt: string;
-  deletedAt: null;
   id: number;
-  name: string;
+  title: string;
+  priority: number;
+  createdAt: string;
   updatedAt: string;
+  deletedAt: string | null;
+  isDefault?: boolean;
+  name: string;
 }
 
 export type TGenreResponse = IResponseData<GenreInfo[]>;
 
 export type GenreCreateRequest = {
-  name: string;
+  title: string;
 };
 
 export type GenresCreateResponse = {

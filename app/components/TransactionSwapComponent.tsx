@@ -192,7 +192,7 @@ const TransactionSwapConponent = () => {
         swapRequestActions.setFilter({
           ...filters,
           page,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -205,7 +205,7 @@ const TransactionSwapConponent = () => {
         const res = await swapRequestAPI.fetchSwapRequestLists({
           email: email,
           page: page ? page : 1,
-          take: filters.take,
+          limit: filters.limit,
         });
         return {
           total: res.data.total,
@@ -273,7 +273,7 @@ const TransactionSwapConponent = () => {
   useEffect(() => {
     const args = removeEmptyElementFromObj({ ...filters });
     dispatch(swapRequestAsyncActions.fetchSwapRequestList(args));
-  }, [dispatch, filters.page, filters.take]);
+  }, [dispatch, filters.page, filters.limit]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
@@ -342,7 +342,7 @@ const TransactionSwapConponent = () => {
           textNoDataSearch="No users found for this search"
           handleChangePage={handleChangePage}
           isQuery={!!filters.email}
-          filter={{ ...filters, size: filters.take }}
+          filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           displayTotal={true}
           isRevertIndexNumber={true}

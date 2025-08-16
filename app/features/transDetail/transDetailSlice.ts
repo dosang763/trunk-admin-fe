@@ -9,7 +9,7 @@ export interface IFiltersTransDetail {
   total: number;
   totalPage: number;
   page: number;
-  take: number;
+  limit: number;
   fromTime: string;
   toTime: string;
   tokenType: "all" | "sgt" | "srt";
@@ -46,7 +46,7 @@ const initialState: TTransDetailState = {
     total: 0,
     totalPage: 1,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     // fromTime: moment().format("YYYY-MM-DD"),
     fromTime: "",
     // toTime: moment().format("YYYY-MM-DD"),
@@ -101,7 +101,7 @@ const transDetailSlice = createSlice({
         state.filters.total = action.payload.total;
         state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
         const list = action.payload.data.map((item) => {
           let paymentMethod = "FLKZ";
           let cointsSpent: number | string = 0;

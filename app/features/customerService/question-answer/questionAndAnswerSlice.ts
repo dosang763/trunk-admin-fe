@@ -30,7 +30,7 @@ export interface TQuestionAndAnswerFilters {
   searchType: string;
   keyword: string;
   page: number;
-  take: number;
+  limit: number;
   isRead: string;
   total?: number;
 }
@@ -78,7 +78,7 @@ export type TDataListQuestion = {
 export type TListQuestion = {
   data: TDataListQuestion[];
   page: number;
-  take: number;
+  limit: number;
   total: number;
 };
 
@@ -144,7 +144,7 @@ const initialState: TQuestionAndAnswerState = {
     searchType: "title",
     keyword: "",
     page: 1,
-    take: 20,
+    limit: 20,
     total: 0,
     isRead: "all",
   },

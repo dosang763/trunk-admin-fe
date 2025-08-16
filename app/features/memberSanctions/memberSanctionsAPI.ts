@@ -48,7 +48,7 @@ type TMemberSanctionsInfoData = {
 
 export type TGetMemberSanctionsInfoRequest = {
   page: number;
-  take: number;
+  limit: number;
   userId: number;
 };
 

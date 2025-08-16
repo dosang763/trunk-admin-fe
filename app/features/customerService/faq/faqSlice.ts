@@ -28,7 +28,7 @@ const initialState: TFaqState = {
   filters: {
     total: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     totalPage: 1,
     fromTime: "",
     toTime: "",

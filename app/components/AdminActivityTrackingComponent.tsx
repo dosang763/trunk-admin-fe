@@ -122,12 +122,12 @@ const AdminActivityTrackingComponent = () => {
   const paramsQuery = useMemo(() => {
     return removeEmptyElementFromObj({
       page: filters.page,
-      take: filters.take,
+      limit: filters.limit,
       type: headerTab,
       from: filters.from,
       to: filters.to,
     });
-  }, [filters.from, filters.page, filters.take, filters.to, headerTab]);
+  }, [filters.from, filters.page, filters.limit, filters.to, headerTab]);
 
   const paramsDebounce = useDebounce(paramsQuery, 400);
 
@@ -149,7 +149,7 @@ const AdminActivityTrackingComponent = () => {
         adminActivityTracingActions.handleChangeFilter({
           ...filters,
           page,
-          take: size,
+          limit: size,
         }),
       );
     },
@@ -213,9 +213,9 @@ const AdminActivityTrackingComponent = () => {
                 <>
                   <div className="flex w-full border-b last:border-b-0 text-[#171717]/90">
                     <div className="px-4 py-[19px] flex-1">
-                      {(filters?.page - 1) * (filters.take || 10) + index + 1 < 10
-                        ? `0${(filters?.page - 1) * (filters.take || 10) + index + 1}`
-                        : `${(filters?.page - 1) * (filters.take || 10) + index + 1}`}
+                      {(filters?.page - 1) * (filters.limit || 10) + index + 1 < 10
+                        ? `0${(filters?.page - 1) * (filters.limit || 10) + index + 1}`
+                        : `${(filters?.page - 1) * (filters.limit || 10) + index + 1}`}
                     </div>
                     <div className="px-4 py-[19px] flex-[2] text-center whitespace-nowrap">
                       {moment(config.createdAt).format("YYYY-MM-DD HH:mm:ss")}
@@ -261,7 +261,7 @@ const AdminActivityTrackingComponent = () => {
           <Pagination
             currentPage={filters.page}
             totalItems={total}
-            itemPerPage={filters.take}
+            itemPerPage={filters.limit}
             onChangePage={handleChangePage}
             onChangeItemPerPage={handleChangeItemPerPage}
           />

@@ -20,14 +20,14 @@ export type TDeleteScheduleBody = {
 
 export type TParamsSchedule = {
   page: number;
-  take: number;
+  limit: number;
   from: string;
   to: string;
 };
 
 export type TParamsOverallStatistics = {
   page?: number;
-  take?: number;
+  limit?: number;
   from?: string;
   to?: string;
 };
@@ -59,12 +59,12 @@ const _fetchScheduleUpdate: TRequest<TScheduleUpdateReturn> = requestCreator<
 
 const _fetchScheduleUpdateLogs: TRequest<TScheduleUpdateLogReturn, TParamsSchedule> =
   requestCreator<TScheduleUpdateLogReturn, TParamsSchedule>((options: TParamsSchedule) => {
-    const { page, take, from, to } = options;
+    const { page, limit, from, to } = options;
     return new Promise((resolve) => {
       resolve(
         axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/logs?page=${page}&take=${take}&fromTime=${from}&toTime=${to}`,
-        ),
+          `${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/logs?page=${page}&limit=${limit}&fromTime=${from}&toTime=${to}`
+        )
       );
     });
   });
@@ -82,20 +82,20 @@ const _deleteScheduleUpdate: TRequest<TUpdateSwapConfigReturn, TDeleteScheduleBo
   requestCreator<TUpdateSwapConfigReturn, TDeleteScheduleBody>((options: TDeleteScheduleBody) => {
     return new Promise((resolve) => {
       resolve(
-        axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/${options.id}`),
+        axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/${options.id}`)
       );
     });
   });
 
 const fetchScheduleUpdate = attachAbortController<TScheduleUpdateReturn>(_fetchScheduleUpdate);
 const fetchScheduleUpdateLogs = attachAbortController<TScheduleUpdateLogReturn, TParamsSchedule>(
-  _fetchScheduleUpdateLogs,
+  _fetchScheduleUpdateLogs
 );
 const addScheduleUpdate = attachAbortController<TUpdateSwapConfigReturn, TUpdateScheduleBody>(
-  _addScheduleUpdate,
+  _addScheduleUpdate
 );
 const deleteScheduleUpdate = attachAbortController<TUpdateSwapConfigReturn, TDeleteScheduleBody>(
-  _deleteScheduleUpdate,
+  _deleteScheduleUpdate
 );
 
 const scheduleAPI = {

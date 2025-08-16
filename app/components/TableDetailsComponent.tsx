@@ -160,9 +160,8 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     if (record.tx)
       return (
         <a
-          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${
-            record.tx
-          }`}
+          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${record.tx
+            }`}
           target="blank"
           className="text-[#00A0F2]"
         >
@@ -472,9 +471,8 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       sortable: false,
       render: (text) =>
         text
-          ? `${formatIntBalance(Number(text) / 60, 2)} ${
-              Number(text) / 60 === 1 ? "minute" : "minutes"
-            }`
+          ? `${formatIntBalance(Number(text) / 60, 2)} ${Number(text) / 60 === 1 ? "minute" : "minutes"
+          }`
           : "-",
     },
     {
@@ -929,7 +927,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         getNFTTransactionHistory({
           ...params,
           page: 1,
-          take: nftTransHisDetailFilter.size,
+          limit: nftTransHisDetailFilter.size,
           userId: id,
         })
       );
@@ -944,7 +942,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       const res = await userAPI.getNFTTransactionHistory({
         ...params,
         page: 1,
-        take: nftTransHisDetailFilter.size,
+        limit: nftTransHisDetailFilter.size,
         userId: id,
         search: nftTransHisDetailFilter.search,
         searchBy: nftTransHisDetailFilter.searchBy,
@@ -1057,7 +1055,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         userActivityAsyncActions.fetchUserActivityTrackingList({
           ...params,
           page: 1,
-          take: tokenListFilters.size,
+          limit: tokenListFilters.size,
           userId: Number(id),
         })
       );
@@ -1079,7 +1077,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             userAsyncActions.getNFTHistory({
               page: nftHistoryFilter.page,
-              take: nftHistoryFilter.size,
+              limit: nftHistoryFilter.size,
               collection: "all",
               userId: Number(id),
             })
@@ -1095,7 +1093,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
             getNFTTransactionHistory({
               ...nftTransHisDetailFilter,
               page: nftTransHisDetailFilter.page,
-              take: nftTransHisDetailFilter.size,
+              limit: nftTransHisDetailFilter.size,
               userId: id,
             })
           ),
@@ -1109,7 +1107,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             getSaleInformation({
               page: saleInformation.page,
-              take: saleInformation.size,
+              limit: saleInformation.size,
               userId: id,
             })
           ),
@@ -1124,7 +1122,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
             userActivityAsyncActions.fetchUserActivityTrackingList({
               ...tokenListFilters,
               page: tokenListFilters.page,
-              take: tokenListFilters.size,
+              limit: tokenListFilters.size,
               userId: Number(id),
             })
           ),
@@ -1138,7 +1136,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             swapRequestAsyncActions.fetchSwapRequestList({
               page: tokenSwap.page,
-              take: tokenSwap.size,
+              limit: tokenSwap.size,
               userId: Number(id),
             })
           ),
@@ -1152,7 +1150,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             userAsyncActions.getWalletTransactionHistory({
               page: walletTransactionHistory.page,
-              take: walletTransactionHistory.size,
+              limit: walletTransactionHistory.size,
               userId: Number(id),
               type: "wallet",
             })
@@ -1167,7 +1165,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             userAsyncActions.getQAByUserId({
               page: inquiryHistory.page,
-              take: inquiryHistory.size,
+              limit: inquiryHistory.size,
               id: Number(id),
             })
           ),
@@ -1181,7 +1179,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(
             memberSanctionsAsyncActions.getMemberSanctionsInfo({
               page: filters.page,
-              take: filters.size,
+              limit: filters.size,
               userId: Number(id),
             })
           ),
@@ -1227,8 +1225,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
                                 ${nftHistoryFilter.totalNftTypesByUser.totalEquipment} / Badges:
                                 ${nftHistoryFilter.totalNftTypesByUser.totalBadge}`}
         {tableName === "nftTransHistory" &&
-          ` | Total Transactions: ${
-            Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
+          ` | Total Transactions: ${Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
           } / Purchases: ${nftTransHistory.purchaseCount} / Sold: ${nftTransHistory.soldCount}`}
         {tableName === "saleInformation" &&
           ` | Total Transactions: ${saleInformation.total} / On

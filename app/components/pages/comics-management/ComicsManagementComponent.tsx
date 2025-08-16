@@ -104,14 +104,14 @@ const ComicsManagementComponent = () => {
         dispatch(
           getComics({
             ...transformFilter,
-            take: size,
+            limit: size,
           })
         );
       } else {
         dispatch(
           getComics({
             ...transformFilter,
-            take: size,
+            limit: size,
           })
         );
       }

@@ -39,7 +39,7 @@ export type TTransMintReturn = {
 
 export type TTransMintRequest = {
   page: number;
-  take: number;
+  limit: number;
   search?: string;
   searchBy?: string;
 };
@@ -52,7 +52,7 @@ const _getTransMint: TRequest<TTransMintReturn, TTransMintRequest> = requestCrea
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history/minting`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });

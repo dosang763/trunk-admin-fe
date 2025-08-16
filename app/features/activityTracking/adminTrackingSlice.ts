@@ -27,7 +27,7 @@ const initialState: TAdminActivityTracingState = {
   totalPage: 1,
   filters: {
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     from: moment().format("YYYY-MM-DD"),
     to: moment().format("YYYY-MM-DD"),
   },
@@ -50,7 +50,7 @@ const fetchAdminActivityTrackingList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  },
+  }
 );
 
 const _changeTabHeader: CaseReducer<
@@ -61,7 +61,7 @@ const _changeTabHeader: CaseReducer<
   state.filters = {
     ...state.filters,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   };
 };
 

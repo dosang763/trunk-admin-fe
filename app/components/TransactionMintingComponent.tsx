@@ -183,8 +183,8 @@ const TransactionMintingComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
-      dispatch(transMintActions.setFilter({ ...filters, take, page }));
+    (limit: number, page: number) => {
+      dispatch(transMintActions.setFilter({ ...filters, limit, page }));
     },
     [dispatch, filters]
   );
@@ -242,7 +242,7 @@ const TransactionMintingComponent = () => {
     try {
       const res = await transMintAPI.getTransMint({
         page: 1,
-        take: filters.take,
+        limit: filters.limit,
         search: filters.search,
         searchBy: filters.searchBy,
       });
@@ -261,7 +261,7 @@ const TransactionMintingComponent = () => {
     const params = removeEmptyElementFromObj({ ...filters });
     delete params.totalPage;
     dispatch(transMintAsyncActions.fetchTransMintList({ ...params }));
-  }, [filters.page, filters.take]);
+  }, [filters.page, filters.limit]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_120px_1fr] h-full pb-7 px-9 mt-3">
@@ -320,7 +320,7 @@ const TransactionMintingComponent = () => {
           data={transMintList}
           textNoDataSearch="No user account found for this search"
           handleChangePage={handleChangePage}
-          filter={{ ...filters, size: filters.take }}
+          filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           customBodyTable="text-[14px]"
           isDisplayHeaderCenter={true}

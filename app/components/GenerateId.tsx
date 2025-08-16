@@ -1,0 +1,299 @@
+import axios from "axios";
+import moment from "moment";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import { useCallback, useEffect, useState } from "react";
+import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
+import {
+  IGeneratedPrepare,
+  IReqSaveGeneratedPrepareCharacter,
+} from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
+import { useAppDispatch } from "../hooks/common";
+import { Button } from "./bases/Button";
+import ConfigurationSection from "./commons/ConfigurationSection";
+import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
+import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
+import FolderIcon from "./icons/FolderIcon";
+import LoadingIcon from "./icons/LoadingIcon";
+import ImageSliderModal from "./modals/ImageSliderModal";
+
+const GeneratedCharacter = () => {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const { idCharacter } = router.query;
+
+  const [loading, setLoading] = useState(false);
+  const [listGenerated, setListGenerated] = useState<IGeneratedPrepare[]>([]);
+  const [characterName, setCharacterName] = useState<string>("");
+  const [isDataChanged, setIsDataChanged] = useState(false);
+  const [isModalSliderOpen, setIsModalSliderOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImages, setCurrentImages] = useState<string[]>([]);
+
+  const getListGenerated = useCallback(async () => {
+    const res = await AiCharacterService.getListGeneratedPrepareCharacter(Number(idCharacter));
+    setListGenerated(res.data.data);
+  }, [idCharacter]);
+
+  useEffect(() => {
+    const fetchCharacterName = async () => {
+      if (!idCharacter) return;
+      try {
+        const res = await AiCharacterService.getCharacterCreatedId(Number(idCharacter));
+        setCharacterName(res.data.data.name);
+      } catch (error) {
+        console.error("Error fetching character name:", error);
+        if (
+          axios.isAxiosError(error) &&
+          (error.response?.data as any)?.message?.includes("Prepare character not found")
+        ) {
+          router.push("/ai-management/create-character");
+        }
+      }
+    };
+
+    fetchCharacterName();
+  }, [idCharacter]);
+
+  useEffect(() => {
+    getListGenerated();
+  }, [getListGenerated]);
+
+  const handleSaveCharacter = async (
+    id: number,
+    collectionImages: string[],
+    cutImages: string[]
+  ) => {
+    try {
+      const data: IReqSaveGeneratedPrepareCharacter = {
+        collectionImages: collectionImages.length > 0 ? collectionImages : [],
+        cutImages: cutImages.length > 0 ? cutImages : [],
+      };
+      const res = await AiCharacterService.saveGeneratedPrepareCharacter(id, data);
+      if (res) {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Successfully",
+            description: "Save successfully",
+            type: "success",
+          })
+        );
+      }
+      setIsDataChanged(false);
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Error",
+            description: (error.response?.data as any).message,
+            type: "danger",
+          })
+        );
+      } else {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Error",
+            description: "Save failed",
+            type: "danger",
+          })
+        );
+      }
+    }
+  };
+
+  const handleDeleteImage = (imageType: "collection" | "cut", imageUrl: string, itemId: number) => {
+    setListGenerated((prevList) =>
+      prevList.map((item) => {
+        if (item.id === itemId) {
+          if (imageType === "collection") {
+            return {
+              ...item,
+              collectionImages: item.collectionImages.filter((img) => img !== imageUrl),
+            };
+          } else {
+            return {
+              ...item,
+              cutImages: item.cutImages?.filter((img) => img !== imageUrl) ?? [],
+            };
+          }
+        }
+        return item;
+      })
+    );
+    setIsDataChanged(true);
+  };
+  const handleBack = () => {
+    const page = Number(sessionStorage.getItem("recordCharacterId")) || 1;
+
+    if (page > 1) {
+      router.push(`/ai-management/create-character?page=${page}`);
+    } else {
+      router.push("/ai-management/create-character");
+    }
+  };
+
+  const handleImageClick = (images: string[], index: number) => {
+    setCurrentImages(images);
+    setCurrentImageIndex(index);
+    setIsModalSliderOpen(true);
+  };
+
+  const handleCloseModalSlider = () => {
+    setIsModalSliderOpen(false);
+  };
+
+  return (
+    <>
+      <PageHeaderWithoutState
+        tab={"generated"}
+        onSetTab={(tab) => {
+          router.push(`/ai-management/create-character/${idCharacter}/${tab}`);
+        }}
+        tabOptions={[
+          { label: "Details", value: "detail" },
+          { label: "Generated", value: "generated" },
+          { label: "New", value: "" },
+          { label: "Cut", value: "cut" },
+        ]}
+        additionalClass="mt-0"
+        pageTitle={
+          <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
+            Admin {">"} AI Webtoon {">"} Create Character {">"} Generate {characterName}
+          </div>
+        }
+        onGoBack={handleBack}
+      />
+      <div className="h-full pb-7 px-9">
+        <div className="h-[calc(100vh-220px)] overflow-y-auto overflow-x-hidden">
+          {loading ? (
+            <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
+              <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
+            </div>
+          ) : listGenerated.length > 0 ? (
+            listGenerated.map((item, index) => (
+              <ConfigurationSection
+                key={item.id}
+                title={`${index + 1}) ${moment(item.createdAt).format("DD/MM/YYYY h:mm A")} - ${
+                  item.admin.username
+                } (Total ${item.collectionImages.length} images)`}
+                isLoading={loading}
+                isButtonUpdate={false}
+                contentProps={{
+                  className: "bg-none",
+                }}
+              >
+                <div className="flex rounded-lg max-w-[1440px] m-auto p-2">
+                  <div className="w-full">
+                    <div className="flex items-center gap-[10px]">
+                      <label className="block text-[16px] font-bold mt-[11px]">
+                        Character Reference:
+                      </label>
+                      <span className="font-normal mt-[10px]">
+                        {item.aiWebtoonCharacter?.name || "New Character"}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-[10px]">
+                      <label className="block text-[16px] font-bold mt-[11px]">
+                        Lora Strength:{" "}
+                      </label>
+                      <span className="font-normal mt-[10px]">
+                        {Number(item.loraStrength ?? 1)}
+                      </span>
+                    </div>
+
+                    <label className="block text-[16px] font-bold mt-[11px]">
+                      Character Prompt:
+                    </label>
+                    <div className="p-3 mt-[10px] border rounded-md w-full mb-4  border-[#D9D9D9] whitespace-pre-wrap">
+                      {item.prompt}
+                    </div>
+
+                    <label className="block text-[16px] font-bold mb-[10px]">Result</label>
+                    <div className="flex flex-wrap gap-2">
+                      {item.collectionImages.map((img, index) => (
+                        <div className="relative w-[170px] cursor-pointer group" key={img}>
+                          <Image
+                            src={img}
+                            alt={""}
+                            width={163}
+                            height={163}
+                            className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
+                            onClick={() => handleImageClick(item.collectionImages, index)}
+                          />
+                          <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div
+                              className="rounded-full p-1 bg-white"
+                              onClick={() => handleDeleteImage("collection", img, item.id)}
+                            >
+                              <DeleteOutlineIcon />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {item.cutImages && item.cutImages.length > 0 && (
+                      <>
+                        <label className="block text-[16px] font-bold mb-[10px] mt-[20px]">
+                          Cut
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {item.cutImages.map((img, index) => (
+                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                              <Image
+                                src={img}
+                                alt={""}
+                                width={163}
+                                height={163}
+                                className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
+                                onClick={() => handleImageClick(item.cutImages || [], index)}
+                              />
+                              <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div
+                                  className="rounded-full p-1 bg-white"
+                                  onClick={() => handleDeleteImage("cut", img, item.id)}
+                                >
+                                  <DeleteOutlineIcon />
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    <div className="flex justify-end">
+                      <Button
+                        className="btn btn-md btn-primary w-[100px]"
+                        onClick={() =>
+                          handleSaveCharacter(item.id, item.collectionImages, item.cutImages || [])
+                        }
+                        disabled={!isDataChanged}
+                      >
+                        Save
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </ConfigurationSection>
+            ))
+          ) : (
+            <div className="flex flex-col justify-center items-center w-full mt-10">
+              <FolderIcon className="w-[129px]" />
+              <div className="mt-3 text-[#171717]/30 text-sm font-normal">No Data</div>
+            </div>
+          )}
+        </div>
+      </div>
+      <ImageSliderModal
+        images={currentImages}
+        isOpen={isModalSliderOpen}
+        onClose={handleCloseModalSlider}
+        startIndex={currentImageIndex}
+      />
+    </>
+  );
+};
+
+export default GeneratedCharacter;

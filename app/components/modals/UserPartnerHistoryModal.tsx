@@ -59,12 +59,12 @@ const UserPartnerHistoryModal = ({ container, propsState }: IUserPartnerHistoryM
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
+    (limit: number, page: number) => {
       dispatch(
         detailBasicInfoActions.setFilterUserPartnerHistory({
           ...userPartnerHistoryFilter,
           page,
-          take,
+          limit,
         }),
       );
     },
@@ -78,7 +78,7 @@ const UserPartnerHistoryModal = ({ container, propsState }: IUserPartnerHistoryM
         userId: Number(userId),
       }),
     );
-  }, [dispatch, userId, userPartnerHistoryFilter.page, userPartnerHistoryFilter.take]);
+  }, [dispatch, userId, userPartnerHistoryFilter.page, userPartnerHistoryFilter.limit]);
 
   return (
     <Modal
@@ -95,7 +95,7 @@ const UserPartnerHistoryModal = ({ container, propsState }: IUserPartnerHistoryM
           isDisplayHeaderCenter
           handleChangePage={handleChangePage}
           handleChangeItemPerPage={handleChangeItemPerPage}
-          filter={{ ...userPartnerHistoryFilter, size: userPartnerHistoryFilter.take }}
+          filter={{ ...userPartnerHistoryFilter, size: userPartnerHistoryFilter.limit }}
         />
       </div>
     </Modal>

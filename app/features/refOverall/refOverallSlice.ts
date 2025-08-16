@@ -20,7 +20,7 @@ export interface IRefOverallFilters {
 
 export type TParamsRefOverallFilters = {
   page?: number;
-  take?: number;
+  limit?: number;
   from?: string;
   to?: string;
 };

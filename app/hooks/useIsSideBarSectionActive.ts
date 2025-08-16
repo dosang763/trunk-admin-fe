@@ -10,6 +10,7 @@ export const SHORT_NAME = [
   "admin",
   "event",
   "contents",
+  "ai",
 ] as const;
 export type TShortName = (typeof SHORT_NAME)[number];
 

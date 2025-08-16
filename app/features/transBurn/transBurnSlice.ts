@@ -36,7 +36,7 @@ export interface IFiltersTransBurn {
   total: number;
   totalPage: number;
   page: number;
-  take: number;
+  limit: number;
   fromTime?: string;
   toTime?: string;
   totalBurnSGT?: string;
@@ -54,7 +54,7 @@ const initialState: TTransBurnState = {
     total: 0,
     totalPage: 1,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     fromTime: "",
     toTime: "",
     totalBurnSGT: "",
@@ -107,7 +107,7 @@ const transBurnSlice = createSlice({
         state.filters.totalBurnSRT = action.payload?.totalBurning?.totalBurnSRT;
         state.filters.totalPage = action.payload.totalPage;
         state.filters.page = action.payload.page;
-        state.filters.take = action.payload.size;
+        state.filters.limit = action.payload.size;
 
         const list = action.payload.data.map((item) => {
           return {

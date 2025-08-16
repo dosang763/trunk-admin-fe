@@ -4,14 +4,14 @@ import { requestCreator, TRequest } from "../../classes/API";
 
 export type TParamsSchedule = {
   page: number;
-  take: number;
+  limit: number;
   from: string;
   to: string;
 };
 
 export type TParamsOverallStatistics = {
   page?: number;
-  take?: number;
+  limit?: number;
   from?: string;
   to?: string;
 };

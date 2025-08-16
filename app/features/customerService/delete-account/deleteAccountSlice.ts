@@ -8,7 +8,7 @@ export interface IDeleteAccountFilterParams {
   toDate: string;
   keyword: string;
   page: number;
-  take: number;
+  limit: number;
   total?: number;
   totalPage?: number;
   searchBy: string;
@@ -27,7 +27,7 @@ const initialState: TDeleteAccountState = {
   loading: true,
   filters: {
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     total: 0,
     totalPage: 1,
     fromDate: "",

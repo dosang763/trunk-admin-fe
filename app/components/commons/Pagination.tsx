@@ -17,6 +17,7 @@ type TProps = {
   onChangeItemPerPage?: (itemPerPage: number, currentPage: number) => void;
   hideSizeOptions?: boolean;
   hideGoPageInput?: boolean;
+  isShow40Page?: boolean;
   className?: string;
 };
 
@@ -28,6 +29,10 @@ const pageSizeOptions = [
   {
     label: "20 / Page",
     value: 20,
+  },
+  {
+    label: "40 / Page",
+    value: 40,
   },
   {
     label: "50 / Page",
@@ -45,6 +50,7 @@ const Pagination: React.FC<TProps> = ({
   itemPerPage,
   onChangePage,
   onChangeItemPerPage,
+  isShow40Page = false,
   hideSizeOptions = false,
   hideGoPageInput = false,
   className,
@@ -52,6 +58,10 @@ const Pagination: React.FC<TProps> = ({
   const buttonConst = BUTTON_CONST;
   const siblingCount = SIBLING_COUNT;
   const [pageInputed, setPageInputed] = useState<string>(currentPage.toString());
+
+  const filteredPageSizeOptions = isShow40Page
+    ? pageSizeOptions
+    : pageSizeOptions.filter((option) => option.value !== 40);
 
   const totalPageCount = useMemo(
     () => Math.ceil(totalItems / itemPerPage),
@@ -117,26 +127,12 @@ const Pagination: React.FC<TProps> = ({
 
   return (
     <ul className={classNames("flex justify-end items-center gap-x-2 mb-5", className)}>
-      {!hideSizeOptions && (
-        <SelectBox
-          options={pageSizeOptions}
-          allowBlank
-          defaultValue={itemPerPage}
-          customClassName={classNames(
-            "border-[1px] rounded py-1 px-[6px]",
-            "w-fit h-fit min-w-[97px]",
-            "small-select"
-          )}
-          optionsClass="text-[14px] options"
-          onChange={handleSelectItemPerPage}
-        />
-      )}
       <li
         className={classNames(
-          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer"
-          // { invisible: currentPage === 1 }
+          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
+          { invisible: currentPage === 1 }
         )}
-        onClick={() => currentPage !== 1 && handleClickPage(currentPage - 1)}
+        onClick={() => handleClickPage(currentPage - 1)}
       >
         <BackPageIcon />
       </li>
@@ -170,17 +166,28 @@ const Pagination: React.FC<TProps> = ({
       })}
       <li
         className={classNames(
-          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer"
-          // { hidden: currentPage === totalPageCount || !paginationRange?.length }
+          "border rounded w-[28px] h-[28px] flex justify-center items-center text-[#171717]/30 cursor-pointer",
+          { hidden: currentPage === totalPageCount || !paginationRange?.length }
         )}
-        onClick={() =>
-          currentPage !== totalPageCount &&
-          paginationRange?.length &&
-          handleClickPage(currentPage + 1)
-        }
+        onClick={() => handleClickPage(currentPage + 1)}
       >
         <NextPageIcon />
       </li>
+      {!hideSizeOptions && (
+        <SelectBox
+          options={filteredPageSizeOptions}
+          allowBlank
+          defaultValue={itemPerPage}
+          customClassName={classNames(
+            "border-[1px] rounded py-1 px-[6px]",
+            "w-fit h-fit min-w-[97px]",
+            "small-select"
+          )}
+          optionsClass="text-[14px] options"
+          onChange={handleSelectItemPerPage}
+        />
+      )}
+
       {!hideGoPageInput && (
         <div
           className={classNames(

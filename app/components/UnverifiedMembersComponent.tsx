@@ -152,7 +152,7 @@ const UnverifiedMembersComponent = () => {
         is_verify: "no",
         keyword: filters.search,
         page: 1,
-        take: filters.size,
+        limit: filters.size,
         date_type: filters.date_type,
         start_date: filters.fromDate,
         end_date: filters.toDate,
@@ -186,7 +186,7 @@ const UnverifiedMembersComponent = () => {
       const params = removeEmptyElementFromObj({
         keyword: filters.search,
         page: 1,
-        take: filters.size,
+        limit: filters.size,
         date_type: filters.date_type,
         start_date: filters.fromDate,
         end_date: filters.toDate,
@@ -205,7 +205,7 @@ const UnverifiedMembersComponent = () => {
       const params = removeEmptyElementFromObj({
         keyword: filters.search,
         page: filters.page,
-        take: filters.size,
+        limit: filters.size,
         date_type: filters.date_type,
         start_date: filters.fromDate,
         end_date: filters.toDate,

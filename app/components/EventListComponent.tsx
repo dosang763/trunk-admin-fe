@@ -245,7 +245,7 @@ const EventListComponent = () => {
         ...params,
       })
     );
-  }, [dispatch, filters.page, filters.take]);
+  }, [dispatch, filters.page, filters.limit]);
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IFiltersEventList) => {
@@ -276,8 +276,8 @@ const EventListComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
-      dispatch(eventListActions.setFilter({ ...filters, take, page }));
+    (limit: number, page: number) => {
+      dispatch(eventListActions.setFilter({ ...filters, limit, page }));
     },
     [dispatch, filters]
   );
@@ -323,7 +323,7 @@ const EventListComponent = () => {
     try {
       const res = await eventAPI.getEventList({
         page: 1,
-        take: 5,
+        limit: 5,
         name: filters.name,
       });
       return {
@@ -394,7 +394,7 @@ const EventListComponent = () => {
             }
             textNoDataSearch="No event found for this search"
             handleChangePage={handleChangePage}
-            filter={{ ...filters, size: filters.take }}
+            filter={{ ...filters, size: filters.limit }}
             handleChangeItemPerPage={handleChangeItemPerPage}
             isRevertIndexNumber={true}
             isDisplayHeaderCenter={true}

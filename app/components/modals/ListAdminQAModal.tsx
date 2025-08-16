@@ -51,7 +51,7 @@ const ListAdminQAModal = ({ container, qaId, userId }: IListResponseQAModalProps
     dispatch(
       userAsyncActions.getListResponseQA({
         page: listResponseQA.page,
-        take: listResponseQA.size,
+        limit: listResponseQA.size,
         id: Number(userId),
       }),
     );

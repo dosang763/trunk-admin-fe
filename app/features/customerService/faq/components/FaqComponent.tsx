@@ -181,8 +181,8 @@ const FAQComponent = () => {
           data={listFaq}
           displayIndexNumber={false}
           handleChangePage={(page) => updateFilters({ page })}
-          filter={{ ...filters, size: filters.take }}
-          handleChangeItemPerPage={(limit) => updateFilters({ take: limit })}
+          filter={{ ...filters, size: filters.limit }}
+          handleChangeItemPerPage={(limit) => updateFilters({ limit: limit })}
           isDisplayHeaderCenter
           handleChecked={handleChecked}
           listBtnCheckbox={["New post", "Delete"]}

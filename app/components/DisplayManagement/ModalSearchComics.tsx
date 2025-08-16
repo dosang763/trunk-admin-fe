@@ -65,7 +65,7 @@ export default function ModalSearchComics({
       comicsSelected.map((v) => ({
         id: v.id,
         content: { id: v.id, imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
-        genre: { name: v.genre.name },
+        genre: { name: v.genre.title },
       }))
     );
     dispatch(modalSliceActions.shiftFromQueue());
@@ -131,7 +131,7 @@ export default function ModalSearchComics({
     {
       title: "Genre",
       width: "150px",
-      render: (_, item) => <>{item?.genre.name}</>,
+      render: (_, item) => <>{item?.genre.title}</>,
     },
     {
       title: "Classification",
@@ -161,7 +161,7 @@ export default function ModalSearchComics({
   }, []);
 
   const handleChangeSize = useCallback((size: number) => {
-    setSearchFilter((f) => ({ ...f, page: 1, take: size }));
+    setSearchFilter((f) => ({ ...f, page: 1, limit: size }));
   }, []);
 
   const searchComics = useCallback((searchFilter: ComicFilter) => {

@@ -48,7 +48,7 @@ export interface IFiltersFAQ {
   search: string;
   status: STATUS | undefined;
   page: number;
-  take: number;
+  limit: number;
 }
 
 const _createNewPost: TRequest<TNewPostReturn, TFaqOptionDetailParams> = requestCreator<

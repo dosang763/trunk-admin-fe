@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { FileService, TUploadOptions } from "../../API/FileService";
+import React, { useCallback, useEffect, useState } from "react";
 import CloseIcon from "../icons/CloseIcon";
-import { TFilePitch } from "../../features/customerService/question-answer/components/QuestionAndAnswerDetail";
+import { FileService, TUploadOptions } from "../../API/FileService";
+import { TFilePitch } from "@/app/features/customerService/question-answer/components/QuestionAndAnswerDetail";
 
 type IProps = {
   listFile: TFilePitch[];
@@ -16,6 +16,7 @@ type IProps = {
 function SingleUploadImage({
   listFile,
   onUpload,
+  url,
   onDelete,
   isLoading,
   defaultListFile,
@@ -27,17 +28,20 @@ function SingleUploadImage({
   const handleUploadFile = useCallback(async () => {
     if (listFile.length > 0 && listFile.length !== currentLengthOfFile) {
       updateLoading && updateLoading(true);
+
       setCurrentLengthOfFile(listFile.length);
       const response = await Promise.all(
         listFile.map(async (file) => {
           const params: TUploadOptions = {
+            folder: "common",
             file: file.file,
           };
+
           return await FileService.uploadImage(params);
         })
       );
       if (response && response.length > 0) {
-        const cloneArr: string[] = response.map((ele) => ele.data.data);
+        const cloneArr: string[] = response.map((ele) => ele.data?.data);
         onUpload && onUpload([...cloneArr]);
       }
     }
@@ -75,7 +79,11 @@ function SingleUploadImage({
               <div
                 style={{
                   backgroundImage: `url(${
-                    typeof file !== "string" && file.url ? file.url : (file as string)
+                    typeof file !== "string" && file.url
+                      ? `${process.env.NEXT_PUBLIC_IMAGE_SERVER?.replace("/common", "")}/${
+                          file.url
+                        }`
+                      : (file as string)
                   })`,
                 }}
                 className="w-[50px] h-[50px] bg-cover bg-center bg-no-repeat"

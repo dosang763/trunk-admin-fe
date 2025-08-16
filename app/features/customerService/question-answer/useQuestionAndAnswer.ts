@@ -42,7 +42,7 @@ const useQuestionAndAnswer = () => {
           searchType: filters.searchType,
           keyword: filters.keyword,
           page: filters.page,
-          take: filters.take,
+          limit: filters.limit,
           isRead: filters.isRead,
           dateType: filters.dateType,
           ...params,

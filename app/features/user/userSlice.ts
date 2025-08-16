@@ -310,7 +310,7 @@ export type TListResponseQA = {
 
 export type TStaminaHpFilters = {
   page: number;
-  take: number;
+  limit: number;
   userId: number;
   type: "stamina" | "hp";
   total?: number;
@@ -318,7 +318,7 @@ export type TStaminaHpFilters = {
 
 export type TStaminaHpFiltersAction = {
   page?: number;
-  take?: number;
+  limit?: number;
   userId?: number;
   type?: "stamina" | "hp";
 };
@@ -619,7 +619,7 @@ const initialState: UserState = {
   },
   staminaHpHistoryFilters: {
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
     userId: -1,
     type: "stamina",
     total: 0,

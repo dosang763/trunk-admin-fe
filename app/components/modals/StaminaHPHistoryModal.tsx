@@ -108,7 +108,7 @@ const StaminaHpHistory = ({
       dispatch(
         userActions.setStaminaHpHistoryFilter({
           page,
-          take: size,
+          limit: size,
         }),
       );
     },
@@ -181,8 +181,8 @@ const StaminaHpHistory = ({
             )}
           >
             {text === ACTIVITY_SUBTYPE.READ_TO_EARN ||
-            text === ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_STAMINA ||
-            text === ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_HP
+              text === ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_STAMINA ||
+              text === ACTIVITY_SUBTYPE.ADMIN_REQUEST_DEDUCT_HP
               ? "Decay"
               : "Refill"}
           </div>
@@ -198,7 +198,7 @@ const StaminaHpHistory = ({
   useEffect(() => {
     userActions.setStaminaHpHistoryFilter({
       page: 1,
-      take: DEFAULT_PAGE_LIMIT,
+      limit: DEFAULT_PAGE_LIMIT,
     });
   }, []);
 
@@ -212,7 +212,7 @@ const StaminaHpHistory = ({
           columns={columnNFTTransOrSalesHistory}
           data={listStaminaHpHistory}
           showPagination={true}
-          filter={{ ...staminaHpHistoryFilters, size: staminaHpHistoryFilters.take }}
+          filter={{ ...staminaHpHistoryFilters, size: staminaHpHistoryFilters.limit }}
           customBodyTable="text-[15px]"
           customClassForWrapper="max-h-[475px] overflow-y-auto overscroll-contain min-w-[740px] scrollbar-thin"
           loading={isLoading}

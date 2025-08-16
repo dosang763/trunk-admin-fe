@@ -60,7 +60,7 @@ const GenreManagementComponent = () => {
         setGenreError(`This genre is the same as the one in line ${genres.indexOf(checkName) + 1}`);
         return;
       }
-      const res = await genreApi.createGenre({ name: genreNewName });
+      const res = await genreApi.createGenre({ title: genreNewName });
       if (res.status === 201) {
         dispatch(
           toastMessageActions.addToastMessage({

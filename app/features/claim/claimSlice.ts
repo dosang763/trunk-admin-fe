@@ -16,7 +16,7 @@ export const TAB_KEY = {
 export const CLAIM_TABS = ["0", "1"];
 
 export type TClaimHeaderTabs = (typeof CLAIM_TABS)[number];
-export type TKeyFilter = "take" | "page" | "email" | "status";
+export type TKeyFilter = "limit" | "page" | "email" | "status";
 
 export type TClaimData = {
   amount: string;
@@ -110,12 +110,12 @@ const initialState: TClaimState = {
   filters: {
     email: "",
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   },
   filtersWebtoonAuthor: {
     webtoonAuthorId: 0,
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   },
   countWithdrawPending: 0,
   countWithdrawByAuthorPending: 0,
@@ -187,7 +187,7 @@ const _changeTabHeader: CaseReducer<
   state.filters = {
     email: "",
     page: 1,
-    take: DEFAULT_PAGE_LIMIT,
+    limit: DEFAULT_PAGE_LIMIT,
   };
 };
 
@@ -197,7 +197,7 @@ const _handleChangeFilter: CaseReducer<TClaimState, PayloadAction<TRequestOption
 ) => {
   state.filters.email = action.payload.email;
   state.filters.page = action.payload.page;
-  state.filters.take = action.payload.take;
+  state.filters.limit = action.payload.limit;
   state.filters.status = action.payload.status;
 };
 
@@ -206,7 +206,7 @@ const _handleChangeFilterWebtoonAuthor: CaseReducer<
   PayloadAction<TRequestOptionWebtoonAuthor>
 > = (state, action) => {
   state.filtersWebtoonAuthor.page = action.payload.page;
-  state.filtersWebtoonAuthor.take = action.payload.take;
+  state.filtersWebtoonAuthor.limit = action.payload.limit;
   state.filtersWebtoonAuthor.webtoonAuthorId = action.payload.webtoonAuthorId;
 };
 

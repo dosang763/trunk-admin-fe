@@ -154,8 +154,8 @@ const QuestionAndAnswer = () => {
             {renderStatus(item?.res) === "complete_add"
               ? "Complete (Add)"
               : renderStatus(item?.res) === "automated_reply"
-              ? "Automated Reply"
-              : renderStatus(item?.res)}
+                ? "Automated Reply"
+                : renderStatus(item?.res)}
           </div>
         );
       },
@@ -182,7 +182,7 @@ const QuestionAndAnswer = () => {
               <span
                 onClick={() => {
                   router.push(
-                    `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.take}`
+                    `/customer-service/question-answer/details?id=${item?.id}&page=${filters.page}&size=${filters.limit}`
                   );
                 }}
               >
@@ -298,7 +298,7 @@ const QuestionAndAnswer = () => {
 
   const handleChangeSize = useCallback(
     (value: number | string) => {
-      updateFilter({ take: value as number });
+      updateFilter({ limit: value as number });
       dispatch(adminQuestionAndAnswerActions.setCurrentSize(+value));
     },
     [dispatch, updateFilter]
@@ -339,7 +339,7 @@ const QuestionAndAnswer = () => {
             isQuery={!!filters.keyword}
             textNoDataSearch="No user account found for this search"
             handleChangePage={handleChangePages}
-            filter={{ ...filters, size: filters.take }}
+            filter={{ ...filters, size: filters.limit }}
             handleChangeItemPerPage={handleChangeSize}
             isDisplayHeaderCenter={true}
             isBorderForNo={false}

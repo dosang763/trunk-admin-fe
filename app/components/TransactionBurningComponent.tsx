@@ -137,13 +137,13 @@ const TransactionBurningComponent = () => {
         return (
           <Button
             className="btn btn-primary btn-md"
-            // onClick={() =>
-            //   router.push(
-            //     `/user-management/member-list/member-details?email=${
-            //       item?.user?.email || item?.user?.social?.socialId
-            //     }&id=${item?.userId}`
-            //   )
-            // }
+          // onClick={() =>
+          //   router.push(
+          //     `/user-management/member-list/member-details?email=${
+          //       item?.user?.email || item?.user?.social?.socialId
+          //     }&id=${item?.userId}`
+          //   )
+          // }
           >
             View
           </Button>
@@ -179,8 +179,8 @@ const TransactionBurningComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
-      dispatch(transBurnActions.setFilter({ ...filters, take, page }));
+    (limit: number, page: number) => {
+      dispatch(transBurnActions.setFilter({ ...filters, limit, page }));
     },
     [dispatch, filters]
   );
@@ -240,7 +240,7 @@ const TransactionBurningComponent = () => {
         ...params,
       })
     );
-  }, [filters.page, filters.take]);
+  }, [filters.page, filters.limit]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_120px_1fr] h-full pb-7 px-9 mt-3">
@@ -285,7 +285,7 @@ const TransactionBurningComponent = () => {
           columns={columns}
           data={newTransBurnList}
           handleChangePage={handleChangePage}
-          filter={{ ...filters, size: filters.take }}
+          filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           isRevertIndexNumber={true}
           isDisplayHeaderCenter={true}

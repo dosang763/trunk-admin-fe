@@ -236,12 +236,12 @@ const AdminList = () => {
     setSearch(keyword);
   }, []);
 
-  const fetchAdminList = async (keyword = "", page = 1, take?: number) => {
+  const fetchAdminList = async (keyword = "", page = 1, limit?: number) => {
     try {
       const params = removeEmptyElementFromObj({
         keyword,
         page,
-        take,
+        limit,
       });
       const res = await adminAPI.getAdminList({ ...params });
       return {

@@ -269,8 +269,8 @@ const TransactionDetailsComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (take: number, page: number) => {
-      dispatch(transDetailActions.setFilter({ ...filters, take, page }));
+    (limit: number, page: number) => {
+      dispatch(transDetailActions.setFilter({ ...filters, limit, page }));
     },
     [dispatch, filters]
   );
@@ -327,7 +327,7 @@ const TransactionDetailsComponent = () => {
     try {
       const res = await transDetailAPI.getTransDetail({
         page: 1,
-        take: filters.take,
+        limit: filters.limit,
         search: filters.search,
         searchBy: filters.searchBy,
       });
@@ -364,7 +364,7 @@ const TransactionDetailsComponent = () => {
         ...params,
       })
     );
-  }, [dispatch, filters.page, filters.take]);
+  }, [dispatch, filters.page, filters.limit]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
@@ -438,7 +438,7 @@ const TransactionDetailsComponent = () => {
           isQuery={!!filters.search}
           textNoDataSearch="No user account found for this search"
           handleChangePage={handleChangePage}
-          filter={{ ...filters, size: filters.take }}
+          filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           isDisplayHeaderCenter={true}
           isRevertIndexNumber={true}

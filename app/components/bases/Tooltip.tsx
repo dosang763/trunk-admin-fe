@@ -9,6 +9,8 @@ type Props = {
   className?: string;
   suffixClassName?: string;
   containerClassName?: string;
+  visible?: boolean;
+  contentClassName?: string;
 };
 
 const Tooltip: React.FC<Props> = ({
@@ -19,6 +21,8 @@ const Tooltip: React.FC<Props> = ({
   className,
   suffixClassName,
   containerClassName,
+  visible = false,
+  contentClassName,
 }) => {
   const [generatedId, setGeneratedId] = useState("");
   const [contentPosition, setContentPosition] = useState({
@@ -85,6 +89,9 @@ const Tooltip: React.FC<Props> = ({
         className={classNames(
           "absolute bottom-0 flex-col items-center invisible mb-9 group-hover:visible min-w-[100%] inline-block whitespace-pre-wrap",
           positionX === "top" ? "mb-9" : "-mb-11",
+
+          visible ? "visible" : "invisible",
+          contentClassName
         )}
         id={`tooltip-content-${generatedId}`}
         style={{
@@ -94,7 +101,7 @@ const Tooltip: React.FC<Props> = ({
         <div
           className={classNames(
             "relative z-10 p-2 text-[14px] text-white text-center bg-gray-600 shadow-lg rounded-md",
-            className,
+            className
           )}
         >
           {message}
@@ -106,7 +113,7 @@ const Tooltip: React.FC<Props> = ({
             {
               "top-0": positionX === "bottom",
             },
-            suffixClassName,
+            suffixClassName
           )}
           id={`tooltip-position-${generatedId}`}
           style={{

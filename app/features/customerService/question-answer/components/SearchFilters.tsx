@@ -4,7 +4,7 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import moment from "moment";
 import { useCallback, useEffect, useMemo } from "react";
-import { TQuestionAndAnswerFilters } from "../questionAndAnswerSlice";
+import { TQuestionAndAnswerFilters, TStatusQAFilter } from "../questionAndAnswerSlice";
 import { TDatePicker } from "@/app/components/pages/comics-management/type";
 import { searchByOptions, statusOption, typeOfSubmittedDateOptions } from "../helper";
 import questionAndAnswerAPI from "../questionAndAnswerAPI";
@@ -125,7 +125,7 @@ const SearchFilters = () => {
           options={typeOfSubmittedDateOptions}
           customClassName="w-fit text-[14px]"
           defaultValue={filters.dateType}
-          onChange={(value) => updateFilter({ dateType: value })}
+          onChange={(value) => updateFilter({ dateType: value.toString() })}
         />
         <Input
           type="date"
@@ -155,13 +155,13 @@ const SearchFilters = () => {
           options={statusOption}
           customClassName="w-full min-w-[156px] text-[14px]"
           defaultValue={filters.status}
-          onChange={(value) => updateFilter({ status: value })}
+          onChange={(value) => updateFilter({ status: value as TStatusQAFilter })}
         />
         <SelectBox
           options={searchByOptions}
           customClassName="w-full max-w-[316px] text-[14px]"
           defaultValue={filters.searchType}
-          onChange={(value) => updateFilter({ searchType: value })}
+          onChange={(value) => updateFilter({ searchType: value.toString() })}
         />
         <SearchTerm
           handleChangeInput={(value) => updateFilter({ keyword: value })}

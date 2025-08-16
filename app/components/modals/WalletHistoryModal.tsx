@@ -59,7 +59,7 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
         detailBasicInfoActions.setFilterWalletHistory({
           ...walletHistoryFilter,
           page,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -73,7 +73,7 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
         userId: Number(userId),
       })
     );
-  }, [dispatch, userId, walletHistoryFilter.page, walletHistoryFilter.take]);
+  }, [dispatch, userId, walletHistoryFilter.page, walletHistoryFilter.limit]);
 
   return (
     <Modal
@@ -91,7 +91,7 @@ const WalletHistoryModal = ({ container, userId }: IWalletHistoryModalProps) => 
           customBodyTable="text-[15px] text-center"
           isDisplayHeaderCenter={true}
           handleChangePage={handleChangePage}
-          filter={{ ...walletHistoryFilter, size: walletHistoryFilter.take }}
+          filter={{ ...walletHistoryFilter, size: walletHistoryFilter.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
         />
       </div>

@@ -1,9 +1,9 @@
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import { useAppDispatch } from "@/app/hooks/common";
+import { LEGAL_TYPE } from "@/app/utils/enum";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
-import { useAppDispatch } from "../../../../hooks/common";
 import useLegal from "../../legal/useLegal";
-import { LEGAL_TYPE } from "@/app/utils/enum";
 import CookieSettingsForm, { TFormValues } from "./CookieSettingsForm";
 
 const CookieSettingsEditComponent = () => {

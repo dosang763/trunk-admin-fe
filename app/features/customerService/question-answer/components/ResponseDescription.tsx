@@ -240,7 +240,7 @@ const ResponseDescription = () => {
                     // dispatch(adminQuestionAndAnswerActions.setCurrentPage(Number(page || 1)));
                     // dispatch(adminQuestionAndAnswerActions.setCurrentSize(Number(size || 20)));
                     // handleChangeFilters(Number(page || 1), "page");
-                    // handleChangeFilters(Number(size || 20), "take");
+                    // handleChangeFilters(Number(size || 20), "limit");
                     router.push("/customer-service/question-answer");
                   }}
                   className="btn-primary font-input px-3 py-[10px] rounded-lg"

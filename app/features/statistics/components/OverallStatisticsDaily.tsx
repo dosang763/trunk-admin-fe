@@ -405,7 +405,7 @@ const OverallStatisticsDaily = () => {
             label: i.language,
             value: i.value,
           }))}
-          onChange={(value) => updateUserDailyFilter?.({ language: value })}
+          onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"
           placeholder="Language"
         />

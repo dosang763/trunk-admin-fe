@@ -32,7 +32,7 @@ export type TSwapHistoryReturn = {
 
 export type TSwapRequestOptions = {
   page: number;
-  take: number;
+  limit: number;
   email?: string;
   filter?: "all" | "sgt" | "srt";
   searchBy?: "id";
@@ -49,13 +49,13 @@ const _fetchSwapRequestLists: TRequest<TSwapHistoryReturn, TSwapRequestOptions> 
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/swap-history`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
 
 const fetchSwapRequestLists = attachAbortController<TSwapHistoryReturn, TSwapRequestOptions>(
-  _fetchSwapRequestLists,
+  _fetchSwapRequestLists
 );
 
 const swapRequestAPI = { fetchSwapRequestLists };

@@ -54,7 +54,7 @@ export type TUserActivityTrackingTotalAmountReturn = {
 
 export type TRequestOption = {
   page?: number;
-  take?: number;
+  limit?: number;
   email?: string;
   from?: string;
   to?: string;
@@ -73,7 +73,7 @@ const _getUserActivityTracking: TRequest<TUserActivityTrackingReturn, TRequestOp
           params: {
             ...options,
           },
-        }),
+        })
       );
     });
   });
@@ -88,7 +88,7 @@ const _getUserActivityTrackingSuggest: TRequest<
         params: {
           ...options,
         },
-      }),
+      })
     );
   });
 });
@@ -99,13 +99,13 @@ const _getUserActivityTrackingTotalAmount: TRequest<
 > = requestCreator<TUserActivityTrackingTotalAmountReturn, number>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/total-amount-by-user/${options}`),
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/total-amount-by-user/${options}`)
     );
   });
 });
 
 const getUserActivityTracking = attachAbortController<TUserActivityTrackingReturn, TRequestOption>(
-  _getUserActivityTracking,
+  _getUserActivityTracking
 );
 
 const getUserActivityTrackingSuggest = attachAbortController<

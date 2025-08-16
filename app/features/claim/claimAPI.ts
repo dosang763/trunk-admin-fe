@@ -30,8 +30,8 @@ export type TClaimDataReturn = {
   status: number;
 };
 
-export type TRequestOption = { page?: number; take?: number; email?: string; status?: string };
-export type TRequestOptionWebtoonAuthor = { page: number; take: number; webtoonAuthorId: number };
+export type TRequestOption = { page?: number; limit?: number; email?: string; status?: string };
+export type TRequestOptionWebtoonAuthor = { page: number; limit: number; webtoonAuthorId: number };
 export type TConfigClaimOption = { firstRate: number; secondRate: number; thirdRate: number };
 export type TActionOption = { id: number | string };
 export type TSuggestOption = { keyword: string; status: string };
@@ -46,7 +46,7 @@ const _getClaimRequestList: TRequest<TClaimDataReturn, TRequestOption> = request
         params: {
           ...options,
         },
-      }),
+      })
     );
   });
 });
@@ -61,8 +61,8 @@ const _getClaimRequestWebtoonAuthorList: TRequest<TClaimDataReturn, TRequestOpti
             params: {
               ...options,
             },
-          },
-        ),
+          }
+        )
       );
     });
   });
@@ -75,7 +75,7 @@ const _updateConfigClaim: TRequest<unknown, TConfigClaimOption> = requestCreator
     resolve(
       axios.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`, {
         data: options,
-      }),
+      })
     );
   });
 });
@@ -125,7 +125,7 @@ const configClaim = attachAbortController<unknown, TConfigClaimOption>(_updateCo
 const approveRequest = attachAbortController<TRegisterReturn, TActionOption>(_approveRequest);
 const rejectRequest = attachAbortController<TRegisterReturn, TActionOption>(_rejectRequest);
 const getClaimRequestList = attachAbortController<TClaimDataReturn, TRequestOption>(
-  _getClaimRequestList,
+  _getClaimRequestList
 );
 const getClaimRequestWebtoonAuthorList = attachAbortController<
   TClaimDataReturn,
@@ -133,7 +133,7 @@ const getClaimRequestWebtoonAuthorList = attachAbortController<
 >(_getClaimRequestWebtoonAuthorList);
 
 const getSuggestListRequest = attachAbortController<{ data: string[] }, TSuggestOption>(
-  _suggestListRequest,
+  _suggestListRequest
 );
 
 const countClaimRequest = attachAbortController<

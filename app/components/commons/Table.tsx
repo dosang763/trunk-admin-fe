@@ -83,6 +83,12 @@ export interface ITable<Item> {
   hideSizeOptions?: boolean;
   isPaddingXBodyRow?: boolean;
   hideGoPageInput?: boolean;
+  customNoData?: string;
+  onRowMouseEnter?: (id: number) => void;
+  onRowMouseLeave?: () => void;
+  hoveredRow?: number | null;
+  selectedRow?: number | null;
+  customerTheadClass?: string;
 }
 
 export type TableFilterParams = {
@@ -140,6 +146,12 @@ export default function Table<Item>({
   hideSizeOptions = false,
   hideGoPageInput = false,
   isPaddingXBodyRow = false,
+  customNoData,
+  onRowMouseEnter,
+  onRowMouseLeave,
+  hoveredRow,
+  selectedRow,
+  customerTheadClass,
 }: PropsWithChildren<ITable<Item>>) {
   const [listActiveCheckbox, setListActiveCheckbox] = useState<boolean[]>([]);
   const renderSortDirection = (field: string) => {
@@ -226,6 +238,7 @@ export default function Table<Item>({
           <thead
             className={classNames("bg-[#171717]/[0.03] text-[#171717]/50", {
               "border-b border-[#171717]/10": isBorderForNo,
+              customerTheadClass,
             })}
           >
             <tr>
@@ -307,7 +320,7 @@ export default function Table<Item>({
               <tr>
                 <td
                   colSpan={columns.length + 1 + (displayCheckbox ? 1 : 0)}
-                  className="px-4 py-[63.5px]"
+                  className={classNames("px-4 py-[63.5px]", customNoData ? customNoData : "")}
                 >
                   <div className="flex justify-center items-center min-h-[30vh]">
                     <div className="w-[34px] h-[37px] animate-spin ">
@@ -319,13 +332,15 @@ export default function Table<Item>({
             ) : data?.length ? (
               data.map((item, rowIndex) => (
                 <tr
-                  className={classNames(
-                    "h-full border-b last:border-b-0 text-[#171717]/90",
-                    propertiesCheckForActiveTr && (item as any)[propertiesCheckForActiveTr]
-                      ? "bg-[#f2f2f2] font-[400]"
-                      : "font-[700]"
-                  )}
+                  className={classNames("h-full border-b last:border-b-0 text-[#171717]/90", {
+                    "bg-[#f2f2f2] font-[400]":
+                      propertiesCheckForActiveTr && (item as any)[propertiesCheckForActiveTr],
+                    "bg-blue-50":
+                      hoveredRow === (item as any).id || selectedRow === (item as any).id,
+                  })}
                   key={rowIndex}
+                  onMouseEnter={() => onRowMouseEnter?.((item as any).id)}
+                  onMouseLeave={() => onRowMouseLeave?.()}
                 >
                   {displayCheckbox && (
                     <td className={classNames("px-4 pt-3.5 pb-2", customClassForCheckboxTd)}>

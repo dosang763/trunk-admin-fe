@@ -45,7 +45,7 @@ export type TTransBurnReturn = {
 
 export type TTransBurnRequest = {
   page: number;
-  take: number;
+  limit: number;
   fromTime?: string;
   toTime?: string;
 };
@@ -58,7 +58,7 @@ const _getTransBurn: TRequest<TTransBurnReturn, TTransBurnRequest> = requestCrea
     resolve(
       axios.get(`${process.env.NEXT_PUBLIC_API_URL}/burning-histories`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });

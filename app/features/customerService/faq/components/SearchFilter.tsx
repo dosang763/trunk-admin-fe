@@ -132,7 +132,7 @@ const SearchFilter = () => {
         <SelectBox
           defaultValue={filters.categoryId}
           options={listSearchBy}
-          onChange={(value) => updateFilters({ categoryId: value })}
+          onChange={(value) => updateFilters({ categoryId: Number(value) })}
           customClassName="text-[14px] min-w-[150px] max-w-[200px] w-full"
         />
         <SearchTerm

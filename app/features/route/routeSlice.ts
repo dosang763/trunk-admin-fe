@@ -1,6 +1,5 @@
 import { CaseReducer, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ReactNode } from "react";
-import { TShortName } from "../../hooks/useIsSideBarSectionActive";
 
 export const ROUTES = [
   "/",
@@ -62,6 +61,16 @@ export const ROUTES = [
   "/contents/author-management",
   "/contents/author-management/registration",
   "/contents/author-management/payment-detail",
+
+  // AI
+  "/ai-management",
+
+  "/ai-management/create-character",
+  "/ai-management/create-character/[idCharacter]",
+  "/ai-management/create-character/[idCharacter]/generated",
+  "/ai-management/create-character/[idCharacter]/cut",
+  "/ai-management/create-character/refine/[idRefine]",
+  "/ai-management/create-character/refine/[idRefine]/refined",
 ] as const;
 
 export type TRoute = (typeof ROUTES)[number];

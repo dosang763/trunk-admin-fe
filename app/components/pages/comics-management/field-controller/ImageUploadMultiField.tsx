@@ -10,6 +10,7 @@ import { baseURL } from "@/app/constants/env";
 import { AxiosError } from "axios";
 import { Input } from "@/app/components/bases/Input";
 import { sortedImageUrl } from "@/app/utils/utils";
+import ImageNext from "next/image";
 
 interface ImageUploadMultiFieldProps<TFieldValues extends FieldValues = FieldValues> {
   name: Path<TFieldValues>;
@@ -110,8 +111,10 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
 
   const uploadSingleImage = async (file: File): Promise<string> => {
     await validateImageSize(file);
-    const res = await FileService.uploadImage({ file });
-    return `${baseURL}/${res.data?.data}`;
+    const res = await FileService.uploadImage({
+      file,
+    });
+    return `${baseURL}/${res.data.data}`;
   };
 
   const handleDeleteEpisodeImages = (value: string[]) => {
@@ -139,12 +142,10 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
             {episodeImages.length > 0 && (
               <div className="flex flex-row gap-4 flex-wrap">
                 {sortedImageUrl(episodeImages).map((image, index) => (
-                  <div key={`${image}${index}`}>
-                    <div
+                  <div key={`${image}${index}`} className="relative">
+                    <ImageNext
                       className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
-                      style={{
-                        backgroundImage: `url(${image})`,
-                      }}
+                      src={image}
                       onClick={() => {
                         if (value.length > 0 && value.includes(image)) {
                           onChange(value.filter((item: string) => item !== image));
@@ -152,15 +153,17 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
                           onChange([...value, image]);
                         }
                       }}
-                    >
-                      <Input
-                        type="checkbox"
-                        {...rest}
-                        value={image}
-                        checked={value.includes(image)}
-                        className="w-5 h-5 cursor-pointer absolute top-[-10px] left-[-10px] z-10"
-                      />
-                    </div>
+                      width={74}
+                      height={74}
+                      objectFit="cover"
+                    ></ImageNext>
+                    <Input
+                      type="checkbox"
+                      {...rest}
+                      value={image}
+                      checked={value.includes(image)}
+                      className="w-5 h-5 cursor-pointer absolute top-[-10px] left-[-10px] z-10"
+                    />
                     <div className="text-center">{index + 1}</div>
                   </div>
                 ))}

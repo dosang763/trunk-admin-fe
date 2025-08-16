@@ -249,7 +249,7 @@ const ClaimRequestsComponent = () => {
         claimRequestsActions.handleChangeFilter({
           ...filters,
           page,
-          take: size,
+          limit: size,
         })
       );
     },
@@ -270,7 +270,7 @@ const ClaimRequestsComponent = () => {
   );
 
   const fetchSuggestList = useCallback(
-    async (email: string, _page = 1, _take?: number) => {
+    async (email: string, _page = 1, _limit?: number) => {
       try {
         if (!headerTab) return null;
         const res = await claimAPI.getSuggestListRequest({
@@ -296,14 +296,14 @@ const ClaimRequestsComponent = () => {
   useEffect(() => {
     const args = removeEmptyElementFromObj({
       page: filters.page,
-      take: filters.take,
+      limit: filters.limit,
       status: headerTab,
       email: filters.email,
     });
 
     delete args.total;
     dispatch(claimRequestsAsyncActions.fetchClaimRequestList(args));
-  }, [headerTab, dispatch, filters.page, filters.take, filters.email]);
+  }, [headerTab, dispatch, filters.page, filters.limit, filters.email]);
 
   // useEffect(() => {
   //     getBalance();
@@ -376,7 +376,7 @@ const ClaimRequestsComponent = () => {
                   isQuery={!!filters.email}
                   filter={{
                     ...filters,
-                    size: filters.take,
+                    size: filters.limit,
                   }}
                   handleChangeItemPerPage={handleChangeItemPerPage}
                   isDisplayHeaderCenter={true}

@@ -1,10 +1,10 @@
 import { useRouter } from "next/router";
 import { useCallback } from "react";
-import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../../../hooks/common";
 import useLegal from "../../legal/useLegal";
 import { LEGAL_TYPE } from "@/app/utils/enum";
 import CookieSettingsForm, { TFormValues } from "./CookieSettingsForm";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 
 const CookieSettingsAddComponent = () => {
   const router = useRouter();

@@ -15,7 +15,9 @@ import { LangEN } from "../languages/LangEN";
 import MLanguages, { TLanguage } from "../languages/languages";
 import { PersistGate } from "redux-persist/integration/react";
 import "../styles/globals.css";
+import "cropperjs/dist/cropper.css";
 import { injectStore } from "@/app/features/configuration/AxiosSetup";
+import Head from "next/head";
 
 injectStore(store);
 function App({ children }: { children: React.ReactElement }) {
@@ -70,13 +72,18 @@ function App({ children }: { children: React.ReactElement }) {
 
 function Root({ Component, pageProps }: AppProps) {
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <App>
-          <Component {...pageProps} />
-        </App>
-      </PersistGate>
-    </Provider>
+    <>
+      <Head>
+        <meta name="viewport" content="width=1280, initial-scale=0.25, minimum-scale=0.25" />
+      </Head>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <App>
+            <Component {...pageProps} />
+          </App>
+        </PersistGate>
+      </Provider>
+    </>
   );
 }
 

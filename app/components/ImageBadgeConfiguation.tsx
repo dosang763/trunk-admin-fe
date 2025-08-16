@@ -41,6 +41,7 @@ function ImageBadgeConfiguation({ src, id }: Props) {
       await dispatch(
         badgeConfigurationAsyncActions.uploadBadgeImage({
           file,
+          folder: "badge",
           id,
         })
       );
