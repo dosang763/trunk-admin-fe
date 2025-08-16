@@ -223,7 +223,7 @@ const TrainingStatisticsList = () => {
       if (!user) return;
 
       setCurrentPage(page);
-      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+      if (page > 1) {
         router.push(`/ai-management/training-sdxl/statistics?page=${page}&size=${limitPage}`);
       } else {
         router.replace("/ai-management/training-sdxl/statistics");

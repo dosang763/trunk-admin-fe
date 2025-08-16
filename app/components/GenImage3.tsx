@@ -408,7 +408,7 @@ const GenImage3 = () => {
 
       setCurrentPage(page);
 
-      if (page > 1 && limitPage !== PAGE_LIMIT_ADMIN_COMPANY) {
+      if (page > 1) {
         router.push(`/ai-management/image-3?page=${page}&size=${limitPage}`);
       } else {
         router.replace("/ai-management/image-3");
