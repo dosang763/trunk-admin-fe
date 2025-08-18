@@ -55,8 +55,11 @@ export class UploadAdapter {
       if (!response || response.error) {
         return reject(response && response.error ? response.error.message : errorText);
       }
+      // resolve({
+      //   default: `${response.data?.publicUrl}`,
+      // });
       resolve({
-        default: `${response.data?.publicUrl}`,
+        default: `${process.env.NEXT_PUBLIC_API_URL}${response.data?.filePath}`,
       });
     });
 
