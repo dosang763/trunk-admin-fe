@@ -40,7 +40,7 @@ export class UploadAdapter {
     const loader = this.loader;
 
     const errorText =
-      "Your image could not be uploaded. Please upload PNG, JPG, or JPEG files <= 7 MB.";
+      "Your image could not be uploaded. Images should be less than or equal to 7 MB and saved as PNG, JPG, JPEG files";
 
     xhr.addEventListener("error", () => reject(errorText));
     xhr.addEventListener("abort", () => reject(errorText));
@@ -52,25 +52,11 @@ export class UploadAdapter {
         return reject(response?.error?.message || errorText);
       }
 
-      // ✅ Auto detect URL field
-      const imageUrl =
-        response.data?.publicUrl ||
-        response.data?.url ||
-        response.publicUrl ||
-        response.url ||
-        response.link ||
-        response.filePath ||
-        response.path ||
-        null;
-
-      if (!imageUrl) {
-        return reject("Upload thành công nhưng không tìm thấy URL ảnh!");
+      if (!response || response.error) {
+        return reject(response && response.error ? response.error.message : errorText);
       }
-
-      console.log("✅ Final image URL:", imageUrl);
-
       resolve({
-        default: imageUrl,
+        default: `${response.data?.publicUrl}`,
       });
     });
 
