@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from "react";
-import CloseIcon from "../icons/CloseIcon";
-import { FileService, TUploadOptions } from "../../API/FileService";
 import { TFilePitch } from "@/app/features/customerService/question-answer/components/QuestionAndAnswerDetail";
+import { useCallback, useEffect, useState } from "react";
+import { FileService } from "../../API/FileService";
+import CloseIcon from "../icons/CloseIcon";
 
 type IProps = {
   listFile: TFilePitch[];
@@ -30,19 +30,20 @@ function SingleUploadImage({
       updateLoading && updateLoading(true);
 
       setCurrentLengthOfFile(listFile.length);
-      const response = await Promise.all(
-        listFile.map(async (file) => {
-          const params: TUploadOptions = {
-            folder: "common",
-            file: file.file,
-          };
-
-          return await FileService.uploadImage(params);
-        })
-      );
-      if (response && response.length > 0) {
-        const cloneArr: string[] = response.map((ele) => ele.data?.data);
-        onUpload && onUpload([...cloneArr]);
+      const responses = (
+        await Promise.all(
+          listFile.map(async (file) => {
+            try {
+              const { data } = await FileService.uploadContentImage({ file: file.file });
+              return data?.data?.publicUrl;
+            } catch (err) {
+              return null;
+            }
+          })
+        )
+      ).filter((res): res is NonNullable<typeof res> => res !== null);
+      if (responses && responses.length > 0) {
+        onUpload && onUpload([...responses]);
       }
     }
   }, [listFile, currentLengthOfFile, onUpload, updateLoading]);

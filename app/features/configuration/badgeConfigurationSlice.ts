@@ -22,7 +22,7 @@ type UploadImage = TUploadOptions & {
 const uploadBadgeImage = createAsyncThunk(
   "badgeConfiguration/uploadBadgeImg",
   async (options: UploadImage) => {
-    const res = await FileService.uploadImage({ ...options });
+    const res = await FileService.uploadContentImage({ ...options });
     return { ...res.data, id: options.id };
   }
 );

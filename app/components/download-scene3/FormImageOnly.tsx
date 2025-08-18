@@ -23,13 +23,12 @@ const FormImage: React.FC<FormImageProps> = ({
     if (!file || !idStory3) return;
 
     const params: TUploadOptions = {
-      folder: "common",
       file: file,
     };
-    const response = await FileService.uploadImage(params);
+    const response = await FileService.uploadContentImage(params);
 
     const { data } = response.data;
-    const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${data}`;
+    const image = data.publicUrl;
     await AiImage3Service.updateEffects3(Number(idStory3), {
       effects: [...uploadedEffectsRef.current, image],
     });
@@ -42,7 +41,7 @@ const FormImage: React.FC<FormImageProps> = ({
     const file = event.target.files?.[0];
 
     const imageUrl = await handleUploadFile(file);
-    // if (imageUrl) handleAddEffect(imageUrl);
+    if (imageUrl) handleAddEffect(imageUrl);
   };
 
   return (

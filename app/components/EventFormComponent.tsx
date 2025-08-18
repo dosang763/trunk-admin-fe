@@ -268,14 +268,13 @@ const EventFormComponent = ({ type }: { type: string }) => {
     };
 
     if (eventData.imageUrl && !eventData?.imageUrl.includes("/event/")) {
-      await FileService.uploadImage({
-        folder: "event",
+      await FileService.uploadContentImage({
         file: base64ToFile(eventData.imageUrl, eventData.imageName),
       }).then((res: any) => {
         data = {
           ...data,
-          imageUrl: process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + res.data.path,
-          thumbnailUrl: process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + res.data.thumbnailPath,
+          imageUrl: res.data.data.publicUrl,
+          thumbnailUrl: res.data.data.thumbnailPath,
         };
       });
     }

@@ -1,13 +1,12 @@
-import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
-import { useCallback, useEffect, useState } from "react";
-import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { FileService } from "@/app/API/FileService";
+import { Button } from "@/app/components/bases/Button";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
-import { Button } from "@/app/components/bases/Button";
-import classNames from "classnames";
-import { FileService } from "@/app/API/FileService";
-import { baseURL } from "@/app/constants/env";
+import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
 import { AxiosError } from "axios";
+import classNames from "classnames";
+import { useCallback, useEffect, useState } from "react";
+import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
 
 interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
   name: Path<TFieldValues>;
@@ -57,10 +56,10 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       onProgressUploading?.(true);
       await validateImageSize(file);
       setUploadingImage(true);
-      const res = await FileService.uploadImage({
+      const res = await FileService.uploadContentImage({
         file,
       });
-      const imageData = `${baseURL}/${res.data.data}`;
+      const imageData = res.data.data.publicUrl;
       setImageUrl(imageData);
       clearErrors(name);
       return imageData;

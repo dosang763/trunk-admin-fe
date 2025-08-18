@@ -1,16 +1,15 @@
-import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
-import { useEffect, useState } from "react";
-import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { FileService } from "@/app/API/FileService";
+import { Button } from "@/app/components/bases/Button";
+import { Input } from "@/app/components/bases/Input";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
-import { Button } from "@/app/components/bases/Button";
-import classNames from "classnames";
-import { FileService } from "@/app/API/FileService";
-import { baseURL } from "@/app/constants/env";
-import { AxiosError } from "axios";
-import { Input } from "@/app/components/bases/Input";
+import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
 import { sortedImageUrl } from "@/app/utils/utils";
+import { AxiosError } from "axios";
+import classNames from "classnames";
 import ImageNext from "next/image";
+import { useEffect, useState } from "react";
+import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
 
 interface ImageUploadMultiFieldProps<TFieldValues extends FieldValues = FieldValues> {
   name: Path<TFieldValues>;
@@ -111,10 +110,10 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
 
   const uploadSingleImage = async (file: File): Promise<string> => {
     await validateImageSize(file);
-    const res = await FileService.uploadImage({
+    const res = await FileService.uploadContentImage({
       file,
     });
-    return `${baseURL}/${res.data.data}`;
+    return res.data.data.publicUrl;
   };
 
   const handleDeleteEpisodeImages = (value: string[]) => {
