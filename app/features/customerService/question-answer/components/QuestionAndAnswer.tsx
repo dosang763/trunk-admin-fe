@@ -154,8 +154,8 @@ const QuestionAndAnswer = () => {
             {renderStatus(item?.res) === "complete_add"
               ? "Complete (Add)"
               : renderStatus(item?.res) === "automated_reply"
-                ? "Automated Reply"
-                : renderStatus(item?.res)}
+              ? "Automated Reply"
+              : renderStatus(item?.res)}
           </div>
         );
       },
@@ -298,10 +298,11 @@ const QuestionAndAnswer = () => {
 
   const handleChangeSize = useCallback(
     (value: number | string) => {
-      updateFilter({ limit: value as number });
+      updateFilter({ limit: value as number, page: 1 });
       dispatch(adminQuestionAndAnswerActions.setCurrentSize(+value));
+      fetchQuestionAndAnswer({ limit: value as number, page: 1 });
     },
-    [dispatch, updateFilter]
+    [dispatch, updateFilter, fetchQuestionAndAnswer]
   );
 
   const handleClearData = useCallback(() => {
