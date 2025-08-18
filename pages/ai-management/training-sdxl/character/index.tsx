@@ -11,7 +11,6 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import SampleTable from "@/app/components/SampleTable";
-import { baseURL } from "@/app/constants/env";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import type { NextPage } from "next";
@@ -117,10 +116,11 @@ const AddCharacterPage: NextPage = () => {
     let avatarUrl = avatarPreview;
 
     if (filesUpload) {
-      const resUpload = await FileService.uploadImage({
+      const resUpload = await FileService.uploadContentImage({
         file: filesUpload[0],
       });
-      avatarUrl = baseURL + "/" + resUpload.data.data;
+
+      avatarUrl = resUpload.data.data.publicUrl;
     }
     try {
       if (isEdit) {

@@ -181,7 +181,6 @@ export const FileService = {
       const formData = new FormData();
       Array.from(options.files).forEach((file) => formData.append("files", file));
 
-      console.log(formData);
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/bulk-upload`, formData)
         .then((data) => {
