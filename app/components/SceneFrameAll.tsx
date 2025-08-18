@@ -715,6 +715,14 @@ const SceneFrameAll = memo(
         />
       </>
     );
+  },
+  (prevProps, nextProps) => {
+    return (
+      prevProps.index === nextProps.index &&
+      prevProps.item === nextProps.item &&
+      prevProps.sceneId === nextProps.sceneId &&
+      prevProps.listFrame === nextProps.listFrame
+    );
   }
 );
 

@@ -744,7 +744,7 @@ const AIImagePage3 = () => {
     }
   };
 
-  const handleChangeFrame = (index: number, item: SceneFrame3 | null) => {
+  const handleChangeFrame = useCallback((index: number, item: SceneFrame3 | null) => {
     setListFrame((prev) => {
       const newFrames = [...prev];
       if (item === null) {
@@ -757,13 +757,13 @@ const AIImagePage3 = () => {
 
       return newFrames;
     });
-  };
+  }, []);
 
-  const handleChangeCut = (updatedCut: Cut) => {
+  const handleChangeCut = useCallback((updatedCut: Cut) => {
     setListCut((prevCuts) => {
       return prevCuts.map((cut) => (cut.id === updatedCut.id ? { ...cut, ...updatedCut } : cut));
     });
-  };
+  }, []);
 
   const handleDeleteCut = async (index: number, item: Cut) => {
     setLoadingCut(true);

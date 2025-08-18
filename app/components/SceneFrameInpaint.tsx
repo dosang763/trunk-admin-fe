@@ -675,6 +675,18 @@ const SceneFrameInpaint = memo(
         />
       </>
     );
+  },
+  (prevProps, nextProps) => {
+    return (
+      prevProps.index === nextProps.index &&
+      prevProps.itemCut === nextProps.itemCut &&
+      prevProps.itemScene === nextProps.itemScene &&
+      prevProps.listCharacter === nextProps.listCharacter &&
+      prevProps.chapterId === nextProps.chapterId &&
+      prevProps.fontSettings === nextProps.fontSettings &&
+      prevProps.aiWebtoonStory === nextProps.aiWebtoonStory &&
+      prevProps.configBorderDefault === nextProps.configBorderDefault
+    );
   }
 );
 
