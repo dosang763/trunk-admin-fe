@@ -155,7 +155,15 @@ const SearchFilters = () => {
           options={statusOption}
           customClassName="w-full min-w-[156px] text-[14px]"
           defaultValue={filters.status}
-          onChange={(value) => updateFilter({ status: value as TStatusQAFilter })}
+          onChange={(value) => {
+            console.log("Status selected:", value);
+            console.log("Status type:", typeof value);
+            updateFilter({ status: value as TStatusQAFilter });
+            fetchQuestionAndAnswer({
+              status: value as TStatusQAFilter,
+              page: 1,
+            });
+          }}
         />
         <SelectBox
           options={searchByOptions}

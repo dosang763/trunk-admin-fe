@@ -185,9 +185,11 @@ const FaqRegistration = () => {
         name: user.username || "",
         status: STATUS.ACTIVE,
         categoryId: listFilterActiveStatusCategory[0]?.id,
+        title: "",
+        content: "",
       });
     }
-  }, [faqDetail, listFilterActiveStatusCategory, user, id]);
+  }, [faqDetail, listFilterActiveStatusCategory, user, id, reset]);
   useEffect(() => {
     if (bAdding === "fulfilled") {
       dispatch(
@@ -248,7 +250,7 @@ const FaqRegistration = () => {
       </div>
       <div className="col-span-1 border-t">
         <FormWithEditor
-          dataDescription={faqDetail?.content || ""}
+          dataDescription={id ? faqDetail?.content || "" : ""}
           isDisplayPreviewBtn={false}
           onCancel={() => router.push("/customer-service/faq")}
           columns={cols}
