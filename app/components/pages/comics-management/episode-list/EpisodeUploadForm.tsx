@@ -56,14 +56,13 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     control,
     handleSubmit,
     formState: { isSubmitting },
-    watch,
-    setValue,
     reset,
   } = methods;
 
   const [episodeImages, setEpisodeImages] = useState<string[]>([]);
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
   const [isUploadingEpisodeImage, setUploadingEpisodeImage] = useState<boolean>(false);
+  const [deleteList, setDeleteList] = useState<string[]>([]);
 
   const now = useMemo(() => moment(), []);
 
@@ -74,7 +73,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
 
   const handleSelectAllEpisodeImage = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      setValue("images", e.target.checked ? episodeImages : []);
+      setDeleteList(e.target.checked ? episodeImages : []);
     },
     [episodeImages]
   );
@@ -160,7 +159,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
               <Input
                 id="imageAll"
                 type="checkbox"
-                checked={watch("images")?.length === episodeImages.length}
+                checked={deleteList.length === episodeImages.length}
                 onChange={handleSelectAllEpisodeImage}
                 className="w-5 h-5 cursor-pointer"
               />
@@ -177,8 +176,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           control={control}
           initImages={initImages}
           onUploadComplete={(images) => setEpisodeImages(images)}
-          onReset={(newImages) => setEpisodeImages(newImages)}
           onProgressUploading={(state) => setUploadingEpisodeImage(state)}
+          deleteList={deleteList}
+          setDeleteList={setDeleteList}
         />
       }
     />,
