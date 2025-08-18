@@ -99,6 +99,20 @@ const SearchFilter = () => {
     }
   }, [filters]);
 
+  const handleCategoryChange = useCallback(
+    (value: string | number) => {
+      updateFilters({ categoryId: Number(value) });
+      setIsLoading(true);
+      fetchFaqList({
+        categoryId: Number(value),
+        page: 1,
+      } as any).finally(() => {
+        setIsLoading(false);
+      });
+    },
+    [updateFilters, fetchFaqList, setIsLoading]
+  );
+
   useEffect(() => {
     fetchCategoriesList();
   }, [fetchCategoriesList]);
@@ -132,7 +146,7 @@ const SearchFilter = () => {
         <SelectBox
           defaultValue={filters.categoryId}
           options={listSearchBy}
-          onChange={(value) => updateFilters({ categoryId: Number(value) })}
+          onChange={handleCategoryChange}
           customClassName="text-[14px] min-w-[150px] max-w-[200px] w-full"
         />
         <SearchTerm
