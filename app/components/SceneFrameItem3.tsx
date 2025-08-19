@@ -220,18 +220,18 @@ const SceneFrameItem3 = memo(
     const classScene = `scene-${uuidv4()}`;
 
     const isDisableControlnetDepth = useMemo(() => {
-      return item.controlNetCannyIndex !== null;
-    }, [item.controlNetCannyIndex]);
+      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
+    }, [item.imageSizeType]);
 
     const isDisableControlNetCanny = useMemo(() => {
-      return item.controlNetDepthIndex !== null;
-    }, [item.controlNetDepthIndex]);
+      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
+    }, [item.imageSizeType]);
 
     useEffect(() => {
-      setImageSizeType(
-        (item.imageSizeType as EAiFrameImageSize3Type) || EAiFrameImageSize3Type.DEFAULT
-      );
-    }, [item]);
+      if (item.imageSizeType) {
+        setImageSizeType(item.imageSizeType as ImageSizeType);
+      }
+    }, [item.imageSizeType]);
 
     useEffect(() => {
       if (item.imageHeight) {
@@ -1104,6 +1104,37 @@ const SceneFrameItem3 = memo(
         isImageHeightLessThan200
       );
     }, [selectedModel, tempImageWidth, tempImageHeight, item, isGenerating]);
+
+    useEffect(() => {
+      if (
+        item.controlNetCannyImages &&
+        item.controlNetCannyIndex !== null &&
+        item.controlNetCannyImages.length > 0
+      ) {
+        setImageSizeType(EAiFrameImageSize3Type.CONTROLNET_CANNY);
+        onChange({
+          ...item,
+          imageSizeType: EAiFrameImageSize3Type.CONTROLNET_CANNY,
+        });
+      }
+      if (
+        item.controlNetDepthImages &&
+        item.controlNetDepthIndex !== null &&
+        item.controlNetDepthImages.length > 0
+      ) {
+        setImageSizeType(EAiFrameImageSize3Type.CONTROLNET_DEPTH);
+        setSelectedModel(EAiBaseModelGenImageType.SDXL_4_OPT);
+        onChange({
+          ...item,
+          imageSizeType: EAiFrameImageSize3Type.CONTROLNET_DEPTH,
+        });
+      }
+    }, [
+      item.controlNetCannyImages,
+      item.controlNetCannyIndex,
+      item.controlNetDepthImages,
+      item.controlNetDepthIndex,
+    ]);
 
     const isDisableGenerate = useMemo(() => {
       return (
