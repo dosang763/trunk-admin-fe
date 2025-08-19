@@ -176,10 +176,10 @@ export const FileService = {
     });
   },
 
-  uploadFile: (options: { files: FileList }): Promise<TReturnUploadImage> => {
+  uploadFile: (options: { archive: FileList }): Promise<TReUploadContentImage> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
-      Array.from(options.files).forEach((file) => formData.append("files", file));
+      Array.from(options.archive).forEach((file) => formData.append("archive", file));
 
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/bulk-upload`, formData)

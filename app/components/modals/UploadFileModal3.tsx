@@ -3,7 +3,6 @@ import { UploadFileFrom3 } from "@/app/API/AIGenImage3.type";
 import axios from "axios";
 import React, { useRef, useState } from "react";
 import { FileService } from "../../API/FileService";
-import { Material } from "../../API/StoryService.type";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../hooks/common";
 import { Button } from "../bases/Button";
@@ -86,21 +85,15 @@ const UploadFileModal3: React.FC<UploadFileModalProps> = ({
 
   const handleSaveUploadFile = async () => {
     setIsLoading(true);
-    let files: Material[] = [];
+    let firstFileUrl: string = "";
     if (filesUpload) {
       const resUpload = await FileService.uploadFile({
-        files: filesUpload,
+        archive: filesUpload,
       });
 
-      console.log(resUpload);
-
-      // files = resUpload.data.listPath.map((path: string, index: number) => ({
-      //   url: process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + path,
-      //   name: fileNames[index],
-      // }));
+      firstFileUrl = resUpload.data.data.publicUrl;
     }
 
-    const firstFileUrl = files[0]?.url;
     try {
       const data = {
         file: firstFileUrl ? filesUpload : googleDocUrl,
