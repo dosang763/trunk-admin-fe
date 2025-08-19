@@ -82,7 +82,7 @@ export function useLetteringEditPage() {
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
       const imageUrls = responses.map((key) => key.publicUrl);
-      const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
+      const thumbnailUrls = responses.map((key) => `${key.publicThumbnailUrl}`);
 
       const imageData = {
         name,

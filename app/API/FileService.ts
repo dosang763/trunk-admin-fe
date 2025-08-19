@@ -18,6 +18,7 @@ export type TReUploadContentImage = AxiosResponse<
     uploadId: number;
     filePath: string;
     thumbnailPath: string;
+    publicThumbnailUrl: string;
     publicUrl: string;
     externalUploadStatus: "processing" | "completed" | "failed";
     externalUploadJobId: string;
