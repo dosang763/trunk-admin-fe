@@ -199,6 +199,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
 
   const handleSelectSketchImage = async () => {
     if (selectedImage) {
+      setIsLoading(true);
       try {
         const imageIndex = listSketchImage.findIndex((item) => item.image === selectedImage);
         if (imageIndex !== -1) {
@@ -217,6 +218,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
               type: "success",
             })
           );
+          fetchListFrame();
           onClose();
           if (setWidthHeight) {
             setWidthHeight(
@@ -244,6 +246,8 @@ const ListSketch: React.FC<ListSketchProps> = ({
             })
           );
         }
+      } finally {
+        setIsLoading(false);
       }
     }
   };
@@ -350,7 +354,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         <Button
           className="btn btn-primary btn-md w-[100px] mb-[10px]"
           onClick={handleSelectSketchImage}
-          disabled={!selectedImage || listSketchImage.length === 0}
+          disabled={!selectedImage || listSketchImage.length === 0 || isLoading}
         >
           Done
         </Button>

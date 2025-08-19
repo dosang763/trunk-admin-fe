@@ -3,6 +3,7 @@ import { EAiFrameImageSizeType } from "../constants/enumBE";
 import {
   AddSceneRequest,
   EAiCutChapter3Type,
+  EAiFrameImageSize3Type,
   IAIWebtoonChapterById,
   InpaintRequest3,
   IReqEditImage,
@@ -262,7 +263,7 @@ export const AIChapterService3 = {
 
   unselectSketchImage: (
     id: number,
-    body: { imageSizeType: EAiFrameImageSizeType },
+    body: { imageSizeType: EAiFrameImageSize3Type },
     config?: AxiosRequestConfig
   ) => {
     return axios.put<boolean>(

@@ -220,18 +220,18 @@ const SceneFrameItem3 = memo(
     const classScene = `scene-${uuidv4()}`;
 
     const isDisableControlnetDepth = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
-    }, [imageSizeType]);
+      return item.controlNetCannyIndex !== null;
+    }, [item.controlNetCannyIndex]);
 
     const isDisableControlNetCanny = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
-    }, [imageSizeType]);
+      return item.controlNetDepthIndex !== null;
+    }, [item.controlNetDepthIndex]);
 
     useEffect(() => {
       setImageSizeType(
         (item.imageSizeType as EAiFrameImageSize3Type) || EAiFrameImageSize3Type.DEFAULT
       );
-    }, [item.imageSizeType]);
+    }, [item]);
 
     useEffect(() => {
       if (item.imageHeight) {
@@ -453,7 +453,6 @@ const SceneFrameItem3 = memo(
     }, [item]);
 
     const exportToImage = async (selectedOption: "image_dialogue" | "edited" | "image") => {
-      console.log(imageScene);
       let imageUrl = "";
       switch (selectedOption) {
         case "image_dialogue":
@@ -760,24 +759,23 @@ const SceneFrameItem3 = memo(
       await onSave(index, updatedItem);
       onChange(updatedItem);
     };
-
-    const handleUnselectSketchImage = async (imageSizeType: EAiFrameImageSizeType) => {
+    const handleUnselectSketchImage = async (imageSizeType: EAiFrameImageSize3Type) => {
       if (!item.id) return;
       try {
         const res = await AIChapterService3.unselectSketchImage(item.id, {
           imageSizeType: imageSizeType,
         });
+        setImageSizeType(EAiFrameImageSize3Type.DEFAULT);
+        onChange({
+          ...item,
+          imageSizeType: EAiFrameImageSize3Type.DEFAULT,
+          isDaft: true,
+        });
         if (res) {
           fetchListFrame();
           // Reset image size type and dimensions to default
-          setImageSizeType(EAiFrameImageSize3Type.DEFAULT);
           setTempImageHeight("720");
           setTempImageWidth("688");
-          onChange({
-            ...item,
-            imageSizeType: EAiFrameImageSize3Type.DEFAULT,
-            isDaft: true,
-          });
         }
       } catch (error) {
         console.error("Error unselecting sketch image:", error);
@@ -1106,37 +1104,6 @@ const SceneFrameItem3 = memo(
         isImageHeightLessThan200
       );
     }, [selectedModel, tempImageWidth, tempImageHeight, item, isGenerating]);
-
-    useEffect(() => {
-      if (
-        item.controlNetCannyImages &&
-        item.controlNetCannyIndex !== null &&
-        item.controlNetCannyImages.length > 0
-      ) {
-        setImageSizeType(EAiFrameImageSize3Type.CONTROLNET_CANNY);
-        onChange({
-          ...item,
-          imageSizeType: EAiFrameImageSize3Type.CONTROLNET_CANNY,
-        });
-      }
-      if (
-        item.controlNetDepthImages &&
-        item.controlNetDepthIndex !== null &&
-        item.controlNetDepthImages.length > 0
-      ) {
-        setImageSizeType(EAiFrameImageSize3Type.CONTROLNET_DEPTH);
-        setSelectedModel(EAiBaseModelGenImageType.SDXL_4_OPT);
-        onChange({
-          ...item,
-          imageSizeType: EAiFrameImageSize3Type.CONTROLNET_DEPTH,
-        });
-      }
-    }, [
-      item.controlNetCannyImages,
-      item.controlNetCannyIndex,
-      item.controlNetDepthImages,
-      item.controlNetDepthIndex,
-    ]);
 
     const isDisableGenerate = useMemo(() => {
       return (
@@ -1701,7 +1668,7 @@ const SceneFrameItem3 = memo(
                         />
                         <Button
                           onClick={() =>
-                            handleUnselectSketchImage(EAiFrameImageSizeType.CONTROLNET_CANNY)
+                            handleUnselectSketchImage(EAiFrameImageSize3Type.CONTROLNET_CANNY)
                           }
                         >
                           <MinusIconSx />
@@ -1755,7 +1722,7 @@ const SceneFrameItem3 = memo(
                         />
                         <Button
                           onClick={() =>
-                            handleUnselectSketchImage(EAiFrameImageSizeType.CONTROLNET_DEPTH)
+                            handleUnselectSketchImage(EAiFrameImageSize3Type.CONTROLNET_DEPTH)
                           }
                         >
                           <MinusIconSx />
