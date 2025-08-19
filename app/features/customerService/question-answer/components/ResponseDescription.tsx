@@ -14,7 +14,6 @@ import UploadInputV2 from "@/app/components/bases/UploadInputV2";
 import SingleUploadImage from "@/app/components/bases/SingleUploadImage";
 import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
-import { baseURL } from "@/app/constants/env";
 
 const ResponseDescription = () => {
   const router = useRouter();
@@ -76,30 +75,18 @@ const ResponseDescription = () => {
   );
 
   const onUpload = useCallback(
-    (listPath: string[], index: number, currentFiles: TFilePitch[], _item: TOptionsDetails) => {
+    (listPath: TFilePitch[], index: number, currentFiles: TFilePitch[], _item: TOptionsDetails) => {
       handleChangeOptions(index, false, "isLoading");
-      const arr = currentFiles.map((files, index) => {
-        return typeof files !== "string"
-          ? { ...files, url: `${baseURL}/${listPath[index]}` }
-          : files;
-      });
-      handleChangeOptions(index, [...arr], "files");
+      handleChangeOptions(index, [...listPath], "files");
     },
     [handleChangeOptions]
   );
 
-  const onDelete = (
-    url: string,
-    index: number,
-    currentFiles: TFilePitch[],
-    indexImg: number,
-    item: TOptionsDetails
-  ) => {
-    const arr =
-      indexImg !== -1 && !url
-        ? (item.defaultReplyFiles || []).filter((_, index) => index !== indexImg)
-        : currentFiles.filter((file) => file.url !== url);
-    handleChangeOptions(index, [...arr], indexImg !== -1 && !url ? "defaultReplyFiles" : "files");
+  const onDelete = (fileDelete: TFilePitch, index: number) => {
+    const listFile = bodyDetail[index].files;
+
+    const newArr = (listFile || []).filter((ele) => ele.url !== fileDelete.url);
+    handleChangeOptions(index, newArr, "files");
   };
   const handleClickPlusReply = useCallback(async () => {
     const params: TOptionsDetails = {
@@ -118,6 +105,8 @@ const ResponseDescription = () => {
       });
     }, 0);
   }, [dispatch, bodyDetail]);
+
+  console.log(bodyDetail);
 
   return (
     <>
@@ -192,9 +181,11 @@ const ResponseDescription = () => {
                   </div>
                   <div className="px-3 py-5 border border-solid border-[#1717171a] text-center flex-1 h-full min-h-[102px]">
                     <UploadInputV2
-                      setFiles={(listFiles: TFilePitch[]) =>
-                        handleChangeOptions(index, listFiles, "files")
-                      }
+                      setFiles={(listFiles: TFilePitch[]) => {
+                        console.log(listFiles);
+
+                        handleChangeOptions(index, listFiles, "files");
+                      }}
                       files={item.files || []}
                       defaultFiles={item.defaultReplyFiles || []}
                       isLoading={item.isLoading}
@@ -203,11 +194,25 @@ const ResponseDescription = () => {
                       defaultListFile={item.defaultReplyFiles || []}
                       isLoading={item.isLoading}
                       listFile={item.files || []}
-                      onUpload={(listFiles) => onUpload(listFiles, index, item.files || [], item)}
+                      onUpload={(listFiles) => {
+                        const newArr = [...(item.files || [])].map((fw) => {
+                          const file = listFiles.find((file) => file.file === fw.file);
+                          return file
+                            ? {
+                                ...fw,
+                                url: file.url,
+                                name: file.name,
+                                file: file.file,
+                              }
+                            : { ...fw };
+                        });
+
+                        console.log(newArr);
+
+                        onUpload(newArr, index, item.files || [], item);
+                      }}
                       updateLoading={(data) => handleChangeOptions(index, data, "isLoading")}
-                      onDelete={(url, indexImg: number) =>
-                        onDelete(url, index, item.files || [], indexImg, item)
-                      }
+                      onDelete={(dt) => onDelete(dt, index)}
                     />
 
                     {/* <div className="flex flex-wrap items-center flex-col lg:flex-row gap-[5px] pt-[8px]">

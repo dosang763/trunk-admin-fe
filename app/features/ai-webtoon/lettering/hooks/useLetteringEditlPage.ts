@@ -13,8 +13,6 @@ import { LetteringService } from "../services/LetteringService";
 import { DataDetailLettering } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
-
 export function useLetteringEditPage() {
   const dispatch = useDispatch();
   const router = useRouter();
@@ -83,7 +81,7 @@ export function useLetteringEditPage() {
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
+      const imageUrls = responses.map((key) => key.publicUrl);
       const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
 
       const imageData = {

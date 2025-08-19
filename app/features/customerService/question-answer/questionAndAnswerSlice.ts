@@ -364,7 +364,9 @@ const adminQuestionAndAnswerSlice = createSlice({
             updatedAt: item.updatedAt,
             responseCompletedTime: item.responseCompletedTime,
             admin: item.admin,
-            defaultReplyFiles: item.files,
+            files: item.files.map((file) => ({
+              url: file,
+            })),
           };
         });
         state.bodyDetail = dataBodyDetail;

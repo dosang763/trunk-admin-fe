@@ -21,8 +21,6 @@ interface ListSketchProps {
   sketchModalType: EAiFrameImageSizeType.CONTROLNET_CANNY | EAiFrameImageSizeType.CONTROLNET_DEPTH;
   setWidthHeight?: (width: number, height: number) => void;
 }
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
-
 const ListSketch: React.FC<ListSketchProps> = ({
   onClose,
   listSketchImage,
@@ -141,7 +139,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
           fileDimensions.map(async ({ file, width, height }) => {
             try {
               const { data } = await FileService.uploadContentImage({ file });
-              return { filePath: data?.data?.filePath, width, height };
+              return { url: data.data.publicUrl, width, height };
             } catch (err) {
               console.error("Upload failed", file.name, err);
               return null;
@@ -150,8 +148,8 @@ const ListSketch: React.FC<ListSketchProps> = ({
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const urlsSave: ISaveSketchImageRequest[] = responses.map(({ filePath, width, height }) => ({
-        image: `${IMAGE_PATH}${filePath}`,
+      const urlsSave: ISaveSketchImageRequest[] = responses.map(({ url, width, height }) => ({
+        image: url,
         imageWidth: width,
         imageHeight: height,
       }));
