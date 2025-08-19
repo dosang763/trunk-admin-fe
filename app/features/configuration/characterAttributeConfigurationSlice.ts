@@ -59,8 +59,8 @@ const updateCharacterAttribute = createAsyncThunk(
       Object.keys(otherPropertys).forEach(
         (key) =>
           (otherPropertys[key as keyof typeof otherPropertys] = Number(
-            otherPropertys[key as keyof typeof otherPropertys],
-          )),
+            otherPropertys[key as keyof typeof otherPropertys]
+          ))
       );
       return { rarity, itemImageUrls, ...otherPropertys };
     });
@@ -70,7 +70,7 @@ const updateCharacterAttribute = createAsyncThunk(
       await thunkAPI.dispatch(characterAttributeAsyncActions.fetchCharacterAttribute());
     }
     return res.data;
-  },
+  }
 );
 
 const uploadCharacterImage = createAsyncThunk(
@@ -78,7 +78,7 @@ const uploadCharacterImage = createAsyncThunk(
   async (options: UploadImage) => {
     const res = await FileService.uploadMultiImage(options);
     return { ...res.data, index: options.index };
-  },
+  }
 );
 
 const _setCharacter: CaseReducer<InitState, PayloadAction<ICharacterData[]>> = (state, action) => {
@@ -87,11 +87,11 @@ const _setCharacter: CaseReducer<InitState, PayloadAction<ICharacterData[]>> = (
 
 const _removeImage: CaseReducer<InitState, PayloadAction<TRemoveCharacterImage>> = (
   state,
-  action,
+  action
 ) => {
   const { index, url } = action.payload;
   state.list[index].itemImageUrls = state.list[index].itemImageUrls.filter(
-    (image) => image.url !== url,
+    (image) => image.url !== url
   );
 };
 
@@ -130,7 +130,7 @@ const characterAttributeSystemConfiguration = createSlice({
             listPath.map((item, index) => ({
               url: `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${item}`,
               thumbnailUrl: `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${listPathThumbnail[index]}`,
-            })),
+            }))
           )
         : listPath.map((item, index) => ({
             url: `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${item}`,

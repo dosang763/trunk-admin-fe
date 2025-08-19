@@ -28,8 +28,6 @@ const IMAGE_SIZE_OPTIONS = [
 
 type ImageSizeType = EAIFrameImageSizeType;
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
-
 const SceneFrameAll = memo(
   ({
     index,
@@ -255,27 +253,33 @@ const SceneFrameAll = memo(
           })
         );
 
-        const responses = (
-          await Promise.all(
-            fileDimensions.map(async ({ file, width, height }) => {
-              try {
-                const { data } = await FileService.uploadContentImage({ file });
-                return { filePath: data?.data?.filePath, width, height };
-              } catch (err) {
-                console.error("Upload failed", file.name, err);
-                return null;
-              }
-            })
-          )
-        ).filter((res): res is NonNullable<typeof res> => res !== null);
-
-        const urlsSave: IReqUploadImageBackground[] = responses.map(
-          ({ filePath, width, height }) => ({
-            url: `${IMAGE_PATH}${filePath}`,
-            width,
-            height,
-          })
-        );
+        // const responses = (
+        //   await Promise.all(
+        //     fileDimensions.map(async ({ file, width, height }) => {
+        //       try {
+        //         const { data } = await FileService.uploadContentImage({ file });
+        //         return { filePath: data?.data?.filePath, width, height };
+        //       } catch (err) {
+        //         console.error("Upload failed", file.name, err);
+        //         return null;
+        //       }
+        //     })
+        //   )
+        // ).filter((res): res is NonNullable<typeof res> => res !== null);
+        const responses = [];
+        for (const file of fileDimensions) {
+          try {
+            const { data } = await FileService.uploadContentImage(file);
+            responses.push({
+              url: data?.data?.publicUrl,
+              width: file.width,
+              height: file.height,
+            });
+          } catch (err) {
+            console.error("Upload failed", file.file.name, err);
+          }
+        }
+        const urlsSave: IReqUploadImageBackground[] = responses;
 
         const uploadResponse = await AIChapterService3.uploadImageBackground(Number(sceneId), {
           images: urlsSave,

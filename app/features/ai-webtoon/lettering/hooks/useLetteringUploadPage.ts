@@ -11,8 +11,6 @@ import { LetteringService } from "../services/LetteringService";
 import { TFormValuesUpload } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
-
 export interface ImageItem {
   name: string;
   extension: string;
@@ -91,7 +89,7 @@ export const useLetteringUploadPage = () => {
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
+      const imageUrls = responses.map((key) => key.publicUrl);
       const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
 
       setSelectedImages((prev) => [

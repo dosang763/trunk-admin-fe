@@ -59,7 +59,6 @@ interface TrainingTableProps {
   selectedRow?: string | null;
 }
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
 const BATCH_IMG = 5;
 
 const TrainCharacter: NextPage = () => {

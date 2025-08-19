@@ -58,7 +58,6 @@ interface TrainingTableProps {
   setImages?: React.Dispatch<React.SetStateAction<ImageItem[]>>;
 }
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
 const BATCH_IMG = 5;
 
 const TrainCharacterFlux: NextPage = () => {
