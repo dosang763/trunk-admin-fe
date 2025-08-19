@@ -11,6 +11,7 @@ import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
 import { useRouter } from "next/router";
 import React, { useEffect, useRef, useState } from "react";
+import ImageNext from "next/image";
 
 interface ListSketchProps {
   onClose: () => void;
@@ -307,12 +308,22 @@ const ListSketch: React.FC<ListSketchProps> = ({
                 selectedImage === item.image ? "border-primary" : "border-[#171717/20]"
               }`}
             >
-              <img
-                src={item.image}
-                alt=""
-                className="select-none"
-                onClick={() => setSelectedImage(item.image)}
-              />
+              <div className="relative" onClick={() => setSelectedImage(item.image)}>
+                <ImageNext
+                  src={item.image}
+                  alt="sketch image"
+                  className="object-cover select-none"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                />
+                {/* <div
+                  className="bg-cover bg-center bg-no-repeat select-none w-full h-full absolute top-0 left-0 z-1"
+                  style={{
+                    backgroundImage: `url(${item.image})`,
+                  }}
+                ></div> */}
+              </div>
             </div>
             <div className="mt-2 flex justify-center">
               {selectedImage === item.image ? <CheckedSumIcon /> : <div className="h-[26px]"></div>}
