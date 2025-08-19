@@ -259,8 +259,8 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
     setIsTranslating((prev) => ({ ...prev, [index]: true }));
     try {
       const response = await StoryService.translateStory("English", "Korean", prompt);
-      if (response && response.data && response.data.content) {
-        setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.content }));
+      if (response && response.data && response.data.data.content) {
+        setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.data.content }));
       } else {
         console.error("Translation response is invalid:", response);
       }

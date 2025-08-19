@@ -1,3 +1,5 @@
+import { IMeta } from "../shared/types/type";
+
 export type IReqStoryList = {
   page?: number;
   limit?: number;
@@ -81,6 +83,12 @@ export interface IResStoryItem {
   characters: string[];
   materials: Material[];
   aiWebtoonStoryId: number;
+}
+
+export interface IResTranslate extends IMeta {
+  data: {
+    content: string;
+  };
 }
 
 export interface Material {

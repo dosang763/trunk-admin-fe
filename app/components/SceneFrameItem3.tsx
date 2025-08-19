@@ -625,7 +625,7 @@ const SceneFrameItem3 = memo(
         try {
           const response = await StoryService.translateStory("English", "Korean", text);
           if (isVisible) {
-            setTranslated(response.data.content);
+            setTranslated(response.data.data.content);
           }
         } catch (error) {
           console.error("Translation error:", error);

@@ -497,7 +497,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
       try {
         const response = await StoryService.translateStory("English", "Korean", prompt);
         if (isTooltipVisible[index]) {
-          setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.content }));
+          setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.data.content }));
         }
       } catch (error) {
         console.error("Translation error:", error);

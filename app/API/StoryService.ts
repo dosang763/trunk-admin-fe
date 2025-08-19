@@ -7,6 +7,7 @@ import {
   IResponseStoryList,
   IResStoryItem,
   IResStoryByUuid,
+  IResTranslate,
 } from "./StoryService.type";
 
 export const StoryService = {
@@ -68,8 +69,8 @@ export const StoryService = {
     content: string,
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<{ content: string }>(
-      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story/translate",
+    return axios.post<IResTranslate>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-service/translate",
       {
         fromLang: fromLang,
         toLang: toLang,
