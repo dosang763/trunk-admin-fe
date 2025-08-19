@@ -220,12 +220,12 @@ const SceneFrameItem3 = memo(
     const classScene = `scene-${uuidv4()}`;
 
     const isDisableControlnetDepth = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
-    }, [item.imageSizeType]);
+      return imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
+    }, [imageSizeType]);
 
     const isDisableControlNetCanny = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
-    }, [item.imageSizeType]);
+      return imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
+    }, [imageSizeType]);
 
     useEffect(() => {
       if (item.imageSizeType) {
