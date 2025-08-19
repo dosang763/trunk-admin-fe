@@ -86,23 +86,20 @@ const BubblePattern: React.FC<BubblePatternProps> = memo(
       </div>
     );
   },
-  arePropsEqual
+  (prevProps, nextProps) => {
+    return (
+      prevProps.idx === nextProps.idx &&
+      prevProps.isEditing === nextProps.isEditing &&
+      prevProps.scale === nextProps.scale &&
+      prevProps.bubbleItem === nextProps.bubbleItem // Reference equality check
+    );
+  }
 );
 
 BubblePattern.displayName = "BubblePattern";
 
 // Helper functions
 const idBubble = (index: number) => `bubble-${index}`;
-
-// Custom comparison function for React.memo
-function arePropsEqual(prevProps: BubblePatternProps, nextProps: BubblePatternProps) {
-  return (
-    prevProps.idx === nextProps.idx &&
-    prevProps.isEditing === nextProps.isEditing &&
-    prevProps.scale === nextProps.scale &&
-    prevProps.bubbleItem === nextProps.bubbleItem // Reference equality check
-  );
-}
 
 export default BubblePattern;
 

@@ -148,8 +148,8 @@ const SceneFrameItem3 = memo(
     const [numberOfImages, setNumberOfImages] = useState<string | number>(item.numberOfImages ?? 1);
     const [switchChecked, setSwitchChecked] = useState(item.isPreview);
     const [switchLoading, setSwitchLoading] = useState(false);
-    const [imageSizeType, setImageSizeType] = useState<ImageSizeType>(
-      (item.imageSizeType as ImageSizeType) || EAiFrameImageSize3Type.DEFAULT
+    const [imageSizeType, setImageSizeType] = useState<EAiFrameImageSize3Type>(
+      item.imageSizeType as EAiFrameImageSize3Type
     );
     const [selectedModel, setSelectedModel] = useState<EAiBaseModelGenImageType>(
       item.baseModel as EAiBaseModelGenImageType
@@ -221,16 +221,16 @@ const SceneFrameItem3 = memo(
 
     const isDisableControlnetDepth = useMemo(() => {
       return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
-    }, [item.imageSizeType]);
+    }, [imageSizeType]);
 
     const isDisableControlNetCanny = useMemo(() => {
       return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
-    }, [item.imageSizeType]);
+    }, [imageSizeType]);
 
     useEffect(() => {
-      if (item.imageSizeType) {
-        setImageSizeType(item.imageSizeType as ImageSizeType);
-      }
+      setImageSizeType(
+        (item.imageSizeType as EAiFrameImageSize3Type) || EAiFrameImageSize3Type.DEFAULT
+      );
     }, [item.imageSizeType]);
 
     useEffect(() => {
@@ -2180,7 +2180,6 @@ const SceneFrameItem3 = memo(
       prevProps.listCharacter === nextProps.listCharacter &&
       prevProps.id === nextProps.id &&
       prevProps.characterFlux === nextProps.characterFlux &&
-      prevProps.item === nextProps.item &&
       prevProps.aiWebtoonStory === nextProps.aiWebtoonStory &&
       prevProps.configBorderDefault === nextProps.configBorderDefault
     );
