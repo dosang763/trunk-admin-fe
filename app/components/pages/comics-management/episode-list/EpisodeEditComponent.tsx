@@ -29,9 +29,7 @@ const EpisodeEditComponent = () => {
           contentId: Number(comicId),
           title: data.title.trim(),
           episodeNumber: !transformFilter.isEnableEpisodeString ? Number(data.episodeNumber) : null,
-          images: (transformFilter.images as string[])
-            .sort()
-            .map((item: string) => ({ path: item })),
+          images: (transformFilter.images as string[]).map((item: string) => ({ path: item })),
           episodeString: transformFilter.isEnableEpisodeString ? data.episodeString : "",
           noneUserViewing: data.noneUserViewing,
           paymentAmount:

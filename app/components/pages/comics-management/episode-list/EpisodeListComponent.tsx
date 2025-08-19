@@ -11,7 +11,6 @@ import comicApi from "../../../../features/content/comic/comicApi";
 import { toastMessageActions } from "../../../../features/toastMessage/toastMessageSlice";
 import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
-import { sortedImageUrl } from "@/app/utils/utils";
 import { STATUS } from "@/app/utils/enum";
 // import { formatIntBalance } from "../../../../utils/format";
 
@@ -225,9 +224,7 @@ const EpisodeListComponent = () => {
               episodeNumber: item?.episodeNumber
                 ? String(Number(item.episodeNumber))
                 : (item?.episodeString as string),
-              episodeImages: sortedImageUrl(
-                [...(item?.images || [])]?.map((image) => image.path) as string[]
-              ),
+              episodeImages: [...(item?.images || [])]?.map((image) => image.path) as string[],
             })
           }
         >
