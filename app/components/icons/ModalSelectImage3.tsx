@@ -225,7 +225,7 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
             file: files[0],
           });
 
-          const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${resUpload.data.data.filePath}`;
+          const imageUrl = resUpload.data.data.publicUrl;
           const res = await AIChapterService3.addImageSelectCut(Number(cutId), {
             image: imageUrl,
             imageHeight: height,

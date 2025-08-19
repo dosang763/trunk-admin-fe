@@ -85,8 +85,7 @@ const NewSketch: React.FC<NewSketchProps> = ({
                 file: dataTransfer.files[0],
               });
 
-              const linkUploadUrl =
-                process.env.NEXT_PUBLIC_IMAGE_SERVER + resUpload.data.data.filePath;
+              const linkUploadUrl = resUpload.data.data.publicUrl;
               setLinkUploadUrl(linkUploadUrl);
               setImageDimensions({ height, width });
             } catch (error) {
