@@ -606,13 +606,10 @@ export const get: any = (object: Record<string | number, any>, path: string, def
     .filter((p) => p)
     .reduce((o, p) => (o ? o[p] : defaultValue), object);
 
-export function sortedImageUrl(list: string[]) {
-  return [...list].sort((a, b) => {
-    const getLeadingNumber = (url: string) =>
-      parseInt(url.split("/").pop()?.split("_")[0] ?? "0", 10);
-
-    return getLeadingNumber(a) - getLeadingNumber(b);
-  });
+export function naturalSort(array: string[]): string[] {
+  return array
+    .slice()
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 }
 
 export function validateRequiredFields(obj: Record<string, any>): boolean {
