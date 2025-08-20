@@ -19,6 +19,7 @@ export interface IPaymentHistoryFilterParams {
   totalPage: number;
   search: string;
   searchBy: SEARCH_BY;
+  email?: string;
 }
 
 export type TTransactionState = {
@@ -45,6 +46,7 @@ const initialState: TTransactionState = {
     limit: 10,
     total: 10,
     totalPage: 0,
+    email: "",
   },
   loading: false,
   totalAmount: undefined,

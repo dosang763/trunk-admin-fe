@@ -12,6 +12,7 @@ import {
 import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
 import { STATUS } from "@/app/utils/enum";
 import { SearchByType } from "./type";
+import { IResponseQA } from "../qaCustomerService/qaCustomerServiceAPI";
 
 interface ICharacterOfNft {
   id: number | string;
@@ -97,7 +98,7 @@ export type TUserListResponse = {
   data: number[];
 };
 
-export type TBasicInfoMemberDetailResponse = IResponseData<IPlayer>;
+export type TBasicInfoMemberDetailResponse = IResponseData<IResponseQA>;
 
 export type TNftOrSaleTransHistoryResponse = {
   data: TNftOfSaleHistory;

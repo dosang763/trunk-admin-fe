@@ -1,10 +1,9 @@
-import { IPlayer } from "@/app/features/user/userSlice";
+import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
-import { formatDate } from "@/app/utils/formatDate";
 
 interface BasicInformationProps {
-  memberDetail: IPlayer;
+  memberDetail: IResponseQA;
   handleClickUserPartnerID?: () => void;
   handleClickWalletIntegrationTime?: () => void;
   handleClickLoginCount?: () => void;
@@ -34,7 +33,7 @@ const BasicInformation = ({
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             RelationUuID
           </div>
-          <div className="self-center text-center">{memberDetail?.id || "-"}</div>
+          <div className="self-center text-center">{memberDetail?.sessions[0]?.uuid || "-"}</div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Language
           </div>
@@ -79,12 +78,18 @@ const BasicInformation = ({
             Recent Log-in
           </div>
           <div className="self-center text-center">
-            {memberDetail?.lastSignInDate ? formatDate(memberDetail?.lastSignInDate) : "-"}
+            {memberDetail?.sessions[0]?.lastUpdateTimestamp
+              ? moment(Number(memberDetail?.sessions[0]?.lastUpdateTimestamp)).format(
+                  "YYYY-MM-DD HH:mm:ss"
+                )
+              : "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Recent Log-in IP
           </div>
-          <div className="self-center text-center">{memberDetail?.signInIp || "-"}</div>
+          <div className="self-center text-center">
+            {memberDetail?.sessions[0]?.ipAddress || "-"}
+          </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             # of Log-in
           </div>

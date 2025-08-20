@@ -6,10 +6,11 @@ import TableDetailsComponent from "../../../../app/components/TableDetailsCompon
 
 const TableDetails: NextPage = () => {
   const router = useRouter();
-  const { tableName, id } = router.query;
+  const { tableName, id, email } = router.query;
+
   return (
     <DefaultLayout title="Full Member Detail" description="Full Member Detail">
-      <TableDetailsComponent tableName={tableName as keyof TTabelName} id={id} />
+      <TableDetailsComponent tableName={tableName as keyof TTabelName} id={id} email={email} />
     </DefaultLayout>
   );
 };

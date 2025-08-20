@@ -26,6 +26,7 @@ interface Props {
     social?: Array<ISocial | null> | false;
   } | null>;
   handleEnterSearch?: () => void;
+  customClassName?: string;
 }
 
 const SearchTerm = ({
@@ -36,6 +37,7 @@ const SearchTerm = ({
   showSuggestion = true,
   callbackApi,
   handleEnterSearch,
+  customClassName,
 }: Props) => {
   const [keyword, setKeyword] = useState<string>(defaultValue || "");
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -116,7 +118,8 @@ const SearchTerm = ({
           className={classNames(
             "search-border py-[8px] px-11 text-sm",
             "placeholder:text-[14px] placeholder:leading-5 placeholder:text-[#171717]/30 placeholder:capitalize",
-            "max-w-[253px]"
+            "max-w-[253px]",
+            customClassName
           )}
           placeholder={placeHolder || ""}
           value={keyword}
