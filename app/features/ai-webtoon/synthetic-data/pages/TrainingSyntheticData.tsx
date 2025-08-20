@@ -1,0 +1,115 @@
+import { useRouter } from "next/router";
+import { Button } from "@/app/components/bases/Button";
+import SelectBox from "@/app/components/bases/SelectBox";
+import { TrainingSyntheticTable } from "../components/TrainingSyntheticTable";
+import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
+import { useCallback } from "react";
+import { useAppDispatch } from "@/app/hooks/common";
+import { modalSliceActions } from "@/app/features/modal/modal";
+
+const TrainingBLoraPageAddCharacter: React.FC = () => {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const {
+    loading,
+    detail,
+    data,
+    isUploading,
+    isProcessing,
+    characterOptions,
+    selectedCharacterId,
+    typeTraining,
+    characterId,
+    handleGenerateAll,
+    handleDownloadAll,
+    handleUpload,
+    handleRemoveImage,
+    handleEditDescription,
+    handleGenerateLabel,
+    handleCharacterChange,
+    handleDownloadImage,
+  } = useTrainingSyntheticData();
+
+  const handleOpenConfirmDelete = useCallback(
+    (uuid: string) => {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: (
+            <div>
+              Both Input and Result Image will be deleted.
+              <br />
+              Do you want to implement this action?
+            </div>
+          ),
+          onActionHandler: () => handleRemoveImage(uuid),
+          confirmText: "Confirm",
+          cancelText: "Cancel",
+          customClassnameContent: "!text-[18px] text-center  whitespace-pre-wrap",
+        })
+      );
+    },
+    [dispatch, handleRemoveImage]
+  );
+
+  return (
+    <div className="h-full pb-7 px-9">
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
+        Admin {">"} AI Webtoon {">"} Synthetic Data {">"} {detail?.storyName} {">"}{" "}
+        {router.query.type}
+      </div>
+
+      <div className="flex items-baseline justify-between mt-[10px] mb-[21px]">
+        <div className="flex items-baseline">
+          <SelectBox
+            options={characterOptions}
+            defaultValue={selectedCharacterId || 0}
+            onChange={handleCharacterChange}
+            customClassName="w-[240px] !border-[1px]"
+            placeholder="Select Character"
+            customLabel="overflow-hidden whitespace-nowrap text-ellipsis"
+          />
+        </div>
+        <div className="flex items-center gap-4">
+          <Button
+            className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+            onClick={handleGenerateAll}
+          >
+            <div className="text-sm">Generate All</div>
+          </Button>
+          <Button
+            className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+            onClick={handleDownloadAll}
+          >
+            <div className="text-sm">Download All</div>
+          </Button>
+          <Button
+            onClick={handleUpload}
+            className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+            disabled={isUploading || isProcessing}
+          >
+            {isUploading ? (
+              "Uploading..."
+            ) : (
+              <>
+                <span className="mr-2">+</span> Upload
+              </>
+            )}
+          </Button>
+        </div>
+      </div>
+
+      <TrainingSyntheticTable
+        data={data}
+        typeTraining={typeTraining}
+        loading={loading}
+        handleOpenConfirmDelete={handleOpenConfirmDelete}
+        handleEditDescription={handleEditDescription}
+        handleGenerateLabel={handleGenerateLabel}
+        handleDownloadImage={handleDownloadImage}
+      />
+    </div>
+  );
+};
+
+export default TrainingBLoraPageAddCharacter;

@@ -102,3 +102,18 @@ export const BASE_MODEL_OPTIONS = [
 ] as const;
 
 export const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
+
+export const STATUS_OPTIONS = [
+  { label: "All", value: "all" },
+  { label: "New", value: "new" },
+  { label: "Ready", value: "ready" },
+  { label: "Training", value: "training" },
+  { label: "Waiting", value: "waiting" },
+  { label: "Syncing", value: "syncing" },
+];
+
+export const GENDER_OPTIONS = [
+  { label: "All", value: "all" },
+  { label: "Male", value: "male" },
+  { label: "Female", value: "female" },
+];

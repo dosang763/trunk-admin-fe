@@ -1,0 +1,74 @@
+import axios, { AxiosRequestConfig } from "axios";
+import {
+  IReqSyntheticData,
+  IResDetailStoryById,
+  IResListListSyntheticData,
+  IResponseListSyntheticData,
+  ISyntheticImage,
+  resCreateStory,
+} from "../types/SyntheticDataTypes";
+import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+
+export const SyntheticDataPageService = {
+  getStories: (params: IReqSyntheticData, config?: AxiosRequestConfig) => {
+    return axios.get<IResponseListSyntheticData<IResListListSyntheticData>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data`,
+      { params, ...config }
+    );
+  },
+  getDetailStoryById: (id: number, config?: AxiosRequestConfig) => {
+    return axios.get<IResDetailStoryById>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/${id}`,
+      { ...config }
+    );
+  },
+  createStory: (name: string, config?: AxiosRequestConfig) => {
+    return axios.post<resCreateStory>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data`,
+      { name, ...config }
+    );
+  },
+
+  uploadImagesTrainingStory: (
+    id: number,
+    body: {
+      images: string[];
+      type: AiWebtoonSyntheticDataType;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.put<unknown>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/add-images/${id}`,
+      { ...body, ...config }
+    );
+  },
+
+  deleteStory: (
+    id: number,
+    data: {
+      type: AiWebtoonSyntheticDataType;
+      uuid: string;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.delete<boolean>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${id}`,
+      { data, ...config }
+    );
+  },
+
+  generateImages: (
+    id: number,
+    data: {
+      data: ISyntheticImage[];
+      type: AiWebtoonSyntheticDataType;
+      characterId?: number;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.post<boolean>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/generate-images/${id}`,
+      { ...data, ...config }
+    );
+  },
+};

@@ -115,39 +115,43 @@ const SideBarSection = ({
           })}
         >
           {subMenu?.length && (
-            <div className="flex flex-col">
-              {subMenu.map((item, i) => {
-                return (
-                  <Link passHref key={i} href={item.menu.route}>
-                    <div
-                      className={cn(
-                        "flex justify-start relative items-center px-6 py-3 min-h-[20px]",
-                        {
-                          "!bg-[#363636]":
-                            routeHere.includes(item.menu.route) &&
-                            item.menu.route === "/statistics/overall-stats",
-                          "justify-center": !accessibilityState.bSidebarOn,
-                        }
-                      )}
-                    >
-                      {routeHere.includes(item.menu.route) && <div className="active-route"></div>}
-                      <div className={cn("ml-3 mr-4 last:mr-0 ")}>•</div>
-                      {accessibilityState.bSidebarOn && (
-                        <div
-                          className={cn(
-                            "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
-                            {
-                              "!text-white": routeHere.includes(item.menu.route),
-                            }
-                          )}
-                        >
-                          {item.menu.label}
-                        </div>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="flex flex-col ">
+              {subMenu
+                .sort((a, b) => a.menu.order - b.menu.order)
+                .map((item, i) => {
+                  return (
+                    <Link passHref key={i} href={item.menu.route}>
+                      <div
+                        className={cn(
+                          "flex justify-start relative items-center px-6 py-3 min-h-[20px]",
+                          {
+                            "!bg-[#363636]":
+                              routeHere.includes(item.menu.route) &&
+                              item.menu.route === "/statistics/overall-stats",
+                            "justify-center": !accessibilityState.bSidebarOn,
+                          }
+                        )}
+                      >
+                        {routeHere.includes(item.menu.route) && (
+                          <div className="active-route"></div>
+                        )}
+                        <div className={cn("ml-3 mr-4 last:mr-0 ")}>•</div>
+                        {accessibilityState.bSidebarOn && (
+                          <div
+                            className={cn(
+                              "font-semibold text-white/50 whitespace-nowrap cursor-pointer overflow-hidden",
+                              {
+                                "!text-white": routeHere.includes(item.menu.route),
+                              }
+                            )}
+                          >
+                            {item.menu.label}
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                  );
+                })}
             </div>
           )}
         </div>
