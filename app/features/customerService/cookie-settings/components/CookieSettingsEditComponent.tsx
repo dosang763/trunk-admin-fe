@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
 import useLegal from "../../legal/useLegal";
 import CookieSettingsForm, { TFormValues } from "./CookieSettingsForm";
+import { AxiosError } from "axios";
 
 const CookieSettingsEditComponent = () => {
   const router = useRouter();
@@ -30,13 +31,23 @@ const CookieSettingsEditComponent = () => {
         router.push("/customer-service/cookie-settings");
       } catch (err) {
         console.log(err);
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Update unsuccessfully",
-            description: "Invalid config",
-            type: "danger",
-          })
-        );
+        if (err instanceof AxiosError) {
+          dispatch(
+            toastMessageActions.addToastMessage({
+              title: "Add unsuccessfully",
+              description: err.response?.data.message,
+              type: "danger",
+            })
+          );
+        } else {
+          dispatch(
+            toastMessageActions.addToastMessage({
+              title: "Update unsuccessfully",
+              description: "Invalid config",
+              type: "danger",
+            })
+          );
+        }
       }
     },
     [dispatch]

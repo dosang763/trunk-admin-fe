@@ -6,7 +6,7 @@ import { comicActions, comicAsyncActions } from "../../../../features/content/co
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { TEpisodeEditRequest } from "@/app/features/content/comic/comicType";
 import moment from "moment";
-import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import { naturalSort, removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
 
@@ -29,7 +29,9 @@ const EpisodeEditComponent = () => {
           contentId: Number(comicId),
           title: data.title.trim(),
           episodeNumber: !transformFilter.isEnableEpisodeString ? Number(data.episodeNumber) : null,
-          images: (transformFilter.images as string[]).map((item: string) => ({ path: item })),
+          images: naturalSort(transformFilter.images as string[]).map((item: string) => ({
+            path: item,
+          })),
           episodeString: transformFilter.isEnableEpisodeString ? data.episodeString : "",
           noneUserViewing: data.noneUserViewing,
           paymentAmount:

@@ -140,9 +140,9 @@ const CookieSettingsComponent = () => {
     {
       title: "Name",
       dataIndex: "name",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{username}</>;
+      render: (_, item) => {
+        if (!item?.admin.username) return "-";
+        return <>{item?.admin.username}</>;
       },
     },
     {
