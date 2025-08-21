@@ -172,12 +172,7 @@ export const FileService = {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append("image", option.file);
-      formData.append(
-        "server",
-        typeof option.server === "string"
-          ? option.server
-          : JSON.stringify(option.server ?? AiWebtoonContentImageServerType.BACKEND)
-      );
+      formData.append("server", option.server || AiWebtoonContentImageServerType.BACKEND);
       formData.append("description", option.description ?? "");
 
       axios

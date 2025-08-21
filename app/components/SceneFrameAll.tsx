@@ -18,6 +18,7 @@ import SelectBox from "./bases/SelectBox";
 import { NextArrow, PrevArrow } from "./commons/SliderArrow";
 import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import BackgroundSliderModal from "./modals/BackgroundSliderModal";
+import { AiWebtoonContentImageServerType } from "../constants/enumBE";
 
 const IMAGE_SIZE_OPTIONS = [
   { label: "Default", value: EAIFrameImageSizeType.DEFAULT },
@@ -269,7 +270,10 @@ const SceneFrameAll = memo(
         const responses = [];
         for (const file of fileDimensions) {
           try {
-            const { data } = await FileService.uploadContentImage(file);
+            const { data } = await FileService.uploadContentImage({
+              file: file.file,
+              server: AiWebtoonContentImageServerType.AI_SERVER,
+            });
             responses.push({
               url: data?.data?.publicUrl,
               width: file.width,
