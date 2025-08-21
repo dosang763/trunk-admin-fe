@@ -167,9 +167,9 @@ export const useLetteringUploadPage = () => {
       } catch (error: any) {
         const errorType = error?.response?.data?.type;
         if (errorType === "ai-lettering/existed") {
-          return setTextErrorUpload(error?.response?.data?.message?.[0]);
+          return setTextErrorUpload(error?.response?.data?.message);
         }
-        const textError = (error as any)?.response?.data?.message?.[0] || "Upload Failed!";
+        const textError = (error as any)?.response?.data?.message || "Upload Failed!";
         dispatch(toastMessageActions.addToastMessage({ title: textError, type: "danger" }));
       }
     },

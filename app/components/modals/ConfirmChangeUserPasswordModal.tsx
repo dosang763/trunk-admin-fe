@@ -56,7 +56,7 @@ const ConfirmChangeUserPasswordModal = ({
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Admin Change User Password",
-          description: errorData?.message[0],
+          description: errorData?.message,
           type: "danger",
         })
       );

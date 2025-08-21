@@ -177,7 +177,7 @@ export function useLetteringEditPage() {
         throw new Error();
       }
     } catch (error) {
-      const textError = (error as any)?.response?.data?.message?.[0] || "Edit Failed!";
+      const textError = (error as any)?.response?.data?.message || "Edit Failed!";
       console.log(error);
       dispatch(toastMessageActions.addToastMessage({ title: textError, type: "danger" }));
     }
