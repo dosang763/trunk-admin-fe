@@ -57,7 +57,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     <div className="h-full pb-7 px-9">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
         Admin {">"} AI Webtoon {">"} Synthetic Data {">"} {detail?.storyName} {">"}{" "}
-        {router.query.type}
+        {typeTraining === AiWebtoonSyntheticDataType.BLoraImages ? "B Lora" : "Flux Kontext"}
       </div>
 
       <div className="flex items-baseline justify-between mt-[10px] mb-[21px]">
