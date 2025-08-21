@@ -6,6 +6,7 @@ import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
 import { useCallback } from "react";
 import { useAppDispatch } from "@/app/hooks/common";
 import { modalSliceActions } from "@/app/features/modal/modal";
+import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 
 const TrainingBLoraPageAddCharacter: React.FC = () => {
   const router = useRouter();
@@ -61,14 +62,16 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
 
       <div className="flex items-baseline justify-between mt-[10px] mb-[21px]">
         <div className="flex items-baseline">
-          <SelectBox
-            options={characterOptions}
-            defaultValue={selectedCharacterId || 0}
-            onChange={handleCharacterChange}
-            customClassName="w-[240px] !border-[1px]"
-            placeholder="Select Character"
-            customLabel="overflow-hidden whitespace-nowrap text-ellipsis"
-          />
+          {typeTraining === AiWebtoonSyntheticDataType.BLoraImages && (
+            <SelectBox
+              options={characterOptions}
+              defaultValue={selectedCharacterId || 0}
+              onChange={handleCharacterChange}
+              customClassName="w-[240px] !border-[1px]"
+              placeholder="Select Character"
+              customLabel="overflow-hidden whitespace-nowrap text-ellipsis"
+            />
+          )}
         </div>
         <div className="flex items-center gap-4">
           <Button
