@@ -286,9 +286,10 @@ export const useTrainingSyntheticData = () => {
   useEffect(() => {
     fetchDetailStory(true);
     fetchAllCharacters(true);
+
     const interval = setInterval(() => {
       fetchDetailStory(false);
-    }, 60000);
+    }, 6000);
 
     return () => clearInterval(interval);
   }, [fetchDetailStory]);
