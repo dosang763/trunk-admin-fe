@@ -57,7 +57,7 @@ export const GenreDisplay = () => {
   //
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
-  const [idsGenre, setIdsGenre] = useState<number[]>([2]);
+  const [idsGenre, setIdsGenre] = useState<number[]>([]);
   const [comicsById, setComicsById] = useState<TComicsById>({});
   const [errsById, setErrsById] = useState<TErrorById>({});
   const { genres } = useAppSelector((state) => state.genre);
@@ -76,29 +76,33 @@ export const GenreDisplay = () => {
     ];
   }, [genres]);
 
-  useEffect(() => {
-    setLoading(true);
-    WebtoonComicsService.getDisplayWithGenres()
-      .then((d) => {
-        const data = d.data.data.genres.map((i) => {
-          return {
-            ...i,
-            displays: autoFill(i.displays),
-          };
-        });
-        setIdsGenre(data.map((v) => v.id));
-        setComicsById((preV) => {
-          const comicsById = data.reduce((acc, current) => {
-            acc[current.id] = current.displays;
-            return acc;
-          }, {} as TComicsById);
-
-          return { ...preV, ...comicsById };
-        });
-      })
-      .finally(() => {
-        setLoading(false);
+  const getGenreDisplay = async () => {
+    try {
+      setLoading(true);
+      const res = await WebtoonComicsService.getDisplayWithGenres();
+      const data = res.data.data.genres?.map((i) => {
+        return {
+          ...i,
+          displays: autoFill(i.displays),
+        };
       });
+      setIdsGenre(data.map((v) => v.id));
+      setComicsById((preV) => {
+        const comicsById = data.reduce((acc, current) => {
+          acc[current.id] = current.displays;
+          return acc;
+        }, {} as TComicsById);
+
+        return { ...preV, ...comicsById };
+      });
+    } catch (error) {
+      console.log("Error fetching genre display:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    getGenreDisplay();
   }, []);
 
   const existGenre0 = useCallback(() => {
@@ -329,7 +333,7 @@ export const GenreDisplay = () => {
         className: "bg-[#f2f2f2]",
       }}
     >
-      {idsGenre.length > 0 ? (
+      {idsGenre && idsGenre.length > 0 ? (
         idsGenre.map((v, index) => <GenreItem key={v} id={v} index={index} />)
       ) : (
         <NoData />

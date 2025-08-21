@@ -27,15 +27,20 @@ export const BannerDisplay = () => {
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
   const [comics, setComics] = useState<IComicsDisplay[]>([]);
-  useEffect(() => {
+
+  const getBannerDisplay = async () => {
     setLoading(true);
-    WebtoonComicsService.getDisplayMainBanner()
-      .then((d) => {
-        setComics(d.data.data.displays);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+    try {
+      const res = await WebtoonComicsService.getDisplayMainBanner();
+      setComics(res.data.data.displays);
+    } catch (error) {
+      console.log("Error fetching main banner display:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    getBannerDisplay();
   }, []);
 
   const handleUpdate = () => {
