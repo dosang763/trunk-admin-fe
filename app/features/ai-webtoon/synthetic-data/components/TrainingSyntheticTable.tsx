@@ -95,6 +95,10 @@ export const TrainingSyntheticTable = memo(
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                   onClick={() => handleGenerateLabel?.(item?.uuid)}
+                  disabled={
+                    loading ||
+                    (!item?.prompt && typeTraining === AiWebtoonSyntheticDataType.FluxContextImages)
+                  }
                 >
                   Generate
                 </Button>

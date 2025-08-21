@@ -1,15 +1,13 @@
-import { useRouter } from "next/router";
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
+import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import { modalSliceActions } from "@/app/features/modal/modal";
+import { useAppDispatch } from "@/app/hooks/common";
+import { useCallback } from "react";
 import { TrainingSyntheticTable } from "../components/TrainingSyntheticTable";
 import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
-import { useCallback } from "react";
-import { useAppDispatch } from "@/app/hooks/common";
-import { modalSliceActions } from "@/app/features/modal/modal";
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 
 const TrainingBLoraPageAddCharacter: React.FC = () => {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const {
     loading,
@@ -20,7 +18,6 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     characterOptions,
     selectedCharacterId,
     typeTraining,
-    characterId,
     handleGenerateAll,
     handleDownloadAll,
     handleUpload,
@@ -77,12 +74,14 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
             onClick={handleGenerateAll}
+            disabled={isUploading || isProcessing || data.length === 0}
           >
             <div className="text-sm">Generate All</div>
           </Button>
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
             onClick={handleDownloadAll}
+            disabled={isUploading || isProcessing || data.length === 0}
           >
             <div className="text-sm">Download All</div>
           </Button>

@@ -13,6 +13,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
 import { IResListListSyntheticData, ISyntheticImage } from "../types/SyntheticDataTypes";
+import { useSynthenticUpdate } from "./useSynthenticUpdate";
 
 export const useTrainingSyntheticData = () => {
   const router = useRouter();
@@ -45,46 +46,53 @@ export const useTrainingSyntheticData = () => {
   );
 
   // Fetch story detail and images
-  const fetchDetailStory = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await SyntheticDataPageService.getDetailStoryById(Number(characterId));
-      setDetail(res.data.data);
-      setData(
-        typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
-          ? res.data.data.fluxContextImages
-          : res.data.data.bLoraImages || []
-      );
-    } catch (error) {
-      console.error("Error fetching story list:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [characterId, typeTraining]);
+  const fetchDetailStory = useCallback(
+    async (showLoading: boolean) => {
+      try {
+        if (showLoading) setLoading(true);
+        const res = await SyntheticDataPageService.getDetailStoryById(Number(characterId));
+        setDetail(res.data.data);
+        setData(
+          typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+            ? res.data.data.fluxContextImages
+            : res.data.data.bLoraImages || []
+        );
+      } catch (error) {
+        console.error("Error fetching story list:", error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [characterId, typeTraining]
+  );
 
   // Fetch all characters for selection
-  const fetchAllCharacters = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await CharacterService.getAllCharacter(TypeTraining.B_LORA_STYLE);
-      const originalOptions: TOption[] = res.data.data.map((char: Character) => ({
-        label: char.name,
-        value: char.id,
-      }));
+  const fetchAllCharacters = useCallback(
+    async (showLoading: boolean) => {
+      try {
+        if (showLoading) setLoading(true);
+        const res = await CharacterService.getAllCharacter(TypeTraining.B_LORA_STYLE);
+        const originalOptions: TOption[] = res.data.data.map((char: Character) => ({
+          label: char.name,
+          value: char.id,
+        }));
 
-      const firstCharacterId = originalOptions.length > 0 ? Number(originalOptions[0].value) : null;
-      const sortedOptions = [...originalOptions].sort((a, b) => a.label.localeCompare(b.label));
+        const firstCharacterId =
+          originalOptions.length > 0 ? Number(originalOptions[0].value) : null;
+        const sortedOptions = [...originalOptions].sort((a, b) => a.label.localeCompare(b.label));
 
-      setCharacterOptions(sortedOptions);
-      if (!selectedCharacterId) {
-        setSelectedCharacterId(firstCharacterId);
+        setCharacterOptions(sortedOptions);
+        if (!selectedCharacterId) {
+          setSelectedCharacterId(firstCharacterId);
+        }
+      } catch (error) {
+        console.error("Error fetching character list:", error);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error("Error fetching character list:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedCharacterId]);
+    },
+    [selectedCharacterId]
+  );
 
   // Handle generate all
   const handleGenerateAll = useCallback(async () => {
@@ -106,7 +114,7 @@ export const useTrainingSyntheticData = () => {
 
       if (res.data) {
         showToast("Success", "Images generated successfully.", "success");
-        fetchDetailStory();
+        fetchDetailStory(false);
       }
     } catch (error) {
       console.error("Error generating label:", error);
@@ -187,7 +195,7 @@ export const useTrainingSyntheticData = () => {
 
         if (data) {
           showToast("Success", "Upload image successfully.", "success");
-          fetchDetailStory();
+          fetchDetailStory(false);
         } else {
           showToast("Error", "Upload image failed.", "danger");
         }
@@ -211,7 +219,7 @@ export const useTrainingSyntheticData = () => {
           type: typeTraining as AiWebtoonSyntheticDataType,
           uuid,
         });
-        fetchDetailStory();
+        fetchDetailStory(false);
         showToast("Success", "Removed image successfully.", "success");
       } catch (error) {
         console.error("Error removing image:", error);
@@ -253,7 +261,7 @@ export const useTrainingSyntheticData = () => {
 
         if (res.data) {
           showToast("Success", "Generated label successfully.", "success");
-          fetchDetailStory();
+          fetchDetailStory(false);
         }
       } catch (error) {
         console.error("Error generating label:", error);
@@ -275,13 +283,25 @@ export const useTrainingSyntheticData = () => {
     await downloadImageFromUrl(imageUrl, "png");
   }, []);
 
-  // Initialize data
   useEffect(() => {
-    if (characterId) {
-      fetchDetailStory();
-      fetchAllCharacters();
+    fetchDetailStory(true);
+    fetchAllCharacters(true);
+    const interval = setInterval(() => {
+      fetchDetailStory(false);
+    }, 60000);
+
+    return () => clearInterval(interval);
+  }, [fetchDetailStory]);
+
+  useSynthenticUpdate(
+    Number(characterId),
+    () => {
+      fetchDetailStory(false);
+    },
+    (error) => {
+      console.error(error);
     }
-  }, [characterId, fetchDetailStory, fetchAllCharacters]);
+  );
 
   return {
     // State
