@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 
 import { FileService } from "@/app/API/FileService";
 import {
-  AiWebtoonContentImageDescriptionType,
+  AiWebtoonContentImageServerType,
   EAiLetteringClassificationType,
 } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
@@ -84,7 +84,7 @@ export const useLetteringUploadPage = () => {
             try {
               const { data } = await FileService.uploadContentImage({
                 file,
-                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
               });
               return data?.data;
             } catch (err) {

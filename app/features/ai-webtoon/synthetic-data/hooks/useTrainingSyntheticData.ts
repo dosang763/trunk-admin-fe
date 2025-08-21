@@ -3,7 +3,7 @@ import { Character, TypeTraining } from "@/app/API/CharacterService.type";
 import { FileService } from "@/app/API/FileService";
 import { TOption } from "@/app/components/bases/SelectBox";
 import {
-  AiWebtoonContentImageDescriptionType,
+  AiWebtoonContentImageServerType,
   AiWebtoonSyntheticDataType,
 } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
@@ -164,7 +164,7 @@ export const useTrainingSyntheticData = () => {
               try {
                 const { data } = await FileService.uploadContentImage({
                   file,
-                  description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                  server: AiWebtoonContentImageServerType.AI_SERVER,
                 });
                 return data?.data;
               } catch (err) {

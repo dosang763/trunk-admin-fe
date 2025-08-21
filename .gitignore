@@ -39,3 +39,5 @@ yarn-error.log*
 *.tsbuildinfo
 
 /.deploy/*
+
+.deploy/deploy.tar.gz

@@ -13,7 +13,7 @@ import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
 import { MAX_LIMIT } from "@/app/constants/constant";
-import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
   IGeneratedPrepare,
@@ -176,7 +176,7 @@ const TrainCharacterFlux: NextPage = () => {
               try {
                 const { data } = await FileService.uploadContentImage({
                   file,
-                  description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                  server: AiWebtoonContentImageServerType.AI_SERVER,
                 });
                 return data?.data;
               } catch (err) {

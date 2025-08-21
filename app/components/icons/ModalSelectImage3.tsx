@@ -15,7 +15,7 @@ import ModalUI from "../bases/ModalUI";
 import ImageItem from "../commons/ImageItem";
 import CutImageSlider from "../CutImageSlider";
 import ModalDownImage from "../ModalDownImage";
-import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 interface ImageModalProps {
   item: Cut;
   useCharacter: Character3[];
@@ -224,7 +224,7 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
           setIsLoading(true);
           const resUpload = await FileService.uploadContentImage({
             file: files[0],
-            description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+            server: AiWebtoonContentImageServerType.AI_SERVER,
           });
 
           const imageUrl = resUpload.data.data.publicUrl;

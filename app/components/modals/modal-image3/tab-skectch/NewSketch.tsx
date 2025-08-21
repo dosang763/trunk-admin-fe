@@ -2,10 +2,7 @@ import { AIChapterService3 } from "@/app/API/AIChapterService3";
 import { IResGenerateSketchImage, SketchImage } from "@/app/API/AIChapterService3.type";
 import { FileService } from "@/app/API/FileService";
 import { Button } from "@/app/components/bases/Button";
-import {
-  AiWebtoonContentImageDescriptionType,
-  EAiFrameImageSizeType,
-} from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -86,7 +83,7 @@ const NewSketch: React.FC<NewSketchProps> = ({
             try {
               const resUpload = await FileService.uploadContentImage({
                 file: dataTransfer.files[0],
-                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
               });
 
               const linkUploadUrl = resUpload.data.data.publicUrl;

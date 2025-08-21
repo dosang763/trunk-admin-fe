@@ -41,7 +41,7 @@ export enum AiWebtoonSyntheticDataType {
   BLoraImages = "BLoraImages",
 }
 
-export enum AiWebtoonContentImageDescriptionType {
+export enum AiWebtoonContentImageServerType {
   BACKEND = "BACKEND",
   AI_SERVER = "AI_SERVER",
 }

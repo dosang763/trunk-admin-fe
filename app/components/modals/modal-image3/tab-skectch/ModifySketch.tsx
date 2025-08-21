@@ -12,10 +12,7 @@ import SelectMultiple from "@/app/components/bases/SelectMultiple";
 import BrushIcon from "@/app/components/icons/BrushIcon";
 import EraserIcon from "@/app/components/icons/EraserIcon";
 import { BASE_MODEL_OPTIONS } from "@/app/constants/constant";
-import {
-  AiWebtoonContentImageDescriptionType,
-  EAiFrameImageSizeType,
-} from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -368,7 +365,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
           try {
             const { data } = await FileService.uploadContentImage({
               file,
-              description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+              server: AiWebtoonContentImageServerType.AI_SERVER,
             });
             return data?.data?.publicUrl;
           } catch (err) {

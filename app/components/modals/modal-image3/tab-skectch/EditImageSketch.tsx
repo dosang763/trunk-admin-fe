@@ -7,10 +7,7 @@ import React, { useEffect, useImperativeHandle, useLayoutEffect, useRef, useStat
 import { v4 } from "uuid";
 import ModalSelectSketch from "./ModalSelectSketch";
 import { SketchImage } from "@/app/API/AIChapterService3.type";
-import {
-  AiWebtoonContentImageDescriptionType,
-  EAiFrameImageSizeType,
-} from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { useAppDispatch } from "@/app/hooks/common";
 import { TEditType } from "../../modal-edit-bubble3/ModalEditBubble";
 import { SceneConstant } from "@/app/constants/scene";
@@ -401,7 +398,7 @@ const EditImageSketch: React.FC<EditImageSketchProps> = ({
                 try {
                   const { data } = await FileService.uploadContentImage({
                     file,
-                    description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                    server: AiWebtoonContentImageServerType.AI_SERVER,
                   });
                   return data?.data?.publicUrl;
                 } catch (err) {

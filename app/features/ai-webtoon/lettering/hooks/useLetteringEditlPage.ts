@@ -1,6 +1,6 @@
 import { FileService } from "@/app/API/FileService";
 import {
-  AiWebtoonContentImageDescriptionType,
+  AiWebtoonContentImageServerType,
   EAiLetteringClassificationType,
 } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
@@ -76,7 +76,7 @@ export function useLetteringEditPage() {
             try {
               const { data } = await FileService.uploadContentImage({
                 file,
-                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
               });
               return data?.data;
             } catch (err) {

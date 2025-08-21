@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { IData } from "../shared/types/type";
-import { AiWebtoonContentImageDescriptionType } from "../constants/enumBE";
+import { AiWebtoonContentImageServerType } from "../constants/enumBE";
 
 export type UploadFolder =
   | "badge"
@@ -50,7 +50,8 @@ export type TUploadOptions = {
 };
 export type TUploadContentImage = {
   file: File;
-  description?: AiWebtoonContentImageDescriptionType;
+  server?: AiWebtoonContentImageServerType;
+  description?: string;
 };
 
 export type TMultiUploadOptions = {
@@ -172,11 +173,13 @@ export const FileService = {
       const formData = new FormData();
       formData.append("image", option.file);
       formData.append(
-        "description",
-        option.description
-          ? JSON.stringify(option.description)
-          : AiWebtoonContentImageDescriptionType.BACKEND
+        "server",
+        typeof option.server === "string"
+          ? option.server
+          : JSON.stringify(option.server ?? AiWebtoonContentImageServerType.BACKEND)
       );
+      formData.append("description", option.description ?? "");
+
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/content-image`, formData)
         .then((data) => {

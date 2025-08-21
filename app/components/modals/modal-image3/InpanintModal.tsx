@@ -24,7 +24,7 @@ import DeleteOutlineIcon from "../../icons/DeleteOutlineIcon";
 import EraserIcon from "../../icons/EraserIcon";
 import FolderIcon from "../../icons/FolderIcon";
 import LoadingIcon from "../../icons/LoadingIcon";
-import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 
 interface InpanintModalProps {
   isOpen: boolean;
@@ -365,7 +365,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
           try {
             const { data } = await FileService.uploadContentImage({
               file,
-              description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+              server: AiWebtoonContentImageServerType.AI_SERVER,
             });
             return data?.data?.publicUrl;
           } catch (err) {
