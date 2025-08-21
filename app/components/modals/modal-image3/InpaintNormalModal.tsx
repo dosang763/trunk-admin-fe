@@ -14,6 +14,7 @@ import SelectBox from "../../bases/SelectBox";
 import SelectMultiple from "../../bases/SelectMultiple";
 import BrushIcon from "../../icons/BrushIcon";
 import EraserIcon from "../../icons/EraserIcon";
+import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
 
 const BASE_MODEL_OPTIONS = [
   { label: "Flux Normal", value: EAiBaseModelInpaintType.FLUX_NORMAL },
@@ -345,7 +346,10 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
       await Promise.all(
         Array.from(dataTransfer.files || []).map(async (file) => {
           try {
-            const { data } = await FileService.uploadContentImage({ file });
+            const { data } = await FileService.uploadContentImage({
+              file,
+              description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+            });
             return data?.data?.publicUrl;
           } catch (err) {
             console.error("Upload failed", file.name, err);

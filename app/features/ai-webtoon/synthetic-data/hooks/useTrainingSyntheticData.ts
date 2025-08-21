@@ -2,7 +2,10 @@ import { CharacterService } from "@/app/API/CharacterService";
 import { Character, TypeTraining } from "@/app/API/CharacterService.type";
 import { FileService } from "@/app/API/FileService";
 import { TOption } from "@/app/components/bases/SelectBox";
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageDescriptionType,
+  AiWebtoonSyntheticDataType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import { downloadImageFromUrl } from "@/app/utils/utils";
@@ -159,7 +162,10 @@ export const useTrainingSyntheticData = () => {
           await Promise.all(
             Array.from(files).map(async (file) => {
               try {
-                const { data } = await FileService.uploadContentImage({ file });
+                const { data } = await FileService.uploadContentImage({
+                  file,
+                  description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                });
                 return data?.data;
               } catch (err) {
                 console.error("Upload failed", file.name, err);

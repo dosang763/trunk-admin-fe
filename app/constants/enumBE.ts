@@ -40,3 +40,8 @@ export enum AiWebtoonSyntheticDataType {
   FluxContextImages = "FluxContextImages",
   BLoraImages = "BLoraImages",
 }
+
+export enum AiWebtoonContentImageDescriptionType {
+  BACKEND = "BACKEND",
+  AI_SERVER = "AI_SERVER",
+}

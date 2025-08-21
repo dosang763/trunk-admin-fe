@@ -4,7 +4,10 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
 import { FileService } from "@/app/API/FileService";
-import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageDescriptionType,
+  EAiLetteringClassificationType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { find } from "lodash";
 import { LetteringService } from "../services/LetteringService";
@@ -79,7 +82,10 @@ export const useLetteringUploadPage = () => {
         await Promise.all(
           Array.from(fileArray).map(async (file) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+              });
               return data?.data;
             } catch (err) {
               console.error("Upload failed", file.name, err);

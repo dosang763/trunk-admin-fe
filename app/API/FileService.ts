@@ -1,5 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { IData } from "../shared/types/type";
+import { AiWebtoonContentImageDescriptionType } from "../constants/enumBE";
 
 export type UploadFolder =
   | "badge"
@@ -46,6 +47,10 @@ export type TReturnGenerateUploadSignature = AxiosResponse<{
 export type TUploadOptions = {
   folder?: UploadFolder;
   file: File;
+};
+export type TUploadContentImage = {
+  file: File;
+  description?: AiWebtoonContentImageDescriptionType;
 };
 
 export type TMultiUploadOptions = {
@@ -162,10 +167,16 @@ export const FileService = {
     });
   },
 
-  uploadContentImage: (options: TUploadOptions): Promise<TReUploadContentImage> => {
+  uploadContentImage: (option: TUploadContentImage): Promise<TReUploadContentImage> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
-      formData.append("image", options.file);
+      formData.append("image", option.file);
+      formData.append(
+        "description",
+        option.description
+          ? JSON.stringify(option.description)
+          : AiWebtoonContentImageDescriptionType.BACKEND
+      );
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/content-image`, formData)
         .then((data) => {

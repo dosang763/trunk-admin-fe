@@ -11,6 +11,7 @@ import {
   IGeneratedPrepare,
   IResPrepareCharacterAllItem,
 } from "../../create-character/types/ListPrepareCharacterTypes";
+import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
 
 export interface ImageItem {
   id: string;
@@ -132,7 +133,10 @@ export const useTrainingBLora = () => {
           await Promise.all(
             Array.from(files).map(async (file) => {
               try {
-                const { data } = await FileService.uploadContentImage({ file });
+                const { data } = await FileService.uploadContentImage({
+                  file,
+                  description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+                });
                 return data?.data;
               } catch (err) {
                 console.error("Upload failed", file.name, err);

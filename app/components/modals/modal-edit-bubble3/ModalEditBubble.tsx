@@ -27,6 +27,7 @@ import FormEdit from "./forms/FormEdit";
 import FormFrame from "./forms/FormFrame";
 import FormImage from "./forms/FormImage";
 import { Scene3Ref } from "./Scene3";
+import { AiWebtoonContentImageDescriptionType } from "@/app/constants/enumBE";
 
 const PlaygroundEditorBubble = dynamic(
   () => import("./forms/components/edittorBubble/PlaygroundEditorBubble"),
@@ -346,7 +347,10 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
       await Promise.all(
         listFile?.map(async (file) => {
           try {
-            const { data } = await FileService.uploadContentImage({ file });
+            const { data } = await FileService.uploadContentImage({
+              file,
+              description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+            });
             return data?.data?.publicUrl;
           } catch (err) {
             console.error("Upload failed", file.name, err);
@@ -355,7 +359,6 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
         })
       )
     ).filter((res): res is NonNullable<typeof res> => res !== null);
-
 
     // const urlsSave = responses.map((key) => `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${key}`);
     // const urlsSave = responses;

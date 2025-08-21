@@ -5,7 +5,10 @@ import { Button } from "@/app/components/bases/Button";
 import CheckedSumIcon from "@/app/components/icons/CheckedSumICon";
 import DeleteOutlineIcon from "@/app/components/icons/DeleteOutlineIcon";
 import FolderIcon from "@/app/components/icons/FolderIcon";
-import { EAiFrameImageSizeType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageDescriptionType,
+  EAiFrameImageSizeType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -139,7 +142,10 @@ const ListSketch: React.FC<ListSketchProps> = ({
         await Promise.all(
           fileDimensions.map(async ({ file, width, height }) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+              });
               return { url: data.data.publicUrl, width, height };
             } catch (err) {
               console.error("Upload failed", file.name, err);

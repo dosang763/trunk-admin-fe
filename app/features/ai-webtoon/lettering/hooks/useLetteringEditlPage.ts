@@ -1,5 +1,8 @@
 import { FileService } from "@/app/API/FileService";
-import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageDescriptionType,
+  EAiLetteringClassificationType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 // import { resizeImageWithCanvas } from "@/app/utils/utils";
 // import axios from "axios";
@@ -71,7 +74,10 @@ export function useLetteringEditPage() {
         await Promise.all(
           Array.from([file]).map(async (file) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                description: AiWebtoonContentImageDescriptionType.AI_SERVER,
+              });
               return data?.data;
             } catch (err) {
               console.error("Upload failed", file.name, err);
