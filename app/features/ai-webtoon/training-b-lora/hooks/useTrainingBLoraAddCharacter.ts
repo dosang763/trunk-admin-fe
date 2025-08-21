@@ -3,6 +3,7 @@ import { IResStoryUsedByCharacter } from "@/app/API/AIGenImage3.type";
 import { CharacterService } from "@/app/API/CharacterService";
 import { IResDetailCharacter, TypeTraining } from "@/app/API/CharacterService.type";
 import { FileService } from "@/app/API/FileService";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import { useRouter } from "next/router";
@@ -63,11 +64,24 @@ export const useTrainingBLoraAddCharacter = () => {
     let avatarUrl = avatarPreview;
 
     if (filesUpload) {
-      const resUpload = await FileService.uploadMultiImage({
-        files: filesUpload,
-        folder: "ai_webtoon",
-      });
-      avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + "/" + resUpload.data.listPath[0];
+      const responses = (
+        await Promise.all(
+          Array.from(filesUpload || []).map(async (file) => {
+            try {
+              const { data } = await FileService.uploadContentImage({
+                file,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
+              });
+              return data?.data?.publicUrl;
+            } catch (err) {
+              console.error("Upload failed", file.name, err);
+              return null;
+            }
+          })
+        )
+      ).filter((res): res is NonNullable<typeof res> => res !== null);
+
+      avatarUrl = responses[0];
     }
     try {
       if (isEdit) {
