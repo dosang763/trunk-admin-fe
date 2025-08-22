@@ -303,6 +303,9 @@ export const useTrainingSyntheticData = () => {
       console.error(error);
     }
   );
+  const handleBack = () => {
+    router.push("/ai-management/synthetic-data");
+  };
 
   return {
     // State
@@ -326,5 +329,6 @@ export const useTrainingSyntheticData = () => {
     handleGenerateLabel,
     handleCharacterChange,
     handleDownloadImage,
+    handleBack,
   };
 };

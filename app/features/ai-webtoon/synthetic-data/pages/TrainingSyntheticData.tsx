@@ -26,6 +26,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     handleGenerateLabel,
     handleCharacterChange,
     handleDownloadImage,
+    handleBack,
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
@@ -110,6 +111,14 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         handleGenerateLabel={handleGenerateLabel}
         handleDownloadImage={handleDownloadImage}
       />
+      <div className="flex justify-center mt-10 gap-[30px]">
+        <Button
+          className="btn btn-primary px-3 py-[10px] rounded-lg  w-[120px] text-[14px]"
+          onClick={handleBack}
+        >
+          Go Back
+        </Button>
+      </div>
     </div>
   );
 };
