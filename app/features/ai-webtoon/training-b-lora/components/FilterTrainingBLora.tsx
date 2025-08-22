@@ -49,7 +49,7 @@ const FilterTrainingBLora = ({ searchParams, setSearchParams }: FilterTrainingBL
               keyword: e.target.value,
             }))
           }
-          placeholder="Character Name"
+          placeholder="Name"
           className="px-3 py-[6px] pl-9 border rounded-lg w-[170px] h-[40px]"
         />
         <div
@@ -73,7 +73,7 @@ const FilterTrainingBLora = ({ searchParams, setSearchParams }: FilterTrainingBL
         onClick={() => router.push("/ai-management/training-b-lora/character")}
       >
         <PlusIconWhite className="w-[14px] h-[14px] mr-1" />
-        <div className="text-sm">Add Character</div>
+        <div className="text-sm">Add Style</div>
       </Button>
     </div>
   );

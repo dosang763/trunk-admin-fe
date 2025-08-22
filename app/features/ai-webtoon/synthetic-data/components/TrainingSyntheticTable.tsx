@@ -52,7 +52,7 @@ export const TrainingSyntheticTable = memo(
       handleGenerateLabel?.(uuid);
     }, 1000);
 
-    const columns: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsFluxKontext: IColumn<ISyntheticImage>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -84,31 +84,35 @@ export const TrainingSyntheticTable = memo(
                     className="object-cover rounded"
                   />
                 </div>
-                <div className="">
-                  {typeTraining === AiWebtoonSyntheticDataType.FluxContextImages ? (
-                    <textarea
-                      ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
-                      value={item?.prompt || ""}
-                      onChange={(e) => {
-                        if (item && handleEditDescription) {
-                          handleEditDescription(item.uuid, e.target.value);
-                          resizeTextareaByContent(e.target);
-                        }
-                      }}
-                      rows={3}
-                      className={classNames(
-                        "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[300px]"
-                      )}
-                    />
-                  ) : null}
+              </div>
+            );
+          },
+        },
+        {
+          title: "Prompt",
+          render: (_text, item, index) => {
+            if (!item) return null;
+            return (
+              <div className="flex flex-col gap-4">
+                <textarea
+                  ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
+                  value={item?.prompt || ""}
+                  onChange={(e) => {
+                    if (item && handleEditDescription) {
+                      handleEditDescription(item.uuid, e.target.value);
+                      resizeTextareaByContent(e.target);
+                    }
+                  }}
+                  rows={3}
+                  className={classNames(
+                    "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[350px]"
+                  )}
+                />
+                <div>
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                     onClick={() => handleClick(item?.uuid)}
-                    disabled={
-                      (!item?.prompt &&
-                        typeTraining === AiWebtoonSyntheticDataType.FluxContextImages) ||
-                      item.status === "generating"
-                    }
+                    disabled={isProcessing || item.status === "generating"}
                   >
                     {item.status === "generating" ? "Generating..." : "Generate"}
                   </Button>
@@ -173,10 +177,114 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
+    const columnsBLora: IColumn<ISyntheticImage>[] = useMemo(
+      () => [
+        {
+          title: "No.",
+          customHeaderTable: "w-[50px]",
+          render: (_text, _item, index) => {
+            const formattedId = (Number(index) + 1).toString().padStart(2, "0");
+            return <p className="font-primary">{formattedId}</p>;
+          },
+        },
+        {
+          title: "Input Image",
+          render: (_text, item, index) => {
+            if (!item) return null;
+            return (
+              <div className="flex items-center gap-5">
+                <div
+                  className="cursor-pointer min-w-[150px] h-[150px]"
+                  onClick={() => {
+                    setSelectedImageIndex(Number(index));
+                    setTypeShowImage("input_image");
+                    setIsModalOpen(true);
+                  }}
+                >
+                  <Image
+                    src={item.image || ""}
+                    alt=""
+                    width={150}
+                    height={150}
+                    className="object-cover rounded"
+                  />
+                </div>
+
+                <Button
+                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+                  onClick={() => handleClick(item?.uuid)}
+                  disabled={isProcessing || item.status === "generating"}
+                >
+                  {item.status === "generating" ? "Generating..." : "Generate"}
+                </Button>
+              </div>
+            );
+          },
+        },
+        {
+          title: "Result Image",
+          render: (_text, item, index) => {
+            if (!item || item?.resultImages?.length === 0) return null;
+            return (
+              <div className="flex items-center gap-5">
+                <div
+                  className="cursor-pointer w-[150px]"
+                  onClick={() => {
+                    setSelectedImageIndex(Number(index));
+                    setTypeShowImage("result_image");
+                    setIsModalOpen(true);
+                  }}
+                >
+                  <Image
+                    src={item.resultImages?.[0] || ""}
+                    alt=""
+                    width={150}
+                    height={150}
+                    className="object-cover rounded"
+                  />
+                </div>
+                <Button
+                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                >
+                  Download
+                </Button>
+              </div>
+            );
+          },
+        },
+        {
+          title: "",
+          width: "100px",
+          render: (_text, item) => {
+            if (!item) return null;
+            return (
+              <div className="flex flex-row items-center gap-2">
+                <Button onClick={() => handleOpenConfirmDelete?.(item.uuid)}>
+                  <DeleteOutlineIcon />
+                </Button>
+              </div>
+            );
+          },
+        },
+      ],
+      [
+        handleDownloadImage,
+        handleEditDescription,
+        handleGenerateLabel,
+        handleOpenConfirmDelete,
+        typeTraining,
+      ]
+    );
+
     return (
       <>
         <Table
-          columns={columns}
+          columns={
+            typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+              ? columnsFluxKontext
+              : columnsBLora
+          }
           data={data}
           showPagination={false}
           displayIndexNumber={false}
