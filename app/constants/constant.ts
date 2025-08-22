@@ -1,5 +1,7 @@
 import { EAiBaseModelInpaintType } from "../API/AIChapterService3.type";
 
+import BigNumber from "bignumber.js";
+
 export type TToken = "0" | "1";
 
 export type TDenom = {
@@ -117,3 +119,5 @@ export const GENDER_OPTIONS = [
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },
 ];
+
+export const MAX_SEED_NUMBER = new BigNumber("18446744073709551615");

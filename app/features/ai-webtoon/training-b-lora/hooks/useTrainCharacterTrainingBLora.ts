@@ -186,7 +186,7 @@ export const useTrainCharacterTrainingBLora = () => {
         console.error("Error deleting character:", error);
 
         const message = axios.isAxiosError(error)
-          ? (error.response?.data as any).message
+          ? error?.response?.data?.message.message
           : "Delete failed";
 
         dispatch(

@@ -178,7 +178,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -235,7 +235,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );
@@ -279,7 +279,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );

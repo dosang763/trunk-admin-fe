@@ -1,3 +1,4 @@
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "@/app/constants/enumBE";
 import { IData, IMeta } from "@/app/shared/types/type";
 
 export type IReqPrepareCharacter = {
@@ -57,6 +58,8 @@ export interface IReqGenCollection {
   characterId: number | null;
   prompt: string;
   loraStrength: number;
+  model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+  seedNumber?: string | null;
 }
 export interface IReqSavePrepareCharacter {
   prepareCharacterId: number;

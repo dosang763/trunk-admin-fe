@@ -1,11 +1,13 @@
 import axios from "axios";
 import dynamic from "next/dynamic";
+import BigNumber from "bignumber.js";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { Character } from "../API/CharacterService.type";
 import { TestingService } from "../API/Testing";
 import { EAiWebtoonCharacterType } from "../API/Testing.type";
+import { MAX_SEED_NUMBER } from "../constants/constant";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -14,6 +16,8 @@ import { Button } from "./bases/Button";
 import SelectBox, { TOption } from "./bases/SelectBox";
 import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import LoadingIcon from "./icons/LoadingIcon";
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
+import classNames from "classnames";
 
 const ImageSliderModal = dynamic(() => import("./modals/ImageSliderModal"), { ssr: false });
 const NewCharacterPage = () => {
@@ -28,9 +32,19 @@ const NewCharacterPage = () => {
   const [selectCharacter, setSelectCharacter] = useState<Character | undefined>();
   const [numberOfImages, setNumberOfImages] = useState<string | number>(1);
   const [loraStrength, setLoraStrength] = useState<string | number>(1);
+  const [selectedModel, setSelectedModel] =
+    useState<EAiBaseModelPrepareCharacterGenerateCollectionImages>(
+      EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX
+    );
+  const [seedNumber, setSeedNumber] = useState<string | null>(null);
   const [imageResult, setImageResult] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const modelOptions = [
+    { label: "Flux", value: EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX },
+    { label: "Qwen", value: EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN },
+  ];
 
   const handleTabChange = (tab: string) => {
     router.push(`/ai-management/create-character/${idCharacter}/${tab}`);
@@ -110,6 +124,8 @@ const NewCharacterPage = () => {
         prompt: promptCharacter,
         numberOfImages: Number(numberOfImages),
         loraStrength: Number(loraStrength),
+        model: selectedModel,
+        seedNumber: seedNumber,
       };
       const result = await AiCharacterService.genCollectionImages(Number(idCharacter), {
         ...data,
@@ -169,7 +185,7 @@ const NewCharacterPage = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message,
             type: "danger",
           })
         );
@@ -192,6 +208,8 @@ const NewCharacterPage = () => {
     setPromptCharacter("");
     setNumberOfImages(1);
     setLoraStrength(1);
+    setSeedNumber(null);
+    setSelectedModel(EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX);
     setCharacterOptions((prevOptions) => {
       const newOptions = prevOptions.map((option) => ({
         ...option,
@@ -224,7 +242,7 @@ const NewCharacterPage = () => {
         console.error("Error fetching character name:", error);
         if (
           axios.isAxiosError(error) &&
-          (error.response?.data as any).message.includes("Prepare character not found")
+          error?.response?.data?.message.includes("Prepare character not found")
         ) {
           router.push("/ai-management/create-character");
         }
@@ -285,15 +303,32 @@ const NewCharacterPage = () => {
               Generate
             </Button>
           </div>
-          <label className="block text-[16px] font-bold mb-[11px]">
+          <label className="block text-[16px] font-bold mb-[10px]">Select model</label>
+          <SelectBox
+            options={modelOptions}
+            defaultValue={selectedModel}
+            onChange={(value) => {
+              setSelectedModel(value as EAiBaseModelPrepareCharacterGenerateCollectionImages);
+              if (value === EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN) {
+                setSelectCharacter(undefined);
+              }
+            }}
+            customClassName="w-[270px] !border-[1px] !border-[#D9D9D9] mb-[11px]"
+            customLabel="overflow-hidden whitespace-nowrap  text-ellipsis"
+          />
+          <label className="block text-[16px] font-bold mb-[10px]">
             Choose Character Reference
           </label>
           <SelectBox
             options={characterOptions}
-            defaultValue={""}
+            defaultValue={selectCharacter?.id || ""}
             onChange={handleGenderChange}
-            customClassName="w-[270px] !border-[1px] !border-[#D9D9D9]"
             customLabel="overflow-hidden whitespace-nowrap  text-ellipsis"
+            disabled={selectedModel === EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN}
+            customClassName={classNames("w-[270px] !border-[1px] !border-[#D9D9D9]", {
+              "!bg-gray-100 hover:cursor-default":
+                selectedModel === EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN,
+            })}
           />
           <div className="flex items-center mt-[10px] gap-[10px]">
             <label className="font-bold">Lora Strength:</label>
@@ -306,6 +341,28 @@ const NewCharacterPage = () => {
                 className="input-md input-border w-[80px] !border-[1px] h-10 text-left rounded-xl font-input outline-none text-[#171717]/90"
               />
             </div>
+          </div>
+          <div className="flex items-center mt-[10px] gap-[10px]">
+            <label className="font-bold">Seed Number:</label>
+            <input
+              type="text"
+              value={seedNumber || ""}
+              onChange={(e) => {
+                const numericValue = e.target.value.replace(/\D/g, "");
+                if (!numericValue) {
+                  setSeedNumber(null);
+                  return;
+                }
+                const bigSeed = new BigNumber(numericValue);
+                if (
+                  !bigSeed.isNaN() &&
+                  (bigSeed.isZero() || bigSeed.isGreaterThan(MAX_SEED_NUMBER))
+                )
+                  return;
+                setSeedNumber(bigSeed.toFixed());
+              }}
+              className="input-md input-border w-[80px] !border-[1px] h-10 text-left rounded-xl font-input outline-none text-[#171717]/90"
+            />
           </div>
 
           <div className="flex items-center mt-[10px] gap-[10px]">

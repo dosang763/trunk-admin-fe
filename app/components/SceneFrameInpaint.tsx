@@ -339,7 +339,7 @@ const SceneFrameInpaint = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
@@ -429,7 +429,7 @@ const SceneFrameInpaint = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );

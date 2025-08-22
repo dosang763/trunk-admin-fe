@@ -179,10 +179,11 @@ const GenImage3 = () => {
                                 flex items-center justify-center
                                 w-[34px] h-[18px] rounded-full
                                 focus:outline-none
-                                ${isActive
-                  ? "bg-red-500 hover:bg-red-600"
-                  : "bg-gray-300 hover:bg-gray-400"
-                }
+                                ${
+                                  isActive
+                                    ? "bg-red-500 hover:bg-red-600"
+                                    : "bg-gray-300 hover:bg-gray-400"
+                                }
                                 `}
             >
               <div
@@ -209,8 +210,9 @@ const GenImage3 = () => {
         return (
           <div className="flex flex-row items-center gap-2">
             <Button
-              className={`btn btn-md h-[30px] text-[13px] w-[70px] text-white ${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"
-                } !hover:${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"}`}
+              className={`btn btn-md h-[30px] text-[13px] w-[70px] text-white ${
+                item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"
+              } !hover:${item.isHidden === true ? "bg-[#DC413A]" : "bg-[#009A33]"}`}
               onClick={() => changeStatus(item.id)}
             >
               {statusRecord}
@@ -314,7 +316,7 @@ const GenImage3 = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
@@ -367,7 +369,7 @@ const GenImage3 = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );

@@ -422,7 +422,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -469,7 +469,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );

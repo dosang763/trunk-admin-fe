@@ -52,6 +52,7 @@ import ModalEditBubble from "./modals/modal-edit-bubble3/ModalEditBubble";
 import InpaintNormalModal from "./modals/modal-image3/InpaintNormalModal";
 import SketchModal from "./modals/modal-image3/SketchModal";
 import ModalKO from "./modals/ModalKO";
+import { MAX_SEED_NUMBER } from "../constants/constant";
 
 const Scene3 = dynamic(() => import("./modals/modal-edit-bubble3/Scene3"), { ssr: false });
 
@@ -68,8 +69,6 @@ const BASE_MODEL_OPTIONS = [
   { label: "Animagine XL 4.0 opt", value: EAiBaseModelGenImageType.SDXL_4_OPT },
   { label: "Dreambooth", value: EAiBaseModelGenImageType.DREAM_BOOTH },
 ] as const;
-
-const MAX_SEED_NUMBER = new BigNumber("18446744073709551615");
 
 type ImageSizeType = EAiFrameImageSize3Type;
 
@@ -324,7 +323,7 @@ const SceneFrameItem3 = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any)?.message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
