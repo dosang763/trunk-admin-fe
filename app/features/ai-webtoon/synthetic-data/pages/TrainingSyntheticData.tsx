@@ -110,6 +110,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         handleEditDescription={handleEditDescription}
         handleGenerateLabel={handleGenerateLabel}
         handleDownloadImage={handleDownloadImage}
+        isProcessing={isProcessing}
       />
       <div className="flex justify-center mt-10 gap-[30px]">
         <Button

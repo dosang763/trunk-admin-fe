@@ -8,6 +8,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ISyntheticImage } from "../types/SyntheticDataTypes";
+import { debounce } from "lodash";
 
 interface TrainingSyntheticTableProps {
   data: ISyntheticImage[];
@@ -31,6 +32,7 @@ export const TrainingSyntheticTable = memo(
     handleGenerateLabel,
     handleDownloadImage,
     loading,
+    isProcessing,
   }: TrainingSyntheticTableProps) => {
     const localTextareaRefs = useRef<{ [key: string]: HTMLTextAreaElement | null }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -45,6 +47,10 @@ export const TrainingSyntheticTable = memo(
         }
       });
     }, [data]);
+
+    const handleClick = debounce((uuid: string) => {
+      handleGenerateLabel?.(uuid);
+    }, 1000);
 
     const columns: IColumn<ISyntheticImage>[] = useMemo(
       () => [
@@ -96,13 +102,16 @@ export const TrainingSyntheticTable = memo(
                 ) : null}
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleGenerateLabel?.(item?.uuid)}
+                  onClick={() => handleClick(item?.uuid)}
                   disabled={
                     loading ||
-                    (!item?.prompt && typeTraining === AiWebtoonSyntheticDataType.FluxContextImages)
+                    (!item?.prompt &&
+                      typeTraining === AiWebtoonSyntheticDataType.FluxContextImages) ||
+                    item.status === "generating" ||
+                    isProcessing
                   }
                 >
-                  Generate
+                  {item.status === "generating" ? "Generating..." : "Generate"}
                 </Button>
               </div>
             );

@@ -41,4 +41,5 @@ export interface ISyntheticImage {
   prompt?: string;
   resultImages?: string[];
   uuid: string;
+  status?: string;
 }
