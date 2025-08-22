@@ -17,6 +17,7 @@ import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import FolderIcon from "./icons/FolderIcon";
 import LoadingIcon from "./icons/LoadingIcon";
 import ImageSliderModal from "./modals/ImageSliderModal";
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
 
 const GeneratedCharacter = () => {
   const router = useRouter();
@@ -156,6 +157,7 @@ const GeneratedCharacter = () => {
           { label: "Generated", value: "generated" },
           { label: "New", value: "" },
           { label: "Cut", value: "cut" },
+          { label: "Edit", value: "edit" },
         ]}
         additionalClass="mt-0"
         pageTitle={
@@ -187,6 +189,14 @@ const GeneratedCharacter = () => {
                 <div className="flex rounded-lg max-w-[1440px] m-auto p-2">
                   <div className="w-full">
                     <div className="flex items-center gap-[10px]">
+                      <label className="block text-[16px] font-bold mt-[11px]">Model:</label>
+                      <span className="font-normal mt-[10px]">
+                        {item.model === EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX
+                          ? "Flux"
+                          : "Qwen"}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-[10px]">
                       <label className="block text-[16px] font-bold mt-[11px]">
                         Character Reference:
                       </label>
@@ -201,6 +211,10 @@ const GeneratedCharacter = () => {
                       <span className="font-normal mt-[10px]">
                         {Number(item.loraStrength ?? 1)}
                       </span>
+                    </div>
+                    <div className="flex items-center gap-[10px]">
+                      <label className="block text-[16px] font-bold mt-[11px]">Seed number: </label>
+                      <span className="font-normal mt-[10px]">{Number(item.seed ?? 0.05)}</span>
                     </div>
 
                     <label className="block text-[16px] font-bold mt-[11px]">

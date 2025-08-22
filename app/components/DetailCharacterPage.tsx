@@ -117,6 +117,7 @@ const DetailCharacterPage = () => {
           { label: "Generated", value: "generated" },
           { label: "New", value: "" },
           { label: "Cut", value: "cut" },
+          { label: "Edit", value: "edit" },
         ]}
         additionalClass="mt-0"
         pageTitle={

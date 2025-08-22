@@ -108,6 +108,18 @@ export const AiCharacterService = {
       config
     );
   },
+  genEditImages: (
+    id: number,
+    prams: { collectionImage: string; prompt: string },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.post<{ message: string }>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-generated/generate-edit-images/${id}`,
+      prams,
+      config
+    );
+  },
   saveCutImages: (id: number, cutImages: string[], config?: AxiosRequestConfig) => {
     return axios.post<boolean>(
       process.env.NEXT_PUBLIC_API_URL +

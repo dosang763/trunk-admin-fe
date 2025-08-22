@@ -75,6 +75,7 @@ export interface IResDataPrepareCharacter {
   prompt: string;
   collectionImages: string[];
   cutImages: string[];
+  editImages: string[];
   numberOfImages: number;
   createdAt: Date;
   updatedAt: Date;
@@ -91,12 +92,15 @@ export interface IGeneratedPrepare {
   prompt: string;
   collectionImages: string[];
   cutImages: string[] | null;
+  editImages: string[] | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
   aiWebtoonCharacter: AIWebtoonCharacter;
   admin: Admin;
   loraStrength: number | string;
+  model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+  seed?: string | null;
 }
 
 export interface Admin {
