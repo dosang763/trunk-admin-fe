@@ -8,7 +8,6 @@ import classNames from "classnames";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ISyntheticImage } from "../types/SyntheticDataTypes";
-import _ from "lodash";
 
 interface TrainingSyntheticTableProps {
   data: ISyntheticImage[];
@@ -133,7 +132,7 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item.image)}
+                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
                 >
                   Download
                 </Button>

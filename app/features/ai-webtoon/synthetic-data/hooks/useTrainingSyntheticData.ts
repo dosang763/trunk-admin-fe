@@ -133,7 +133,9 @@ export const useTrainingSyntheticData = () => {
 
     try {
       setIsProcessing(true);
-      await Promise.all(data.map((item) => downloadImageFromUrl(item.image, "png")));
+      await Promise.all(
+        data.map((item) => downloadImageFromUrl(item.resultImages?.[0] || "", "png"))
+      );
       showToast("Success", "All images downloaded successfully.", "success");
     } catch (error) {
       console.error("Error downloading images:", error);
