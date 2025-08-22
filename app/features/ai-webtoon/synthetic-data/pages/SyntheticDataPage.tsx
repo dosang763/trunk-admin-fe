@@ -45,7 +45,7 @@ const SyntheticDataPage: React.FC = () => {
         title: "Flux Kontext images",
         render: (_text, item, _index) => {
           return (
-            <div className="flex flex-row items-center gap-2">
+            <div className="flex flex-row items-center gap-4">
               {item?.fluxContextImages?.length || 0}
               <Button
                 className="btn btn-primary btn-md h-[30px] text-[13px]"
@@ -65,7 +65,7 @@ const SyntheticDataPage: React.FC = () => {
         title: "B Lora images",
         render: (_text, item, _index) => {
           return (
-            <div className="flex flex-row items-center gap-2">
+            <div className="flex flex-row items-center gap-4">
               {item?.bLoraImages?.length || 0}
               <Button
                 className="btn btn-primary btn-md h-[30px] text-[13px]"
