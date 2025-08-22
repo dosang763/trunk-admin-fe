@@ -38,11 +38,6 @@ export const TrainingSyntheticTable = memo(
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [typeShowImage, setTypeShowImage] = useState<"input_image" | "result_image" | null>(null);
 
-    const images =
-      typeShowImage === "input_image"
-        ? data.map((item) => item.image)
-        : _.flatMap(data, "resultImages");
-
     useEffect(() => {
       data.forEach((item) => {
         const textarea = localTextareaRefs.current[item.uuid];
@@ -186,7 +181,11 @@ export const TrainingSyntheticTable = memo(
           loading={loading}
         />
         <ImageSliderModal
-          images={images}
+          images={
+            typeShowImage === "input_image"
+              ? data.map((item) => item.image)
+              : data.map((item) => item.resultImages?.[0] || "")
+          }
           isOpen={isModalOpen}
           onClose={() => {
             setIsModalOpen(false);
