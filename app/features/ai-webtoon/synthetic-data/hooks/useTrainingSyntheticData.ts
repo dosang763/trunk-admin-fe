@@ -145,7 +145,6 @@ export const useTrainingSyntheticData = () => {
 
   // Handle image upload
   const handleUpload = useCallback(async () => {
-    setIsUploading(true);
     const input = document.createElement("input");
     input.type = "file";
     input.multiple = true;
@@ -153,10 +152,14 @@ export const useTrainingSyntheticData = () => {
 
     input.onchange = async (e: Event) => {
       const files = (e.target as HTMLInputElement).files;
-      if (!files) return;
+      if (!files || files.length === 0) {
+        setIsUploading(false);
+        return;
+      }
 
       try {
         setIsUploading(true);
+
         const validFiles = Array.from(files).filter((file) => {
           return file.type === "image/jpeg" || file.type === "image/png";
         });
@@ -168,7 +171,7 @@ export const useTrainingSyntheticData = () => {
 
         const responses = (
           await Promise.all(
-            Array.from(files).map(async (file) => {
+            validFiles.map(async (file) => {
               try {
                 const { data } = await FileService.uploadContentImage({
                   file,
@@ -207,6 +210,7 @@ export const useTrainingSyntheticData = () => {
       }
     };
 
+    // mở dialog chọn file
     input.click();
   }, [characterId, typeTraining, showToast, fetchDetailStory]);
 
