@@ -108,7 +108,7 @@ export const TrainingSyntheticTable = memo(
                     "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[350px]"
                   )}
                 />
-                <div>
+                <div className="flex justify-end">
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                     onClick={() => handleClick(item?.uuid)}
