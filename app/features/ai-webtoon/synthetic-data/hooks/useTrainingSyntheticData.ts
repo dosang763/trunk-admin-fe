@@ -291,11 +291,11 @@ export const useTrainingSyntheticData = () => {
     fetchDetailStory(true);
     fetchAllCharacters(true);
 
-    const interval = setInterval(() => {
-      fetchDetailStory(false);
-    }, 6000);
+    // const interval = setInterval(() => {
+    //   fetchDetailStory(false);
+    // }, 6000);
 
-    return () => clearInterval(interval);
+    // return () => clearInterval(interval);
   }, [fetchDetailStory]);
 
   useSynthenticUpdate(

@@ -8,6 +8,7 @@ import classNames from "classnames";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ISyntheticImage } from "../types/SyntheticDataTypes";
+import _ from "lodash";
 
 interface TrainingSyntheticTableProps {
   data: ISyntheticImage[];
@@ -35,6 +36,12 @@ export const TrainingSyntheticTable = memo(
     const localTextareaRefs = useRef<{ [key: string]: HTMLTextAreaElement | null }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+    const [typeShowImage, setTypeShowImage] = useState<"input_image" | "result_image" | null>(null);
+
+    const images =
+      typeShowImage === "input_image"
+        ? data.map((item) => item.image)
+        : _.flatMap(data, "resultImages");
 
     useEffect(() => {
       data.forEach((item) => {
@@ -65,6 +72,7 @@ export const TrainingSyntheticTable = memo(
                   className="cursor-pointer w-[150px]"
                   onClick={() => {
                     setSelectedImageIndex(Number(index));
+                    setTypeShowImage("input_image");
                     setIsModalOpen(true);
                   }}
                 >
@@ -116,6 +124,7 @@ export const TrainingSyntheticTable = memo(
                   className="cursor-pointer w-[150px]"
                   onClick={() => {
                     setSelectedImageIndex(Number(index));
+                    setTypeShowImage("result_image");
                     setIsModalOpen(true);
                   }}
                 >
@@ -177,9 +186,12 @@ export const TrainingSyntheticTable = memo(
           loading={loading}
         />
         <ImageSliderModal
-          images={data.map((item) => item.image)}
+          images={images}
           isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
+          onClose={() => {
+            setIsModalOpen(false);
+            setTypeShowImage(null);
+          }}
           startIndex={selectedImageIndex}
         />
       </>

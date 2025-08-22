@@ -13,12 +13,12 @@ export const useSynthenticUpdate = (
 
     socket.emit("clientReady");
 
-    const handler = (data: { chapterId: number }, callback?: (response: string) => void) => {
+    const handler = (data: { syntheticDataId: number }, callback?: (response: string) => void) => {
       try {
         callback && callback("received");
-        if (data.chapterId === syntheticDataId) {
-          console.log("🔄 Chapter updated via socket:", data.chapterId);
-          onUpdate(data.chapterId);
+        if (data.syntheticDataId === syntheticDataId) {
+          console.log("🔄 Chapter updated via socket:", data.syntheticDataId);
+          onUpdate(data.syntheticDataId);
         }
       } catch (error) {
         callback && callback("error");
