@@ -119,7 +119,7 @@ export const useTrainingSyntheticData = () => {
       console.error("Error generating label:", error);
       showToast("Error", "Failed to generate images.", "danger");
     } finally {
-      fetchDetailStory(false);
+      await fetchDetailStory(false);
       setIsProcessing(false);
     }
   }, [characterId, data, fetchDetailStory, selectedCharacterId, showToast, typeTraining]);
@@ -247,7 +247,6 @@ export const useTrainingSyntheticData = () => {
   // Handle label generation
   const handleGenerateLabel = useCallback(
     async (uuid: string) => {
-      setIsProcessing(true);
       try {
         const paramData = data
           .filter((item) => item.uuid === uuid)
@@ -267,13 +266,12 @@ export const useTrainingSyntheticData = () => {
 
         if (res.data) {
           showToast("Success", "Generated label successfully.", "success");
-          fetchDetailStory(false);
         }
       } catch (error) {
         console.error("Error generating label:", error);
         showToast("Error", "Failed to generate label.", "danger");
       } finally {
-        setIsProcessing(false);
+        fetchDetailStory(false);
       }
     },
     [data, characterId, typeTraining, selectedCharacterId, showToast, fetchDetailStory]

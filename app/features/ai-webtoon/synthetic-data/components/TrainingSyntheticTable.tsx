@@ -69,7 +69,7 @@ export const TrainingSyntheticTable = memo(
             return (
               <div className="flex items-center gap-5">
                 <div
-                  className="cursor-pointer w-[150px]"
+                  className="cursor-pointer min-w-[150px] h-[150px]"
                   onClick={() => {
                     setSelectedImageIndex(Number(index));
                     setTypeShowImage("input_image");
@@ -84,35 +84,35 @@ export const TrainingSyntheticTable = memo(
                     className="object-cover rounded"
                   />
                 </div>
-                {typeTraining === AiWebtoonSyntheticDataType.FluxContextImages ? (
-                  <textarea
-                    ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
-                    value={item?.prompt || ""}
-                    onChange={(e) => {
-                      if (item && handleEditDescription) {
-                        handleEditDescription(item.uuid, e.target.value);
-                        resizeTextareaByContent(e.target);
-                      }
-                    }}
-                    rows={3}
-                    className={classNames(
-                      "w-full p-2 border rounded resize-none outline-none overflow-hidden font-normal"
-                    )}
-                  />
-                ) : null}
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleClick(item?.uuid)}
-                  disabled={
-                    loading ||
-                    (!item?.prompt &&
-                      typeTraining === AiWebtoonSyntheticDataType.FluxContextImages) ||
-                    item.status === "generating" ||
-                    isProcessing
-                  }
-                >
-                  {item.status === "generating" ? "Generating..." : "Generate"}
-                </Button>
+                <div className="">
+                  {typeTraining === AiWebtoonSyntheticDataType.FluxContextImages ? (
+                    <textarea
+                      ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
+                      value={item?.prompt || ""}
+                      onChange={(e) => {
+                        if (item && handleEditDescription) {
+                          handleEditDescription(item.uuid, e.target.value);
+                          resizeTextareaByContent(e.target);
+                        }
+                      }}
+                      rows={3}
+                      className={classNames(
+                        "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[300px]"
+                      )}
+                    />
+                  ) : null}
+                  <Button
+                    className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+                    onClick={() => handleClick(item?.uuid)}
+                    disabled={
+                      (!item?.prompt &&
+                        typeTraining === AiWebtoonSyntheticDataType.FluxContextImages) ||
+                      item.status === "generating"
+                    }
+                  >
+                    {item.status === "generating" ? "Generating..." : "Generate"}
+                  </Button>
+                </div>
               </div>
             );
           },
