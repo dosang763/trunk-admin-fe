@@ -36,7 +36,7 @@ const NewCharacterPage = () => {
     useState<EAiBaseModelPrepareCharacterGenerateCollectionImages>(
       EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX
     );
-  const [seedNumber, setSeedNumber] = useState<string | null>(null);
+  const [seed, setSeed] = useState<string | null>(null);
   const [imageResult, setImageResult] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -125,7 +125,7 @@ const NewCharacterPage = () => {
         numberOfImages: Number(numberOfImages),
         loraStrength: Number(loraStrength),
         model: selectedModel,
-        seedNumber: seedNumber,
+        seed: seed,
       };
       const result = await AiCharacterService.genCollectionImages(Number(idCharacter), {
         ...data,
@@ -208,7 +208,7 @@ const NewCharacterPage = () => {
     setPromptCharacter("");
     setNumberOfImages(1);
     setLoraStrength(1);
-    setSeedNumber(null);
+    setSeed(null);
     setSelectedModel(EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX);
     setCharacterOptions((prevOptions) => {
       const newOptions = prevOptions.map((option) => ({
@@ -347,11 +347,11 @@ const NewCharacterPage = () => {
             <label className="font-bold">Seed Number:</label>
             <input
               type="text"
-              value={seedNumber || ""}
+              value={seed || ""}
               onChange={(e) => {
                 const numericValue = e.target.value.replace(/\D/g, "");
                 if (!numericValue) {
-                  setSeedNumber(null);
+                  setSeed(null);
                   return;
                 }
                 const bigSeed = new BigNumber(numericValue);
@@ -360,7 +360,7 @@ const NewCharacterPage = () => {
                   (bigSeed.isZero() || bigSeed.isGreaterThan(MAX_SEED_NUMBER))
                 )
                   return;
-                setSeedNumber(bigSeed.toFixed());
+                setSeed(bigSeed.toFixed());
               }}
               className="input-md input-border w-[80px] !border-[1px] h-10 text-left rounded-xl font-input outline-none text-[#171717]/90"
             />

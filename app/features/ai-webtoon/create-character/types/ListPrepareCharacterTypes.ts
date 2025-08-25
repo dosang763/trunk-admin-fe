@@ -59,7 +59,7 @@ export interface IReqGenCollection {
   prompt: string;
   loraStrength: number;
   model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
-  seedNumber?: string | null;
+  seed?: string | null;
 }
 export interface IReqSavePrepareCharacter {
   prepareCharacterId: number;
