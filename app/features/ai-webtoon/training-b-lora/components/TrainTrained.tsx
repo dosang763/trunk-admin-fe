@@ -74,13 +74,9 @@ export const TrainTrained = memo(({ characterId }: TrainTrainedProps) => {
             >
               <div className="flex flex-col  justify-center rounded-lg max-w-[1440px] py-2">
                 <p className="font-semibold leading-[21px] text-base text-black/90 line-clamp-1 text-ellipsis !inline-block">
-                  Description Prompt
+                  Instance Prompt:{" "}
+                  <span className="font-normal text-[14px]">{item.descriptionPrompt}</span>
                 </p>
-                {item.descriptionPrompt && (
-                  <div className="p-3 mt-[10px] border rounded-md w-full mb-4  border-[#D9D9D9] whitespace-pre-wrap">
-                    {item.descriptionPrompt}
-                  </div>
-                )}
 
                 <TrainingTable
                   data={item.images.map((img) => ({

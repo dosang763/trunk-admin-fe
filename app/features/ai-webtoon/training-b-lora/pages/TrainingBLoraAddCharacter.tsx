@@ -35,24 +35,20 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         <>
           <div className="grid grid-cols-2 gap-6 mt-[30px]">
             <div>
-              {/* Character Name */}
-              <label className="block text-[16px] font-bold text-gray-700 mb-2">
-                Character Name
-              </label>
+              {/* Name */}
+              <label className="block text-[16px] font-bold text-gray-700 mb-2">Name</label>
               <Input
                 type="text"
                 value={nameCharacter}
                 className="w-[332px] border rounded-lg px-4 py-2 mb-2"
-                placeholder="Enter character name"
+                placeholder="Name"
                 onChange={(e) => setNameCharacter(e.target.value)}
               />
             </div>
 
             {/* Avatar Upload with Preview */}
             <div className="flex flex-col">
-              <label className="block text-[16px] font-bold text-gray-700 mb-2">
-                Character Avatar
-              </label>
+              <label className="block text-[16px] font-bold text-gray-700 mb-2">Avatar</label>
               <div className="relative">
                 {avatarPreview ? (
                   <div className="relative">

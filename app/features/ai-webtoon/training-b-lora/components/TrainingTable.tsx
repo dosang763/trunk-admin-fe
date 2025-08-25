@@ -112,6 +112,8 @@ export const TrainingTable = memo(
           isDisplayWhenNoData={true}
           isDisplayHeaderCenter={true}
           customDisplayData="flex flex-row items-center justify-center"
+          hoveredRow={null}
+          selectedRow={null}
         />
         <ImageSliderModal
           images={data.map((item) => item.url)}
