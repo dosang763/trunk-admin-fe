@@ -33,6 +33,7 @@ const EditCharacterPage = () => {
   const [modalResetTrigger, setModalResetTrigger] = useState(false);
   const [alleditImages, setAllEditImages] = useState<string[]>([]);
   const [previousEditLength, setPreviousEditLength] = useState(0);
+  const [openModalImgSelected, setOpenModalImgSelected] = useState(false);
 
   const handleTabChange = (tab: string) => {
     router.push(`/ai-management/create-character/${idCharacter}/${tab}`);
@@ -207,13 +208,13 @@ const EditCharacterPage = () => {
                 height={163}
                 className="w-[163px] h-[163px] object-cover select-none"
                 onClick={() => {
-                  if (selectedImage)
-                    dispatch(
-                      modalSliceActions.addToQueue({
-                        type: "popup/preview-image-modal",
-                        propsState: selectedImage,
-                      })
-                    );
+                  if (selectedImage) setOpenModalImgSelected(true);
+                  // dispatch(
+                  //   modalSliceActions.addToQueue({
+                  //     type: "popup/preview-image-modal",
+                  //     propsState: selectedImage,
+                  //   })
+                  // );
                 }}
               />
               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -282,6 +283,12 @@ const EditCharacterPage = () => {
         isOpen={isModalSliderOpen}
         onClose={handleCloseModalSlider}
         startIndex={currentImageIndex}
+      />
+      <ImageSliderModal
+        images={[selectedImage ?? ""]}
+        isOpen={openModalImgSelected}
+        onClose={() => setOpenModalImgSelected(false)}
+        startIndex={0}
       />
     </>
   );
