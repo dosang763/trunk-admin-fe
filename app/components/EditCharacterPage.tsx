@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import { IGeneratedPrepare } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
-import { modalSliceActions } from "../features/modal/modal";
+// import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
 import { Button } from "./bases/Button";

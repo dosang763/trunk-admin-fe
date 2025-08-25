@@ -312,6 +312,7 @@ const NewCharacterPage = () => {
               setSelectedModel(value as EAiBaseModelPrepareCharacterGenerateCollectionImages);
               if (value === EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN) {
                 setSelectCharacter(undefined);
+                setLoraStrength(1);
               }
             }}
             customClassName="w-[270px] !border-[1px] !border-[#D9D9D9] mb-[11px]"
@@ -336,10 +337,13 @@ const NewCharacterPage = () => {
             <div className="w-[56px]">
               <input
                 type="text"
+                disabled={
+                  selectedModel === EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN
+                }
                 value={loraStrength}
                 onChange={(e) => handleSketchInputChange(e, setLoraStrength)}
                 onBlur={() => handleSketchInputBlur(loraStrength, setLoraStrength)}
-                className="input-md input-border w-[80px] !border-[1px] h-10 text-left rounded-xl font-input outline-none text-[#171717]/90"
+                className="input-md input-border w-[80px] !border-[1px] h-10 text-left rounded-xl font-input outline-none text-[#171717]/90 disabled:bg-gray-100"
               />
             </div>
           </div>
