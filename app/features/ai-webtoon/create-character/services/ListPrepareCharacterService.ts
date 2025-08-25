@@ -90,7 +90,7 @@ export const AiCharacterService = {
     data: IReqSaveGeneratedPrepareCharacter,
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axios.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
       data,
       config

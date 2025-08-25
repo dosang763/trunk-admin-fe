@@ -123,6 +123,7 @@ export interface AIWebtoonCharacter {
 export interface IReqSaveGeneratedPrepareCharacter {
   collectionImages: string[];
   cutImages: string[];
+  editImages: string[];
 }
 export interface IResCutImage {
   collectionImage: string[];

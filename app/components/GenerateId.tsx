@@ -65,12 +65,14 @@ const GeneratedCharacter = () => {
   const handleSaveCharacter = async (
     id: number,
     collectionImages: string[],
-    cutImages: string[]
+    cutImages: string[],
+    editImages: string[]
   ) => {
     try {
       const data: IReqSaveGeneratedPrepareCharacter = {
         collectionImages: collectionImages.length > 0 ? collectionImages : [],
         cutImages: cutImages.length > 0 ? cutImages : [],
+        editImages: editImages.length > 0 ? editImages : [],
       };
       const res = await AiCharacterService.saveGeneratedPrepareCharacter(id, data);
       if (res) {
@@ -104,23 +106,37 @@ const GeneratedCharacter = () => {
     }
   };
 
-  const handleDeleteImage = (imageType: "collection" | "cut", imageUrl: string, itemId: number) => {
+  const handleDeleteImage = (
+    imageType: "collection" | "cut" | "edit",
+    imageUrl: string,
+    itemId: number
+  ) => {
     setListGenerated((prevList) =>
       prevList.map((item) => {
-        if (item.id === itemId) {
-          if (imageType === "collection") {
+        if (item.id !== itemId) return item;
+
+        switch (imageType) {
+          case "collection":
             return {
               ...item,
               collectionImages: item.collectionImages.filter((img) => img !== imageUrl),
             };
-          } else {
+
+          case "cut":
             return {
               ...item,
               cutImages: item.cutImages?.filter((img) => img !== imageUrl) ?? [],
             };
-          }
+
+          case "edit":
+            return {
+              ...item,
+              editImages: item.editImages?.filter((img) => img !== imageUrl) ?? [],
+            };
+
+          default:
+            return item;
         }
-        return item;
       })
     );
     setIsDataChanged(true);
@@ -228,29 +244,33 @@ const GeneratedCharacter = () => {
                       {item.prompt}
                     </div>
 
-                    <label className="block text-[16px] font-bold mb-[10px]">Result:</label>
-                    <div className="flex flex-wrap gap-2">
-                      {item.collectionImages.map((img, index) => (
-                        <div className="relative w-[170px] cursor-pointer group" key={img}>
-                          <Image
-                            src={img}
-                            alt={""}
-                            width={163}
-                            height={163}
-                            className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
-                            onClick={() => handleImageClick(item.collectionImages, index)}
-                          />
-                          <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <div
-                              className="rounded-full p-1 bg-white"
-                              onClick={() => handleDeleteImage("collection", img, item.id)}
-                            >
-                              <DeleteOutlineIcon />
+                    {item.collectionImages && item.collectionImages.length > 0 && (
+                      <>
+                        <label className="block text-[16px] font-bold mb-[10px]">Result:</label>
+                        <div className="flex flex-wrap gap-2">
+                          {item.collectionImages.map((img, index) => (
+                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                              <Image
+                                src={img}
+                                alt={""}
+                                width={163}
+                                height={163}
+                                className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
+                                onClick={() => handleImageClick(item.collectionImages, index)}
+                              />
+                              <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div
+                                  className="rounded-full p-1 bg-white"
+                                  onClick={() => handleDeleteImage("collection", img, item.id)}
+                                >
+                                  <DeleteOutlineIcon />
+                                </div>
+                              </div>
                             </div>
-                          </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+                      </>
+                    )}
 
                     {item.cutImages && item.cutImages.length > 0 && (
                       <>
@@ -300,7 +320,7 @@ const GeneratedCharacter = () => {
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("cut", img, item.id)}
+                                  onClick={() => handleDeleteImage("edit", img, item.id)}
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -314,7 +334,12 @@ const GeneratedCharacter = () => {
                       <Button
                         className="btn btn-md btn-primary w-[100px]"
                         onClick={() =>
-                          handleSaveCharacter(item.id, item.collectionImages, item.cutImages || [])
+                          handleSaveCharacter(
+                            item.id,
+                            item.collectionImages,
+                            item.cutImages || [],
+                            item.editImages || []
+                          )
                         }
                         disabled={!isDataChanged}
                       >
