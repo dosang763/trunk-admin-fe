@@ -212,10 +212,14 @@ const GeneratedCharacter = () => {
                         {Number(item.loraStrength ?? 1)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-[10px]">
-                      <label className="block text-[16px] font-bold mt-[11px]">Seed number: </label>
-                      <span className="font-normal mt-[10px]">{Number(item.seed ?? 0.05)}</span>
-                    </div>
+                    {item.seed && (
+                      <div className="flex items-center gap-[10px]">
+                        <label className="block text-[16px] font-bold mt-[11px]">
+                          Seed number:{" "}
+                        </label>
+                        <span className="font-normal mt-[10px]">{Number(item.seed)}</span>
+                      </div>
+                    )}
 
                     <label className="block text-[16px] font-bold mt-[11px]">
                       Character Prompt:
