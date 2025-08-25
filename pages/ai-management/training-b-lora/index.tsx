@@ -3,7 +3,7 @@ import TrainingBLoraPage from "@/app/features/ai-webtoon/training-b-lora/pages/T
 
 const TrainingModelBLoraPage = () => {
   return (
-    <DefaultLayout title="Training B LoraPage" description="Training B LoraPage">
+    <DefaultLayout title="Training (B Lora Style)" description="Training (B Lora Style)">
       <TrainingBLoraPage />
     </DefaultLayout>
   );
