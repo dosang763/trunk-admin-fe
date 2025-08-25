@@ -28,6 +28,7 @@ interface ModalImagesLeteringProps {
   searchBy?: TsearchBy;
   isDeleting?: boolean;
   handleRemoveItems?: (ids: number[]) => void;
+  fetchImagesChecked?: () => void;
 }
 
 const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
@@ -45,6 +46,7 @@ const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
   searchBy,
   isDeleting,
   handleRemoveItems,
+  fetchImagesChecked,
 }) => {
   const router = useRouter();
   const { idStory3 } = router.query;
@@ -94,6 +96,7 @@ const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
           aiLetteringIds: listSave,
         });
       }
+      if (fetchImagesChecked) fetchImagesChecked();
       onClose();
     },
     [handleRemoveItems, idStory3, onClose]

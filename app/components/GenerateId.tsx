@@ -224,7 +224,7 @@ const GeneratedCharacter = () => {
                       {item.prompt}
                     </div>
 
-                    <label className="block text-[16px] font-bold mb-[10px]">Result</label>
+                    <label className="block text-[16px] font-bold mb-[10px]">Result:</label>
                     <div className="flex flex-wrap gap-2">
                       {item.collectionImages.map((img, index) => (
                         <div className="relative w-[170px] cursor-pointer group" key={img}>
@@ -251,7 +251,7 @@ const GeneratedCharacter = () => {
                     {item.cutImages && item.cutImages.length > 0 && (
                       <>
                         <label className="block text-[16px] font-bold mb-[10px] mt-[20px]">
-                          Cut
+                          Cut:
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.cutImages.map((img, index) => (
@@ -263,6 +263,35 @@ const GeneratedCharacter = () => {
                                 height={163}
                                 className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
                                 onClick={() => handleImageClick(item.cutImages || [], index)}
+                              />
+                              <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div
+                                  className="rounded-full p-1 bg-white"
+                                  onClick={() => handleDeleteImage("cut", img, item.id)}
+                                >
+                                  <DeleteOutlineIcon />
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    {item.editImages && item.editImages.length > 0 && (
+                      <>
+                        <label className="block text-[16px] font-bold mb-[10px] mt-[20px]">
+                          Edit:
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {item.editImages.map((img, index) => (
+                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                              <Image
+                                src={img}
+                                alt={""}
+                                width={163}
+                                height={163}
+                                className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
+                                onClick={() => handleImageClick(item.editImages || [], index)}
                               />
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div

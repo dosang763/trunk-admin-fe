@@ -430,6 +430,7 @@ const FormImage: React.FC<FormImageProps> = ({
         searchBy={"viewAll"}
         isDeleting={isDeleting}
         handleRemoveItems={handleRemoveItems}
+        fetchImagesChecked={fetchImagesChecked}
       />
     </div>
   );
