@@ -120,6 +120,16 @@ export const AIChapterService3 = {
       { data: body, ...config }
     );
   },
+  deleteMultipleImageCut: (
+    id: number,
+    body: { imageIndices: number[] },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.delete<boolean>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-multiple-images-by-index/${id}`,
+      { data: body, ...config }
+    );
+  },
   addImageSelectCut: (
     id: number,
     body: { image: string; imageHeight: number; imageWidth: number },

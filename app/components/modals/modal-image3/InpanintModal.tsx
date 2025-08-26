@@ -448,8 +448,8 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
     if (!cut) return;
 
     try {
-      const res = await AIChapterService3.deleteImageCut(Number(cut.id), {
-        imageIndex: index,
+      const res = await AIChapterService3.deleteMultipleImageCut(Number(cut.id), {
+        imageIndices: [index],
       });
 
       if (res) {
@@ -806,7 +806,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
                           options={listCharacter
                             .filter((p) =>
                               selectedModel === EAiBaseModelInpaintType.SDXL_ADULT ||
-                              selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
+                                selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
                                 ? p.type === "sdxl"
                                 : p.type === "flux"
                             )
