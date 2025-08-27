@@ -216,7 +216,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   const handleAddEffect = (image: string) => {
     setListForm((prev) => {
       const highestZIndex = Math.max(1, ...prev.map((item) => item.zIndex ?? 0));
-      console.log(prev, highestZIndex);
+      console.log(prev, highestZIndex, "add effect");
       return [
         ...prev,
         {
