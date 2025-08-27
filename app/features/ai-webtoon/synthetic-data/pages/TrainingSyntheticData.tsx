@@ -98,7 +98,9 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
             onClick={handleDownloadAll}
-            disabled={isUploading || isProcessing || data.length === 0}
+            disabled={isUploading || isProcessing || !data.some(
+              (item) => Array.isArray(item.resultImages) && item.resultImages.length > 0
+            )}
           >
             <div className="text-sm">Download All</div>
           </Button>
