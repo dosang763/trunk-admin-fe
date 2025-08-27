@@ -3,7 +3,7 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch } from "@/app/hooks/common";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { TrainingSyntheticTable } from "../components/TrainingSyntheticTable";
 import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
 
@@ -51,11 +51,24 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     [dispatch, handleRemoveImage]
   );
 
+  const showTitle = useMemo(() => {
+    switch (typeTraining) {
+      case AiWebtoonSyntheticDataType.BLoraImages:
+        return "B Lora";
+      case AiWebtoonSyntheticDataType.FluxContextImages:
+        return "Flux Kontext";
+      case AiWebtoonSyntheticDataType.QwenImageEditImages:
+        return "Qwen Image Edit";
+      default:
+        return "";
+    }
+  }, [typeTraining]);
+
   return (
     <div className="h-full pb-7 px-9">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
         Admin {">"} AI Webtoon {">"} Synthetic Data {">"} {detail?.storyName} {">"}{" "}
-        {typeTraining === AiWebtoonSyntheticDataType.BLoraImages ? "B Lora" : "Flux Kontext"}
+        {showTitle}
       </div>
 
       <div className="flex items-baseline justify-between mt-[10px] mb-[21px]">

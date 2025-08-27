@@ -29,6 +29,7 @@ export interface IResListListSyntheticData {
   storyName: string;
   fluxContextImages: ISyntheticImage[];
   bLoraImages: ISyntheticImage[];
+  qwenImageEditImages: ISyntheticImage[];
   status: EAiWebtoonSyntheticDataStatus;
   apiGenName: string | null;
   createdAt: string;

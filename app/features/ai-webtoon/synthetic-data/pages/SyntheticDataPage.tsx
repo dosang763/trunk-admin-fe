@@ -42,6 +42,26 @@ const SyntheticDataPage: React.FC = () => {
         customClassTd: "w-[100px]",
       },
       {
+        title: "Qwen Image Edit images",
+        render: (_text, item, _index) => {
+          return (
+            <div className="flex flex-row items-center gap-4">
+              {item?.qwenImageEditImages?.length || 0}
+              <Button
+                className="btn btn-primary btn-md h-[30px] text-[13px]"
+                onClick={() => {
+                  if (item) {
+                    goToDetailPage(item.id, AiWebtoonSyntheticDataType.QwenImageEditImages);
+                  }
+                }}
+              >
+                Details
+              </Button>
+            </div>
+          );
+        },
+      },
+      {
         title: "Flux Kontext images",
         render: (_text, item, _index) => {
           return (
