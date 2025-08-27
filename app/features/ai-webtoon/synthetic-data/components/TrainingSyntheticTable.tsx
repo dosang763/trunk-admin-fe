@@ -402,23 +402,16 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-    const useColumns = useMemo(() => {
-      switch (typeTraining) {
-        case AiWebtoonSyntheticDataType.BLoraImages:
-          return columnsBLora;
-        case AiWebtoonSyntheticDataType.FluxContextImages:
-          return columnsFluxKontext;
-        case AiWebtoonSyntheticDataType.QwenImageEditImages:
-          return columnsQwenImageEdit;
-        default:
-          return columnsBLora;
-      }
-    }, [typeTraining]);
+
 
     return (
       <>
         <Table
-          columns={useColumns}
+          columns={typeTraining === AiWebtoonSyntheticDataType.BLoraImages
+            ? columnsBLora
+            : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+              ? columnsFluxKontext
+              : columnsQwenImageEdit}
           data={data}
           showPagination={false}
           displayIndexNumber={false}

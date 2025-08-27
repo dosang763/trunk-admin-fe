@@ -109,8 +109,7 @@ export const useTrainingSyntheticData = () => {
       const res = await SyntheticDataPageService.generateImages(Number(characterId), {
         data: paramData,
         type: typeTraining as AiWebtoonSyntheticDataType,
-        ...((typeTraining === AiWebtoonSyntheticDataType.BLoraImages ||
-          typeTraining === AiWebtoonSyntheticDataType.QwenImageEditImages) && {
+        ...(typeTraining === AiWebtoonSyntheticDataType.BLoraImages && {
           characterId: Number(selectedCharacterId),
         }),
       });
@@ -262,8 +261,7 @@ export const useTrainingSyntheticData = () => {
         const res = await SyntheticDataPageService.generateImages(Number(characterId), {
           data: paramData,
           type: typeTraining as AiWebtoonSyntheticDataType,
-          ...((typeTraining === AiWebtoonSyntheticDataType.BLoraImages ||
-            typeTraining === AiWebtoonSyntheticDataType.QwenImageEditImages) && {
+          ...(typeTraining === AiWebtoonSyntheticDataType.BLoraImages && {
             characterId: Number(selectedCharacterId),
           }),
         });
