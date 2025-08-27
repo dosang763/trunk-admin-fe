@@ -13,7 +13,7 @@ import TableImages, { IColumn, TableFilterParams } from "../../commons/TableImag
 import SearchIcon2 from "../../icons/SearchIcon2";
 import { TParamsFilterImage, TsearchBy } from "./forms/FormImage";
 
-interface ModalImagesLeteringProps {
+interface ModalImagesLetteringProps {
   loading: boolean;
   isOpen: boolean;
   onClose: () => void;
@@ -29,9 +29,10 @@ interface ModalImagesLeteringProps {
   isDeleting?: boolean;
   handleRemoveItems?: (ids: number[]) => void;
   fetchImagesChecked?: () => void;
+  onSaveCheckBoxUrls?: (urls: string[]) => void;
 }
 
-const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
+const ModalImagesLettering: React.FC<ModalImagesLetteringProps> = ({
   loading,
   isOpen,
   onClose,
@@ -47,6 +48,7 @@ const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
   isDeleting,
   handleRemoveItems,
   fetchImagesChecked,
+  onSaveCheckBoxUrls,
 }) => {
   const router = useRouter();
   const { idStory3 } = router.query;
@@ -88,18 +90,19 @@ const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
   ];
 
   const handleSaveCheckBox = useCallback(
-    async (listSave: number[]) => {
+    async (listSave: number[], urls: string[]) => {
       if (handleRemoveItems) {
         handleRemoveItems(listSave);
       } else {
         await AiImage3Service.addAILetterings(Number(idStory3), {
           aiLetteringIds: listSave,
         });
+        onSaveCheckBoxUrls?.(urls);
       }
       if (fetchImagesChecked) fetchImagesChecked();
       onClose();
     },
-    [handleRemoveItems, idStory3, onClose]
+    [handleRemoveItems, idStory3, onClose, dataLettering]
   );
 
   return (
@@ -225,4 +228,4 @@ const ModalImagesLetering: React.FC<ModalImagesLeteringProps> = ({
   );
 };
 
-export default ModalImagesLetering;
+export default ModalImagesLettering;

@@ -1,4 +1,6 @@
 import { AIWebtoonStory } from "@/app/API/AIChapterService3.type";
+import { AiImage3Service } from "@/app/API/AIGenImage3";
+import { Button } from "@/app/components/bases/Button";
 import { Input } from "@/app/components/bases/Input";
 import SelectBox from "@/app/components/bases/SelectBox";
 import { TableFilterParams } from "@/app/components/commons/TableImages";
@@ -17,9 +19,7 @@ import _, { debounce } from "lodash";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import ModalImagesLetering from "../ModalImagesLetering";
-import { AiImage3Service } from "@/app/API/AIGenImage3";
-import { Button } from "@/app/components/bases/Button";
+import ModalImagesLettering from "../ModalImagesLettering";
 
 export type TsearchBy = "search" | "viewAll";
 
@@ -252,6 +252,14 @@ const FormImage: React.FC<FormImageProps> = ({
     };
   }, [isLoadingMore]);
 
+  const addNewImages = useCallback(async (urls: string[]) => {
+    await Promise.all(
+      urls.map(async (url) => {
+        handleAddEffect(url);
+      })
+    );
+  }, []);
+
   return (
     <div className="flex flex-col gap-2 max-w-[515px]">
       <div className="flex flex-wrap gap-2">
@@ -392,7 +400,7 @@ const FormImage: React.FC<FormImageProps> = ({
           );
         })}
       </div>
-      <ModalImagesLetering
+      <ModalImagesLettering
         loading={loading}
         paramsFilterImage={paramsFilterImage}
         setParamsFilterImage={setParamsFilterImage}
@@ -403,13 +411,14 @@ const FormImage: React.FC<FormImageProps> = ({
         dataLettering={dataLettering}
         handleSearch={handleSearch}
         filterTable={filterTable}
-        setFilterTable={(values) => {
+        setFilterTable={(values: any) => {
           setFilterTable(values);
         }}
         searchBy={"search"}
+        onSaveCheckBoxUrls={(urls) => addNewImages(urls)}
       />
 
-      <ModalImagesLetering
+      <ModalImagesLettering
         loading={loading}
         paramsFilterImage={paramsFilterImage}
         setParamsFilterImage={setParamsFilterImage}
@@ -424,13 +433,14 @@ const FormImage: React.FC<FormImageProps> = ({
         dataLettering={imagesChecked}
         handleSearch={handleSearchImageSelected}
         filterTable={filterImagesSelected}
-        setFilterTable={(values) => {
+        setFilterTable={(values: any) => {
           setFilterImagesSelected(values);
         }}
         searchBy={"viewAll"}
         isDeleting={isDeleting}
         handleRemoveItems={handleRemoveItems}
         fetchImagesChecked={fetchImagesChecked}
+        onSaveCheckBoxUrls={(urls) => addNewImages(urls)}
       />
     </div>
   );
