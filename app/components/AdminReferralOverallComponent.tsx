@@ -94,6 +94,7 @@ const AdminReferralOverallComponent = () => {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
           startDate: date.toString(),
+          endDate: date.toString(),
         })
       );
       handleClickChangeHeaderTab(HOURLY);

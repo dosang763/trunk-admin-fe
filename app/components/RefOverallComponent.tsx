@@ -516,8 +516,8 @@ const RefOverallComponent = () => {
         <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeFilter}
-          handleBlurDate={handleChangeFilter}
+          handleChangeDate={handleChangeFilter as any}
+          handleBlurDate={handleChangeFilter as any}
           from={filters.startDate}
           to={filters.endDate}
           customClass={"justify-start"}
