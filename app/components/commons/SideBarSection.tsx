@@ -45,11 +45,30 @@ const SideBarSection = ({
     (e: React.MouseEvent<HTMLElement>) => {
       e.stopPropagation();
       e.preventDefault();
+
+      // If there are submenus, toggle expansion instead of navigating
+      if (isSubMenu) {
+        dispatch(routeActions.updateExpand({ ...expandSideBarSection, [keyRoute]: !bIsOpen }));
+        setbIsOpen((state) => !state);
+        return;
+      }
+
+      // If no submenus, proceed with normal navigation
       handleClickTab?.();
-      dispatch(routeActions.setRoute(isSubMenu ? subMenu[0].menu.route : route));
-      router.push(isSubMenu ? subMenu[0].menu.route : route);
+      dispatch(routeActions.setRoute(route));
+      router.push(route);
     },
-    [handleClickTab, keyRoute, routeHere, dispatch, router, route]
+    [
+      handleClickTab,
+      keyRoute,
+      routeHere,
+      dispatch,
+      router,
+      route,
+      isSubMenu,
+      expandSideBarSection,
+      bIsOpen,
+    ]
   );
 
   const handleExpansionToggleClicked = useCallback(() => {
