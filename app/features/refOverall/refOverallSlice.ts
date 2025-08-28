@@ -11,34 +11,15 @@ import {
   TTypeAdminStatisticsHeader,
 } from "../overallStatistics/overallStatisticSlice";
 import { DAILY, HOURLY, MONTHLY } from "../../constants/constant";
+import { TRefList } from "./type";
 
 export interface IRefOverallFilters {
   startDate: string;
   endDate: string;
-  ref: string;
+  search?: string;
+  languageCode?: string;
+  ref?: string;
 }
-
-export type TParamsRefOverallFilters = {
-  page?: number;
-  limit?: number;
-  from?: string;
-  to?: string;
-};
-
-export type TRefList = {
-  views: string;
-  DAU: string;
-  login: string;
-  walletCreation: string;
-  signUpCount: string;
-  mission1: string;
-  mission2: string;
-  mission3: string;
-  ref: string;
-  ownerEmail: string;
-  ownerId: string;
-  // [key: string]: string;
-};
 
 type TRefOverallState = {
   refList: TRefList[];
@@ -62,7 +43,8 @@ type TRefOverallState = {
 type TParamsRefOverall = {
   startDate?: string;
   endDate?: string;
-  ref?: string;
+  search?: string;
+  languageCode?: string;
 };
 
 const initialState: TRefOverallState = {
@@ -70,7 +52,8 @@ const initialState: TRefOverallState = {
   filters: {
     startDate: moment().format("YYYY-MM-DD"),
     endDate: moment().format("YYYY-MM-DD"),
-    ref: "",
+    search: "",
+    languageCode: "",
   },
   currentRef: "",
   dailyList: [],
@@ -178,10 +161,10 @@ const _changeTabHeader: CaseReducer<
   state.headerTab = action.payload.tab;
 };
 
-const _handleChangeFilterDaily: CaseReducer<
-  TRefOverallState,
-  PayloadAction<TParamsRefOverallFilters>
-> = (state, action) => {
+const _handleChangeFilterDaily: CaseReducer<TRefOverallState, PayloadAction<IRefOverallFilters>> = (
+  state,
+  action
+) => {
   state.filtersDaily = {
     ...state.filtersDaily,
     ...action.payload,
@@ -190,7 +173,7 @@ const _handleChangeFilterDaily: CaseReducer<
 
 const _handleChangeFilterMonthly: CaseReducer<
   TRefOverallState,
-  PayloadAction<TParamsRefOverallFilters>
+  PayloadAction<IRefOverallFilters>
 > = (state, action) => {
   state.filtersMonthly = {
     ...state.filtersMonthly,
@@ -199,7 +182,7 @@ const _handleChangeFilterMonthly: CaseReducer<
 };
 const _handleChangeFilterHourly: CaseReducer<
   TRefOverallState,
-  PayloadAction<TParamsRefOverallFilters>
+  PayloadAction<IRefOverallFilters>
 > = (state, action) => {
   state.filtersHourly = {
     ...state.filtersHourly,
@@ -229,7 +212,9 @@ const refOverallSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(fetchRefOverall.fulfilled, (state, action) => {
-      state.refList = action.payload;
+      state.refList = Array.isArray(action.payload.data)
+        ? action.payload.data
+        : [action.payload.data];
     });
     builder.addCase(fetchRefOverallDetail.fulfilled, (state, action) => {
       switch (state.headerTab) {
