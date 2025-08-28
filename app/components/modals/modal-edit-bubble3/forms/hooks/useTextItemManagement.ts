@@ -62,7 +62,7 @@ export const useTextItemManagement = (
 
   // Common handler for object transformations
   const handleObjectTransform = (target: any) => {
-    const { left, top, angle, scaleX, scaleY, id } = target;
+    const { left, top, angle, scaleX, scaleY, id, flipY, flipX } = target;
     handleChangeItem?.({
       rotate: angle,
       x: left / scale,
@@ -70,6 +70,8 @@ export const useTextItemManagement = (
       zIndex: id as number,
       scaleX: scaleX / scale,
       scaleY: scaleY / scale,
+      flipX,
+      flipY,
     });
   };
 
@@ -81,7 +83,7 @@ export const useTextItemManagement = (
     try {
       const img = await FabricImage.fromURL(effect.image || "", { crossOrigin: "anonymous" });
       const {
-        rotate = 0,
+        rotate = img.angle,
         width = img.width,
         height = img.height,
         x = 100,
@@ -89,6 +91,8 @@ export const useTextItemManagement = (
         scaleX = 100 / img.width,
         scaleY = 100 / img.width,
         zIndex,
+        flipX,
+        flipY,
       } = effect;
 
       img.set({
@@ -102,6 +106,8 @@ export const useTextItemManagement = (
         scaleY: scaleY * scale,
         height,
         width,
+        flipX,
+        flipY,
       });
 
       handleChangeItem?.({ zIndex, width, height });
@@ -233,6 +239,8 @@ export const useTextItemManagement = (
       zIndex,
       fontColor = "",
       textAlign = "",
+      flipX,
+      flipY,
     } = txt;
 
     try {
@@ -267,6 +275,8 @@ export const useTextItemManagement = (
         selectable: true,
         scaleX: scaleX ? scaleX / scale : scale * compensationScale,
         scaleY: scaleY ? scaleY / scale : scale * compensationScale,
+        flipX,
+        flipY,
       });
 
       fabricCanvas.add(img);
@@ -387,6 +397,8 @@ export const useTextItemManagement = (
       )
     );
   }, [selectedItemIndex, listItem, setPositionListForm, scale]);
+
+  console.log(listItem);
 
   // Effect for handling text selection
   useEffect(() => {

@@ -53,9 +53,11 @@ export const useTrainingSyntheticData = () => {
         const res = await SyntheticDataPageService.getDetailStoryById(Number(characterId));
         setDetail(res.data.data);
         setData(
-          typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+          typeTraining === AiWebtoonSyntheticDataType.BLoraImages
+            ? res.data.data.bLoraImages
+            : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
             ? res.data.data.fluxContextImages
-            : res.data.data.bLoraImages || []
+            : res.data.data.qwenImageEditImages
         );
       } catch (error) {
         console.error("Error fetching story list:", error);

@@ -37,6 +37,7 @@ export enum EAiWebtoonSyntheticDataStatus {
 }
 
 export enum AiWebtoonSyntheticDataType {
+  QwenImageEditImages = "QwenImageEditImages",
   FluxContextImages = "FluxContextImages",
   BLoraImages = "BLoraImages",
 }
