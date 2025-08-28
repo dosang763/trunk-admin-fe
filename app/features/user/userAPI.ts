@@ -1,9 +1,3 @@
-import axios, { AxiosResponse } from "axios";
-import { attachAbortController } from "../../classes/AbortSignal";
-import { requestCreator, TRequest } from "../../classes/API";
-import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
-import { INftTransOrSalesHistory, IPlayer, ISocial, IUserStatistic } from "./userSlice";
-import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
 import {
   DateLoginType,
   PlatformType,
@@ -11,7 +5,13 @@ import {
 } from "@/app/components/pages/user-management/helper";
 import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
 import { STATUS } from "@/app/utils/enum";
+import axios, { AxiosResponse } from "axios";
+import { attachAbortController } from "../../classes/AbortSignal";
+import { requestCreator, TRequest } from "../../classes/API";
+import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
+import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
 import { SearchByType } from "./type";
+import { INftTransOrSalesHistory, IPlayer, ISocial, IUserStatistic } from "./userSlice";
 
 interface ICharacterOfNft {
   id: number | string;
@@ -89,7 +89,38 @@ export type TUserManagement = {
   refreshToken: null;
   refreshTokenExpiresAt: null;
   sanctions: [];
+
+  gender: string;
+  agreeUseInfomation: boolean;
+  agreeUseInfomationAt: null;
+  isMatureContent: boolean;
+  isAdultVerified: boolean;
+  language: string;
+  loginWithSocial: null | string;
+  isNotEmailWhenRegisterSocial: boolean;
+  userSocialId: number | null;
+  userType: TUserType;
+  latestSession: LatestSession;
+  activeSanction: IActiveSanction | null;
+  isCurrentlyRestricted: boolean;
+  lastActiveTime: string;
 };
+export interface IActiveSanction {
+  id: number;
+  type: string;
+  reason: string;
+  startDate: string;
+  endDate: string;
+  isPermanent: boolean;
+  remainingDays: number;
+}
+export interface LatestSession {
+  id: number;
+  ipAddress: string;
+  platform: string;
+  lastUpdateTimestamp: string;
+  createdAt: string;
+}
 
 export type TPlayerResponse = IResponseData<IDataWithPage<TUserManagement[]>>;
 
