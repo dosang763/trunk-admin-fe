@@ -5,7 +5,7 @@ import { TAdminActivityFilters } from "../../features/overallStatistics/overallS
 import { Input } from "../bases/Input";
 import cn from "classnames";
 import classNames from "classnames";
-import { IRefOverallFilters } from "../../features/refOverall/refOverallSlice";
+import { IRefOverallFilters } from "@/app/features/refOverall/type";
 
 export interface IDate {
   from: string;
