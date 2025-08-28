@@ -90,7 +90,7 @@ export const AiCharacterService = {
     data: IReqSaveGeneratedPrepareCharacter,
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axios.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
       data,
       config
@@ -105,6 +105,18 @@ export const AiCharacterService = {
       {
         collectionImage,
       },
+      config
+    );
+  },
+  genEditImages: (
+    id: number,
+    prams: { collectionImage: string; prompt: string },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.post<{ message: string }>(
+      process.env.NEXT_PUBLIC_API_URL +
+        `/ai-webtoon-prepare-character-generated/generate-edit-images/${id}`,
+      prams,
       config
     );
   },

@@ -31,7 +31,7 @@ function PageHeaderWithoutState({
     (tab: string) => {
       onSetTab(tab);
     },
-    [onSetTab],
+    [onSetTab]
   );
 
   return tabOptions.length ? (
@@ -57,7 +57,7 @@ function PageHeaderWithoutState({
                   "text-#171717]/30 font-medium pb-2 cursor-pointer whitespace-nowrap",
                   {
                     "border-b-2 border-b-[#0F69E1] text-[#0F69E1]": tab === option.value,
-                  },
+                  }
                 )}
                 key={index}
               >

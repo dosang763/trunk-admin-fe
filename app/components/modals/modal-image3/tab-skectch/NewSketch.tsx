@@ -2,7 +2,7 @@ import { AIChapterService3 } from "@/app/API/AIChapterService3";
 import { IResGenerateSketchImage, SketchImage } from "@/app/API/AIChapterService3.type";
 import { FileService } from "@/app/API/FileService";
 import { Button } from "@/app/components/bases/Button";
-import { EAiFrameImageSizeType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -83,10 +83,10 @@ const NewSketch: React.FC<NewSketchProps> = ({
             try {
               const resUpload = await FileService.uploadContentImage({
                 file: dataTransfer.files[0],
+                server: AiWebtoonContentImageServerType.AI_SERVER,
               });
 
-              const linkUploadUrl =
-                process.env.NEXT_PUBLIC_IMAGE_SERVER + resUpload.data.data.filePath;
+              const linkUploadUrl = resUpload.data.data.publicUrl;
               setLinkUploadUrl(linkUploadUrl);
               setImageDimensions({ height, width });
             } catch (error) {
@@ -120,7 +120,7 @@ const NewSketch: React.FC<NewSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -170,7 +170,7 @@ const NewSketch: React.FC<NewSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );

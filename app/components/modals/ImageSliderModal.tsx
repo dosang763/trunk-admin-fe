@@ -27,15 +27,13 @@ const ImageSliderModal: React.FC<ImageSliderModalProps> = ({
   const SlickSlider = Slider as unknown as React.FC<any>;
 
   useEffect(() => {
-    setCurrentSlide(startIndex);
-  }, [startIndex]);
-
-  useEffect(() => {
     if (!isOpen) {
       setCurrentSlide(0);
       setImageDimensions([]);
+    } else {
+      setCurrentSlide(startIndex);
     }
-  }, [isOpen]);
+  }, [isOpen, startIndex]);
 
   // Preload images and calculate dimensions
   useEffect(() => {

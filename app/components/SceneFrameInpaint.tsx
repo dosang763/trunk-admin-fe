@@ -339,7 +339,7 @@ const SceneFrameInpaint = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
@@ -383,7 +383,7 @@ const SceneFrameInpaint = memo(
             const resUpload = await FileService.uploadContentImage({
               file: files[0],
             });
-            const avatarUrl = process.env.NEXT_PUBLIC_IMAGE_SERVER + resUpload.data.data.filePath;
+            const avatarUrl = resUpload.data.data.publicUrl;
 
             // Use the passed cutId directly here
             const res = await AIChapterService3.selectBackgroundInpaint(cutId, {
@@ -429,7 +429,7 @@ const SceneFrameInpaint = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );

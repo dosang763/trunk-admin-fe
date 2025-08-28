@@ -274,7 +274,7 @@ const EventFormComponent = ({ type }: { type: string }) => {
         data = {
           ...data,
           imageUrl: res.data.data.publicUrl,
-          thumbnailUrl: res.data.data.thumbnailPath,
+          thumbnailUrl: res.data.data.publicThumbnailUrl,
         };
       });
     }

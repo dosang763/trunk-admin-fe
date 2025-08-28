@@ -24,6 +24,7 @@ import DeleteOutlineIcon from "../../icons/DeleteOutlineIcon";
 import EraserIcon from "../../icons/EraserIcon";
 import FolderIcon from "../../icons/FolderIcon";
 import LoadingIcon from "../../icons/LoadingIcon";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 
 interface InpanintModalProps {
   isOpen: boolean;
@@ -362,7 +363,10 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
       await Promise.all(
         Array.from(dataTransfer.files || []).map(async (file) => {
           try {
-            const { data } = await FileService.uploadContentImage({ file });
+            const { data } = await FileService.uploadContentImage({
+              file,
+              server: AiWebtoonContentImageServerType.AI_SERVER,
+            });
             return data?.data?.publicUrl;
           } catch (err) {
             console.error("Upload failed", file.name, err);
@@ -394,7 +398,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -444,8 +448,8 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
     if (!cut) return;
 
     try {
-      const res = await AIChapterService3.deleteImageCut(Number(cut.id), {
-        imageIndex: index,
+      const res = await AIChapterService3.deleteMultipleImageCut(Number(cut.id), {
+        imageIndices: [index],
       });
 
       if (res) {
@@ -475,7 +479,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -497,7 +501,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
       try {
         const response = await StoryService.translateStory("English", "Korean", prompt);
         if (isTooltipVisible[index]) {
-          setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.content }));
+          setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.data.content }));
         }
       } catch (error) {
         console.error("Translation error:", error);
@@ -802,7 +806,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
                           options={listCharacter
                             .filter((p) =>
                               selectedModel === EAiBaseModelInpaintType.SDXL_ADULT ||
-                              selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
+                                selectedModel === EAiBaseModelInpaintType.SDXL_4_OPT
                                 ? p.type === "sdxl"
                                 : p.type === "flux"
                             )

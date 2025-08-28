@@ -413,8 +413,8 @@ const OverallStatisticsDaily = () => {
         <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate as any}
+          handleBlurDate={handleChangeDate as any}
           from={userStatsFilter.from}
           to={userStatsFilter.to}
           customClass={"justify-start"}

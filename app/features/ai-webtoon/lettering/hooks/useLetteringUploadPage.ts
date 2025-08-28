@@ -4,14 +4,15 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
 import { FileService } from "@/app/API/FileService";
-import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageServerType,
+  EAiLetteringClassificationType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { find } from "lodash";
 import { LetteringService } from "../services/LetteringService";
 import { TFormValuesUpload } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
-
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
 
 export interface ImageItem {
   name: string;
@@ -81,7 +82,10 @@ export const useLetteringUploadPage = () => {
         await Promise.all(
           Array.from(fileArray).map(async (file) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
+              });
               return data?.data;
             } catch (err) {
               console.error("Upload failed", file.name, err);
@@ -91,7 +95,7 @@ export const useLetteringUploadPage = () => {
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
+      const imageUrls = responses.map((key) => key.publicUrl);
       const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
 
       setSelectedImages((prev) => [
@@ -163,9 +167,9 @@ export const useLetteringUploadPage = () => {
       } catch (error: any) {
         const errorType = error?.response?.data?.type;
         if (errorType === "ai-lettering/existed") {
-          return setTextErrorUpload(error?.response?.data?.message?.[0]);
+          return setTextErrorUpload(error?.response?.data?.message);
         }
-        const textError = (error as any)?.response?.data?.message?.[0] || "Upload Failed!";
+        const textError = (error as any)?.response?.data?.message || "Upload Failed!";
         dispatch(toastMessageActions.addToastMessage({ title: textError, type: "danger" }));
       }
     },

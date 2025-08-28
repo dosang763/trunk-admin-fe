@@ -15,6 +15,8 @@ import ModalUI from "../bases/ModalUI";
 import ImageItem from "../commons/ImageItem";
 import CutImageSlider from "../CutImageSlider";
 import ModalDownImage from "../ModalDownImage";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
+import { modalSliceActions } from "@/app/features/modal/modal";
 interface ImageModalProps {
   item: Cut;
   useCharacter: Character3[];
@@ -42,20 +44,18 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const images = item.images;
-
   const [isLoading, setIsLoading] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
-
   const [currentIndex, setCurrentIndex] = React.useState<number>(selectedIndex);
-
   const [showExportModal, setShowExportModal] = useState(false);
   const [exportType, setExportType] = useState<"jpg" | "png">("jpg");
-
   const [isTooltipVisible, setIsTooltipVisible] = useState<{ [key: number]: boolean }>({});
   const [translatedTexts, setTranslatedTexts] = useState<{ [key: number]: string }>({});
   const [isTranslating, setIsTranslating] = useState<{ [key: number]: boolean }>({});
   const rfTranslate = useRef<HTMLDivElement>(null);
   const [isBackgroundSliderOpen, setIsBackgroundSliderOpen] = useState(false); // Add state for modal
+  const [isMultipleDelete, setIsMultipleDelete] = useState(false);
+  const [listCheckedDelete, setListCheckedDelete] = useState<number[]>([]);
 
   useEffect(() => {
     if (currentIndex !== selectedIndex) {
@@ -82,7 +82,7 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any)?.message,
+              description: error?.response?.data?.message?.message,
               type: "danger",
             })
           );
@@ -151,19 +151,20 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
     setShowExportModal(true);
   };
 
-  const handleDeleteImage = async (index: number) => {
+  const handleDeleteImages = async (indices: number[]) => {
     try {
       setIsLoading(true);
-      let newImageIndex = 0;
-      if (index === item.imageIndex || index < item.imageIndex) {
-        newImageIndex = Math.max(0, item.imageIndex - 1);
-      } else {
-        newImageIndex = item.imageIndex;
-      }
+      const indexes = images.map((_, index) => index);
+      const markedValue = indexes[item.imageIndex];
+
+      const newList = indexes.filter((_, idx) => !indices.includes(idx));
+      const newImageIndex = newList.indexOf(markedValue) === -1
+        ? 0 : newList.indexOf(markedValue);
+
 
       await Promise.all([
-        AIChapterService3.deleteImageCut(Number(cutId), {
-          imageIndex: index,
+        AIChapterService3.deleteMultipleImageCut(Number(cutId), {
+          imageIndices: indices,
         }),
         AIChapterService3.selectImageCut(Number(cutId), {
           imageIndex: newImageIndex,
@@ -174,13 +175,15 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
       } else {
         setCurrentIndex(newImageIndex);
       }
+      setIsMultipleDelete(false);
+      setListCheckedDelete([]);
       await fetchListFrame();
     } catch (error) {
       if (axios.isAxiosError(error)) {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -223,9 +226,10 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
           setIsLoading(true);
           const resUpload = await FileService.uploadContentImage({
             file: files[0],
+            server: AiWebtoonContentImageServerType.AI_SERVER,
           });
 
-          const imageUrl = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}${resUpload.data.data.filePath}`;
+          const imageUrl = resUpload.data.data.publicUrl;
           const res = await AIChapterService3.addImageSelectCut(Number(cutId), {
             image: imageUrl,
             imageHeight: height,
@@ -259,8 +263,8 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
     setIsTranslating((prev) => ({ ...prev, [index]: true }));
     try {
       const response = await StoryService.translateStory("English", "Korean", prompt);
-      if (response && response.data && response.data.content) {
-        setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.content }));
+      if (response && response.data && response.data.data.content) {
+        setTranslatedTexts((prev) => ({ ...prev, [index]: response.data.data.content }));
       } else {
         console.error("Translation response is invalid:", response);
       }
@@ -291,6 +295,34 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
     setIsBackgroundSliderOpen(true); // Open the BackgroundSliderModal
   };
 
+  const onCheckedDelete = useCallback(
+    (index: number) => {
+      setListCheckedDelete((prev) => {
+        if (prev.includes(index)) {
+          return prev.filter((i) => i !== index);
+        } else {
+          return [...prev, index];
+        }
+      });
+    },
+    [setListCheckedDelete]);
+
+  const handleOpenConfirmDeleteImages = useCallback(
+    () => {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: "Are you sure you want to delete the selected images?",
+          onActionHandler: () => handleDeleteImages(listCheckedDelete),
+          confirmText: "Delete",
+          cancelText: "Cancel",
+          customClassnameContent: "!text-[18px] text-center  whitespace-pre-wrap",
+        })
+      );
+    },
+    [dispatch, handleDeleteImages, listCheckedDelete]
+  );
+
   return (
     <>
       <ModalUI
@@ -299,26 +331,60 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
         className="w-[1192px] max-h-[90vh] overflow-y-auto modal-select-image-3"
       >
         <div className="bg-white p-4 pt-0 rounded overflow-auto">
-          <div className="flex justify-end mb-[10px]">
-            <input
-              type="file"
-              accept="image/png, image/jpeg"
-              onChange={handleUploadImage}
-              className="hidden"
-              id="upload-image-input"
-              disabled={isLoading || isGenerating}
-            />
-            <label
-              htmlFor="upload-image-input"
-              className={classNames(
-                "cursor-pointer btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]",
-                isLoading || isGenerating
-                  ? "hover:cursor-not-allowed hover:opacity-25 hover:bg-[#EDA09C]"
-                  : ""
-              )}
-            >
-              Upload
-            </label>
+          <div className="flex justify-between mb-[10px]">
+            <div className="flex gap-2">
+              <Button
+                disabled={isLoading || isGenerating || (isMultipleDelete && listCheckedDelete.length === 0) || (images.length <= listCheckedDelete.length)}
+                onClick={() => {
+                  if (!isMultipleDelete) {
+                    setIsMultipleDelete(true);
+                  } else {
+                    handleOpenConfirmDeleteImages();
+                  }
+                }}
+                className="btn btn-primary btn-md w-[124px]"
+              >
+                {isMultipleDelete ? "Delete" : "Delete Multiple"}
+              </Button>
+              {isMultipleDelete && <>
+                <Button
+                  onClick={() => {
+                    if (isMultipleDelete) {
+                      setIsMultipleDelete(false);
+                      setListCheckedDelete([]);
+                    }
+                  }}
+                  disabled={isLoading || isGenerating}
+                  className={classNames(
+                    "btn btn-secondary btn-md w-[124px]",
+                    !isMultipleDelete ? "opacity-50 cursor-not-allowed" : ""
+                  )}>
+                  Un Select All
+                </Button>
+              </>
+              }
+            </div>
+            <div>
+              <input
+                type="file"
+                accept="image/png, image/jpeg"
+                onChange={handleUploadImage}
+                className="hidden"
+                id="upload-image-input"
+                disabled={isLoading || isGenerating}
+              />
+              <label
+                htmlFor="upload-image-input"
+                className={classNames(
+                  "cursor-pointer btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] w-[100px]",
+                  isLoading || isGenerating
+                    ? "hover:cursor-not-allowed hover:opacity-25 hover:bg-[#EDA09C]"
+                    : ""
+                )}
+              >
+                Upload
+              </label>
+            </div>
           </div>
           <div className="grid grid-cols-3 gap-[20px]">
             {images.map((image, index) => (
@@ -334,11 +400,14 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
                 rfTranslate={rfTranslate}
                 setCurrentIndex={setCurrentIndex}
                 handleImageClick={handleImageClick}
-                handleDeleteImage={handleDeleteImage}
+                handleDeleteImage={(index) => handleDeleteImages([index])}
                 handleTooltipClick={handleTooltipClick}
                 setIsTooltipVisible={setIsTooltipVisible}
                 isDisabledDelete={images.length === 1 || isLoading || isGenerating}
                 isLoading={isLoading}
+                isMultipleDelete={isMultipleDelete}
+                listCheckedDelete={listCheckedDelete}
+                onCheckedDelete={onCheckedDelete}
               />
             ))}
           </div>

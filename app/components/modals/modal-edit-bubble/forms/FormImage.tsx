@@ -1,10 +1,9 @@
 import { AiImage3Service } from "@/app/API/AIGenImage3";
-import { FileService, TUploadOptions } from "@/app/API/FileService";
 import { Button } from "@/app/components/bases/Button";
 import CloseChatIcon from "@/app/components/icons/CloseChatIcon";
 import PlusIconWhite from "@/app/components/icons/PlusIconWhite";
 import { useRouter } from "next/router";
-import React, { useCallback, useRef } from "react";
+import React, { useRef } from "react";
 
 interface FormImageProps {
   isGenerating: boolean;
@@ -21,29 +20,29 @@ const FormImage: React.FC<FormImageProps> = ({
   const router = useRouter();
   const { idStory } = router.query;
 
-  const handleUploadFile = useCallback(async (file?: File) => {
-    if (!file || !idStory) return;
+  // const handleUploadFile = useCallback(async (file?: File) => {
+  //   if (!file || !idStory) return;
 
-    const params: TUploadOptions = {
-      folder: "common",
-      file: file,
-    };
-    const response = await FileService.uploadImage(params);
+  //   const params: TUploadOptions = {
+  //     folder: "common",
+  //     file: file,
+  //   };
+  //   const response = await FileService.uploadImage(params);
 
-    const { data } = response.data;
-    const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${data}`;
-    await AiImage3Service.updateEffects3(Number(idStory), {
-      effects: [...uploadedEffectsRef.current, image],
-    });
-    if (inputRef.current) inputRef.current.value = "";
+  //   const { data } = response.data;
+  //   const image = `${process.env.NEXT_PUBLIC_IMAGE_SERVER}/${data}`;
+  //   await AiImage3Service.updateEffects3(Number(idStory), {
+  //     effects: [...uploadedEffectsRef.current, image],
+  //   });
+  //   if (inputRef.current) inputRef.current.value = "";
 
-    return image;
-  }, []);
+  //   return image;
+  // }, []);
 
   const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
-    const imageUrl = await handleUploadFile(file);
+    // const imageUrl = await handleUploadFile(file);
     // if (imageUrl) handleAddEffect(imageUrl);
   };
 

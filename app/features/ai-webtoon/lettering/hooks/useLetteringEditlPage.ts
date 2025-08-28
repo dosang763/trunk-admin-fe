@@ -1,5 +1,8 @@
 import { FileService } from "@/app/API/FileService";
-import { EAiLetteringClassificationType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageServerType,
+  EAiLetteringClassificationType,
+} from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 // import { resizeImageWithCanvas } from "@/app/utils/utils";
 // import axios from "axios";
@@ -12,8 +15,6 @@ import { useDispatch } from "react-redux";
 import { LetteringService } from "../services/LetteringService";
 import { DataDetailLettering } from "../services/LetteringService.type";
 import { useLetteringManagerPage } from "./useLetteringManagerPage";
-
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER || "";
 
 export function useLetteringEditPage() {
   const dispatch = useDispatch();
@@ -73,7 +74,10 @@ export function useLetteringEditPage() {
         await Promise.all(
           Array.from([file]).map(async (file) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
+              });
               return data?.data;
             } catch (err) {
               console.error("Upload failed", file.name, err);
@@ -83,8 +87,8 @@ export function useLetteringEditPage() {
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const imageUrls = responses.map((key) => `${IMAGE_PATH}${key.filePath}`);
-      const thumbnailUrls = responses.map((key) => `${key.publicUrl}`);
+      const imageUrls = responses.map((key) => key.publicUrl);
+      const thumbnailUrls = responses.map((key) => `${key.publicThumbnailUrl}`);
 
       const imageData = {
         name,
@@ -173,7 +177,7 @@ export function useLetteringEditPage() {
         throw new Error();
       }
     } catch (error) {
-      const textError = (error as any)?.response?.data?.message?.[0] || "Edit Failed!";
+      const textError = (error as any)?.response?.data?.message || "Edit Failed!";
       console.log(error);
       dispatch(toastMessageActions.addToastMessage({ title: textError, type: "danger" }));
     }

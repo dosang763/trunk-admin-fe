@@ -385,8 +385,8 @@ const OverallStatisticsHourly = () => {
         <DatePicker
           hasFromTo={false}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate as any}
+          handleBlurDate={handleChangeDate as any}
           from={userStatsHourlyFilter.date}
           customClass={"justify-start"}
           arrowForDate={true}

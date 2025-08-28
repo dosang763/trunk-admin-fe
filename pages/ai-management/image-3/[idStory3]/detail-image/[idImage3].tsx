@@ -270,7 +270,7 @@ const AIImagePage3 = () => {
       console.error("Error fetching story list:", error);
       // if (
       //   axios.isAxiosError(error) &&
-      //   (error.response?.data as any)?.message?.includes("Chapter not found")
+      //   error?.response?.data?.message?.message?.includes("Chapter not found")
       // ) {
       //   router.push(`/ai-management/image-3/${idStory3}`);
       // }
@@ -305,7 +305,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -511,7 +511,7 @@ const AIImagePage3 = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );
@@ -586,7 +586,7 @@ const AIImagePage3 = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );
@@ -651,7 +651,7 @@ const AIImagePage3 = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );
@@ -725,7 +725,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -800,7 +800,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -842,7 +842,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -885,7 +885,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -927,7 +927,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -997,7 +997,7 @@ const AIImagePage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );

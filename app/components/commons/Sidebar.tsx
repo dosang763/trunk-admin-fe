@@ -46,11 +46,13 @@ export default function Sidebar() {
   }, [dispatch, router]);
 
   const handleSideBarScroll = useCallback(() => {
-    window &&
+    if (rSideBar.current) {
+      const currentScrollTop = rSideBar.current.scrollTop;
       window.localStorage.setItem(
         LOCAL_STORAGE_KEYS.sideBarScrollPosition,
-        JSON.stringify(rSideBar.current?.scrollTop) || ""
+        JSON.stringify(currentScrollTop)
       );
+    }
   }, []);
 
   useEffect(() => {
@@ -61,6 +63,17 @@ export default function Sidebar() {
     );
     rSideBar.current?.scrollTo(0, Number(initPositionSideBar));
   }, []);
+
+  // Add scroll event listener to track scroll position
+  useEffect(() => {
+    const sidebarElement = rSideBar.current;
+    if (sidebarElement) {
+      sidebarElement.addEventListener("scroll", handleSideBarScroll);
+      return () => {
+        sidebarElement.removeEventListener("scroll", handleSideBarScroll);
+      };
+    }
+  }, [handleSideBarScroll]);
 
   return (
     <div
@@ -125,7 +138,7 @@ export default function Sidebar() {
                       handleClickTab={handleSideBarScroll}
                       route={menu.route}
                       subMenu={menu.children?.filter((i) => i.status === STATUS.ACTIVE)}
-                    ></SideBarSection>
+                    />
                   );
                 })}
             </div>

@@ -235,7 +235,7 @@ const PreviewPage = () => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );

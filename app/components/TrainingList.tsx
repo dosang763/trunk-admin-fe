@@ -205,8 +205,9 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
 
         return (
           <div
-            className={`p-1 text-white rounded-lg w-[110px] text-center text-[14px] ${style} ${String(text) === "waiting" ? "cursor-pointer" : ""
-              }`}
+            className={`p-1 text-white rounded-lg w-[110px] text-center text-[14px] ${style} ${
+              String(text) === "waiting" ? "cursor-pointer" : ""
+            }`}
             onClick={() => {
               if (String(text) === "waiting") {
                 setSelectedCharacterId(item?.id || null);
@@ -329,7 +330,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
                   router.push(`/ai-management/training-${type}/sample/${item.id}`);
                 }
               }}
-            // disabled={checkTesting === false}
+              // disabled={checkTesting === false}
             >
               Details
             </Button>
@@ -538,7 +539,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );

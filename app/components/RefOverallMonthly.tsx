@@ -7,7 +7,6 @@ import { refOverallActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
-import CustomTable from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 
 const RefOverallMonthly = () => {
@@ -41,19 +40,19 @@ const RefOverallMonthly = () => {
     dispatch(refOverallActions.handleChangeStateSearch(true));
   }, [dispatch]);
 
-  const handleChangeDate = useCallback(
-    (value: string, key: string, isArrow?: boolean) => {
-      dispatch(
-        refOverallActions.handleChangeFilterMonthly({
-          [key]: value,
-        })
-      );
-      if (isArrow) {
-        handleSearch();
-      }
-    },
-    [dispatch, handleSearch]
-  );
+  // const handleChangeDate = useCallback(
+  //   (value: string, key: string, isArrow?: boolean) => {
+  //     dispatch(
+  //       refOverallActions.handleChangeFilterMonthly({
+  //         [key]: value,
+  //       }) as any
+  //     );
+  //     if (isArrow) {
+  //       handleSearch();
+  //     }
+  //   },
+  //   [dispatch, handleSearch]
+  // );
 
   const listHeader = useMemo(() => {
     return [

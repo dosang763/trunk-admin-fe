@@ -126,8 +126,8 @@ const SearchFilterRanking = () => {
         <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate as any}
+          handleBlurDate={handleChangeDate as any}
           from={filter.fromDate}
           to={filter.toDate}
           customClass={"justify-start"}

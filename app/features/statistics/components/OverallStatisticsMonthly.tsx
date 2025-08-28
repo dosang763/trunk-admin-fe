@@ -292,8 +292,8 @@ const OverallStatisticsMonthly = () => {
         <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate as any}
+          handleBlurDate={handleChangeDate as any}
           from={userStatsMonthlyFilter.startMonth}
           to={userStatsMonthlyFilter.endMonth}
           customClass={"justify-start"}

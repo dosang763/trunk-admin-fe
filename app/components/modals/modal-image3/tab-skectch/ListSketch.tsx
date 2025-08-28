@@ -5,12 +5,13 @@ import { Button } from "@/app/components/bases/Button";
 import CheckedSumIcon from "@/app/components/icons/CheckedSumICon";
 import DeleteOutlineIcon from "@/app/components/icons/DeleteOutlineIcon";
 import FolderIcon from "@/app/components/icons/FolderIcon";
-import { EAiFrameImageSizeType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
 import { useRouter } from "next/router";
 import React, { useEffect, useRef, useState } from "react";
+import ImageNext from "next/image";
 
 interface ListSketchProps {
   onClose: () => void;
@@ -21,8 +22,6 @@ interface ListSketchProps {
   sketchModalType: EAiFrameImageSizeType.CONTROLNET_CANNY | EAiFrameImageSizeType.CONTROLNET_DEPTH;
   setWidthHeight?: (width: number, height: number) => void;
 }
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
-
 const ListSketch: React.FC<ListSketchProps> = ({
   onClose,
   listSketchImage,
@@ -140,8 +139,11 @@ const ListSketch: React.FC<ListSketchProps> = ({
         await Promise.all(
           fileDimensions.map(async ({ file, width, height }) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
-              return { filePath: data?.data?.filePath, width, height };
+              const { data } = await FileService.uploadContentImage({
+                file,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
+              });
+              return { url: data.data.publicUrl, width, height };
             } catch (err) {
               console.error("Upload failed", file.name, err);
               return null;
@@ -150,8 +152,8 @@ const ListSketch: React.FC<ListSketchProps> = ({
         )
       ).filter((res): res is NonNullable<typeof res> => res !== null);
 
-      const urlsSave: ISaveSketchImageRequest[] = responses.map(({ filePath, width, height }) => ({
-        image: `${IMAGE_PATH}${filePath}`,
+      const urlsSave: ISaveSketchImageRequest[] = responses.map(({ url, width, height }) => ({
+        image: url,
         imageWidth: width,
         imageHeight: height,
       }));
@@ -176,7 +178,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -199,6 +201,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
 
   const handleSelectSketchImage = async () => {
     if (selectedImage) {
+      setIsLoading(true);
       try {
         const imageIndex = listSketchImage.findIndex((item) => item.image === selectedImage);
         if (imageIndex !== -1) {
@@ -217,6 +220,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
               type: "success",
             })
           );
+          fetchListFrame();
           onClose();
           if (setWidthHeight) {
             setWidthHeight(
@@ -231,7 +235,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any).message,
+              description: error?.response?.data?.message.message,
               type: "danger",
             })
           );
@@ -244,6 +248,8 @@ const ListSketch: React.FC<ListSketchProps> = ({
             })
           );
         }
+      } finally {
+        setIsLoading(false);
       }
     }
   };
@@ -273,7 +279,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -305,12 +311,22 @@ const ListSketch: React.FC<ListSketchProps> = ({
                 selectedImage === item.image ? "border-primary" : "border-[#171717/20]"
               }`}
             >
-              <img
-                src={item.image}
-                alt=""
-                className="select-none"
-                onClick={() => setSelectedImage(item.image)}
-              />
+              <div className="relative" onClick={() => setSelectedImage(item.image)}>
+                <ImageNext
+                  src={item.image}
+                  alt="sketch image"
+                  className="object-cover select-none"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                />
+                {/* <div
+                  className="bg-cover bg-center bg-no-repeat select-none w-full h-full absolute top-0 left-0 z-1"
+                  style={{
+                    backgroundImage: `url(${item.image})`,
+                  }}
+                ></div> */}
+              </div>
             </div>
             <div className="mt-2 flex justify-center">
               {selectedImage === item.image ? <CheckedSumIcon /> : <div className="h-[26px]"></div>}
@@ -350,7 +366,7 @@ const ListSketch: React.FC<ListSketchProps> = ({
         <Button
           className="btn btn-primary btn-md w-[100px] mb-[10px]"
           onClick={handleSelectSketchImage}
-          disabled={!selectedImage || listSketchImage.length === 0}
+          disabled={!selectedImage || listSketchImage.length === 0 || isLoading}
         >
           Done
         </Button>

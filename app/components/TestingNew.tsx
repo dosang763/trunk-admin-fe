@@ -276,7 +276,7 @@ const TestingNew = ({ type = EAiWebtoonCharacterType.SDXL }: { type: EAiWebtoonC
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -334,7 +334,7 @@ const TestingNew = ({ type = EAiWebtoonCharacterType.SDXL }: { type: EAiWebtoonC
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );

@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
-import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import { naturalSort, removeEmptyElementFromObj } from "@/app/utils/utils";
 import moment from "moment";
 
 const EpisodeUploadComponent = () => {
@@ -24,7 +24,9 @@ const EpisodeUploadComponent = () => {
           contentId: Number(comicId),
           title: data.title.trim(),
           episodeNumber: Number(data.episodeNumber),
-          images: (transformFilter.images as string[]).map((item: string) => ({ path: item })),
+          images: naturalSort(transformFilter.images as string[]).map((item: string) => ({
+            path: item,
+          })),
           noneUserViewing: data.noneUserViewing,
         };
         const res = await comicApi.createEpisode(params);

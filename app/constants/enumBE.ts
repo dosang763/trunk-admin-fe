@@ -37,6 +37,17 @@ export enum EAiWebtoonSyntheticDataStatus {
 }
 
 export enum AiWebtoonSyntheticDataType {
+  QwenImageEditImages = "QwenImageEditImages",
   FluxContextImages = "FluxContextImages",
   BLoraImages = "BLoraImages",
+}
+
+export enum AiWebtoonContentImageServerType {
+  BACKEND = "BACKEND",
+  AI_SERVER = "AI_SERVER",
+}
+
+export enum EAiBaseModelPrepareCharacterGenerateCollectionImages {
+  FLUX = "FLUX",
+  QWEN = "QWEN",
 }

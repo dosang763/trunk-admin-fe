@@ -215,8 +215,8 @@ const UsageStats = () => {
         <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate as any}
+          handleBlurDate={handleChangeDate as any}
           from={usageStatsFilter.from}
           to={usageStatsFilter.to}
           customClass={"justify-start"}

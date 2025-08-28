@@ -1,6 +1,7 @@
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import { IActiveSanction } from "../user/userAPI";
 
 export interface IResponseQA {
   id: number;
@@ -25,6 +26,23 @@ export interface IResponseQA {
   subscriptions: Subscription[];
   payments: Payment[];
   supportTickets: SupportTicket[];
+  language: string;
+  loginWithSocial: string;
+  isNotEmailWhenRegisterSocial: boolean;
+  userSocialId: number;
+  userType: string;
+  latestSession: LatestSession;
+  activeSanction: IActiveSanction | null;
+  isCurrentlyRestricted: boolean;
+  lastActiveTime: string;
+}
+
+export interface LatestSession {
+  id: number;
+  ipAddress: string;
+  platform: string;
+  lastUpdateTimestamp: string;
+  createdAt: string;
 }
 
 export interface Payment {

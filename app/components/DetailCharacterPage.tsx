@@ -40,7 +40,7 @@ const DetailCharacterPage = () => {
         console.error("Error fetching character name:", error);
         if (
           axios.isAxiosError(error) &&
-          (error.response?.data as any).message.includes("Prepare character not found")
+          error?.response?.data?.message.includes("Prepare character not found")
         ) {
           router.push("/ai-management/create-character");
         }
@@ -86,7 +86,7 @@ const DetailCharacterPage = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message,
             type: "danger",
           })
         );
@@ -117,6 +117,7 @@ const DetailCharacterPage = () => {
           { label: "Generated", value: "generated" },
           { label: "New", value: "" },
           { label: "Cut", value: "cut" },
+          { label: "Edit", value: "edit" },
         ]}
         additionalClass="mt-0"
         pageTitle={

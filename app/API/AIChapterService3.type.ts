@@ -152,6 +152,8 @@ export interface IEffect3 {
   x: number;
   y: number;
   isDisable?: boolean;
+  flipX?: boolean;
+  flipY?: boolean;
 }
 
 export interface IText3 {
@@ -174,6 +176,8 @@ export interface IText3 {
   scale: number;
   textAlign?: "left" | "center" | "right";
   hasBeenMoved?: boolean;
+  flipX?: boolean;
+  flipY?: boolean;
 }
 
 export interface Image {

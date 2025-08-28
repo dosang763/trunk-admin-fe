@@ -140,9 +140,9 @@ const PrivacyPolicyComponent = () => {
     {
       title: "Name",
       dataIndex: "name",
-      render: (text) => {
+      render: (text, item) => {
         if (!text) return "-";
-        return <>{username}</>;
+        return <>{item?.admin.username}</>;
       },
     },
     {

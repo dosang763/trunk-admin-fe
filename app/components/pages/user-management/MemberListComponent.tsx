@@ -1,5 +1,5 @@
 import useUser from "@/app/features/user/useUser";
-import { formatDate } from "@/app/utils/formatDate";
+import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import userAPI, { TUserManagement } from "../../../features/user/userAPI";
@@ -139,12 +139,19 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "userType",
       headerName: "User Type",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      render(rowItem) {
+        return rowItem.userType === "general"
+          ? "General"
+          : rowItem.userType === "deleted"
+          ? "Deleted"
+          : "Restricted";
+      },
     },
     {
       field: "ref",
@@ -161,6 +168,10 @@ const MemberList = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      render(rowItem) {
+        if (!rowItem.platform) return "";
+        return rowItem.platform === "pc" ? "PC" : rowItem.platform === "mobile" ? "Mobile" : "All";
+      },
     },
     {
       field: "email",
@@ -200,7 +211,7 @@ const MemberList = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return value ? formatDate(value as string) : "-";
+        return value ? formatDate(value as string) : "";
       },
     },
     {
@@ -212,7 +223,7 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "id",
+      field: "createdAt",
       headerName: "Verification Date",
       colSpan: 1,
       rowSpan: 1,
@@ -228,20 +239,31 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "lastSignInDate",
+      field: "latestSession.lastUpdateTimestamp",
       headerName: "Recent Sign-in Date",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        if (!rowItem.latestSession?.lastUpdateTimestamp) return "";
+
+        // Convert milliseconds to seconds for formatDateByTimestamp
+        const timestampInSeconds = Number(rowItem.latestSession.lastUpdateTimestamp) / 1000;
+        return formatDateByTimestamp(timestampInSeconds, "YYYY/MM/DD hh:mm A");
+      },
     },
     {
-      field: "signInIp",
+      field: "latestSession.ipAddress",
       headerName: "Recent IP",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        if (!rowItem.latestSession?.ipAddress) return "";
+        return rowItem.latestSession.ipAddress;
+      },
     },
     {
       field: "deletedAt",
@@ -252,12 +274,16 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "restrictedDate",
+      field: "activeSanction",
       headerName: "Restricted Date",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        if (!rowItem.activeSanction?.startDate) return "";
+        return formatDate(rowItem.activeSanction.startDate);
+      },
     },
     {
       field: "totalPurchases",
@@ -266,6 +292,9 @@ const MemberList = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      render(rowItem) {
+        return rowItem.totalPurchases || "-";
+      },
     },
     {
       field: "id",

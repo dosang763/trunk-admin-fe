@@ -8,8 +8,9 @@ import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import ResponseDescription from "./ResponseDescription";
 
 export type TFilePitch = {
-  file: File;
+  file?: File;
   url: string;
+  name?: string;
 };
 
 const QuestionAndAnswerDetail = () => {

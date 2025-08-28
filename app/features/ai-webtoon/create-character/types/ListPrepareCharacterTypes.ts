@@ -1,3 +1,4 @@
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "@/app/constants/enumBE";
 import { IData, IMeta } from "@/app/shared/types/type";
 
 export type IReqPrepareCharacter = {
@@ -57,6 +58,8 @@ export interface IReqGenCollection {
   characterId: number | null;
   prompt: string;
   loraStrength: number;
+  model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+  seed?: string | null;
 }
 export interface IReqSavePrepareCharacter {
   prepareCharacterId: number;
@@ -72,6 +75,7 @@ export interface IResDataPrepareCharacter {
   prompt: string;
   collectionImages: string[];
   cutImages: string[];
+  editImages: string[];
   numberOfImages: number;
   createdAt: Date;
   updatedAt: Date;
@@ -88,12 +92,15 @@ export interface IGeneratedPrepare {
   prompt: string;
   collectionImages: string[];
   cutImages: string[] | null;
+  editImages: string[] | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
   aiWebtoonCharacter: AIWebtoonCharacter;
   admin: Admin;
   loraStrength: number | string;
+  model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+  seed?: string | null;
 }
 
 export interface Admin {
@@ -116,6 +123,7 @@ export interface AIWebtoonCharacter {
 export interface IReqSaveGeneratedPrepareCharacter {
   collectionImages: string[];
   cutImages: string[];
+  editImages: string[];
 }
 export interface IResCutImage {
   collectionImage: string[];

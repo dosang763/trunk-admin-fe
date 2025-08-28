@@ -4,6 +4,7 @@ import { Input } from "@/app/components/bases/Input";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { naturalSort } from "@/app/utils/utils";
 import { AxiosError } from "axios";
 import classNames from "classnames";
 import ImageNext from "next/image";
@@ -145,7 +146,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
           <div className="flex items-center gap-2 flex-wrap justify-between">
             {episodeImages.length > 0 && (
               <div className="flex flex-row gap-4 flex-wrap">
-                {episodeImages.map((image, index) => (
+                {naturalSort(episodeImages).map((image, index) => (
                   <div key={`${image}${index}`} className="relative">
                     <ImageNext
                       className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"

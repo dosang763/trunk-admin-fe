@@ -11,6 +11,7 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import SampleTable from "@/app/components/SampleTable";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import type { NextPage } from "next";
@@ -118,6 +119,7 @@ const AddCharacterPage: NextPage = () => {
     if (filesUpload) {
       const resUpload = await FileService.uploadContentImage({
         file: filesUpload[0],
+        server: AiWebtoonContentImageServerType.AI_SERVER,
       });
 
       avatarUrl = resUpload.data.data.publicUrl;

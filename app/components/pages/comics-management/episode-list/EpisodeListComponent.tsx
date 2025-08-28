@@ -12,6 +12,7 @@ import { toastMessageActions } from "../../../../features/toastMessage/toastMess
 import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
 import { STATUS } from "@/app/utils/enum";
+import { naturalSort } from "@/app/utils/utils";
 // import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
@@ -224,7 +225,9 @@ const EpisodeListComponent = () => {
               episodeNumber: item?.episodeNumber
                 ? String(Number(item.episodeNumber))
                 : (item?.episodeString as string),
-              episodeImages: [...(item?.images || [])]?.map((image) => image.path) as string[],
+              episodeImages: naturalSort(
+                [...(item?.images || [])]?.map((image) => image.path) as string[]
+              ),
             })
           }
         >

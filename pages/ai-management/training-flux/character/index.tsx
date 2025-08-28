@@ -10,6 +10,7 @@ import Table, { IColumn } from "@/app/components/commons/Table";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import UploadLargeIcon from "@/app/components/icons/UploadLargeIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -106,7 +107,10 @@ const AddCharacterFluxPage: NextPage = () => {
         await Promise.all(
           Array.from(filesUpload || []).map(async (file) => {
             try {
-              const { data } = await FileService.uploadContentImage({ file });
+              const { data } = await FileService.uploadContentImage({
+                file,
+                server: AiWebtoonContentImageServerType.AI_SERVER,
+              });
               return data?.data?.publicUrl;
             } catch (err) {
               console.error("Upload failed", file.name, err);

@@ -93,7 +93,8 @@ const AdminReferralOverallComponent = () => {
     if (date) {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
-          from: date.toString(),
+          startDate: date.toString(),
+          endDate: date.toString(),
         })
       );
       handleClickChangeHeaderTab(HOURLY);
@@ -105,7 +106,12 @@ const AdminReferralOverallComponent = () => {
         from: moment(month.toString()).startOf("month").format("YYYY-MM-DD"),
         to: moment(month.toString()).endOf("month").format("YYYY-MM-DD"),
       };
-      dispatch(refOverallActions.handleChangeFilterDaily({ ...objDate }));
+      dispatch(
+        refOverallActions.handleChangeFilterDaily({
+          startDate: objDate.from,
+          endDate: objDate.to,
+        })
+      );
       const dateObj = {
         startDate: objDate.from,
         endDate: objDate.to,

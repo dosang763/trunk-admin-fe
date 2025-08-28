@@ -141,7 +141,7 @@ const TermOfUseComponent = () => {
     },
     {
       title: "Unique Identifier Name",
-      dataIndex: "version",
+      dataIndex: "name",
       customHeaderTable: "max-w-[50%]",
       customWrapper: "flex justify-center",
       render: (text) => {
@@ -159,9 +159,9 @@ const TermOfUseComponent = () => {
     {
       title: "Name",
       dataIndex: "name",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
+      render: (_, item) => {
+        if (!item?.admin?.username) return "-";
+        return <>{item?.admin?.username}</>;
       },
     },
     {

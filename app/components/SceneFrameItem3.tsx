@@ -52,6 +52,7 @@ import ModalEditBubble from "./modals/modal-edit-bubble3/ModalEditBubble";
 import InpaintNormalModal from "./modals/modal-image3/InpaintNormalModal";
 import SketchModal from "./modals/modal-image3/SketchModal";
 import ModalKO from "./modals/ModalKO";
+import { MAX_SEED_NUMBER } from "../constants/constant";
 
 const Scene3 = dynamic(() => import("./modals/modal-edit-bubble3/Scene3"), { ssr: false });
 
@@ -68,8 +69,6 @@ const BASE_MODEL_OPTIONS = [
   { label: "Animagine XL 4.0 opt", value: EAiBaseModelGenImageType.SDXL_4_OPT },
   { label: "Dreambooth", value: EAiBaseModelGenImageType.DREAM_BOOTH },
 ] as const;
-
-const MAX_SEED_NUMBER = new BigNumber("18446744073709551615");
 
 type ImageSizeType = EAiFrameImageSize3Type;
 
@@ -220,17 +219,17 @@ const SceneFrameItem3 = memo(
     const classScene = `scene-${uuidv4()}`;
 
     const isDisableControlnetDepth = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
+      return imageSizeType === EAiFrameImageSize3Type.CONTROLNET_CANNY;
     }, [imageSizeType]);
 
     const isDisableControlNetCanny = useMemo(() => {
-      return item.imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
+      return imageSizeType === EAiFrameImageSize3Type.CONTROLNET_DEPTH;
     }, [imageSizeType]);
 
     useEffect(() => {
-      setImageSizeType(
-        (item.imageSizeType as EAiFrameImageSize3Type) || EAiFrameImageSize3Type.DEFAULT
-      );
+      if (item.imageSizeType) {
+        setImageSizeType(item.imageSizeType as ImageSizeType);
+      }
     }, [item.imageSizeType]);
 
     useEffect(() => {
@@ -324,7 +323,7 @@ const SceneFrameItem3 = memo(
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: (error.response?.data as any)?.message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
@@ -453,7 +452,6 @@ const SceneFrameItem3 = memo(
     }, [item]);
 
     const exportToImage = async (selectedOption: "image_dialogue" | "edited" | "image") => {
-      console.log(imageScene);
       let imageUrl = "";
       switch (selectedOption) {
         case "image_dialogue":
@@ -625,7 +623,7 @@ const SceneFrameItem3 = memo(
         try {
           const response = await StoryService.translateStory("English", "Korean", text);
           if (isVisible) {
-            setTranslated(response.data.content);
+            setTranslated(response.data.data.content);
           }
         } catch (error) {
           console.error("Translation error:", error);
@@ -760,24 +758,23 @@ const SceneFrameItem3 = memo(
       await onSave(index, updatedItem);
       onChange(updatedItem);
     };
-
-    const handleUnselectSketchImage = async (imageSizeType: EAiFrameImageSizeType) => {
+    const handleUnselectSketchImage = async (imageSizeType: EAiFrameImageSize3Type) => {
       if (!item.id) return;
       try {
         const res = await AIChapterService3.unselectSketchImage(item.id, {
           imageSizeType: imageSizeType,
         });
+        setImageSizeType(EAiFrameImageSize3Type.DEFAULT);
+        onChange({
+          ...item,
+          imageSizeType: EAiFrameImageSize3Type.DEFAULT,
+          isDaft: true,
+        });
         if (res) {
           fetchListFrame();
           // Reset image size type and dimensions to default
-          setImageSizeType(EAiFrameImageSize3Type.DEFAULT);
           setTempImageHeight("720");
           setTempImageWidth("688");
-          onChange({
-            ...item,
-            imageSizeType: EAiFrameImageSize3Type.DEFAULT,
-            isDaft: true,
-          });
         }
       } catch (error) {
         console.error("Error unselecting sketch image:", error);
@@ -1701,7 +1698,7 @@ const SceneFrameItem3 = memo(
                         />
                         <Button
                           onClick={() =>
-                            handleUnselectSketchImage(EAiFrameImageSizeType.CONTROLNET_CANNY)
+                            handleUnselectSketchImage(EAiFrameImageSize3Type.CONTROLNET_CANNY)
                           }
                         >
                           <MinusIconSx />
@@ -1755,7 +1752,7 @@ const SceneFrameItem3 = memo(
                         />
                         <Button
                           onClick={() =>
-                            handleUnselectSketchImage(EAiFrameImageSizeType.CONTROLNET_DEPTH)
+                            handleUnselectSketchImage(EAiFrameImageSize3Type.CONTROLNET_DEPTH)
                           }
                         >
                           <MinusIconSx />

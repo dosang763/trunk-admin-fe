@@ -13,6 +13,7 @@ import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
 import { MAX_LIMIT } from "@/app/constants/constant";
+import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
   IGeneratedPrepare,
@@ -58,7 +59,6 @@ interface TrainingTableProps {
   setImages?: React.Dispatch<React.SetStateAction<ImageItem[]>>;
 }
 
-const IMAGE_PATH = process.env.NEXT_PUBLIC_IMAGE_SERVER;
 const BATCH_IMG = 5;
 
 const TrainCharacterFlux: NextPage = () => {
@@ -174,7 +174,10 @@ const TrainCharacterFlux: NextPage = () => {
           await Promise.all(
             Array.from(files).map(async (file) => {
               try {
-                const { data } = await FileService.uploadContentImage({ file });
+                const { data } = await FileService.uploadContentImage({
+                  file,
+                  server: AiWebtoonContentImageServerType.AI_SERVER,
+                });
                 return data?.data;
               } catch (err) {
                 console.error("Upload failed", file.name, err);

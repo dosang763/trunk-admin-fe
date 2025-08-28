@@ -6,6 +6,8 @@ import DeleteOutlineIcon from "../icons/DeleteOutlineIcon";
 import CheckImageIcon from "../icons/CheckImageIcon";
 import CloseIcon from "../icons/CloseIcon";
 import LoadingIcon from "../icons/LoadingIcon";
+import classNames from "classnames";
+import { Input } from "../bases/Input";
 interface ImageItemProps {
   image: any;
   index: number;
@@ -22,6 +24,9 @@ interface ImageItemProps {
   setIsTooltipVisible: React.Dispatch<React.SetStateAction<Record<number, boolean>>>;
   isDisabledDelete?: boolean;
   isLoading: boolean;
+  isMultipleDelete: boolean;
+  listCheckedDelete: number[];
+  onCheckedDelete: (index: number) => void;
 }
 
 const ImageItem: React.FC<ImageItemProps> = ({
@@ -39,16 +44,21 @@ const ImageItem: React.FC<ImageItemProps> = ({
   setIsTooltipVisible,
   isDisabledDelete,
   isLoading,
+  isMultipleDelete,
+  listCheckedDelete,
+  onCheckedDelete,
 }) => {
   return (
     <div className="image-select relative" key={index}>
       <div
-        className={`relative border rounded-md overflow-hidden ${
-          isSelected ? "border-primary" : "border-[#171717/20]"
-        }`}
+        className={`relative border rounded-md overflow-hidden ${isSelected ? "border-primary" : "border-[#171717/20]"
+          }`}
       >
         {image.type === EAiImageType.GENERATE_IMAGE ? (
-          <div className="grid grid-cols-2 gap-2 p-2">
+          <div className={classNames(
+            "grid grid-cols-2 gap-2 p-2",
+            isMultipleDelete ? "pl-8" : ""
+          )} >
             <InfoRow label="CFG Scale" value={image.cfgScale} />
             <InfoRow label="Seed" value={image.seed} />
             <InfoRow label="Sampler" value={image.sampler} />
@@ -78,7 +88,16 @@ const ImageItem: React.FC<ImageItemProps> = ({
             </div>
           )}
         </div>
-
+        {isMultipleDelete &&
+          <>
+            <Input
+              type="checkbox"
+              onClick={() => onCheckedDelete(index)}
+              disabled={isDisabledDelete || isLoading}
+              className="w-4 h-4 cursor-pointer absolute top-2 left-2 z-10"
+            />
+          </>
+        }
         <Button
           className="absolute top-2 right-2 flex flex-row gap-1 bg-white rounded-full"
           onClick={() => handleDeleteImage(index)}
@@ -165,7 +184,8 @@ function areEqual(prev: ImageItemProps, next: ImageItemProps) {
     prev.isTranslating[prev.index] === next.isTranslating[prev.index] &&
     prev.translatedTexts[prev.index] === next.translatedTexts[prev.index] &&
     prev.isLoading === next.isLoading &&
-    prev.isDisabledDelete === next.isDisabledDelete
+    prev.isDisabledDelete === next.isDisabledDelete &&
+    prev.isMultipleDelete === next.isMultipleDelete
   );
 }
 

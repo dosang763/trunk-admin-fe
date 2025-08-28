@@ -12,7 +12,7 @@ import SelectMultiple from "@/app/components/bases/SelectMultiple";
 import BrushIcon from "@/app/components/icons/BrushIcon";
 import EraserIcon from "@/app/components/icons/EraserIcon";
 import { BASE_MODEL_OPTIONS } from "@/app/constants/constant";
-import { EAiFrameImageSizeType } from "@/app/constants/enumBE";
+import { AiWebtoonContentImageServerType, EAiFrameImageSizeType } from "@/app/constants/enumBE";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "@/app/hooks/common";
 import axios from "axios";
@@ -363,7 +363,10 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
       await Promise.all(
         Array.from(dataTransfer.files || []).map(async (file) => {
           try {
-            const { data } = await FileService.uploadContentImage({ file });
+            const { data } = await FileService.uploadContentImage({
+              file,
+              server: AiWebtoonContentImageServerType.AI_SERVER,
+            });
             return data?.data?.publicUrl;
           } catch (err) {
             console.error("Upload failed", file.name, err);
@@ -419,7 +422,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );
@@ -466,7 +469,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any)?.message,
+            description: error?.response?.data?.message?.message,
             type: "danger",
           })
         );

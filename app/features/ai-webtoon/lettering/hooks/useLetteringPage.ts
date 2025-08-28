@@ -83,37 +83,16 @@ export function useLetteringPage() {
     fetchListLettering();
   }, [fetchListLettering]);
 
-  const handleChangePage = useCallback(
-    (page: number) => {
-      if (!user) return;
-      setCurrentPage(page);
-      router.replace(
-        {
-          pathname: router.pathname,
-          query: { ...router.query, page },
-        },
-        undefined,
-        { shallow: true }
-      );
-    },
-    [user, router]
-  );
+  const handleChangePage = useCallback((page: number) => {
+    if (!user) return;
+    setCurrentPage(page);
+  }, []);
 
-  const handleChangeItemPerPage = (size: number, page: number) => {
+  const handleChangeItemPerPage = useCallback((size: number) => {
     if (!user) return;
     setLimitPage(size);
-    setCurrentPage(page);
-    Cookies.set(`perPage3_${user.id}`, String(size));
-
-    router.replace(
-      {
-        pathname: router.pathname,
-        query: { ...router.query, size, page },
-      },
-      undefined,
-      { shallow: true }
-    );
-  };
+    setCurrentPage(1);
+  }, []);
 
   useEffect(() => {
     if (currentPage !== 1) {
@@ -144,7 +123,7 @@ export function useLetteringPage() {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );

@@ -247,7 +247,7 @@ const ChooseCharacterPage3 = () => {
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: (error.response?.data as any).message,
+            description: error?.response?.data?.message.message,
             type: "danger",
           })
         );
@@ -365,7 +365,7 @@ const ChooseCharacterPage3 = () => {
             dispatch(
               toastMessageActions.addToastMessage({
                 title: "Error",
-                description: (error.response?.data as any).message,
+                description: error?.response?.data?.message.message,
                 type: "danger",
               })
             );

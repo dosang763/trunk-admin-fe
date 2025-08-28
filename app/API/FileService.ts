@@ -1,5 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import { IData } from "../shared/types/type";
+import { AiWebtoonContentImageServerType } from "../constants/enumBE";
 
 export type UploadFolder =
   | "badge"
@@ -18,6 +19,7 @@ export type TReUploadContentImage = AxiosResponse<
     uploadId: number;
     filePath: string;
     thumbnailPath: string;
+    publicThumbnailUrl: string;
     publicUrl: string;
     externalUploadStatus: "processing" | "completed" | "failed";
     externalUploadJobId: string;
@@ -45,6 +47,11 @@ export type TReturnGenerateUploadSignature = AxiosResponse<{
 export type TUploadOptions = {
   folder?: UploadFolder;
   file: File;
+};
+export type TUploadContentImage = {
+  file: File;
+  server?: AiWebtoonContentImageServerType;
+  description?: string;
 };
 
 export type TMultiUploadOptions = {
@@ -161,10 +168,13 @@ export const FileService = {
     });
   },
 
-  uploadContentImage: (options: TUploadOptions): Promise<TReUploadContentImage> => {
+  uploadContentImage: (option: TUploadContentImage): Promise<TReUploadContentImage> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
-      formData.append("image", options.file);
+      formData.append("image", option.file);
+      formData.append("server", option.server || AiWebtoonContentImageServerType.BACKEND);
+      formData.append("description", option.description ?? "");
+
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/content-image`, formData)
         .then((data) => {
@@ -176,10 +186,10 @@ export const FileService = {
     });
   },
 
-  uploadFile: (options: { files: FileList }): Promise<TReturnUploadImage> => {
+  uploadFile: (options: { archive: FileList }): Promise<TReUploadContentImage> => {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
-      Array.from(options.files).forEach((file) => formData.append("files", file));
+      Array.from(options.archive).forEach((file) => formData.append("archive", file));
 
       axios
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/bulk-upload`, formData)
