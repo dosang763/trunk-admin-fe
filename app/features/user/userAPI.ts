@@ -10,8 +10,8 @@ import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
-import { SearchByType } from "./type";
 import { IResponseQA } from "../qaCustomerService/qaCustomerServiceAPI";
+import { SearchByType } from "./type";
 import { INftTransOrSalesHistory, IPlayer, ISocial, IUserStatistic } from "./userSlice";
 
 interface ICharacterOfNft {
@@ -105,6 +105,8 @@ export type TUserManagement = {
   activeSanction: IActiveSanction | null;
   isCurrentlyRestricted: boolean;
   lastActiveTime: string;
+
+  initialRef: null | string;
 };
 export interface IActiveSanction {
   id: number;

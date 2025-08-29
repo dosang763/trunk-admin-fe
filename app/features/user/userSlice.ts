@@ -177,6 +177,9 @@ export interface IMemberListFilterParams {
   sortBy: TUserSortBy;
   direction: "ASC" | "DESC";
   searchBy: SearchByType;
+  deletedCount: number;
+  restrictedCount: number;
+  generalCount: number;
 }
 
 export interface INftTransOrSalesHistory extends IDataNftHistory {
@@ -407,6 +410,9 @@ const initialState: UserState = {
     sortBy: "",
     direction: "ASC",
     searchBy: "id",
+    deletedCount: 0,
+    restrictedCount: 0,
+    generalCount: 0,
   },
   memberDetail: {
     id: 0,

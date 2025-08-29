@@ -24,6 +24,9 @@ export type IDataWithPage<Data> = {
   totalPages: number;
   currentPage: number;
   limit: number;
+  deletedCount: number;
+  restrictedCount: number;
+  generalCount: number;
 };
 
 export type IResponsePage = {
