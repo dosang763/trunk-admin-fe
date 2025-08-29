@@ -22,6 +22,9 @@ const MemberList = () => {
 
   const [users, setUsers] = useState<IPlayer[]>([]);
   const [total, setTotal] = useState<number>(0);
+  const [totalGeneral, setTotalGeneral] = useState<number>(0);
+  const [totalDeleted, setTotalDeleted] = useState<number>(0);
+  const [totalRestricted, setTotalRestricted] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
 
   const handleChangePage = useCallback(
@@ -62,9 +65,13 @@ const MemberList = () => {
       const res = await userAPI.getUserList({ ...params });
       setLoading(false);
       if (!res) return;
-      const { total, totalPages, limit, data } = res.data.data;
+      const { total, totalPages, limit, data, deletedCount, restrictedCount, generalCount } =
+        res.data.data;
       setUsers(data);
       setTotal(total || 0);
+      setTotalGeneral(generalCount || 0);
+      setTotalDeleted(deletedCount || 0);
+      setTotalRestricted(restrictedCount || 0);
       dispatch(
         userActions.setMemberListFilter({
           ...memberListFilter,
@@ -72,6 +79,9 @@ const MemberList = () => {
           size: limit,
           total,
           totalPage: totalPages,
+          deletedCount,
+          restrictedCount,
+          generalCount,
         })
       );
     } finally {
@@ -104,9 +114,21 @@ const MemberList = () => {
         });
         const res = await userAPI.getUserList({ ...params });
         if (!res) return;
-        const { total, totalPages, currentPage, limit, data } = res.data.data;
+        const {
+          total,
+          totalPages,
+          currentPage,
+          limit,
+          data,
+          deletedCount,
+          restrictedCount,
+          generalCount,
+        } = res.data.data;
         setUsers(data);
         setTotal(total || 0);
+        setTotalGeneral(generalCount || 0);
+        setTotalDeleted(deletedCount || 0);
+        setTotalRestricted(restrictedCount || 0);
         dispatch(
           userActions.setMemberListFilter({
             ...memberListFilter,
@@ -114,6 +136,9 @@ const MemberList = () => {
             size: limit,
             total,
             totalPage: totalPages,
+            deletedCount,
+            restrictedCount,
+            generalCount,
           })
         );
       } catch (error) {
@@ -154,7 +179,7 @@ const MemberList = () => {
       },
     },
     {
-      field: "ref",
+      field: "initialRef",
       headerName: "REF",
       colSpan: 1,
       rowSpan: 2,
@@ -229,6 +254,10 @@ const MemberList = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        if (!rowItem.createdAt) return "";
+        return formatDate(rowItem.createdAt);
+      },
     },
     {
       field: "verificationIp",
@@ -356,7 +385,10 @@ const MemberList = () => {
       </div>
       <div className="mt-10">
         <div className="flex flex-row justify-between items-center mb-3">
-          <div className="mb-3">Total : {total} ㅣ 일반회원 2 / 탈퇴회원 1 / 제재회원 1</div>
+          <div className="mb-3">
+            Total : {total} ㅣ 일반회원 {totalGeneral} / 탈퇴회원 {totalDeleted} / 제재회원{" "}
+            {totalRestricted}
+          </div>
           <Button className="btn btn-primary btn-md" onClick={handleClickUserNotification}>
             User Notifications
           </Button>

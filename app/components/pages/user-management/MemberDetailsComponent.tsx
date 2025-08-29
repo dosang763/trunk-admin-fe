@@ -23,6 +23,8 @@ export type TTabelName = {
   walletTransactionHistory: string;
   inquiryHistory: string;
   memberSanctions: string;
+  contentHistory: string;
+  paymentHistory: string;
 };
 
 export const TABLENAME: TTabelName = {
@@ -34,6 +36,8 @@ export const TABLENAME: TTabelName = {
   walletTransactionHistory: "ENE Wallet Transaction History",
   inquiryHistory: "Inquiry History",
   memberSanctions: "Member Sanctions",
+  contentHistory: "Content History",
+  paymentHistory: "Payment History",
 };
 
 interface Props {
@@ -180,9 +184,10 @@ const MemberDetails = ({ email, id }: Props) => {
               handleClickWalletIntegrationTime={handleClickWalletIntegrationTime}
               handleClickLoginCount={handleClickLoginCount}
             />
-            <PurchaseInfo />
-            <UsageHistory />
+            <PurchaseInfo handleClickView={handleClickView} />
+            <UsageHistory handleClickView={handleClickView} />
             <InquiryHistory
+              id={id}
               handleClickView={handleClickView}
               handleClickPopupPreviewImage={handleClickPopupPreviewImage}
               handleClickResponseDate={handleClickResponseDate}

@@ -2,26 +2,29 @@ import moment from "moment";
 import { Button } from "../../bases/Button";
 import Tooltip from "../../bases/Tooltip";
 import Table, { IColumn } from "../../commons/Table";
-import { IInquiryHistoryData } from "@/app/features/user/userSlice";
+
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { shortenString } from "@/app/utils/format";
-import Image from "next/image";
 import { capitalizeFirstLetter } from "@/app/utils/utils";
-import { useAppSelector } from "@/app/hooks/common";
+import Image from "next/image";
 import { TTabelName } from "./MemberDetailsComponent";
 
 interface InquiryHistoryProps {
   handleClickView?: (key: keyof TTabelName) => void;
   handleClickPopupPreviewImage?: (key: string) => void;
   handleClickResponseDate?: (id: number) => void;
+  id?: string | string[];
 }
 const InquiryHistory = ({
   handleClickPopupPreviewImage,
   handleClickResponseDate,
   handleClickView,
+  id,
 }: InquiryHistoryProps) => {
-  const { inquiryHistory } = useAppSelector((state) => state.user);
+  const { memberDetail } = useAppSelector((state) => state.user);
+  const dispatch = useAppDispatch();
 
-  const columnInquiryHistory: IColumn<IInquiryHistoryData>[] = [
+  const columnInquiryHistory: IColumn<any>[] = [
     {
       title: "Inquiry Date",
       dataIndex: "createdAt",
@@ -33,7 +36,7 @@ const InquiryHistory = ({
     },
     {
       title: "Title",
-      dataIndex: "title",
+      dataIndex: "subject",
       sortable: false,
       render: (text, item) => {
         if (!text) return "-";
@@ -57,18 +60,13 @@ const InquiryHistory = ({
     },
     {
       title: "File Upload",
-      dataIndex: "fileUpload",
+      dataIndex: "attachments",
       sortable: false,
-      render: (images) => {
-        if (
-          !images ||
-          typeof images !== "object" ||
-          (typeof images === "object" && images.length === 0)
-        )
-          return "-";
+      render: (_, item) => {
+        if (!item.attachments) return "-";
         return (
           <div className="!my-[-19px] flex items-center justify-start gap-[1px]">
-            {images.map((item, index) => (
+            {item.attachments.map((item: any, index: any) => (
               <Image
                 key={index}
                 src={String(item)}
@@ -94,16 +92,16 @@ const InquiryHistory = ({
     },
     {
       title: "Handler",
-      dataIndex: "handler",
+      dataIndex: "assignedAdmin",
       sortable: false,
       render: (text) => {
         if (!text) return "-";
-        return <>{text}</>;
+        return <>{text?.username}</>;
       },
     },
     {
       title: "Response Date",
-      dataIndex: "responseDate",
+      dataIndex: "responseCheckTime",
       sortable: false,
       render: (text, item) => {
         return (
@@ -118,7 +116,7 @@ const InquiryHistory = ({
     },
     {
       title: "Confirmation Date",
-      dataIndex: "confirmDate",
+      dataIndex: "closedAt",
       sortable: false,
       render: (text) => {
         return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
@@ -129,20 +127,21 @@ const InquiryHistory = ({
   return (
     <div className="flex flex-col w-full">
       <p className="flex flex-rows items-center font-bold text-[#171717]/90 w-full text-[17px] pl-[15px] gap-16">
-        Inquiry History{" "}
+        Inquiry History
         <span>
           <Button
             className="btn btn-primary btn-md"
-            onClick={() => handleClickView?.("inquiryHistory")}
+            // onClick={() => handleClickView?.("inquiryHistory")}
           >
             View+
           </Button>
         </span>
       </p>
+
       <div className="w-full mt-[5px]">
         <Table
           columns={columnInquiryHistory}
-          data={inquiryHistory.data}
+          data={memberDetail?.supportTickets || []}
           isNeedMargin={false}
           showPagination={false}
           displayIndexNumber={false}

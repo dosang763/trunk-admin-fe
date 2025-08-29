@@ -29,6 +29,7 @@ export type TQuestionAndAnswerParams = {
   page: number;
   limit: number;
   isRead: string;
+  email?: string;
 };
 
 export type TQuestionAndAnswerDetailsParams = {
