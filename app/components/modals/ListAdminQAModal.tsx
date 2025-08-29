@@ -1,6 +1,6 @@
 import moment from "moment";
 import { useCallback, useEffect } from "react";
-import { IResponseQA } from "../../features/qaCustomerService/qaCustomerServiceAPI";
+import { SupportTicket } from "../../features/qaCustomerService/qaCustomerServiceAPI";
 import { userActions, userAsyncActions } from "../../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import Modal from "../bases/Modal";
@@ -16,19 +16,19 @@ const ListAdminQAModal = ({ container, qaId, userId }: IListResponseQAModalProps
   const { listResponseQA } = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();
 
-  const columnListResponseQA: IColumn<IResponseQA>[] = [
+  const columnListResponseQA: IColumn<SupportTicket>[] = [
     {
       title: "Response Date",
-      dataIndex: "createdAt",
+      dataIndex: "responseCheckTime",
       render: (text) => {
         return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
       },
     },
     {
       title: "Handler",
-      dataIndex: "admin",
+      dataIndex: "assignedAdmin",
       render: (text, item) => {
-        return <>{item?.admin.username}</>;
+        return <>{item?.assignedAdmin?.username || "-"}</>;
       },
     },
   ];
@@ -37,14 +37,14 @@ const ListAdminQAModal = ({ container, qaId, userId }: IListResponseQAModalProps
     (page: number) => {
       dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page }));
     },
-    [dispatch, listResponseQA],
+    [dispatch, listResponseQA]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page, size }));
     },
-    [dispatch, listResponseQA],
+    [dispatch, listResponseQA]
   );
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const ListAdminQAModal = ({ container, qaId, userId }: IListResponseQAModalProps
         page: listResponseQA.page,
         limit: listResponseQA.size,
         id: Number(userId),
-      }),
+      })
     );
   }, [dispatch, userId, listResponseQA.page, listResponseQA.size]);
 
@@ -66,7 +66,7 @@ const ListAdminQAModal = ({ container, qaId, userId }: IListResponseQAModalProps
         {qaId && listResponseQA.data[qaId - 1] && (
           <Table
             columns={columnListResponseQA}
-            data={listResponseQA.data[qaId - 1].res}
+            data={listResponseQA.data[qaId - 1].supportTickets || []}
             displayIndexNumber={true}
             customBodyTable="text-[15px] text-center"
             isDisplayHeaderCenter={true}

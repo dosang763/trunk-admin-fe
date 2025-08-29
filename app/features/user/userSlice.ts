@@ -452,6 +452,8 @@ const initialState: UserState = {
     activeSanction: null,
     isCurrentlyRestricted: false,
     lastActiveTime: "",
+    sessionCount: 0,
+    recentPaymentMethod: "",
   },
   nftHistory: [],
   nftHistoryFilter: {

@@ -2,6 +2,7 @@ import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { IActiveSanction } from "../user/userAPI";
+import { TStatusQA } from "../customerService/question-answer/questionAndAnswerSlice";
 
 export interface IResponseQA {
   id: number;
@@ -37,6 +38,9 @@ export interface IResponseQA {
   lastActiveTime: string;
   sessionCount: number;
   recentPaymentMethod: string | null;
+
+  admin?: { username: string };
+  responseCompletedTime?: string;
 }
 
 export interface LatestSession {
@@ -204,6 +208,7 @@ export interface Episode {
   paymentUnit: string;
   paymentAmount: null | string;
   bgColor: string;
+  res?: IResponseQA[];
 }
 
 export type TQaByUserIdReturn = {
