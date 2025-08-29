@@ -213,6 +213,7 @@ const LanguageManagement = () => {
         coinsStatus: STATE_ON_OFF.OFF,
         status: STATUS.INACTIVE,
         createdAt: "",
+        key: "",
       })
     );
   };
