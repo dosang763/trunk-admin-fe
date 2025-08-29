@@ -35,6 +35,8 @@ export interface IResponseQA {
   activeSanction: IActiveSanction | null;
   isCurrentlyRestricted: boolean;
   lastActiveTime: string;
+  sessionCount: number;
+  recentPaymentMethod: string | null;
 }
 
 export interface LatestSession {
