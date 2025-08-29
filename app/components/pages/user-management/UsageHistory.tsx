@@ -96,7 +96,7 @@ const UsageHistory = ({ handleClickView }: Props) => {
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
-          onClick={() => handleClickView?.("contentHistory")}
+          // onClick={() => handleClickView?.("contentHistory")}
         >
           [View All]
         </div>
