@@ -329,24 +329,33 @@ export const useTextItemManagement = (
   const renderList = useCallback(async () => {
     if (!fabricCanvasRef?.current) return;
 
-    // Clear canvas first
     const fabricCanvas = fabricCanvasRef.current;
-    fabricCanvas.clear();
 
-    for (const item of listItem) {
-      if (!item || item.isDisable) continue;
-      if ((item as IEffect3).image) {
-        await renderEffect(item as IEffect3);
-      } else {
-        await renderText(item as IText3);
-      }
+    const currentObjects = fabricCanvas.getObjects();
+    if (currentObjects.length > 0) {
+      fabricCanvas.clear();
     }
+
+    await Promise.all(
+      listItem.map(async (item) => {
+        if (!item || item.isDisable) return;
+        const existingObj = fabricCanvas.getObjects().find((obj: any) => obj.id === item.zIndex);
+
+        if (!existingObj) {
+          if ((item as IEffect3).image) {
+            await renderEffect(item as IEffect3);
+          } else {
+            await renderText(item as IText3);
+          }
+        }
+      })
+    );
   }, [listItem, renderEffect, renderText, fabricCanvasRef]);
 
   // Effect for rendering items
   useEffect(() => {
     renderList();
-  }, [listItem.length, editState]);
+  }, [listItem.length]);
 
   // Effect for handling text selection
   useEffect(() => {
@@ -358,7 +367,7 @@ export const useTextItemManagement = (
         setSelectedItemIndex?.(firstItemWithText?.zIndex);
         setItemTextSelected(firstItemWithText as IText3 | null);
       }
-    } else {
+    } else if (selectedTab !== "image") {
       setSelectedItemIndex?.(undefined);
       setItemTextSelected(null);
     }
