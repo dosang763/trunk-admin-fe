@@ -106,7 +106,7 @@ const ResponseDescription = () => {
     }, 0);
   }, [dispatch, bodyDetail]);
 
-  console.log(bodyDetail);
+  console.log(bodyDetail, "bodyDetail");
 
   return (
     <>
@@ -147,9 +147,8 @@ const ResponseDescription = () => {
                     Response Submission Date
                   </div>
                   <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[35%]">
-                    {item?.updatedAt
-                      ? moment(String(item?.updatedAt)).format("YYYY-MM-DD HH:mm:ss")
-                      : "-"}
+                    {item?.updatedAt &&
+                      moment(String(item?.updatedAt)).format("YYYY-MM-DD HH:mm:ss")}
                   </div>
                   <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[15%]">
                     Response Completed Date

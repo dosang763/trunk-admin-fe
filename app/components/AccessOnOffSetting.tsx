@@ -137,24 +137,24 @@ const AccessOnOffSetting = () => {
   }, [dispatch]);
 
   const handleOnUpdateBtnClicked = useCallback(async () => {
-    // if (!fileImageLocal && !imageAccessPage.value && accessOnOffSetting.status === STATUS.INACTIVE)
-    //   dispatch(
-    //     modalSliceActions.addToQueue({
-    //       type: "popup/announcement",
-    //       content: "There is no image. Please check again.",
-    //     })
-    //   );
-    // else
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/confirm",
-        content: "Would you like to confirm the modifications?",
-        onActionHandler: () => handleConfirmUpdate(),
-        confirmText: "Yes",
-        cancelText: "No",
-        customClassnameContent: "font-bold text-[#171717]",
-      })
-    );
+    if (!fileImageLocal || accessOnOffSetting.status === STATUS.INACTIVE)
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/announcement",
+          content: "There is no image. Please check again.",
+        })
+      );
+    else
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: "Would you like to confirm the modifications?",
+          onActionHandler: () => handleConfirmUpdate(),
+          confirmText: "Yes",
+          cancelText: "No",
+          customClassnameContent: "font-bold text-[#171717]",
+        })
+      );
   }, [dispatch, fileImageLocal, handleConfirmUpdate, accessOnOffSetting]);
 
   const handleChangeStats = useCallback(
