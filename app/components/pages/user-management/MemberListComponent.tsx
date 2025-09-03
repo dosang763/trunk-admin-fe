@@ -260,7 +260,7 @@ const MemberList = () => {
       },
     },
     {
-      field: "verificationIp",
+      field: "signUpIp",
       headerName: "Verification IP",
       colSpan: 1,
       rowSpan: 1,
@@ -372,11 +372,11 @@ const MemberList = () => {
         Admin {">"} User Management {">"} Member list
       </div>
       <div className="flex flex-col gap-5 border-t mt-3 pt-3">
-        <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">User List</p>
-        <div className="pl-[15px] left-0 gap-2 flex flex-rows text-[15px]">
+        <p className="font-bold text-[#171717]/90 w-full text-[18px]">User List</p>
+        {/* <div className="pl-[15px] left-0 gap-2 flex flex-rows text-[15px]">
           <div className="font-medium">Total Users:</div>
           <div>{total}</div>
-        </div>
+        </div> */}
         <SearchFilter
           filter={memberListFilter}
           onChangeFilters={handleChangeFilters}
