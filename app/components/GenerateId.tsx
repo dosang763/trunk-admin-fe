@@ -249,7 +249,10 @@ const GeneratedCharacter = () => {
                         <label className="block text-[16px] font-bold mb-[10px]">Result:</label>
                         <div className="flex flex-wrap gap-2">
                           {item.collectionImages.map((img, index) => (
-                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                            <div
+                              className="relative w-[170px] cursor-pointer group"
+                              key={img + index + item.id}
+                            >
                               <Image
                                 src={img}
                                 alt={""}
@@ -279,7 +282,10 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.cutImages.map((img, index) => (
-                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                            <div
+                              className="relative w-[170px] cursor-pointer group"
+                              key={img + index + item.id}
+                            >
                               <Image
                                 src={img}
                                 alt={""}
@@ -308,7 +314,10 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.editImages.map((img, index) => (
-                            <div className="relative w-[170px] cursor-pointer group" key={img}>
+                            <div
+                              className="relative w-[170px] cursor-pointer group"
+                              key={img + index + item.id}
+                            >
                               <Image
                                 src={img}
                                 alt={""}
