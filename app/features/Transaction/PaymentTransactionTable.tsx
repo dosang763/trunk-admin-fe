@@ -31,6 +31,10 @@ const PaymentTransactionTable = () => {
     {
       title: "REF",
       dataIndex: "ref",
+      render(text, item) {
+        if (!item?.ref) return "-";
+        return <div>{item?.ref}</div>;
+      },
     },
     {
       title: "Payment ID",

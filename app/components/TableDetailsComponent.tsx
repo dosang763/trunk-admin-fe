@@ -11,6 +11,7 @@ import {
   userActivityAsyncActions,
 } from "../features/activityTracking/userTrackingSlice";
 import { mintingPolicyConfigurationAsyncActions } from "../features/configuration/mintingPolicyConfigurationSlice";
+import useQuestionAndAnswer from "../features/customerService/question-answer/useQuestionAndAnswer";
 import {
   TMemberSanctionsInfo,
   memberSanctionsActions,
@@ -20,7 +21,11 @@ import { modalSliceActions } from "../features/modal/modal";
 import { swapRequestAsyncActions } from "../features/swap/swapSlice";
 import userAPI from "../features/user/userAPI";
 import {
-  IInquiryHistoryData,
+  IPaymentHistoryFilterParams,
+  transactionAsyncActions,
+} from "../features/Transaction/transactionSlice";
+
+import {
   INftHistory,
   INftTransHisDetailFilter,
   INftTransOrSalesHistory,
@@ -38,14 +43,24 @@ import { fromDatePicker, toDatePicker } from "../utils/date";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { getActionName, getAssetField, getFromSubType } from "../utils/userActivityTrackingUtils";
 import { capitalizeFirstLetter, convertRarity, removeEmptyElementFromObj } from "../utils/utils";
-import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
 import { Button } from "./bases/Button";
 import { Input } from "./bases/Input";
 import SelectBox from "./bases/SelectBox";
 import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
-import LoadingIcon from "./icons/LoadingIcon";
+
+import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
+import {
+  TDataListQuestion,
+  TQuestionAndAnswerFilters,
+} from "../features/customerService/question-answer/questionAndAnswerSlice";
+import useTransaction from "../features/Transaction/useTransaction";
+import AppTextWithTooltip from "./bases/AppTextWithTooltip";
+import { IPaymentData } from "../features/Transaction/types";
+import { formatDate } from "../utils/formatDate";
+import Link from "next/link";
+import { SEARCH_BY } from "../utils/enum";
 
 const listTypeNft = [
   { label: "All", value: "all" },
@@ -130,12 +145,78 @@ const earningAdminActions = [
   { label: "Receive Badge from admins", value: "ADMIN_REQUEST_PAYMENT_BADGE" },
 ];
 
+const AccessType = [
+  { label: "All", value: "all" },
+  { label: "Mobile App", value: "mobile" },
+  { label: "PC", value: "pc" },
+];
+
+const ContentType = [
+  { label: "All", value: "all" },
+  { label: "Adult", value: "adult" },
+  { label: "Non-adult", value: "non-adult" },
+];
+
+const PaidType = [
+  { label: "All", value: "all" },
+  { label: "Paid", value: "paid" },
+  { label: "Free", value: "free" },
+];
+
+const SelectType = [
+  { label: "Title", value: "title" },
+  { label: "Story Author", value: "storyAuthor" },
+  { label: "Illustrator", value: "illustrator" },
+];
+
+const PurchaseType = [
+  { label: "All", value: "All" },
+  { label: "First Purchase", value: "firstPurchase" },
+  { label: "Re-purchase", value: "rePurchase" },
+];
+
+const ProductType = [
+  { label: "All", value: "All" },
+  { label: "Subscription", value: "Subscription" },
+  { label: "Coin", value: "Coin" },
+];
+
+const PlatformType = [
+  { label: "All", value: "All" },
+  { label: "PC", value: "PC" },
+  { label: "Mobile", value: "Mobile" },
+];
+
+const PaymentType = [
+  { label: "All", value: "All" },
+  { label: "Credit Card", value: "Credit Card" },
+];
+
+const LanguageType = [
+  { label: "All", value: "All" },
+  { label: "English", value: "English" },
+  { label: "Korean", value: "Korean" },
+];
+
+const PaymentStatus = [
+  { label: "All", value: "All" },
+  { label: "Normal", value: "Normal" },
+  { label: "Cancelled", value: "Cancelled" },
+];
+
+const searchByOptions = [
+  { label: "ID", value: "ID" },
+  { label: "REF", value: "REF" },
+  { label: "PURCHASE_IP", value: "PURCHASE_IP" },
+  { label: "TRANSACTION_ID", value: "TRANSACTION_ID" },
+];
 interface Props {
   tableName: keyof TTabelName;
   id?: string | string[];
+  email?: string | string[];
 }
 
-const TableDetailsComponent = ({ tableName, id }: Props) => {
+const TableDetailsComponent = ({ tableName, id, email }: Props) => {
   const dispatch = useAppDispatch();
   const {
     nftHistory,
@@ -147,8 +228,23 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     tokenList,
     tokenListFilters,
     walletTransactionHistory,
-    inquiryHistory,
   } = useAppSelector((state) => state.user);
+  const {
+    listQuestion,
+    updateFilter,
+    fetchQuestionAndAnswer,
+    filters: filtersQA,
+  } = useQuestionAndAnswer();
+
+  const {
+    paymentHistoryFilter,
+    paymentHistoryList,
+    onHandleChangePage,
+    onHandleChangePerPage,
+    updateFilter: updatePaymentHistoryFilter,
+    onHandleSearch,
+  } = useTransaction();
+
   const { totalAmount } = useAppSelector((state) => state.activityTracking);
   const { list } = useAppSelector((state) => state.mintingPolicyConfiguration);
   const { memberSanctionsInfo, filters } = useAppSelector((state) => state.memberSanctions);
@@ -160,8 +256,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     if (record.tx)
       return (
         <a
-          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${record.tx
-            }`}
+          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${
+            record.tx
+          }`}
           target="blank"
           className="text-[#00A0F2]"
         >
@@ -471,8 +568,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       sortable: false,
       render: (text) =>
         text
-          ? `${formatIntBalance(Number(text) / 60, 2)} ${Number(text) / 60 === 1 ? "minute" : "minutes"
-          }`
+          ? `${formatIntBalance(Number(text) / 60, 2)} ${
+              Number(text) / 60 === 1 ? "minute" : "minutes"
+            }`
           : "-",
     },
     {
@@ -621,7 +719,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     },
   ];
 
-  const columnInquiryHistory: IColumn<IInquiryHistoryData>[] = [
+  const columnInquiryHistory: IColumn<TDataListQuestion>[] = [
     {
       title: "Inquiry Date",
       dataIndex: "createdAt",
@@ -657,18 +755,13 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     },
     {
       title: "File Upload",
-      dataIndex: "fileUpload",
+      dataIndex: "files",
       sortable: false,
-      render: (images) => {
-        if (
-          !images ||
-          typeof images !== "object" ||
-          (typeof images === "object" && images.length === 0)
-        )
-          return "-";
+      render: (_, item) => {
+        if (item?.files?.length === 0) return "-";
         return (
-          <div className="!my-[-19px] flex items-center justify-center gap-[1px]">
-            {/* {images.map((item, index) => (
+          <div className="!my-[-19px] flex items-center justify-start gap-[1px]">
+            {item?.files?.map((item: any, index: any) => (
               <Image
                 key={index}
                 src={String(item)}
@@ -678,7 +771,7 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
                 onClick={() => handleClickPopupPreviewImage && handleClickPopupPreviewImage(item)}
                 className="cursor-pointer mr-2"
               />
-            ))} */}
+            ))}
           </div>
         );
       },
@@ -724,6 +817,103 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
   ];
 
   const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [];
+  const columnPaymentHistory: IColumn<IPaymentData>[] = [
+    {
+      title: "No",
+      dataIndex: "no",
+    },
+    {
+      title: "Purchase Type",
+      dataIndex: "purchaseType",
+    },
+    {
+      title: "Product Type",
+      dataIndex: "productType",
+    },
+    {
+      title: "REF",
+      dataIndex: "ref",
+      render(text, item) {
+        if (!item?.ref) return "-";
+        return <div>{item?.ref}</div>;
+      },
+    },
+    {
+      title: "Payment ID",
+      dataIndex: "paymentId",
+      width: "150px",
+      render(_, rowItem) {
+        return (
+          <div className="flex flex-row items-center gap-2">
+            <AppTextWithTooltip text={rowItem?.paymentId}>{rowItem?.paymentId}</AppTextWithTooltip>
+          </div>
+        );
+      },
+    },
+    {
+      title: "Payment Amount",
+      dataIndex: "paymentAmount",
+    },
+    {
+      title: "Sign-up Date",
+      dataIndex: "signUpDate",
+      render(value) {
+        if (!value) return "";
+        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+      },
+    },
+    {
+      title: "Purchase Date",
+      dataIndex: "purchaseDate",
+      render(value) {
+        if (!value) return "";
+        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+      },
+    },
+    {
+      title: "Platform",
+      dataIndex: "platform",
+    },
+    {
+      title: "Payment Type",
+      dataIndex: "paymentType",
+    },
+    {
+      title: "Language",
+      dataIndex: "language",
+    },
+    {
+      title: "Payment IP",
+      dataIndex: "paymentIp",
+    },
+    {
+      title: "Transaction ID",
+      dataIndex: "transactionId",
+    },
+    {
+      title: "Payment Status",
+      dataIndex: "paymentStatus",
+    },
+    {
+      title: "Details",
+      render: (_text, item) => {
+        if (item?.paymentId && item?.userId) {
+          return (
+            <Link
+              href={{
+                pathname: "/user-management/member-list/member-details",
+                query: { email: item?.paymentId, id: item.userId },
+              }}
+              passHref
+            >
+              <Button className="btn btn-md btn-primary">View</Button>
+            </Link>
+          );
+        }
+        return <Button className="btn btn-md btn-primary">View</Button>;
+      },
+    },
+  ];
   // const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [
   //   {
   //     title: "Actions",
@@ -801,7 +991,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           dispatch(userActions.setWalletTransFilter({ ...walletTransactionHistory, page }));
           break;
         case "inquiryHistory":
-          dispatch(userActions.setInquiryHistoryFilter({ ...inquiryHistory, page }));
+        case "contentHistory":
+          updateFilter({ page, limit: 1 });
+          fetchQuestionAndAnswer({ page, email: email as string });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page }));
@@ -819,8 +1011,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       tokenListFilters,
       tokenSwap,
       walletTransactionHistory,
-      inquiryHistory,
       filters,
+      updateFilter,
+      fetchQuestionAndAnswer,
+      filtersQA,
     ]
   );
 
@@ -852,7 +1046,9 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           );
           break;
         case "inquiryHistory":
-          dispatch(userActions.setInquiryHistoryFilter({ ...inquiryHistory, page, size }));
+        case "contentHistory":
+          updateFilter({ page, limit: size });
+          fetchQuestionAndAnswer({ page, limit: size, email: email as string });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page, size }));
@@ -870,8 +1066,10 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
       tokenListFilters,
       tokenSwap,
       walletTransactionHistory,
-      inquiryHistory,
       filters,
+      updateFilter,
+      fetchQuestionAndAnswer,
+      filtersQA,
     ]
   );
 
@@ -1048,6 +1246,60 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     [dispatch, tokenListFilters]
   );
 
+  const handleBlurInputPaymentHistory = useCallback(
+    (value: string | number, keyToChange: keyof IPaymentHistoryFilterParams) => {
+      let datePicked = value;
+      if (
+        (keyToChange === "startDate" || keyToChange === "endDate") &&
+        moment(datePicked).valueOf() > moment().valueOf()
+      ) {
+        datePicked = moment().format("YYYY-MM-DD");
+        // Update the filter state
+        updatePaymentHistoryFilter({ [keyToChange]: datePicked });
+      }
+
+      // Validate date range for payment history
+      if (
+        (keyToChange === "startDate" &&
+          (!paymentHistoryFilter.endDate ||
+            moment(datePicked).valueOf() > moment(paymentHistoryFilter.endDate).valueOf())) ||
+        (keyToChange === "endDate" &&
+          moment(datePicked).valueOf() < moment(paymentHistoryFilter.startDate).valueOf())
+      ) {
+        // If dates are invalid, set both to the same date
+        updatePaymentHistoryFilter({
+          startDate: String(datePicked),
+          endDate: String(datePicked),
+        });
+      }
+    },
+    [paymentHistoryFilter, updatePaymentHistoryFilter]
+  );
+
+  const handleBlurInputQA = useCallback(
+    (value: string | number, key: keyof TQuestionAndAnswerFilters) => {
+      let datePicked = value;
+      if (
+        (key === "fromTime" || key === "toTime") &&
+        moment(datePicked).valueOf() > moment().valueOf()
+      ) {
+        datePicked = moment().format("YYYY-MM-DD");
+        updateFilter({ [key]: datePicked });
+      }
+      if (
+        (key === "fromTime" &&
+          (!filtersQA.toTime ||
+            moment(datePicked).valueOf() > moment(filtersQA.toTime).valueOf())) ||
+        (key === "toTime" && moment(datePicked).valueOf() < moment(filtersQA.fromTime).valueOf())
+      )
+        updateFilter({
+          fromTime: String(datePicked),
+          toTime: String(datePicked),
+        });
+    },
+    [filtersQA, updateFilter]
+  );
+
   const handleClickTokenListSearch = useCallback(async () => {
     try {
       const params = removeEmptyElementFromObj({ ...tokenListFilters });
@@ -1158,18 +1410,18 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
         ]).then(() => setLoading(false));
         break;
       case "inquiryHistory":
+      case "contentHistory":
         Promise.all([
           dispatch(getBasicInfoMemberDetail({ id })),
           dispatch(userActivityAsyncActions.fetchUserActivityTrackingTotalAmount(Number(id))),
           dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation()),
-          dispatch(
-            userAsyncActions.getQAByUserId({
-              page: inquiryHistory.page,
-              limit: inquiryHistory.size,
-              id: Number(id),
-            })
-          ),
-        ]).then(() => setLoading(false));
+        ]).then(() => {
+          // Fetch question and answer after getting member detail
+          if (email) {
+            fetchQuestionAndAnswer({ email: email as string });
+          }
+          setLoading(false);
+        });
         break;
       case "memberSanctions":
         Promise.all([
@@ -1184,6 +1436,20 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
             })
           ),
         ]).then(() => setLoading(false));
+        break;
+      case "paymentHistory":
+        Promise.all([]).then(() => {
+          if (email) {
+            const params = removeEmptyElementFromObj({
+              email: email as string,
+              // ...paymentHistoryFilter,
+              page: 1,
+              limit: 10,
+            });
+            dispatch(transactionAsyncActions.fetchPaymentHistory(params));
+          }
+          setLoading(false);
+        });
         break;
       default:
         break;
@@ -1204,17 +1470,23 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
     tokenSwap.size,
     walletTransactionHistory.page,
     walletTransactionHistory.size,
-    inquiryHistory.page,
-    inquiryHistory.size,
     filters.page,
     filters.size,
+    filtersQA.page,
+    filtersQA.limit,
   ]);
 
   return (
     <div
       className={classNames("grid grid-cols-none h-full pb-7 px-9 mt-3", {
-        "!grid-rows-[80px_1fr]": tableName !== "nftTransHistory" && tableName !== "tokenList",
-        "!grid-rows-[80px_126px_1fr]": tableName === "nftTransHistory" || tableName === "tokenList",
+        "!grid-rows-[80px_1fr]":
+          tableName !== "nftTransHistory" &&
+          tableName !== "tokenList" &&
+          tableName !== "paymentHistory",
+        "!grid-rows-[80px_126px_1fr]":
+          tableName === "nftTransHistory" ||
+          tableName === "tokenList" ||
+          tableName === "paymentHistory",
       })}
     >
       <div className="flex flex-row text-[28px] leading-10 font-bold text-[#171717]/90 h-[80px] items-center">
@@ -1225,7 +1497,8 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
                                 ${nftHistoryFilter.totalNftTypesByUser.totalEquipment} / Badges:
                                 ${nftHistoryFilter.totalNftTypesByUser.totalBadge}`}
         {tableName === "nftTransHistory" &&
-          ` | Total Transactions: ${Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
+          ` | Total Transactions: ${
+            Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
           } / Purchases: ${nftTransHistory.purchaseCount} / Sold: ${nftTransHistory.soldCount}`}
         {tableName === "saleInformation" &&
           ` | Total Transactions: ${saleInformation.total} / On
@@ -1363,132 +1636,333 @@ const TableDetailsComponent = ({ tableName, id }: Props) => {
           </div>
         </div>
       )}
-      {loading ? (
-        <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
-          <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />
-        </div>
-      ) : (
-        <div className="relative flex flex-col border-t">
-          <div className="w-full mt-3">
-            {tableName === "nftHistory" && (
-              <Table
-                displayTotal
-                columns={columnNFTHistory}
-                data={nftHistory}
-                displayIndexNumber
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...nftHistoryFilter }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber
-              />
-            )}
-            {tableName === "nftTransHistory" && (
-              <Table
-                displayTotal
-                columns={columnNFTTransOrSalesHistory}
-                data={nftTransHistory.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                handleChangePage={handleChangePage}
-                filter={{ ...nftTransHisDetailFilter }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "saleInformation" && (
-              <Table
-                displayTotal
-                columns={columnNFTTransOrSalesHistory}
-                data={saleInformation.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                handleChangePage={handleChangePage}
-                filter={{ ...saleInformation }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "tokenList" && (
-              <Table
-                displayTotal
-                columns={columnTokenList}
-                data={tokenList.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...tokenListFilters }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "tokenSwap" && (
-              <Table
-                displayTotal
-                columns={columnTokenSwap}
-                data={tokenSwap.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...tokenSwap }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "walletTransactionHistory" && (
-              <Table
-                displayTotal
-                columns={columnWalletTransHistory}
-                data={walletTransactionHistory.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...walletTransactionHistory }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "inquiryHistory" && (
-              <Table
-                displayTotal
-                columns={columnInquiryHistory}
-                data={inquiryHistory.data}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...inquiryHistory }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
-            {tableName === "memberSanctions" && (
-              <Table
-                displayTotal
-                columns={columnMemberSanctionsInfo}
-                data={memberSanctionsInfo}
-                displayIndexNumber={true}
-                customBodyTable="text-[15px]"
-                isDisplayHeaderCenter={true}
-                customDisplayData="flex flex-row items-center justify-center"
-                handleChangePage={handleChangePage}
-                filter={{ ...filters }}
-                handleChangeItemPerPage={handleChangeItemPerPage}
-                isRevertIndexNumber={true}
-              />
-            )}
+      {tableName === "contentHistory" && (
+        <div className="flex flex-col border-t gap-5 pt-5 pb-5">
+          <div className=" gap-[14px] flex flex-row">
+            <Input
+              type="date"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              value={filtersQA.fromTime}
+              min={fromDatePicker(filtersQA).minDate}
+              max={fromDatePicker(filtersQA).maxDate}
+              onChange={(e) => updateFilter({ fromTime: e.target.value })}
+              onBlur={(e) => handleBlurInputQA(e.target.value, "fromTime")}
+              placeholder="From"
+              required={true}
+            />
+            <Input
+              type="date"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              value={filtersQA.toTime}
+              min={toDatePicker(filtersQA).minDate}
+              max={toDatePicker(filtersQA).maxDate}
+              onChange={(e) => updateFilter({ toTime: e.target.value })}
+              onBlur={(e) => handleBlurInputQA(e.target.value, "toTime")}
+              placeholder={filtersQA.fromTime ? "" : "To"}
+              required={true}
+            />
+
+            <SelectBox
+              // defaultValue={filtersQA.accessType}
+              options={AccessType}
+              // onChange={(value) => updateFilter({ accessType: value })}
+              customClassName="text-[14px]"
+            />
+            <SelectBox
+              // defaultValue={filtersQA.contentType}
+              options={ContentType}
+              // onChange={(value) => updateFilter({ contentType: value })}
+              customClassName="text-[14px]"
+            />
+            <SelectBox
+              // defaultValue={filtersQA.paidType}
+              options={PaidType}
+              // onChange={(value) => updateFilter({ paidType: value })}
+              customClassName="text-[14px]"
+            />
+            <SelectBox
+              // defaultValue={filtersQA.selectType}
+              options={SelectType}
+              // onChange={(value) => updateFilter({ selectType: value })}
+              customClassName="text-[14px]"
+            />
+            <SearchTerm
+              handleChangeInput={(value) => updateFilter({ keyword: value })}
+              placeHolder="Search"
+              defaultValue={filtersQA.keyword}
+              handleEnterSearch={handleClickTokenListSearch}
+            />
+            <Button
+              className="btn btn-primary btn-md w-[89px]"
+              onClick={handleClickTokenListSearch}
+            >
+              Search
+            </Button>
           </div>
         </div>
       )}
+
+      {tableName === "paymentHistory" && (
+        <div className="border-t pt-5 pb-5">
+          <div className="gap-[14px] flex flex-row">
+            <Input
+              type="date"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              value={paymentHistoryFilter.startDate}
+              onChange={(e) => updatePaymentHistoryFilter({ startDate: e.target.value })}
+              onBlur={(e) => handleBlurInputPaymentHistory(e.target.value, "startDate")}
+              placeholder="From"
+              required={true}
+            />
+            <Input
+              type="date"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              value={paymentHistoryFilter.endDate}
+              onChange={(e) => updatePaymentHistoryFilter({ endDate: e.target.value })}
+              onBlur={(e) => handleBlurInputPaymentHistory(e.target.value, "endDate")}
+              placeholder={paymentHistoryFilter.startDate ? "" : "To"}
+              required={true}
+            />
+
+            <SelectBox
+              defaultValue={paymentHistoryFilter.purchaseType}
+              options={PurchaseType}
+              onChange={(value) => updatePaymentHistoryFilter({ purchaseType: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Purchase Type"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.productType}
+              options={ProductType}
+              onChange={(value) => updatePaymentHistoryFilter({ productType: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Product Type"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.platform}
+              options={PlatformType}
+              onChange={(value) => updatePaymentHistoryFilter({ platform: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Platform"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.paymentType}
+              options={PaymentType}
+              onChange={(value) => updatePaymentHistoryFilter({ paymentType: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Payment Type"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.language}
+              options={LanguageType}
+              onChange={(value) => updatePaymentHistoryFilter({ language: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Language"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.paymentStatus}
+              options={PaymentStatus}
+              onChange={(value) => updatePaymentHistoryFilter({ paymentStatus: value as any })}
+              customClassName="text-[14px]"
+              placeholder="Payment Status"
+            />
+            <SelectBox
+              defaultValue={paymentHistoryFilter.searchBy}
+              options={searchByOptions}
+              onChange={(value) => updatePaymentHistoryFilter({ searchBy: value as SEARCH_BY })}
+              customClassName="text-[14px] w-auto"
+            />
+
+            <SearchTerm
+              handleChangeInput={(value) => updatePaymentHistoryFilter({ search: value })}
+              placeHolder=""
+              defaultValue={paymentHistoryFilter.search}
+              handleEnterSearch={() => {
+                const params = removeEmptyElementFromObj({
+                  ...paymentHistoryFilter,
+                  email: email as string,
+                  page: 1,
+                });
+                dispatch(transactionAsyncActions.fetchPaymentHistory(params));
+              }}
+            />
+
+            <Button
+              className="btn btn-primary btn-md w-[89px]"
+              onClick={() => {
+                const params = removeEmptyElementFromObj({
+                  ...paymentHistoryFilter,
+                  email: email as string,
+                  page: 1,
+                });
+                dispatch(transactionAsyncActions.fetchPaymentHistory(params));
+              }}
+            >
+              Search
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <div className="relative flex flex-col border-t">
+        <div className="w-full mt-3">
+          {tableName === "nftHistory" && (
+            <Table
+              displayTotal
+              columns={columnNFTHistory}
+              data={nftHistory}
+              displayIndexNumber
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...nftHistoryFilter }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber
+            />
+          )}
+          {tableName === "nftTransHistory" && (
+            <Table
+              displayTotal
+              columns={columnNFTTransOrSalesHistory}
+              data={nftTransHistory.data}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              handleChangePage={handleChangePage}
+              filter={{ ...nftTransHisDetailFilter }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "saleInformation" && (
+            <Table
+              displayTotal
+              columns={columnNFTTransOrSalesHistory}
+              data={saleInformation.data}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              handleChangePage={handleChangePage}
+              filter={{ ...saleInformation }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "tokenList" && (
+            <Table
+              displayTotal
+              columns={columnTokenList}
+              data={tokenList.data}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...tokenListFilters }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "tokenSwap" && (
+            <Table
+              displayTotal
+              columns={columnTokenSwap}
+              data={tokenSwap.data}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...tokenSwap }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "walletTransactionHistory" && (
+            <Table
+              displayTotal
+              columns={columnWalletTransHistory}
+              data={walletTransactionHistory.data}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...walletTransactionHistory }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "inquiryHistory" && (
+            <Table
+              displayTotal
+              columns={columnInquiryHistory}
+              data={listQuestion || []}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...filtersQA, size: filtersQA.limit }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "memberSanctions" && (
+            <Table
+              displayTotal
+              columns={columnMemberSanctionsInfo}
+              data={memberSanctionsInfo}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...filters }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "contentHistory" && (
+            <Table
+              displayTotal
+              columns={columnInquiryHistory}
+              data={listQuestion || []}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px]"
+              isDisplayHeaderCenter={true}
+              customDisplayData="flex flex-row items-center justify-center"
+              handleChangePage={handleChangePage}
+              filter={{ ...filtersQA, size: filtersQA.limit }}
+              handleChangeItemPerPage={handleChangeItemPerPage}
+              isRevertIndexNumber={true}
+            />
+          )}
+          {tableName === "paymentHistory" && (
+            <>
+              <Table
+                columns={columnPaymentHistory}
+                data={paymentHistoryList}
+                customDisplayData="flex flex-row items-center justify-start"
+                customClassForWrapper="mt-2.5"
+                customBodyTable="text-[15px]"
+                showPagination
+                isNeedMargin={false}
+                displayIndexNumber={false}
+                hideGoPageInput
+                hoveredRow={null}
+                selectedRow={null}
+                filter={{
+                  ...paymentHistoryFilter,
+                  page: paymentHistoryFilter.page,
+                  size: paymentHistoryFilter.limit,
+                }}
+                handleChangePage={onHandleChangePage}
+                handleChangeItemPerPage={onHandleChangePerPage}
+              />
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

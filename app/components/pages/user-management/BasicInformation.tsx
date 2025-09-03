@@ -1,20 +1,37 @@
-import { IPlayer } from "@/app/features/user/userSlice";
+import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
-import { formatDate } from "@/app/utils/formatDate";
+import useLanguage from "@/app/features/admin/useLanguage";
+import { useEffect } from "react";
 
 interface BasicInformationProps {
-  memberDetail: IPlayer;
+  memberDetail: IResponseQA;
   handleClickUserPartnerID?: () => void;
   handleClickWalletIntegrationTime?: () => void;
   handleClickLoginCount?: () => void;
 }
+
 const BasicInformation = ({
   memberDetail,
   handleClickUserPartnerID,
   handleClickWalletIntegrationTime,
   handleClickLoginCount,
 }: BasicInformationProps) => {
+  const { languageManagementList, getLanguage } = useLanguage();
+
+  useEffect(() => {
+    getLanguage();
+  }, []);
+
+  const getLanguageValue = (languageKey: string) => {
+    if (!languageKey || !languageManagementList?.length) return "-";
+
+    const upperKey = languageKey.toUpperCase();
+
+    const languageItem = languageManagementList.find((item) => item.key === upperKey);
+    return languageItem?.value || languageKey || "-";
+  };
+
   return (
     <div className="flex flex-col w-full">
       <p className="font-bold text-[#171717]/90 w-full text-[17px]">Basic Information</p>
@@ -34,11 +51,13 @@ const BasicInformation = ({
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             RelationUuID
           </div>
-          <div className="self-center text-center">{memberDetail?.id || "-"}</div>
+          <div className="self-center text-center">{memberDetail?.sessions[0]?.uuid || "-"}</div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Language
           </div>
-          <div className="self-center text-center cursor-pointer">-</div>
+          <div className="self-center text-center cursor-pointer">
+            {getLanguageValue(memberDetail?.language)}
+          </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             REF
           </div>
@@ -63,7 +82,9 @@ const BasicInformation = ({
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Purchases
           </div>
-          <div className="self-center text-center cursor-pointer">-</div>
+          <div className="self-center text-center cursor-pointer">
+            {memberDetail?.totalPurchases || "-"}
+          </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Recent Payment Type
           </div>
@@ -71,7 +92,7 @@ const BasicInformation = ({
             className="self-center text-center cursor-pointer"
             onClick={handleClickWalletIntegrationTime}
           >
-            -
+            {memberDetail?.recentPaymentMethod || "-"}
           </div>
         </div>
         <div className="grid grid-cols-8 border-t">
@@ -79,16 +100,24 @@ const BasicInformation = ({
             Recent Log-in
           </div>
           <div className="self-center text-center">
-            {memberDetail?.lastSignInDate ? formatDate(memberDetail?.lastSignInDate) : "-"}
+            {memberDetail?.sessions[0]?.lastUpdateTimestamp
+              ? moment(Number(memberDetail?.sessions[0]?.lastUpdateTimestamp)).format(
+                  "YYYY-MM-DD HH:mm:ss"
+                )
+              : "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Recent Log-in IP
           </div>
-          <div className="self-center text-center">{memberDetail?.signInIp || "-"}</div>
+          <div className="self-center text-center">
+            {memberDetail?.sessions[0]?.ipAddress || "-"}
+          </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             # of Log-in
           </div>
-          <div className="self-center text-center cursor-pointer">-</div>
+          <div className="self-center text-center cursor-pointer">
+            {memberDetail?.sessionCount || "-"}
+          </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Delete Account Date
           </div>

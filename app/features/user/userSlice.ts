@@ -1,18 +1,29 @@
+import {
+  DateLoginType,
+  PlatformType,
+  SearchByType,
+  TUserType,
+} from "@/app/components/pages/user-management/helper";
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { AxiosError } from "axios";
 import moment from "moment";
 import { ReactElement } from "react";
 import { TError } from "../../classes/API";
 import { LIST_CLASS, RARITY, RARITY_NAME, SLOT } from "../../classes/Character";
 import { DEFAULT_PAGE_LIMIT } from "../../constants/constant";
 import { formatIntBalance } from "../../utils/format";
+import { convertClassification } from "../../utils/utils";
 import userActivityTrackingApi, { TRequestOption } from "../activityTracking/userTrackingApi";
 import {
   ACTIVITY_SUBTYPE,
   TUserWalletActivity,
   userActivityAsyncActions,
 } from "../activityTracking/userTrackingSlice";
+import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
+import { EEventPartnerSite } from "../event/eventListSlice";
+import { TMemberSanctionsInfo } from "../memberSanctions/memberSanctionsSlice";
 import qaCustomerServiceAPI, {
-  TQaByUserIdData,
+  IResponseQA,
   TQaByUserIdRequest,
 } from "../qaCustomerService/qaCustomerServiceAPI";
 import { swapRequestAsyncActions, TSwapCoin } from "../swap/swapSlice";
@@ -32,19 +43,6 @@ import userAPI, {
   TUserManagement,
   TUserSortBy,
 } from "./userAPI";
-import { convertClassification } from "../../utils/utils";
-import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
-import { EEventPartnerSite } from "../event/eventListSlice";
-import {
-  DateLoginType,
-  PlatformType,
-  SearchByType,
-  TUserType,
-} from "@/app/components/pages/user-management/helper";
-import { TMemberSanctionsInfo } from "../memberSanctions/memberSanctionsSlice";
-import { STATUS } from "@/app/utils/enum";
-import { TStatusQA } from "../customerService/question-answer/questionAndAnswerSlice";
-import { AxiosError } from "axios";
 
 export interface IWalletResponse {
   id: number | string;
@@ -179,6 +177,9 @@ export interface IMemberListFilterParams {
   sortBy: TUserSortBy;
   direction: "ASC" | "DESC";
   searchBy: SearchByType;
+  deletedCount: number;
+  restrictedCount: number;
+  generalCount: number;
 }
 
 export interface INftTransOrSalesHistory extends IDataNftHistory {
@@ -281,23 +282,20 @@ export interface IListRes {
   response: string;
 }
 
-export interface IInquiryHistoryData {
-  id: number;
-  createdAt: string;
-  title: string;
-  fileUpload: string[];
-  status: TStatusQA | null;
-  handler: string | null;
-  responseDate: string | null;
-  confirmDate: string | null;
-}
-
 export type TInquiryHistory = {
   page: number;
   size: number;
   total: number;
   totalPage: number;
-  data: IInquiryHistoryData[];
+  data: IResponseQA[];
+};
+
+export type TSupportTicketHistory = {
+  page: number;
+  size: number;
+  total: number;
+  totalPage: number;
+  data: any[]; // Using any[] for now to match the mapped data structure
 };
 
 export type TListResponseQA = {
@@ -305,7 +303,7 @@ export type TListResponseQA = {
   size: number;
   total: number;
   totalPage: number;
-  data: TQaByUserIdData[];
+  data: IResponseQA[];
 };
 
 export type TStaminaHpFilters = {
@@ -363,7 +361,7 @@ type UserState = {
   userFilter: IUserFilterParams;
   statisticFilter: IStatisticFilterParams;
   memberListFilter: IMemberListFilterParams;
-  memberDetail: IPlayer;
+  memberDetail: IResponseQA;
   nftHistory: INftHistory[];
   nftHistoryFilter: INftHistoryFilter;
   nftTransHistory: TNftOfSaleHistory;
@@ -412,37 +410,37 @@ const initialState: UserState = {
     sortBy: "",
     direction: "ASC",
     searchBy: "id",
+    deletedCount: 0,
+    restrictedCount: 0,
+    generalCount: 0,
   },
   memberDetail: {
     id: 0,
     createdAt: "",
     updatedAt: "",
-    deletedAt: null,
+    deletedAt: "",
     email: "",
-    password: "",
-    status: STATUS.INACTIVE,
-    forgotPasswordToken: null,
-    forgotPasswordTokenExpiresAt: null,
-    signUpIp: null,
-    verificationIp: null,
-    signInIp: null,
-    lastSignInDate: null,
-    restrictedDate: null,
+    status: "",
+    signUpIp: "",
+    verificationIp: "",
     totalPurchases: 0,
-    platform: "all",
-    ref: null,
-    refreshToken: null,
-    refreshTokenExpiresAt: null,
-    sanctions: [],
+    platform: "",
+    ref: "",
     gender: "",
     agreeUseInfomation: false,
     agreeUseInfomationAt: null,
     isMatureContent: false,
     isAdultVerified: false,
+    sanctions: [],
+    userContents: [],
+    sessions: [],
+    subscriptions: [],
+    payments: [],
+    supportTickets: [],
     language: "",
-    loginWithSocial: null,
+    loginWithSocial: "",
     isNotEmailWhenRegisterSocial: false,
-    userSocialId: null,
+    userSocialId: 0,
     userType: "all",
     latestSession: {
       id: 0,
@@ -454,6 +452,8 @@ const initialState: UserState = {
     activeSanction: null,
     isCurrentlyRestricted: false,
     lastActiveTime: "",
+    sessionCount: 0,
+    recentPaymentMethod: "",
   },
   nftHistory: [],
   nftHistoryFilter: {
@@ -984,7 +984,7 @@ const userSlice = createSlice({
       });
     builder
       .addCase(getBasicInfoMemberDetail.fulfilled, (state, action) => {
-        state.memberDetail = action.payload.data;
+        state.memberDetail = action.payload.data as IResponseQA;
         state.memberSanctionsInfo = action.payload.data.sanctions;
       })
       .addCase(getBasicInfoMemberDetail.rejected, (state) => {
@@ -1228,14 +1228,17 @@ const userSlice = createSlice({
     builder
       .addCase(getQAByUserId.fulfilled, (state, action) => {
         const data = action.payload.data;
-        const list = data.map((item) => {
+        const supportTickets = (data as any).supportTickets || [];
+        const list = supportTickets.map((item: any) => {
           return {
-            ...item,
-            fileUpload: JSON.parse(item.files) || [],
-            handler: item.res.length ? item.res[0].admin.username : null,
-            responseDate: item.res.length ? item.res[item.res.length - 1].createdAt : null,
-            confirmDate: item.res.length ? item.res[0].responseCompletedTime : null,
-            status: item.res.length ? item.res[0].status : null,
+            id: item.id,
+            createdAt: item.createdAt,
+            title: item.subject || "",
+            fileUpload: item.attachments ? item.attachments : "",
+            status: item.status,
+            handler: item.assignedAdmin?.username || null,
+            responseDate: item.responseCheckTime || null,
+            confirmDate: item.closedAt || null,
           };
         });
         state.inquiryHistory = {

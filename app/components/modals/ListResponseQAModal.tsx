@@ -1,6 +1,6 @@
 import moment from "moment";
 import { useCallback, useEffect } from "react";
-import { IResponseQA } from "../../features/qaCustomerService/qaCustomerServiceAPI";
+import { SupportTicket } from "../../features/qaCustomerService/qaCustomerServiceAPI";
 import { userActions, userAsyncActions } from "../../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import Modal from "../bases/Modal";
@@ -16,7 +16,7 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
   const { listResponseQA } = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();
 
-  const columnListResponseQA: IColumn<IResponseQA>[] = [
+  const columnListResponseQA: IColumn<SupportTicket>[] = [
     {
       title: "Response Date",
       dataIndex: "createdAt",
@@ -26,9 +26,9 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
     },
     {
       title: "Response",
-      dataIndex: "response",
+      dataIndex: "description",
       render: (text) => {
-        return <>{text}</>;
+        return <>{String(text || "-")}</>;
       },
     },
   ];
@@ -37,14 +37,14 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
     (page: number) => {
       dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page }));
     },
-    [dispatch, listResponseQA],
+    [dispatch, listResponseQA]
   );
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page, size }));
     },
-    [dispatch, listResponseQA],
+    [dispatch, listResponseQA]
   );
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
         page: listResponseQA.page,
         limit: listResponseQA.size,
         id: Number(userId),
-      }),
+      })
     );
   }, [dispatch, userId, listResponseQA.page, listResponseQA.size]);
 
@@ -63,10 +63,10 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
         List Response Date
       </div>
       <div className="mt-9 text-base w-full">
-        {qaId && listResponseQA.data.length && (
+        {qaId && Array.isArray(listResponseQA.data) && listResponseQA.data.length > 0 && (
           <Table
             columns={columnListResponseQA}
-            data={listResponseQA.data.find((item) => item.id === qaId)?.res || []}
+            data={listResponseQA.data.find((item) => item.id === qaId)?.supportTickets || []}
             displayIndexNumber={true}
             customBodyTable="text-[15px] text-center"
             isDisplayHeaderCenter={true}

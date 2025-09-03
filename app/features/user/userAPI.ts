@@ -10,6 +10,7 @@ import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
+import { IResponseQA } from "../qaCustomerService/qaCustomerServiceAPI";
 import { SearchByType } from "./type";
 import { INftTransOrSalesHistory, IPlayer, ISocial, IUserStatistic } from "./userSlice";
 
@@ -104,6 +105,8 @@ export type TUserManagement = {
   activeSanction: IActiveSanction | null;
   isCurrentlyRestricted: boolean;
   lastActiveTime: string;
+
+  initialRef: null | string;
 };
 export interface IActiveSanction {
   id: number;
@@ -128,7 +131,7 @@ export type TUserListResponse = {
   data: number[];
 };
 
-export type TBasicInfoMemberDetailResponse = IResponseData<IPlayer>;
+export type TBasicInfoMemberDetailResponse = IResponseData<IResponseQA>;
 
 export type TNftOrSaleTransHistoryResponse = {
   data: TNftOfSaleHistory;

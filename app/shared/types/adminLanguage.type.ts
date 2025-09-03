@@ -36,7 +36,14 @@ export type TItemLanguageSuportData = {
 
 export type ILanguageManagementState = Pick<
   TLanguageManagementData,
-  "id" | "currency" | "status" | "coinsStatus" | "subscriptionStatus" | "createdAt" | "language"
+  | "id"
+  | "currency"
+  | "status"
+  | "coinsStatus"
+  | "subscriptionStatus"
+  | "createdAt"
+  | "language"
+  | "key"
 > & {
   value: string;
   action?: "init" | "add" | "edit" | "delete" | "registered";
