@@ -36,10 +36,10 @@ export const statusOption = [
   //   label: "Complete (Add)",
   //   value: "complete_add",
   // },
-  // {
-  //   label: "Automated Reply",
-  //   value: "automated_reply",
-  // },
+  {
+    label: "Automated Reply",
+    value: "automated_reply",
+  },
 ];
 
 export const searchByOptions = [
