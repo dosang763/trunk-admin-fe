@@ -10,17 +10,32 @@ import RadioButton from "../bases/RadioButton";
 import { formatDate } from "@/app/utils/formatDate";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { modalSliceActions } from "@/app/features/modal/modal";
-import { Input } from "../bases/Input";
 import {
   languageManagementActions,
   languageManagementAsyncActions,
 } from "@/app/features/admin/languageManagementSlice";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import SelectBox from "../bases/SelectBox";
 
 const LanguageManagement = () => {
   const dispatch = useAppDispatch();
-  const { languageManagementList, loading } = useAppSelector((state) => state.languageManagement);
+  const { languageManagementList, loading, fetchListLanguageSupport } = useAppSelector(
+    (state) => state.languageManagement
+  );
   const languageList = languageManagementList.filter((item) => item.action !== "delete");
+  const SupportedLanguageOptions = fetchListLanguageSupport.map((item) => {
+    return {
+      label: item.label,
+      value: item.code,
+    };
+  });
+
+  const CurrencyOptions = fetchListLanguageSupport.map((item) => {
+    return {
+      label: item.currency,
+      value: item.currency,
+    };
+  });
 
   const columns: IColumn<ILanguageManagementState>[] = [
     {
@@ -28,15 +43,25 @@ const LanguageManagement = () => {
       dataIndex: "value",
       render: (value, item) => {
         return item?.action === "add" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onChangeValue(item?.id, e.target.value, "value");
+          <SelectBox
+            onChange={(value) => {
+              if (item?.id) {
+                onChangeValue(item?.id, value, "value");
+                onChangeValue(
+                  item?.id,
+                  SupportedLanguageOptions.find((opt) => opt.value === value)?.label,
+                  "language"
+                );
+              }
             }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
+            defaultValue={SupportedLanguageOptions.find((opt) => opt.value === value)?.value}
+            options={SupportedLanguageOptions}
+            customClassName="text-[14px] !w-[210px]"
+            placeholder="Language"
+            maxHeightDropdown="max-h-[200px]"
           />
         ) : (
-          (value as string)
+          item?.language
         );
       },
     },
@@ -45,15 +70,18 @@ const LanguageManagement = () => {
       dataIndex: "currency",
       render: (value, item) => {
         return item?.action === "add" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onChangeValue(item?.id, e.target.value, "currency");
+          <SelectBox
+            onChange={(value) => {
+              if (item?.id) onChangeValue(item?.id, value, "currency");
             }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
+            defaultValue={CurrencyOptions.find((opt) => opt.value === value)?.value}
+            options={CurrencyOptions}
+            customClassName="text-[14px] w-auto"
+            placeholder="Currency"
+            maxHeightDropdown="max-h-[200px]"
           />
         ) : (
-          (value as string)
+          String(value)?.toUpperCase()
         );
       },
     },
@@ -173,6 +201,7 @@ const LanguageManagement = () => {
               <Button
                 className="btn btn-md btn-primary"
                 onClick={() => item?.id && handleOnOpenModalDeleteLanguage(item?.id)}
+                disabled={item?.language === "English"}
               >
                 Delete
               </Button>
@@ -262,7 +291,7 @@ const LanguageManagement = () => {
         .filter((item) => item.action === "registered")
         .map((i) => ({
           ...i,
-          language: i.value || "",
+          language: i.language.trim(),
           status: STATUS.ACTIVE,
         }));
       const promises = [];
@@ -307,6 +336,10 @@ const LanguageManagement = () => {
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 
+  useEffect(() => {
+    dispatch(languageManagementAsyncActions.fetchListLanguageSupport());
+  }, [dispatch]);
+
   return (
     <>
       <DefaultHeader title="Admin > System Configuration > Language Management" />
@@ -328,6 +361,7 @@ const LanguageManagement = () => {
           customDisplayData="flex flex-row items-center justify-start"
           loading={loading}
           showPagination={false}
+          customClassForWrapper={"overflow-visible"}
         />
       </div>
     </>

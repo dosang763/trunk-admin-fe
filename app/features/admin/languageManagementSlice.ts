@@ -6,23 +6,31 @@ import {
   ILanguageAddNewData,
   ILanguageManagementRequest,
   ILanguageManagementState,
+  TItemLanguageSuportData,
 } from "@/app/shared/types/adminLanguage.type";
 import dayjs from "dayjs";
 
 export type TMenuManagementState = {
   languageManagementList: ILanguageManagementState[];
+  fetchListLanguageSupport: TItemLanguageSuportData[];
   languageAddNew: ILanguageAddNewData[];
   loading: boolean;
 };
 
 const initialState: TMenuManagementState = {
   languageManagementList: [],
+  fetchListLanguageSupport: [],
   languageAddNew: [],
   loading: false,
 };
 
 const fetchLanguageManagement = createAsyncThunk("get/language-management", async () => {
   const res = await languageManagementAPI.fetchLanguageManagement({});
+  return res.data.data;
+});
+
+const fetchListLanguageSupport = createAsyncThunk("get/language-list-management", async () => {
+  const res = await languageManagementAPI.fetchListLanguageSupport({});
   return res.data.data;
 });
 
@@ -141,6 +149,16 @@ const languageManagementSlice = createSlice({
       })
       .addCase(fetchLanguageManagement.rejected, (_state) => {});
     builder
+      .addCase(fetchListLanguageSupport.fulfilled, (state, action) => {
+        const newState = action.payload;
+        state.fetchListLanguageSupport = newState;
+        state.loading = false;
+      })
+      .addCase(fetchListLanguageSupport.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchListLanguageSupport.rejected, (_state) => {});
+    builder
       .addCase(createLanguageManagement.pending, (_state) => {})
       .addCase(createLanguageManagement.fulfilled, (_state) => {})
       .addCase(createLanguageManagement.rejected, (_state) => {});
@@ -158,6 +176,7 @@ const languageManagementSlice = createSlice({
 export const languageManagementActions = languageManagementSlice.actions;
 export const languageManagementAsyncActions = {
   fetchLanguageManagement,
+  fetchListLanguageSupport,
   createLanguageManagement,
   updateLanguageManagement,
   deleteLanguageManagement,

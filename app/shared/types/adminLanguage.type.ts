@@ -27,6 +27,13 @@ export type TLanguageManagementData = {
   currency: string;
 };
 
+export type TItemLanguageSuportData = {
+  code: string;
+  label: string;
+  locale: string;
+  currency: string;
+};
+
 export type ILanguageManagementState = Pick<
   TLanguageManagementData,
   "id" | "currency" | "status" | "coinsStatus" | "subscriptionStatus" | "createdAt" | "language"

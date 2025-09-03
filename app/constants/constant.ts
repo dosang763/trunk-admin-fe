@@ -1,6 +1,7 @@
 import { EAiBaseModelInpaintType } from "../API/AIChapterService3.type";
 
 import BigNumber from "bignumber.js";
+import { Currency, SupportedLanguage } from "./enumBE";
 
 export type TToken = "0" | "1";
 
@@ -121,3 +122,33 @@ export const GENDER_OPTIONS = [
 ];
 
 export const MAX_SEED_NUMBER = new BigNumber("18446744073709551615");
+
+export const SupportedLanguageOptions = [
+  { label: "English", value: SupportedLanguage.EN },
+  { label: "Chinese (Simplified)", value: SupportedLanguage.ZH_CN },
+  { label: "Chinese (Traditional)", value: SupportedLanguage.ZH_TW },
+  { label: "Spanish (Latin America)", value: SupportedLanguage.ES_LA },
+  { label: "Spanish (Spain)", value: SupportedLanguage.ES_ES },
+  { label: "Italian", value: SupportedLanguage.IT },
+  { label: "Portuguese (Brazil)", value: SupportedLanguage.PT },
+  { label: "German", value: SupportedLanguage.DE },
+  { label: "French", value: SupportedLanguage.FR },
+  { label: "Japanese", value: SupportedLanguage.JA },
+  { label: "Thai", value: SupportedLanguage.TH },
+  { label: "Korean", value: SupportedLanguage.KO },
+];
+
+export const CurrencyOptions = [
+  { label: "USD - US Dollar", value: Currency.EN },
+  { label: "CNY - Chinese Yuan", value: Currency.ZH_CN },
+  { label: "TWD - New Taiwan Dollar", value: Currency.ZH_TW },
+  { label: "MXN - Mexican Peso", value: Currency.ES_LA },
+  { label: "EUR - Euro (Spain)", value: Currency.ES_ES },
+  { label: "EUR - Euro (Italy)", value: Currency.IT },
+  { label: "BRL - Brazilian Real", value: Currency.PT },
+  { label: "EUR - Euro (Germany)", value: Currency.DE },
+  { label: "EUR - Euro (France)", value: Currency.FR },
+  { label: "JPY - Japanese Yen", value: Currency.JA },
+  { label: "THB - Thai Baht", value: Currency.TH },
+  { label: "KRW - Korean Won", value: Currency.KO },
+];

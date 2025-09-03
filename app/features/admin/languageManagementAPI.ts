@@ -10,9 +10,11 @@ import {
   ILanguageManagementRequest,
   IUpdateLanguageManagementReturn,
   TLanguageManagementData,
+  TItemLanguageSuportData,
 } from "@/app/shared/types/adminLanguage.type";
 
 export type TLanguageListReturn = IResponseData<TLanguageManagementData[]>;
+export type TListLanguageSuportReturn = IResponseData<TItemLanguageSuportData[]>;
 
 const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = requestCreator<
   TLanguageListReturn,
@@ -20,6 +22,15 @@ const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = request
 >(() => {
   return new Promise((resolve) => {
     resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language`));
+  });
+});
+
+const _fetchListLanguageSupport: TRequest<TListLanguageSuportReturn, unknown> = requestCreator<
+  TListLanguageSuportReturn,
+  unknown
+>(() => {
+  return new Promise((resolve) => {
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language/list`));
   });
 });
 
@@ -77,6 +88,10 @@ const fetchLanguageManagement = attachAbortController<TLanguageListReturn, unkno
   _fetchLanguageManagement
 );
 
+const fetchListLanguageSupport = attachAbortController<TListLanguageSuportReturn, unknown>(
+  _fetchListLanguageSupport
+);
+
 const createLanguageManagement = attachAbortController<
   IAddLanguageManagementReturn,
   IAddLanguageManagementRequest
@@ -98,6 +113,7 @@ const deleteMultiLanguageManagement = attachAbortController<
 
 const languageManagementAPI = {
   fetchLanguageManagement,
+  fetchListLanguageSupport,
   createLanguageManagement,
   updateLanguageManagement,
   deleteLanguageManagement,
