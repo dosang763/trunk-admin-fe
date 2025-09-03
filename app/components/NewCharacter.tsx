@@ -1,13 +1,14 @@
 import axios from "axios";
-import dynamic from "next/dynamic";
 import BigNumber from "bignumber.js";
-import Image from "next/image";
+import classNames from "classnames";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { Character } from "../API/CharacterService.type";
 import { TestingService } from "../API/Testing";
 import { EAiWebtoonCharacterType } from "../API/Testing.type";
 import { MAX_SEED_NUMBER } from "../constants/constant";
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -16,8 +17,6 @@ import { Button } from "./bases/Button";
 import SelectBox, { TOption } from "./bases/SelectBox";
 import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import LoadingIcon from "./icons/LoadingIcon";
-import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
-import classNames from "classnames";
 
 const ImageSliderModal = dynamic(() => import("./modals/ImageSliderModal"), { ssr: false });
 const NewCharacterPage = () => {
