@@ -1,20 +1,16 @@
 import moment from "moment";
-import { useCallback, useEffect } from "react";
 import { SupportTicket } from "../../features/qaCustomerService/qaCustomerServiceAPI";
-import { userActions, userAsyncActions } from "../../features/user/userSlice";
-import { useAppDispatch, useAppSelector } from "../../hooks/common";
+import { useAppSelector } from "../../hooks/common";
 import Modal from "../bases/Modal";
 import Table, { IColumn } from "../commons/Table";
 
 export interface IListResponseQAModalProps {
   container: HTMLElement;
   qaId?: number;
-  userId?: number;
 }
 
-const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalProps) => {
-  const { listResponseQA } = useAppSelector((state) => state.user);
-  const dispatch = useAppDispatch();
+const ListResponseQAModal = ({ container, qaId }: IListResponseQAModalProps) => {
+  const { memberDetail } = useAppSelector((state) => state.user);
 
   const columnListResponseQA: IColumn<SupportTicket>[] = [
     {
@@ -33,29 +29,29 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
     },
   ];
 
-  const handleChangePage = useCallback(
-    (page: number) => {
-      dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page }));
-    },
-    [dispatch, listResponseQA]
-  );
+  // const handleChangePage = useCallback(
+  //   (page: number) => {
+  //     dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page }));
+  //   },
+  //   [dispatch, listResponseQA]
+  // );
 
-  const handleChangeItemPerPage = useCallback(
-    (size: number, page: number) => {
-      dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page, size }));
-    },
-    [dispatch, listResponseQA]
-  );
+  // const handleChangeItemPerPage = useCallback(
+  //   (size: number, page: number) => {
+  //     dispatch(userActions.setListResponseQAFilter({ ...listResponseQA, page, size }));
+  //   },
+  //   [dispatch, listResponseQA]
+  // );
 
-  useEffect(() => {
-    dispatch(
-      userAsyncActions.getListResponseQA({
-        page: listResponseQA.page,
-        limit: listResponseQA.size,
-        id: Number(userId),
-      })
-    );
-  }, [dispatch, userId, listResponseQA.page, listResponseQA.size]);
+  // useEffect(() => {
+  //   dispatch(
+  //     userAsyncActions.getListResponseQA({
+  //       page: listResponseQA.page,
+  //       limit: listResponseQA.size,
+  //       id: Number(userId),
+  //     })
+  //   );
+  // }, [dispatch, userId, listResponseQA.page, listResponseQA.size]);
 
   return (
     <Modal className="max-h-[500px] max-w-[960px]" container={container}>
@@ -63,18 +59,21 @@ const ListResponseQAModal = ({ container, qaId, userId }: IListResponseQAModalPr
         List Response Date
       </div>
       <div className="mt-9 text-base w-full">
-        {qaId && Array.isArray(listResponseQA.data) && listResponseQA.data.length > 0 && (
-          <Table
-            columns={columnListResponseQA}
-            data={listResponseQA.data.find((item) => item.id === qaId)?.supportTickets || []}
-            displayIndexNumber={true}
-            customBodyTable="text-[15px] text-center"
-            isDisplayHeaderCenter={true}
-            handleChangePage={handleChangePage}
-            filter={{ ...listResponseQA }}
-            handleChangeItemPerPage={handleChangeItemPerPage}
-          />
-        )}
+        {qaId &&
+          Array.isArray(memberDetail?.supportTickets) &&
+          memberDetail?.supportTickets.length > 0 && (
+            <Table
+              columns={columnListResponseQA}
+              data={memberDetail?.supportTickets.filter((item) => item.id === qaId) || []}
+              displayIndexNumber={true}
+              customBodyTable="text-[15px] text-center"
+              isDisplayHeaderCenter={true}
+              showPagination={false}
+              // handleChangePage={handleChangePage}
+              // filter={{ ...listResponseQA }}
+              // handleChangeItemPerPage={handleChangeItemPerPage}
+            />
+          )}
       </div>
     </Modal>
   );

@@ -279,8 +279,10 @@ const RefOverallComponent = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        const newRegistrations = +rowItem.newRegistrations || 0;
+        const adultVerifiedCount = +rowItem.adultVerifiedCount || 0;
+        const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+        return <>{value > 0 ? shortenString(value.toFixed(2).toString(), 10, true) : "0.00"}%</>;
       },
     },
     {
@@ -496,9 +498,7 @@ const RefOverallComponent = () => {
     <AdminReferralOverallComponent />
   ) : (
     <div className="h-full pb-7 px-9 mt-3">
-      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center ">
-        Referral Stats
-      </div>
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center "></div>
       <div className="flex flex-wrap items-center border-t gap-3 pt-5">
         <SelectBox
           defaultValue={filters.languageCode}
