@@ -111,8 +111,6 @@ const SearchFilters = () => {
     fetchAutoReply();
   }, [fetchAutoReply]);
 
-  console.log(isReplyAuto);
-
   return (
     <div>
       <div className="flex flex-row items-center justify-between mb-4">
@@ -156,8 +154,6 @@ const SearchFilters = () => {
           customClassName="w-full min-w-[156px] text-[14px]"
           defaultValue={filters.status}
           onChange={(value) => {
-            console.log("Status selected:", value);
-            console.log("Status type:", typeof value);
             updateFilter({ status: value as TStatusQAFilter });
             fetchQuestionAndAnswer({
               status: value as TStatusQAFilter,

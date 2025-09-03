@@ -353,16 +353,17 @@ const adminQuestionAndAnswerSlice = createSlice({
     });
     builder.addCase(fetchQuestionAndAnswerDetail.fulfilled, (state, action) => {
       const { res } = action.payload.data;
+      const mainUpdatedAt = action.payload.data.updatedAt;
+
       state.questionAndAnswerDetail = action.payload.data;
       if (res.length) {
-        console.log(res, "res");
         const dataBodyDetail = res.map((item) => {
           return {
             id: item.id,
             status: item.status,
             response: item.response,
             createdAt: item.createdAt,
-            updatedAt: item.updatedAt,
+            updatedAt: mainUpdatedAt,
             responseCompletedTime: item.responseCompletedTime,
             admin: item.admin,
             files: item.files.map((file) => ({

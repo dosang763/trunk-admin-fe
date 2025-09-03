@@ -62,7 +62,14 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
         <div className="flex gap-2">
           <SelectBox
             defaultValue={filter.languageId}
-            options={languageManagementList.map((i) => ({ label: i.value, value: i.id }))}
+            options={
+              languageManagementList.length
+                ? [{ language: "All", id: -1 }, ...languageManagementList].map((i) => ({
+                    label: i.language,
+                    value: i.id,
+                  }))
+                : []
+            }
             onChange={(value) => onChangeFilters?.(value, "languageId")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"
