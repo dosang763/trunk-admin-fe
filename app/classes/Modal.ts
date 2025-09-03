@@ -353,7 +353,7 @@ class Modal implements IModal {
         return React.createElement<IListResponseQAModalProps>(ListResponseQAModal, {
           container,
           qaId: this._qaId,
-          userId: this._userId,
+          // userId: this._userId,
         });
       }
 
@@ -361,7 +361,7 @@ class Modal implements IModal {
         return React.createElement<IListResponseQAModalProps>(ListAdminQAModal, {
           container,
           qaId: this._qaId,
-          userId: this._userId,
+          // userId: this._userId,
         });
       }
 
