@@ -355,6 +355,7 @@ const adminQuestionAndAnswerSlice = createSlice({
       const { res } = action.payload.data;
       state.questionAndAnswerDetail = action.payload.data;
       if (res.length) {
+        console.log(res, "res");
         const dataBodyDetail = res.map((item) => {
           return {
             id: item.id,

@@ -260,7 +260,7 @@ const MemberList = () => {
       },
     },
     {
-      field: "verificationIp",
+      field: "signUpIp",
       headerName: "Verification IP",
       colSpan: 1,
       rowSpan: 1,
