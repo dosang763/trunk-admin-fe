@@ -138,14 +138,7 @@ const NewCharacterPage = () => {
             Number(result.data.data.aiWebtoonPrepareCharacterGeneratedId)
           );
           if (resImg?.data.data) {
-            setImageResult((prevImages) => {
-              const newImages = (resImg.data.data.collectionImages ?? []).filter(
-                (img) => !prevImages.includes(img)
-              );
-              const updatedImages = [...prevImages, ...newImages];
-
-              return updatedImages.slice(0, Number(numberOfImages));
-            });
+            setImageResult(resImg.data.data.collectionImages ?? []);
             if (
               resImg.data.data.collectionImages.length >= Number(numberOfImages) &&
               !hasToastDisplayed
@@ -404,7 +397,7 @@ const NewCharacterPage = () => {
                 className="relative w-[251px] cursor-pointer group"
                 onClick={() => handleImageClick(index)}
               >
-                <Image
+                <img
                   src={itemImg}
                   alt={`Generated Image ${index}`}
                   width="251px"

@@ -18,6 +18,7 @@ const nextConfig = {
       "dev-image.smiletoon.com",
       "dev-api.smiletoon.com",
       "ai-image.smiletoon.com",
+      "thumbs.dreamstime.com",
     ],
   },
   // webpack(config, { dev, isServer }) {
