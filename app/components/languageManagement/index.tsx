@@ -188,6 +188,7 @@ const LanguageManagement = () => {
             onClick={() => {
               if (item?.id) handleOpenConfirmChangeStatus(item?.id, status as STATUS);
             }}
+            disabled={item?.language === "English"}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
           </Button>
