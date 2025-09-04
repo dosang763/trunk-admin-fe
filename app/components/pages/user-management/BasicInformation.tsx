@@ -90,7 +90,7 @@ const BasicInformation = ({
           </div>
           <div
             className="self-center text-center cursor-pointer"
-            onClick={handleClickWalletIntegrationTime}
+            // onClick={handleClickWalletIntegrationTime}
           >
             {memberDetail?.recentPaymentMethod || "-"}
           </div>
