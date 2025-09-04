@@ -7,11 +7,11 @@ import { resizeTextareaByContent } from "@/app/utils/utils";
 import classNames from "classnames";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { ISyntheticImage } from "../types/SyntheticDataTypes";
+import { ISyntheticDataImagesItem } from "../types/SyntheticDataTypes";
 import { debounce } from "lodash";
 
 interface TrainingSyntheticTableProps {
-  data: ISyntheticImage[];
+  data: ISyntheticDataImagesItem[];
   isProcessing?: boolean;
   handleEditDescription?: (id: string, newDescription: string) => void;
   handleOpenConfirmDelete?: (id: string) => void;
@@ -52,7 +52,7 @@ export const TrainingSyntheticTable = memo(
       handleGenerateLabel?.(uuid);
     }, 1000);
 
-    const columnsFluxKontext: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsFluxKontext: IColumn<ISyntheticDataImagesItem>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -136,7 +136,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0].image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -145,7 +145,7 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
                 >
                   Download
                 </Button>
@@ -177,7 +177,7 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-    const columnsBLora: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsBLora: IColumn<ISyntheticDataImagesItem>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -236,7 +236,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0].image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -245,7 +245,7 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
                 >
                   Download
                 </Button>
@@ -277,7 +277,7 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-    const columnsQwenImageEdit: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsQwenImageEdit: IColumn<ISyntheticDataImagesItem>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -361,7 +361,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0].image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -370,7 +370,7 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
                 >
                   Download
                 </Button>
@@ -402,16 +402,16 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-
-
     return (
       <>
         <Table
-          columns={typeTraining === AiWebtoonSyntheticDataType.BLoraImages
-            ? columnsBLora
-            : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+          columns={
+            typeTraining === AiWebtoonSyntheticDataType.BLoraImages
+              ? columnsBLora
+              : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
               ? columnsFluxKontext
-              : columnsQwenImageEdit}
+              : columnsQwenImageEdit
+          }
           data={data}
           showPagination={false}
           displayIndexNumber={false}
@@ -427,7 +427,7 @@ export const TrainingSyntheticTable = memo(
           images={
             typeShowImage === "input_image"
               ? data.map((item) => item.image)
-              : data.map((item) => item.resultImages?.[0] || "")
+              : data.map((item) => item.resultImages?.[0].image || "")
           }
           isOpen={isModalOpen}
           onClose={() => {

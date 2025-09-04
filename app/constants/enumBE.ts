@@ -81,3 +81,9 @@ export enum Currency {
   TH = "THB", // ภาษาไทย → Thailand
   KO = "KRW", // 한국어 → Korea
 }
+
+export enum ESyntheticDataImagesItemStatus {
+  NOT_GENERATED = "not_generated",
+  GENERATING = "generating",
+  GENERATED = "generated",
+}

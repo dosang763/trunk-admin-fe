@@ -1,4 +1,7 @@
-import { EAiWebtoonSyntheticDataStatus } from "@/app/constants/enumBE";
+import {
+  EAiWebtoonSyntheticDataStatus,
+  ESyntheticDataImagesItemStatus,
+} from "@/app/constants/enumBE";
 import { IMeta } from "@/app/shared/types/type";
 
 export type IReqSyntheticData = {
@@ -27,9 +30,9 @@ export interface IResDetailStoryById extends IMeta {
 export interface IResListListSyntheticData {
   id: number;
   storyName: string;
-  fluxContextImages: ISyntheticImage[];
-  bLoraImages: ISyntheticImage[];
-  qwenImageEditImages: ISyntheticImage[];
+  fluxContextImages: ISyntheticDataImagesItem[];
+  bLoraImages: ISyntheticDataImagesItem[];
+  qwenImageEditImages: ISyntheticDataImagesItem[];
   status: EAiWebtoonSyntheticDataStatus;
   apiGenName: string | null;
   createdAt: string;
@@ -37,10 +40,17 @@ export interface IResListListSyntheticData {
   deletedAt: string | null;
 }
 
-export interface ISyntheticImage {
+export interface ISyntheticDataImagesItem {
+  uuid: string;
   image: string;
   prompt?: string;
-  resultImages?: string[];
+  resultImages: IResultImageItem[];
+  activeResultImageUuid?: string | null;
+  status: ESyntheticDataImagesItemStatus;
+}
+export interface IResultImageItem {
   uuid: string;
-  status?: string;
+  image: string;
+  prompt: string;
+  createdAt: Date;
 }

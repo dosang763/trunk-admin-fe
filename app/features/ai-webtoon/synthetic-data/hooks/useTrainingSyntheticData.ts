@@ -12,7 +12,7 @@ import { downloadImageFromUrl } from "@/app/utils/utils";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
-import { IResListListSyntheticData, ISyntheticImage } from "../types/SyntheticDataTypes";
+import { IResListListSyntheticData, ISyntheticDataImagesItem } from "../types/SyntheticDataTypes";
 import { useSynthenticUpdate } from "./useSynthenticUpdate";
 
 export const useTrainingSyntheticData = () => {
@@ -24,7 +24,7 @@ export const useTrainingSyntheticData = () => {
   // State management
   const [loading, setLoading] = useState<boolean>(false);
   const [detail, setDetail] = useState<IResListListSyntheticData | null>(null);
-  const [data, setData] = useState<ISyntheticImage[]>([]);
+  const [data, setData] = useState<ISyntheticDataImagesItem[]>([]);
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isTraining, setTraining] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -104,6 +104,9 @@ export const useTrainingSyntheticData = () => {
         image: item.image,
         uuid: item.uuid,
         prompt: item.prompt,
+        resultImages: item.resultImages,
+        activeResultImageUuid: item.activeResultImageUuid,
+        status: item.status,
       }));
 
       const res = await SyntheticDataPageService.generateImages(Number(characterId), {
@@ -136,7 +139,7 @@ export const useTrainingSyntheticData = () => {
     try {
       setIsProcessing(true);
       await Promise.all(
-        data.map((item) => downloadImageFromUrl(item.resultImages?.[0] || "", "png"))
+        data.map((item) => downloadImageFromUrl(item.resultImages?.[0].image || "", "png"))
       );
       showToast("Success", "All images downloaded successfully.", "success");
     } catch (error) {
@@ -256,8 +259,10 @@ export const useTrainingSyntheticData = () => {
             image: item.image,
             uuid: item.uuid,
             prompt: item.prompt,
+            resultImages: item.resultImages,
+            activeResultImageUuid: item.activeResultImageUuid,
+            status: item.status,
           }));
-
         const res = await SyntheticDataPageService.generateImages(Number(characterId), {
           data: paramData,
           type: typeTraining as AiWebtoonSyntheticDataType,

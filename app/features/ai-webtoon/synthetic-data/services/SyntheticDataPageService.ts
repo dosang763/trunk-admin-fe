@@ -4,7 +4,7 @@ import {
   IResDetailStoryById,
   IResListListSyntheticData,
   IResponseListSyntheticData,
-  ISyntheticImage,
+  ISyntheticDataImagesItem,
   resCreateStory,
 } from "../types/SyntheticDataTypes";
 import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
@@ -60,7 +60,7 @@ export const SyntheticDataPageService = {
   generateImages: (
     id: number,
     data: {
-      data: ISyntheticImage[];
+      data: ISyntheticDataImagesItem[];
       type: AiWebtoonSyntheticDataType;
       characterId?: number;
     },

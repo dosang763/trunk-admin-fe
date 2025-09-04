@@ -40,4 +40,5 @@ yarn-error.log*
 
 /.deploy/*
 
+# deploy file
 .deploy/deploy.tar.gz
