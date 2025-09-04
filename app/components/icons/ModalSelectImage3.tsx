@@ -158,9 +158,7 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
       const markedValue = indexes[item.imageIndex];
 
       const newList = indexes.filter((_, idx) => !indices.includes(idx));
-      const newImageIndex = newList.indexOf(markedValue) === -1
-        ? 0 : newList.indexOf(markedValue);
-
+      const newImageIndex = newList.indexOf(markedValue) === -1 ? 0 : newList.indexOf(markedValue);
 
       await Promise.all([
         AIChapterService3.deleteMultipleImageCut(Number(cutId), {
@@ -305,23 +303,21 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
         }
       });
     },
-    [setListCheckedDelete]);
-
-  const handleOpenConfirmDeleteImages = useCallback(
-    () => {
-      dispatch(
-        modalSliceActions.addToQueue({
-          type: "popup/confirm",
-          content: "Are you sure you want to delete the selected images?",
-          onActionHandler: () => handleDeleteImages(listCheckedDelete),
-          confirmText: "Delete",
-          cancelText: "Cancel",
-          customClassnameContent: "!text-[18px] text-center  whitespace-pre-wrap",
-        })
-      );
-    },
-    [dispatch, handleDeleteImages, listCheckedDelete]
+    [setListCheckedDelete]
   );
+
+  const handleOpenConfirmDeleteImages = useCallback(() => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/confirm",
+        content: "Are you sure you want to delete the selected images?",
+        onActionHandler: () => handleDeleteImages(listCheckedDelete),
+        confirmText: "Delete",
+        cancelText: "Cancel",
+        customClassnameContent: "!text-[18px] text-center  whitespace-pre-wrap",
+      })
+    );
+  }, [dispatch, handleDeleteImages, listCheckedDelete]);
 
   return (
     <>
@@ -334,7 +330,12 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
           <div className="flex justify-between mb-[10px]">
             <div className="flex gap-2">
               <Button
-                disabled={isLoading || isGenerating || (isMultipleDelete && listCheckedDelete.length === 0) || (images.length <= listCheckedDelete.length)}
+                disabled={
+                  isLoading ||
+                  isGenerating ||
+                  (isMultipleDelete && listCheckedDelete.length === 0) ||
+                  images.length <= listCheckedDelete.length
+                }
                 onClick={() => {
                   if (!isMultipleDelete) {
                     setIsMultipleDelete(true);
@@ -346,23 +347,25 @@ const ModalSelectImage: React.FC<ImageModalProps> = ({
               >
                 {isMultipleDelete ? "Delete" : "Delete Multiple"}
               </Button>
-              {isMultipleDelete && <>
-                <Button
-                  onClick={() => {
-                    if (isMultipleDelete) {
-                      setIsMultipleDelete(false);
-                      setListCheckedDelete([]);
-                    }
-                  }}
-                  disabled={isLoading || isGenerating}
-                  className={classNames(
-                    "btn btn-secondary btn-md w-[124px]",
-                    !isMultipleDelete ? "opacity-50 cursor-not-allowed" : ""
-                  )}>
-                  Un Select All
-                </Button>
-              </>
-              }
+              {isMultipleDelete && (
+                <>
+                  <Button
+                    onClick={() => {
+                      if (isMultipleDelete) {
+                        setIsMultipleDelete(false);
+                        setListCheckedDelete([]);
+                      }
+                    }}
+                    disabled={isLoading || isGenerating}
+                    className={classNames(
+                      "btn btn-secondary btn-md w-[124px]",
+                      !isMultipleDelete ? "opacity-50 cursor-not-allowed" : ""
+                    )}
+                  >
+                    Deselect All
+                  </Button>
+                </>
+              )}
             </div>
             <div>
               <input
