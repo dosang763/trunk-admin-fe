@@ -36,7 +36,7 @@ export const TABLENAME: TTabelName = {
   walletTransactionHistory: "ENE Wallet Transaction History",
   inquiryHistory: "Inquiry History",
   memberSanctions: "Member Sanctions",
-  contentHistory: "Content History",
+  contentHistory: "",
   paymentHistory: "Payment History",
 };
 

@@ -107,7 +107,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         thumbnail: episode.thumbnail,
         isEnableEpisodeString: !!episode.episodeString,
       });
-    } else if (nextEpisode) reset({ ...defaultValues, episodeNumber: nextEpisode });
+    } else if (nextEpisode) {
+      reset({ ...defaultValues, episodeNumber: nextEpisode });
+    }
   }, [nextEpisode, episode]);
 
   const rows = [

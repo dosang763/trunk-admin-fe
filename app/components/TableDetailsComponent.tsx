@@ -64,6 +64,7 @@ import { SEARCH_BY } from "../utils/enum";
 import useContentHistory from "../features/content-history/useContentHistory";
 import { contentHistoryAsyncActions } from "../features/content-history/contentHistorySlice";
 import { IContentHistoryData } from "../features/content-history/type";
+import useLanguage from "../features/admin/useLanguage";
 
 const listTypeNft = [
   { label: "All", value: "all" },
@@ -255,6 +256,8 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     filters: contentHistoryFilters,
   } = useContentHistory();
 
+  const { languageManagementList, getLanguage } = useLanguage();
+
   const { totalAmount } = useAppSelector((state) => state.activityTracking);
   const { list } = useAppSelector((state) => state.mintingPolicyConfiguration);
   const { memberSanctionsInfo, filters } = useAppSelector((state) => state.memberSanctions);
@@ -290,6 +293,19 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     }
   }, []);
 
+  useEffect(() => {
+    getLanguage();
+  }, []);
+
+  const getLanguageValue = (languageKey: string) => {
+    if (!languageKey || !languageManagementList?.length) return "-";
+
+    const upperKey = languageKey.toUpperCase();
+
+    const languageItem = languageManagementList.find((item) => item.key === upperKey);
+    return languageItem?.value || languageKey || "-";
+  };
+
   const handleClickResponseDate = useCallback(
     (qaId: number) => {
       dispatch(
@@ -315,92 +331,92 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     [dispatch]
   );
 
-  const columnNFTHistory: IColumn<INftHistory>[] = [
-    {
-      title: "Date",
-      dataIndex: "latestPossessionAt",
-      render: (text) => {
-        if (!text) return "-";
-        return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
-      },
-    },
-    {
-      title: "Type of NFT",
-      dataIndex: "typeOfNft",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{capitalizeFirstLetter(text as string)}</>;
-      },
-    },
-    {
-      title: "Img",
-      dataIndex: "thumbnailUrl",
-      render: (text) => {
-        if (!text) return "-";
-        return (
-          <div className="!my-[-19px] flex items-center justify-center">
-            <Image src={String(text)} alt={String(text)} height={42} width={42} />
-          </div>
-        );
-      },
-    },
-    {
-      title: "#NFT",
-      dataIndex: "nftId",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Type(lv)",
-      dataIndex: "type",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Memory",
-      dataIndex: "memory",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Focus",
-      dataIndex: "focus",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Endurance",
-      dataIndex: "endurance",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Luck",
-      dataIndex: "luck",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Bonus",
-      dataIndex: "bonus",
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-  ];
+  // const columnNFTHistory: IColumn<INftHistory>[] = [
+  //   {
+  //     title: "Date",
+  //     dataIndex: "latestPossessionAt",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
+  //     },
+  //   },
+  //   {
+  //     title: "Type of NFT",
+  //     dataIndex: "typeOfNft",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{capitalizeFirstLetter(text as string)}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Img",
+  //     dataIndex: "thumbnailUrl",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return (
+  //         <div className="!my-[-19px] flex items-center justify-center">
+  //           <Image src={String(text)} alt={String(text)} height={42} width={42} />
+  //         </div>
+  //       );
+  //     },
+  //   },
+  //   {
+  //     title: "#NFT",
+  //     dataIndex: "nftId",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Type(lv)",
+  //     dataIndex: "type",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Memory",
+  //     dataIndex: "memory",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Focus",
+  //     dataIndex: "focus",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Endurance",
+  //     dataIndex: "endurance",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Luck",
+  //     dataIndex: "luck",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  //   {
+  //     title: "Bonus",
+  //     dataIndex: "bonus",
+  //     render: (text) => {
+  //       if (!text) return "-";
+  //       return <>{text}</>;
+  //     },
+  //   },
+  // ];
 
   const columnNFTTransOrSalesHistory: IColumn<INftTransOrSalesHistory>[] = [
     {
@@ -826,8 +842,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
   ];
 
-  console.log("listContentHistory", listContentHistory);
-
   const columnContentHistory: IColumn<IContentHistoryData>[] = [
     {
       title: "Date",
@@ -840,24 +854,25 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "Access Type",
-      dataIndex: "accessType",
+      dataIndex: "platform",
       sortable: false,
       render: (text, item) => {
         if (!text) return "-";
-        return (
-          <Tooltip message={text as string} position="left" className="min-w-[240px]">
-            <div>{shortenString(text as string, 30)}</div>
-          </Tooltip>
-        );
+        return <div>{text === "pc" ? "PC" : "Mobile"}</div>;
       },
     },
     {
       title: "Device Type",
-      dataIndex: "deviceType",
+      dataIndex: "os",
       sortable: false,
       render: (_, item) => {
-        if (!item?.type) return "-";
-        return <div>{item?.type}</div>;
+        if (!item?.os) return "-";
+        return (
+          <div>
+            <p className="capitalize">{item?.os}</p>
+            <p className="capitalize">({item?.browser})</p>
+          </div>
+        );
       },
     },
     {
@@ -870,32 +885,57 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       },
     },
     {
-      title: "Handler",
-      dataIndex: "handler",
+      title: "Title",
+      dataIndex: "content.title",
       sortable: false,
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Response Date",
-      dataIndex: "responseDate",
-      sortable: false,
-      render: (text, item) => {
+      render: (_, item) => {
+        if (!item?.content?.title) return "-";
         return (
-          <div className="cursor-pointer" onClick={() => handleClickResponseDate(Number(item?.id))}>
-            {text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}
-          </div>
+          <Tooltip message={item?.content?.title as string} position="left">
+            {shortenString(item?.content?.title, 40)}
+          </Tooltip>
         );
       },
     },
     {
-      title: "Confirmation Date",
-      dataIndex: "confirmDate",
+      title: "Episode",
+      dataIndex: "episode.episodeNumber",
       sortable: false,
-      render: (text) => {
-        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+      render: (_, item) => {
+        if (!item?.episode?.episodeNumber) return "-";
+        return <div>{item?.episode?.episodeNumber}</div>;
+      },
+    },
+    {
+      title: "Paid/Free",
+      dataIndex: "paidFree",
+      sortable: false,
+      render: (_, item) => {
+        return <>{item?.episode?.paymentType === "paid" ? "Paid" : "Free"}</>;
+      },
+    },
+    {
+      title: "Story Author",
+      dataIndex: "content.author.name",
+      sortable: false,
+      render: (_, item) => {
+        return <>{item?.content?.author?.name}</>;
+      },
+    },
+    {
+      title: "Language",
+      dataIndex: "user.language",
+      sortable: false,
+      render: (_, item) => {
+        return <>{getLanguageValue(String(item?.user?.language))}</>;
+      },
+    },
+    {
+      title: "IP",
+      dataIndex: "ipAddress",
+      sortable: false,
+      render: (_, item) => {
+        return <>{item?.ipAddress}</>;
       },
     },
   ];
@@ -1138,7 +1178,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           break;
         case "contentHistory":
           updateContentHistoryFilter({ page, limit: size });
-          fetchContentHistory({ page, limit: size, userId: Number(id) });
+          fetchContentHistory({ ...contentHistoryFilters, page, limit: size, userId: Number(id) });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page, size }));
@@ -1583,20 +1623,16 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     contentHistoryFilters.limit,
   ]);
   // eslint-disable-next-line no-console
-  console.log(listContentHistory);
 
   return (
     <div
       className={classNames("grid grid-cols-none h-full pb-7 px-9 mt-3", {
-        "!grid-rows-[80px_1fr]":
-          tableName !== "nftTransHistory" &&
-          tableName !== "tokenList" &&
-          tableName !== "paymentHistory",
+        "!grid-rows-[80px_1fr]": tableName !== "paymentHistory" && tableName !== "contentHistory",
         "!grid-rows-[80px_126px_1fr]":
           tableName === "nftTransHistory" ||
           tableName === "tokenList" ||
-          tableName === "paymentHistory",
-        "!grid-rows-[80px_120px_1fr]": tableName === "contentHistory",
+          tableName === "paymentHistory" ||
+          tableName === "contentHistory",
       })}
     >
       <div className="flex flex-row text-[28px] leading-10 font-bold text-[#171717]/90 h-[80px] items-center">
@@ -1622,6 +1658,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
             4
           )}FLKZ, ${formatIntBalance(Number(totalAmount.spendingAndEarning.RTSpending), 4)}EP`}
         {tableName === "walletTransactionHistory" && " | Total: xx FLKZ / xx EP / xx NFT"}
+        {tableName === "contentHistory" && (
+          <>
+            Admin {">"} User Management {">"} Member list {">"} Member Details {">"} Content History
+            [{email}]
+          </>
+        )}
       </div>
       {tableName === "nftTransHistory" && (
         <div className="flex flex-col border-t gap-5 pt-3 pb-3">
@@ -1951,7 +1993,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
 
       <div className="relative flex flex-col border-t">
         <div className="w-full mt-3">
-          {tableName === "nftHistory" && (
+          {/* {tableName === "nftHistory" && (
             <Table
               displayTotal
               columns={columnNFTHistory}
@@ -1965,7 +2007,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
               handleChangeItemPerPage={handleChangeItemPerPage}
               isRevertIndexNumber
             />
-          )}
+          )} */}
           {tableName === "nftTransHistory" && (
             <Table
               displayTotal
@@ -2077,9 +2119,15 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
               isDisplayHeaderCenter={true}
               customDisplayData="flex flex-row items-center justify-center"
               handleChangePage={handleChangePage}
-              filter={{ ...contentHistoryFilters, size: contentHistoryFilters.limit }}
+              filter={{
+                ...contentHistoryFilters,
+                size: contentHistoryFilters.limit,
+                page: contentHistoryFilters.page,
+                total: listContentHistory.total,
+              }}
               handleChangeItemPerPage={handleChangeItemPerPage}
               isRevertIndexNumber={true}
+              showPagination
             />
           )}
           {tableName === "paymentHistory" && (
