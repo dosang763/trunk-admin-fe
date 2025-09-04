@@ -1707,7 +1707,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           <div className="gap-[14px] flex flex-row">
             <Input
               type="date"
-              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[140px]"
               value={paymentHistoryFilter.startDate}
               onChange={(e) => updatePaymentHistoryFilter({ startDate: e.target.value })}
               onBlur={(e) => handleBlurInputPaymentHistory(e.target.value, "startDate")}
@@ -1716,7 +1716,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
             />
             <Input
               type="date"
-              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
+              className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[140px]"
               value={paymentHistoryFilter.endDate}
               onChange={(e) => updatePaymentHistoryFilter({ endDate: e.target.value })}
               onBlur={(e) => handleBlurInputPaymentHistory(e.target.value, "endDate")}
@@ -1785,6 +1785,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
                 });
                 dispatch(transactionAsyncActions.fetchPaymentHistory(params));
               }}
+              customClassName="w-[140px]"
             />
 
             <Button
@@ -1943,7 +1944,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
                 columns={columnPaymentHistory}
                 data={paymentHistoryList}
                 customDisplayData="flex flex-row items-center justify-start"
-                customClassForWrapper="mt-2.5"
+                customClassForWrapper="mt-2.5 mb-2.5"
                 customBodyTable="text-[15px]"
                 showPagination
                 isNeedMargin={false}

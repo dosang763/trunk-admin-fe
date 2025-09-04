@@ -137,7 +137,7 @@ const AccessOnOffSetting = () => {
   }, [dispatch]);
 
   const handleOnUpdateBtnClicked = useCallback(async () => {
-    if (!fileImageLocal || accessOnOffSetting.status === STATUS.INACTIVE)
+    if (!fileImageLocal)
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/announcement",
