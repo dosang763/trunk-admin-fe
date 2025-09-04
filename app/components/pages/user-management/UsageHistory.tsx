@@ -21,16 +21,18 @@ const UsageHistory = ({ handleClickView }: Props) => {
     },
     {
       title: "Access Type",
-      dataIndex: "type",
+      dataIndex: "platform",
       render: (text) => {
-        return <>{String(text)}</>;
+        const platform = String(text);
+        return <>{platform === "pc" ? "PC" : "Mobile"}</>;
       },
     },
     {
       title: "Devices Type",
-      dataIndex: "type", // Using type as fallback since devices_type doesn't exist
+      dataIndex: "os",
       render: (text) => {
-        return <>{String(text)}</>;
+        const os = String(text);
+        return <>{os === "windows" ? "Windows" : "Mac"}</>;
       },
     },
     {
@@ -81,9 +83,9 @@ const UsageHistory = ({ handleClickView }: Props) => {
     },
     {
       title: "IP",
-      dataIndex: "id",
+      dataIndex: "ipAddress",
       render: (text) => {
-        return <>{String(text)}</>;
+        return <>{String(text) || "-"}</>;
       },
     },
   ];
@@ -96,7 +98,7 @@ const UsageHistory = ({ handleClickView }: Props) => {
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
-          // onClick={() => handleClickView?.("contentHistory")}
+          onClick={() => handleClickView?.("contentHistory")}
         >
           [View All]
         </div>

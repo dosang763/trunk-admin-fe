@@ -2,7 +2,6 @@ import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { IActiveSanction } from "../user/userAPI";
-import { TStatusQA } from "../customerService/question-answer/questionAndAnswerSlice";
 
 export interface IResponseQA {
   id: number;
@@ -171,6 +170,11 @@ export interface UserContent {
   deletedAt: null;
   type: string;
   status: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  os: string;
   lastUpdateTime: string;
   episode: Episode;
   content: Content;
@@ -198,7 +202,7 @@ export interface Episode {
   deletedAt: null;
   episodeNumber: number;
   status: string;
-  episodeString: string;
+  episodeString: null | string;
   title: string;
   expectedReleaseDate: Date;
   thumbnail: string;
@@ -206,7 +210,7 @@ export interface Episode {
   viewCount: number;
   paymentType: string;
   paymentUnit: string;
-  paymentAmount: null | string;
+  paymentAmount: null;
   bgColor: string;
   res?: IResponseQA[];
 }

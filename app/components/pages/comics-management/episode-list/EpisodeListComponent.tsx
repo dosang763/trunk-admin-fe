@@ -192,10 +192,10 @@ const EpisodeListComponent = () => {
       title: "Views",
       render: (_, item) => <>{item?.id}</>,
     },
-    {
-      title: "Purchases",
-      render: (_, item) => <>-</>,
-    },
+    // {
+    //   title: "Purchases",
+    //   render: (_, item) => <>-</>,
+    // },
     {
       title: "Author Payment Format",
       width: "200px",

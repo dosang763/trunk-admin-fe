@@ -93,7 +93,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
-          // onClick={() => handleClickView?.("paymentHistory")}
+          onClick={() => handleClickView?.("paymentHistory")}
         >
           [View All]
         </div>

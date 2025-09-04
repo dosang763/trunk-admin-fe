@@ -1,7 +1,7 @@
 export class UploadAdapter {
   private loader: any;
   private linkUrl: string;
-  xhr: XMLHttpRequest | null = null;
+  private xhr: XMLHttpRequest | null = null;
 
   constructor(loader: any, linkUrl: string) {
     this.loader = loader;
@@ -25,16 +25,19 @@ export class UploadAdapter {
     }
   }
 
-  _initRequest() {
+  private _initRequest() {
     this.xhr = new XMLHttpRequest();
     this.xhr.open("POST", this.linkUrl, true);
     this.xhr.responseType = "json";
 
-    const token = `Bearer ${localStorage.getItem("accessToken")}`;
-    this.xhr.setRequestHeader("Authorization", token);
+    const token = localStorage.getItem("accessToken");
+    if (token) {
+      this.xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    }
+    this.xhr.setRequestHeader("Accept", "application/json");
   }
 
-  _initListeners(resolve: any, reject: any, file: File) {
+  private _initListeners(resolve: any, reject: any, file: File) {
     if (!this.xhr) return;
     const xhr = this.xhr;
     const loader = this.loader;
@@ -48,22 +51,31 @@ export class UploadAdapter {
       const response = xhr.response;
       console.log("🔎 Upload response:", response);
 
-      if (!response || response.error) {
+      if (!response || response.error || !response.data) {
         return reject(response?.error?.message || errorText);
       }
 
-      if (!response || response.error) {
-        return reject(response && response.error ? response.error.message : errorText);
+      // Ưu tiên dùng publicUrl
+      let imageUrl: string | null = null;
+      if (response.data.publicUrl) {
+        imageUrl = response.data.publicUrl;
+      } else if (response.data.publicThumbnailUrl) {
+        imageUrl = response.data.publicThumbnailUrl;
+      } else if (response.data.filePath) {
+        // fallback cho trường hợp chỉ có filePath
+        imageUrl = `${process.env.NEXT_PUBLIC_API_URL}${response.data.filePath}`;
       }
-      // resolve({
-      //   default: `${response.data?.publicUrl}`,
-      // });
+
+      if (!imageUrl) {
+        return;
+      }
+
       resolve({
-        default: `${process.env.NEXT_PUBLIC_API_URL}${response.data?.filePath}`,
+        default: imageUrl, // 👈 CKEditor bắt buộc phải có key "default"
       });
     });
 
-    // progress
+    // Theo dõi tiến trình upload
     if (xhr.upload) {
       xhr.upload.addEventListener("progress", (evt: ProgressEvent) => {
         if (evt.lengthComputable) {
@@ -74,10 +86,13 @@ export class UploadAdapter {
     }
   }
 
-  _sendRequest(file: File) {
+  // Gửi file qua API
+  private _sendRequest(file: File) {
     if (!this.xhr) return;
     const data = new FormData();
+
     data.append("image", file);
+
     this.xhr.send(data);
   }
 }
