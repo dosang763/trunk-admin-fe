@@ -61,6 +61,9 @@ import { IPaymentData } from "../features/Transaction/types";
 import { formatDate } from "../utils/formatDate";
 import Link from "next/link";
 import { SEARCH_BY } from "../utils/enum";
+import useContentHistory from "../features/content-history/useContentHistory";
+import { contentHistoryAsyncActions } from "../features/content-history/contentHistorySlice";
+import { IContentHistoryData } from "../features/content-history/type";
 
 const listTypeNft = [
   { label: "All", value: "all" },
@@ -147,7 +150,7 @@ const earningAdminActions = [
 
 const AccessType = [
   { label: "All", value: "all" },
-  { label: "Mobile App", value: "mobile" },
+  { label: "Mobile", value: "mobile" },
   { label: "PC", value: "pc" },
 ];
 
@@ -244,6 +247,13 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     updateFilter: updatePaymentHistoryFilter,
     onHandleSearch,
   } = useTransaction();
+
+  const {
+    listContentHistory,
+    updateFilter: updateContentHistoryFilter,
+    onHandleSearch: fetchContentHistory,
+    filters: contentHistoryFilters,
+  } = useContentHistory();
 
   const { totalAmount } = useAppSelector((state) => state.activityTracking);
   const { list } = useAppSelector((state) => state.mintingPolicyConfiguration);
@@ -816,6 +826,80 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
   ];
 
+  console.log("listContentHistory", listContentHistory);
+
+  const columnContentHistory: IColumn<IContentHistoryData>[] = [
+    {
+      title: "Date",
+      dataIndex: "createdAt",
+      sortable: false,
+      render: (text) => {
+        if (!text) return "-";
+        return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
+      },
+    },
+    {
+      title: "Access Type",
+      dataIndex: "accessType",
+      sortable: false,
+      render: (text, item) => {
+        if (!text) return "-";
+        return (
+          <Tooltip message={text as string} position="left" className="min-w-[240px]">
+            <div>{shortenString(text as string, 30)}</div>
+          </Tooltip>
+        );
+      },
+    },
+    {
+      title: "Device Type",
+      dataIndex: "deviceType",
+      sortable: false,
+      render: (_, item) => {
+        if (!item?.type) return "-";
+        return <div>{item?.type}</div>;
+      },
+    },
+    {
+      title: "Content Type",
+      dataIndex: "contentType",
+      sortable: false,
+      render: (_, item) => {
+        const content = item?.content?.isAdult ? "Adult" : "Non-Adult";
+        return <div>{content}</div>;
+      },
+    },
+    {
+      title: "Handler",
+      dataIndex: "handler",
+      sortable: false,
+      render: (text) => {
+        if (!text) return "-";
+        return <>{text}</>;
+      },
+    },
+    {
+      title: "Response Date",
+      dataIndex: "responseDate",
+      sortable: false,
+      render: (text, item) => {
+        return (
+          <div className="cursor-pointer" onClick={() => handleClickResponseDate(Number(item?.id))}>
+            {text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}
+          </div>
+        );
+      },
+    },
+    {
+      title: "Confirmation Date",
+      dataIndex: "confirmDate",
+      sortable: false,
+      render: (text) => {
+        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+      },
+    },
+  ];
+
   const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [];
   const columnPaymentHistory: IColumn<IPaymentData>[] = [
     {
@@ -991,9 +1075,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           dispatch(userActions.setWalletTransFilter({ ...walletTransactionHistory, page }));
           break;
         case "inquiryHistory":
-        case "contentHistory":
           updateFilter({ page, limit: 1 });
           fetchQuestionAndAnswer({ page, email: email as string });
+          break;
+        case "contentHistory":
+          updateContentHistoryFilter({ page, limit: 1 });
+          fetchContentHistory({ ...contentHistoryFilters, page, limit: 1, userId: Number(id) });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page }));
@@ -1046,9 +1133,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           );
           break;
         case "inquiryHistory":
-        case "contentHistory":
           updateFilter({ page, limit: size });
           fetchQuestionAndAnswer({ page, limit: size, email: email as string });
+          break;
+        case "contentHistory":
+          updateContentHistoryFilter({ page, limit: size });
+          fetchContentHistory({ page, limit: size, userId: Number(id) });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page, size }));
@@ -1070,6 +1160,9 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       updateFilter,
       fetchQuestionAndAnswer,
       filtersQA,
+      updateContentHistoryFilter,
+      fetchContentHistory,
+      contentHistoryFilters,
     ]
   );
 
@@ -1410,7 +1503,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
         ]).then(() => setLoading(false));
         break;
       case "inquiryHistory":
-      case "contentHistory":
         Promise.all([
           dispatch(getBasicInfoMemberDetail({ id })),
           dispatch(userActivityAsyncActions.fetchUserActivityTrackingTotalAmount(Number(id))),
@@ -1422,6 +1514,19 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           }
           setLoading(false);
         });
+        break;
+      case "contentHistory":
+        Promise.all([
+          dispatch(getBasicInfoMemberDetail({ id })),
+          dispatch(
+            contentHistoryAsyncActions.fetchContentHistory({
+              ...contentHistoryFilters,
+              userId: Number(id),
+              page: contentHistoryFilters.page,
+              limit: contentHistoryFilters.limit,
+            })
+          ),
+        ]).then(() => setLoading(false));
         break;
       case "memberSanctions":
         Promise.all([
@@ -1474,7 +1579,11 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     filters.size,
     filtersQA.page,
     filtersQA.limit,
+    contentHistoryFilters.page,
+    contentHistoryFilters.limit,
   ]);
+  // eslint-disable-next-line no-console
+  console.log(listContentHistory);
 
   return (
     <div
@@ -1487,6 +1596,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           tableName === "nftTransHistory" ||
           tableName === "tokenList" ||
           tableName === "paymentHistory",
+        "!grid-rows-[80px_120px_1fr]": tableName === "contentHistory",
       })}
     >
       <div className="flex flex-row text-[28px] leading-10 font-bold text-[#171717]/90 h-[80px] items-center">
@@ -1642,10 +1752,20 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
             <Input
               type="date"
               className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
-              value={filtersQA.fromTime}
-              min={fromDatePicker(filtersQA).minDate}
-              max={fromDatePicker(filtersQA).maxDate}
-              onChange={(e) => updateFilter({ fromTime: e.target.value })}
+              value={contentHistoryFilters.startDate}
+              min={
+                fromDatePicker({
+                  fromTime: contentHistoryFilters.startDate,
+                  toTime: contentHistoryFilters.endDate,
+                }).minDate
+              }
+              max={
+                fromDatePicker({
+                  fromTime: contentHistoryFilters.startDate,
+                  toTime: contentHistoryFilters.endDate,
+                }).maxDate
+              }
+              onChange={(e) => updateContentHistoryFilter({ startDate: e.target.value })}
               onBlur={(e) => handleBlurInputQA(e.target.value, "fromTime")}
               placeholder="From"
               required={true}
@@ -1653,48 +1773,72 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
             <Input
               type="date"
               className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
-              value={filtersQA.toTime}
-              min={toDatePicker(filtersQA).minDate}
-              max={toDatePicker(filtersQA).maxDate}
-              onChange={(e) => updateFilter({ toTime: e.target.value })}
+              value={contentHistoryFilters.endDate}
+              min={
+                toDatePicker({
+                  fromTime: contentHistoryFilters.startDate,
+                  toTime: contentHistoryFilters.endDate,
+                }).minDate
+              }
+              max={
+                toDatePicker({
+                  fromTime: contentHistoryFilters.startDate,
+                  toTime: contentHistoryFilters.endDate,
+                }).maxDate
+              }
+              onChange={(e) => updateContentHistoryFilter({ endDate: e.target.value })}
               onBlur={(e) => handleBlurInputQA(e.target.value, "toTime")}
-              placeholder={filtersQA.fromTime ? "" : "To"}
+              placeholder={contentHistoryFilters.startDate ? "" : "To"}
               required={true}
             />
 
             <SelectBox
-              // defaultValue={filtersQA.accessType}
+              defaultValue={contentHistoryFilters.accessType}
               options={AccessType}
-              // onChange={(value) => updateFilter({ accessType: value })}
+              onChange={(value) => updateContentHistoryFilter({ accessType: value as any })}
               customClassName="text-[14px]"
             />
             <SelectBox
-              // defaultValue={filtersQA.contentType}
+              defaultValue={contentHistoryFilters.contentType}
               options={ContentType}
-              // onChange={(value) => updateFilter({ contentType: value })}
+              onChange={(value) => updateContentHistoryFilter({ contentType: value as any })}
               customClassName="text-[14px]"
             />
             <SelectBox
-              // defaultValue={filtersQA.paidType}
+              defaultValue={contentHistoryFilters.paidFree}
               options={PaidType}
-              // onChange={(value) => updateFilter({ paidType: value })}
+              onChange={(value) => updateContentHistoryFilter({ paidFree: value as any })}
               customClassName="text-[14px]"
             />
             <SelectBox
-              // defaultValue={filtersQA.selectType}
+              defaultValue={contentHistoryFilters.searchBy}
               options={SelectType}
-              // onChange={(value) => updateFilter({ selectType: value })}
+              onChange={(value) => updateContentHistoryFilter({ searchBy: value as any })}
               customClassName="text-[14px]"
             />
             <SearchTerm
-              handleChangeInput={(value) => updateFilter({ keyword: value })}
+              handleChangeInput={(value) => updateContentHistoryFilter({ search: value })}
               placeHolder="Search"
-              defaultValue={filtersQA.keyword}
-              handleEnterSearch={handleClickTokenListSearch}
+              defaultValue={contentHistoryFilters.search}
+              handleEnterSearch={() => {
+                const params = removeEmptyElementFromObj({
+                  ...contentHistoryFilters,
+                  userId: Number(id),
+                  page: 1,
+                });
+                dispatch(contentHistoryAsyncActions.fetchContentHistory(params));
+              }}
             />
             <Button
               className="btn btn-primary btn-md w-[89px]"
-              onClick={handleClickTokenListSearch}
+              onClick={() => {
+                const params = removeEmptyElementFromObj({
+                  ...contentHistoryFilters,
+                  userId: Number(id),
+                  page: 1,
+                });
+                dispatch(contentHistoryAsyncActions.fetchContentHistory(params));
+              }}
             >
               Search
             </Button>
@@ -1926,14 +2070,14 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           {tableName === "contentHistory" && (
             <Table
               displayTotal
-              columns={columnInquiryHistory}
-              data={listQuestion || []}
+              columns={columnContentHistory}
+              data={listContentHistory.data}
               displayIndexNumber={true}
               customBodyTable="text-[15px]"
               isDisplayHeaderCenter={true}
               customDisplayData="flex flex-row items-center justify-center"
               handleChangePage={handleChangePage}
-              filter={{ ...filtersQA, size: filtersQA.limit }}
+              filter={{ ...contentHistoryFilters, size: contentHistoryFilters.limit }}
               handleChangeItemPerPage={handleChangeItemPerPage}
               isRevertIndexNumber={true}
             />
