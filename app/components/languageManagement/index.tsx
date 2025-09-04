@@ -16,6 +16,7 @@ import {
 } from "@/app/features/admin/languageManagementSlice";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import SelectBox from "../bases/SelectBox";
+import _ from "lodash";
 
 const LanguageManagement = () => {
   const dispatch = useAppDispatch();
@@ -30,12 +31,13 @@ const LanguageManagement = () => {
     };
   });
 
-  const CurrencyOptions = fetchListLanguageSupport.map((item) => {
-    return {
+  const CurrencyOptions = _.uniqBy(
+    fetchListLanguageSupport.map((item) => ({
       label: item.currency,
       value: item.currency,
-    };
-  });
+    })),
+    "value"
+  );
 
   const columns: IColumn<ILanguageManagementState>[] = [
     {
