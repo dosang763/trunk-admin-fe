@@ -498,7 +498,10 @@ const RefOverallComponent = () => {
     <AdminReferralOverallComponent />
   ) : (
     <div className="h-full pb-7 px-9 mt-3">
-      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center "></div>
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center ">
+        Referral Stats
+      </div>
+
       <div className="flex flex-wrap items-center border-t gap-3 pt-5">
         <SelectBox
           defaultValue={filters.languageCode}

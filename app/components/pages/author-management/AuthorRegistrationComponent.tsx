@@ -31,6 +31,8 @@ const AuthorRegistrationComponent = () => {
                 : err?.response?.data?.type ===
                   "webtoon-author/user-is-already-registered-with-another-author"
                 ? "User is already registered with another author"
+                : err?.response?.data?.key === "author_already_exists"
+                ? "Author already exists"
                 : "Create Author Failed",
             type: "danger",
           })
