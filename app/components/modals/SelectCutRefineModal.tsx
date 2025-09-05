@@ -72,8 +72,6 @@ const SelectCutRefineModal: React.FC<SelectCutRefineModalProps> = ({
   if (!isOpen) return null;
   let displayIndex = 0;
 
-  console.log(listGenerated);
-
   return (
     <ModalUI
       isOpen={isOpen}
@@ -118,7 +116,7 @@ const SelectCutRefineModal: React.FC<SelectCutRefineModalProps> = ({
                 >
                   <div className="flex flex-col rounded-lg max-w-[1440px] m-auto p-2">
                     <Button
-                      onClick={() => handleSelectAll(item.cutImages || [])}
+                      onClick={() => handleSelectAll(item.cutImages.map((img) => img.image) || [])}
                       className="btn btn-primary btn-md w-[124px] mb-2"
                     >
                       Select All
@@ -127,16 +125,16 @@ const SelectCutRefineModal: React.FC<SelectCutRefineModalProps> = ({
                       {item.cutImages?.map((img) => (
                         <div
                           className={"relative w-[170px] cursor-pointer group "}
-                          key={img}
-                          onClick={() => handleImageSelect(img)}
+                          key={img.image}
+                          onClick={() => handleImageSelect(img.image)}
                         >
                           <div
                             className={`w-[163px] h-[163px] object-cover rounded-lg border overflow-hidden ${
-                              localSelectedImages.includes(img) ? "border-primary" : ""
+                              localSelectedImages.includes(img.image) ? "border-primary" : ""
                             }`}
                           >
                             <Image
-                              src={img}
+                              src={img.image}
                               alt={""}
                               width={163}
                               height={163}
@@ -144,7 +142,7 @@ const SelectCutRefineModal: React.FC<SelectCutRefineModalProps> = ({
                             />
                           </div>
 
-                          {localSelectedImages.includes(img) ? (
+                          {localSelectedImages.includes(img.image) ? (
                             <div className="flex justify-center items-center gap-[6px] mt-[10px]">
                               <CheckedSumIcon />
                             </div>

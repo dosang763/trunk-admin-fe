@@ -705,8 +705,6 @@ const TrainingTable = memo(
       }
     };
 
-    console.log(isProcessing, "aa");
-
     useEffect(() => {
       data.forEach((item) => {
         const textarea = refs.current[item.id];

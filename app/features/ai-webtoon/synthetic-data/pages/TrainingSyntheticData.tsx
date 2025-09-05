@@ -6,6 +6,7 @@ import { useAppDispatch } from "@/app/hooks/common";
 import { useCallback, useMemo } from "react";
 import { TrainingSyntheticTable } from "../components/TrainingSyntheticTable";
 import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
+import ModalSelectImageSynthenticData from "../components/ModalSelectImageSynthenticData";
 
 const TrainingBLoraPageAddCharacter: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -148,6 +149,12 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           Go Back
         </Button>
       </div>
+
+      <ModalSelectImageSynthenticData
+        isOpen={false}
+        onClose={() => console.log("11111111111111")}
+        onSave={() => console.log("11111111111111111")}
+      />
     </div>
   );
 };

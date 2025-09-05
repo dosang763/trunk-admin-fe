@@ -407,8 +407,6 @@ export const useTextItemManagement = (
     );
   }, [selectedItemIndex, listItem, setPositionListForm, scale]);
 
-  console.log(listItem);
-
   // Effect for handling text selection
   useEffect(() => {
     if (!fabricCanvasRef.current) return;

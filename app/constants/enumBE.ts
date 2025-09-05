@@ -87,3 +87,9 @@ export enum ESyntheticDataImagesItemStatus {
   GENERATING = "generating",
   GENERATED = "generated",
 }
+
+export enum EPrepareCharacterGeneratedColumnFilter {
+  COLLECTION_IMAGES = "collectionImages",
+  EDIT_IMAGES = "editImages",
+  CUT_IMAGES = "cutImages",
+}
