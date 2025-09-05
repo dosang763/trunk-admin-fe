@@ -3,7 +3,10 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
-import { IGeneratedPrepare } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import {
+  IGeneratedPrepare,
+  IImageInfo,
+} from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -11,7 +14,7 @@ import { Button } from "./bases/Button";
 import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import LoadingIcon from "./icons/LoadingIcon";
-import ImageSliderModal from "./modals/ImageSliderModal";
+import ImageInfoSliderModal from "./modals/ImageInfoSliderModal";
 import SelectCutModal from "./modals/SelectCutModal";
 
 const CutCharacterPage = () => {
@@ -27,10 +30,10 @@ const CutCharacterPage = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [cutImages, setCutImages] = useState<string[]>([]);
+  const [cutImages, setCutImages] = useState<IImageInfo[]>([]);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [modalResetTrigger, setModalResetTrigger] = useState(false);
-  const [allCutImages, setAllCutImages] = useState<string[]>([]);
+  const [allCutImages, setAllCutImages] = useState<IImageInfo[]>([]);
   const [previousCutLength, setPreviousCutLength] = useState(0);
 
   const handleTabChange = (tab: string) => {
@@ -245,7 +248,7 @@ const CutCharacterPage = () => {
               onClick={() => handleImageClick(index)}
             >
               <Image
-                src={image}
+                src={image.image}
                 alt={`Cut image ${index + 1}`}
                 width={163}
                 height={163}
@@ -262,7 +265,7 @@ const CutCharacterPage = () => {
         resetSelection={resetModalSelection}
         modalResetTrigger={modalResetTrigger}
       />
-      <ImageSliderModal
+      <ImageInfoSliderModal
         images={cutImages}
         isOpen={isModalSliderOpen}
         onClose={handleCloseModalSlider}

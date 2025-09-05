@@ -74,8 +74,8 @@ export interface IResDataPrepareCharacter {
   adminId: number;
   prompt: string;
   collectionImages: string[];
-  cutImages: string[];
-  editImages: string[];
+  cutImages: ICutImageItem[];
+  editImages: IEditImageItem[];
   numberOfImages: number;
   createdAt: Date;
   updatedAt: Date;
@@ -91,8 +91,6 @@ export interface IGeneratedPrepare {
   adminId: number;
   prompt: string;
   collectionImages: string[];
-  cutImages: string[] | null;
-  editImages: string[] | null;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
@@ -101,6 +99,21 @@ export interface IGeneratedPrepare {
   loraStrength: number | string;
   model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
   seed?: string | null;
+  cutImages: ICutImageItem[];
+  editImages: IEditImageItem[];
+}
+
+export interface ICutImageItem {
+  uuid: string;
+  image: string;
+  createdAt: Date;
+}
+
+export interface IEditImageItem {
+  uuid: string;
+  image: string;
+  prompt: string;
+  createdAt: Date;
 }
 
 export interface Admin {
@@ -122,8 +135,8 @@ export interface AIWebtoonCharacter {
 }
 export interface IReqSaveGeneratedPrepareCharacter {
   collectionImages: string[];
-  cutImages: string[];
-  editImages: string[];
+  cutImages: ICutImageItem[];
+  editImages: IEditImageItem[];
 }
 export interface IResCutImage {
   collectionImage: string[];
@@ -154,4 +167,9 @@ export interface IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem> e
 export interface IResPrepareCharacterAllItem {
   id: number;
   name: string;
+}
+
+export interface IImageInfo {
+  image: string;
+  info?: string;
 }

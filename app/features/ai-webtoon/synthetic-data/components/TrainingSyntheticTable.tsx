@@ -136,7 +136,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0].image || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -145,7 +145,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -236,7 +238,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0].image || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -245,7 +247,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -361,7 +365,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0].image || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -370,7 +374,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item.resultImages?.[0].image.toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -427,7 +433,7 @@ export const TrainingSyntheticTable = memo(
           images={
             typeShowImage === "input_image"
               ? data.map((item) => item.image)
-              : data.map((item) => item.resultImages?.[0].image || "")
+              : data.map((item) => item.resultImages?.[0]?.image || "")
           }
           isOpen={isModalOpen}
           onClose={() => {

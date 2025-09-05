@@ -3,9 +3,13 @@ import moment from "moment";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
+import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
+  ICutImageItem,
+  IEditImageItem,
   IGeneratedPrepare,
+  IImageInfo,
   IReqSaveGeneratedPrepareCharacter,
 } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
@@ -16,8 +20,7 @@ import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import FolderIcon from "./icons/FolderIcon";
 import LoadingIcon from "./icons/LoadingIcon";
-import ImageSliderModal from "./modals/ImageSliderModal";
-import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
+import ImageInfoSliderModal from "./modals/ImageInfoSliderModal";
 
 const GeneratedCharacter = () => {
   const router = useRouter();
@@ -31,7 +34,7 @@ const GeneratedCharacter = () => {
   const [isDataChanged, setIsDataChanged] = useState(false);
   const [isModalSliderOpen, setIsModalSliderOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [currentImages, setCurrentImages] = useState<string[]>([]);
+  const [currentImages, setCurrentImages] = useState<IImageInfo[]>([]);
 
   const getListGenerated = useCallback(async () => {
     const res = await AiCharacterService.getListGeneratedPrepareCharacter(Number(idCharacter));
@@ -65,8 +68,8 @@ const GeneratedCharacter = () => {
   const handleSaveCharacter = async (
     id: number,
     collectionImages: string[],
-    cutImages: string[],
-    editImages: string[]
+    cutImages: ICutImageItem[],
+    editImages: IEditImageItem[]
   ) => {
     try {
       const data: IReqSaveGeneratedPrepareCharacter = {
@@ -125,13 +128,13 @@ const GeneratedCharacter = () => {
           case "cut":
             return {
               ...item,
-              cutImages: item.cutImages?.filter((img) => img !== imageUrl) ?? [],
+              cutImages: item.cutImages?.filter((item) => item.image !== imageUrl) ?? [],
             };
 
           case "edit":
             return {
               ...item,
-              editImages: item.editImages?.filter((img) => img !== imageUrl) ?? [],
+              editImages: item.editImages?.filter((item) => item.image !== imageUrl) ?? [],
             };
 
           default:
@@ -151,8 +154,8 @@ const GeneratedCharacter = () => {
     }
   };
 
-  const handleImageClick = (images: string[], index: number) => {
-    setCurrentImages(images);
+  const handleImageClick = (images: IImageInfo[], index: number) => {
+    setCurrentImages(images.map((item) => ({ ...item })));
     setCurrentImageIndex(index);
     setIsModalSliderOpen(true);
   };
@@ -259,7 +262,12 @@ const GeneratedCharacter = () => {
                                 width={163}
                                 height={163}
                                 className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
-                                onClick={() => handleImageClick(item.collectionImages, index)}
+                                onClick={() =>
+                                  handleImageClick(
+                                    item.collectionImages.map((img) => ({ image: img })),
+                                    index
+                                  )
+                                }
                               />
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
@@ -282,22 +290,24 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.cutImages.map((img, index) => (
-                            <div
-                              className="relative w-[170px] cursor-pointer group"
-                              key={img + index + item.id}
-                            >
+                            <div className="relative w-[170px] cursor-pointer group" key={img.uuid}>
                               <Image
-                                src={img}
+                                src={img.image}
                                 alt={""}
                                 width={163}
                                 height={163}
                                 className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
-                                onClick={() => handleImageClick(item.cutImages || [], index)}
+                                onClick={() =>
+                                  handleImageClick(
+                                    item.cutImages.map((img) => ({ image: img.image })),
+                                    index
+                                  )
+                                }
                               />
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("cut", img, item.id)}
+                                  onClick={() => handleDeleteImage("cut", img.image, item.id)}
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -314,22 +324,27 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.editImages.map((img, index) => (
-                            <div
-                              className="relative w-[170px] cursor-pointer group"
-                              key={img + index + item.id}
-                            >
+                            <div className="relative w-[170px] cursor-pointer group" key={img.uuid}>
                               <Image
-                                src={img}
+                                src={img.image}
                                 alt={""}
                                 width={163}
                                 height={163}
                                 className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
-                                onClick={() => handleImageClick(item.editImages || [], index)}
+                                onClick={() =>
+                                  handleImageClick(
+                                    item.editImages.map((img) => ({
+                                      image: img.image,
+                                      info: img.prompt,
+                                    })) || [],
+                                    index
+                                  )
+                                }
                               />
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("edit", img, item.id)}
+                                  onClick={() => handleDeleteImage("edit", img.image, item.id)}
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -367,7 +382,7 @@ const GeneratedCharacter = () => {
           )}
         </div>
       </div>
-      <ImageSliderModal
+      <ImageInfoSliderModal
         images={currentImages}
         isOpen={isModalSliderOpen}
         onClose={handleCloseModalSlider}

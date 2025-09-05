@@ -67,8 +67,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
   return (
     <div className="h-full pb-7 px-9">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">
-        Admin {">"} AI Webtoon {">"} Synthetic Data {">"} {detail?.storyName} {">"}{" "}
-        {showTitle}
+        Admin {">"} AI Webtoon {">"} Synthetic Data {">"} {detail?.storyName} {">"} {showTitle}
       </div>
 
       <div className="flex items-baseline justify-between mt-[10px] mb-[21px]">
@@ -98,11 +97,22 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
             onClick={handleDownloadAll}
-            disabled={isUploading || isProcessing || !data.some(
-              (item) => Array.isArray(item.resultImages) && item.resultImages.length > 0
-            )}
+            disabled={
+              isUploading ||
+              isProcessing ||
+              !data.some((item) => Array.isArray(item.resultImages) && item.resultImages.length > 0)
+            }
           >
             <div className="text-sm">Download All</div>
+          </Button>
+          <Button
+            className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+            // onClick={handleDownloadAll}
+            // disabled={isUploading || isProcessing || !data.some(
+            //   (item) => Array.isArray(item.resultImages) && item.resultImages.length > 0
+            // )}
+          >
+            <div className="text-sm">Select Image</div>
           </Button>
           <Button
             onClick={handleUpload}
