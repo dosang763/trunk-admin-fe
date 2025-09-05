@@ -124,9 +124,13 @@ const ImageInfoSliderModal: React.FC<ImageInfoSliderModalProps> = ({
                   }}
                 />
                 {item.info && (
-                  <div className="mt-2 text-center">
-                    <div>Info</div>
-                    <div className="text-sm font-semibold">{item.info}</div>
+                  <div className="mt-2">
+                    <label className="block text-[16px] font-bold mt-[11px]">
+                      Character Prompt:
+                    </label>
+                    <div className="p-3 border rounded-md w-full mt-[10px] border-[#D9D9D9] overflow-hidden resize-none min-h-[100px]">
+                      {item.info}
+                    </div>
                   </div>
                 )}
               </div>

@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
+  IEditImageItem,
   IGeneratedPrepare,
   IImageInfo,
 } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
@@ -32,7 +33,7 @@ const EditCharacterPage = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [promptCharacter, setPromptCharacter] = useState<string>("");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [editImages, setEditImages] = useState<IImageInfo[]>([]);
+  const [editImages, setEditImages] = useState<IEditImageItem[]>([]);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [modalResetTrigger, setModalResetTrigger] = useState(false);
   const [alleditImages, setAllEditImages] = useState<IImageInfo[]>([]);
@@ -283,7 +284,10 @@ const EditCharacterPage = () => {
         modalResetTrigger={modalResetTrigger}
       />
       <ImageInfoSliderModal
-        images={editImages}
+        images={editImages.map((img) => ({
+          image: img.image,
+          info: img?.prompt || "",
+        }))}
         isOpen={isModalSliderOpen}
         onClose={handleCloseModalSlider}
         startIndex={currentImageIndex}
