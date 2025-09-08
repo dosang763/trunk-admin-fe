@@ -89,7 +89,7 @@ const SearchFilter = () => {
         categoryId: filters.categoryId === -1 ? undefined : filters.categoryId,
       });
       return {
-        total: res.data.data.pagination.total,
+        total: res.data.data.total,
         data: res.data.data.data.map((item) => {
           return item.title;
         }),
