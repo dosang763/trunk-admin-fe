@@ -18,7 +18,10 @@ export interface resCreateStory {
 export interface IResponseListSyntheticData<IResListListSyntheticData> extends IMeta {
   data: {
     data: IResListListSyntheticData[];
-    pagination: IPagination;
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
   };
 }
 export interface ResultImage {
