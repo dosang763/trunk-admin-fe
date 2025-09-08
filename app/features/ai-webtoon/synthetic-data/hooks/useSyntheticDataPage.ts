@@ -1,12 +1,12 @@
 import { PAGE_LIMIT_ADMIN_COMPANY } from "@/app/constants/constant";
+import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import Cookies from "js-cookie";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
 import { IResListListSyntheticData } from "../types/SyntheticDataTypes";
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
-import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 
 interface Filters {
   page: number;

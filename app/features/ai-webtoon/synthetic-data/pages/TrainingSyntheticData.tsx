@@ -4,9 +4,9 @@ import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch } from "@/app/hooks/common";
 import { useCallback, useMemo } from "react";
+import ModalSelectImageSynthenticData from "../components/ModalSelectImageSynthenticData";
 import { TrainingSyntheticTable } from "../components/TrainingSyntheticTable";
 import { useTrainingSyntheticData } from "../hooks/useTrainingSyntheticData";
-import ModalSelectImageSynthenticData from "../components/ModalSelectImageSynthenticData";
 
 const TrainingBLoraPageAddCharacter: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -19,6 +19,8 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     characterOptions,
     selectedCharacterId,
     typeTraining,
+    openModalSelectImage,
+    setOpenModalSelectImage,
     handleGenerateAll,
     handleDownloadAll,
     handleUpload,
@@ -31,7 +33,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
-    (uuid: string) => {
+    (id: number) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
@@ -42,7 +44,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
               Do you want to implement this action?
             </div>
           ),
-          onActionHandler: () => handleRemoveImage(uuid),
+          onActionHandler: () => handleRemoveImage(id),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "!text-[18px] text-center  whitespace-pre-wrap",
@@ -108,7 +110,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           </Button>
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-            // onClick={handleDownloadAll}
+            onClick={() => setOpenModalSelectImage(true)}
             // disabled={isUploading || isProcessing || !data.some(
             //   (item) => Array.isArray(item.resultImages) && item.resultImages.length > 0
             // )}
@@ -151,8 +153,8 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
       </div>
 
       <ModalSelectImageSynthenticData
-        isOpen={false}
-        onClose={() => console.log("11111111111111")}
+        isOpen={openModalSelectImage}
+        onClose={() => setOpenModalSelectImage(false)}
         onSave={() => console.log("11111111111111111")}
       />
     </div>

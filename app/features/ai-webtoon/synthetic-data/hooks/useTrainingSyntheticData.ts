@@ -12,7 +12,7 @@ import { downloadImageFromUrl } from "@/app/utils/utils";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
-import { IResListListSyntheticData, ISyntheticDataImagesItem } from "../types/SyntheticDataTypes";
+import { IResDetailStoryByIdData, SyntheticDataImage } from "../types/SyntheticDataTypes";
 import { useSynthenticUpdate } from "./useSynthenticUpdate";
 
 export const useTrainingSyntheticData = () => {
@@ -23,13 +23,14 @@ export const useTrainingSyntheticData = () => {
 
   // State management
   const [loading, setLoading] = useState<boolean>(false);
-  const [detail, setDetail] = useState<IResListListSyntheticData | null>(null);
-  const [data, setData] = useState<ISyntheticDataImagesItem[]>([]);
+  const [detail, setDetail] = useState<IResDetailStoryByIdData | null>(null);
+  const [data, setData] = useState<SyntheticDataImage[]>([]);
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isTraining, setTraining] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [characterOptions, setCharacterOptions] = useState<TOption[]>([]);
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
+  const [openModalSelectImage, setOpenModalSelectImage] = useState<boolean>(false);
 
   // Show toast message
   const showToast = useCallback(
@@ -52,13 +53,21 @@ export const useTrainingSyntheticData = () => {
         if (showLoading) setLoading(true);
         const res = await SyntheticDataPageService.getDetailStoryById(Number(characterId));
         setDetail(res.data.data);
-        setData(
-          typeTraining === AiWebtoonSyntheticDataType.BLoraImages
-            ? res.data.data.bLoraImages
-            : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
-            ? res.data.data.fluxContextImages
-            : res.data.data.qwenImageEditImages
-        );
+        let dataResult: SyntheticDataImage[] = [];
+        switch (typeTraining) {
+          case AiWebtoonSyntheticDataType.BLoraImages:
+            dataResult = res.data.data.bLoraImages || [];
+            break;
+          case AiWebtoonSyntheticDataType.FluxContextImages:
+            dataResult = res.data.data.fluxContextImages || [];
+            break;
+          case AiWebtoonSyntheticDataType.QwenImageEditImages:
+            dataResult = res.data.data.qwenImageEditImages || [];
+            break;
+          default:
+            dataResult = [];
+        }
+        setData(dataResult);
       } catch (error) {
         console.error("Error fetching story list:", error);
       } finally {
@@ -101,12 +110,9 @@ export const useTrainingSyntheticData = () => {
     try {
       setIsProcessing(true);
       const paramData = data.map((item) => ({
+        id: item.id,
         image: item.image,
-        uuid: item.uuid,
         prompt: item.prompt,
-        resultImages: item.resultImages,
-        activeResultImageUuid: item.activeResultImageUuid,
-        status: item.status,
       }));
 
       const res = await SyntheticDataPageService.generateImages(Number(characterId), {
@@ -223,12 +229,12 @@ export const useTrainingSyntheticData = () => {
 
   // Handle image removal
   const handleRemoveImage = useCallback(
-    async (uuid: string) => {
+    async (id: number) => {
       try {
         setIsProcessing(true);
         await SyntheticDataPageService.deleteStory(Number(characterId), {
           type: typeTraining as AiWebtoonSyntheticDataType,
-          uuid,
+          id,
         });
         fetchDetailStory(false);
         showToast("Success", "Removed image successfully.", "success");
@@ -243,25 +249,22 @@ export const useTrainingSyntheticData = () => {
   );
 
   // Handle description editing
-  const handleEditDescription = useCallback((uuid: string, newDescription: string) => {
+  const handleEditDescription = useCallback((id: number, newDescription: string) => {
     setData((images) =>
-      images.map((img) => (img.uuid === uuid ? { ...img, prompt: newDescription } : img))
+      images.map((img) => (img.id === id ? { ...img, prompt: newDescription } : img))
     );
   }, []);
 
   // Handle label generation
   const handleGenerateLabel = useCallback(
-    async (uuid: string) => {
+    async (id: number) => {
       try {
         const paramData = data
-          .filter((item) => item.uuid === uuid)
+          .filter((item) => item.id === id)
           .map((item) => ({
             image: item.image,
-            uuid: item.uuid,
+            id: item.id,
             prompt: item.prompt,
-            resultImages: item.resultImages,
-            activeResultImageUuid: item.activeResultImageUuid,
-            status: item.status,
           }));
         const res = await SyntheticDataPageService.generateImages(Number(characterId), {
           data: paramData,
@@ -330,6 +333,8 @@ export const useTrainingSyntheticData = () => {
     selectedCharacterId,
     typeTraining: typeTraining as AiWebtoonSyntheticDataType,
     characterId: Number(characterId),
+    openModalSelectImage,
+    setOpenModalSelectImage,
 
     // Handlers
     handleGenerateAll,

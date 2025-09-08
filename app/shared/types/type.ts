@@ -5,6 +5,13 @@ export interface IMeta {
   timestamp: string;
 }
 
+export interface IPagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 export interface IData<Data> extends IMeta {
   data: Data;
   allUsersEmailId?: Array<{

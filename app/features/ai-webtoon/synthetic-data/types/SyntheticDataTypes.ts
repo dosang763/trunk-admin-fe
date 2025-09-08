@@ -1,12 +1,14 @@
 import {
+  AiWebtoonSyntheticDataType,
   EAiWebtoonSyntheticDataStatus,
   ESyntheticDataImagesItemStatus,
 } from "@/app/constants/enumBE";
-import { IMeta } from "@/app/shared/types/type";
+import { IMeta, IPagination } from "@/app/shared/types/type";
 
 export type IReqSyntheticData = {
   page: number;
   limit: number;
+  type?: AiWebtoonSyntheticDataType;
 };
 
 export interface resCreateStory {
@@ -16,41 +18,92 @@ export interface resCreateStory {
 export interface IResponseListSyntheticData<IResListListSyntheticData> extends IMeta {
   data: {
     data: IResListListSyntheticData[];
-    page: number;
-    size: number;
-    totalPage: number;
-    total: number;
+    pagination: IPagination;
   };
+}
+export interface ResultImage {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  aiWebtoonSyntheticDataImageId: number;
+  image: string;
+  prompt: string;
+}
+
+export interface SyntheticDataImage {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  aiWebtoonSyntheticDataId: number;
+  type: AiWebtoonSyntheticDataType;
+  image: string;
+  prompt: string;
+  activeResultImageId: number | null;
+  status: EAiWebtoonSyntheticDataStatus;
+  resultImages: ResultImage[];
+  activeResultImage: ResultImage | null;
+}
+export interface IResDetailStoryByIdData {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  storyName: string;
+  qwenImageEditImagesStatus: EAiWebtoonSyntheticDataStatus;
+  fluxContextImagesStatus: EAiWebtoonSyntheticDataStatus;
+  bLoraImagesStatus: EAiWebtoonSyntheticDataStatus;
+  qwenImageEditImages?: SyntheticDataImage[];
+  fluxContextImages?: SyntheticDataImage[];
+  bLoraImages?: SyntheticDataImage[];
 }
 
 export interface IResDetailStoryById extends IMeta {
-  data: IResListListSyntheticData;
+  data: IResDetailStoryByIdData;
 }
 
 export interface IResListListSyntheticData {
   id: number;
-  storyName: string;
-  fluxContextImages: ISyntheticDataImagesItem[];
-  bLoraImages: ISyntheticDataImagesItem[];
-  qwenImageEditImages: ISyntheticDataImagesItem[];
-  status: EAiWebtoonSyntheticDataStatus;
-  apiGenName: string | null;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
+  storyName: string;
+  qwenImageEditImagesStatus: EAiWebtoonSyntheticDataStatus;
+  fluxContextImagesStatus: EAiWebtoonSyntheticDataStatus;
+  bLoraImagesStatus: EAiWebtoonSyntheticDataStatus;
+  qwenImageEditImagesCount: number;
+  fluxContextImagesCount: number;
+  bLoraImagesCount: number;
 }
 
 export interface ISyntheticDataImagesItem {
-  uuid: string;
+  id: number;
   image: string;
   prompt?: string;
-  resultImages: IResultImageItem[];
-  activeResultImageUuid?: string | null;
-  status: ESyntheticDataImagesItemStatus;
+  resultImages?: IResultImageItem[];
+  activeResultImageId?: string | null;
+  status?: ESyntheticDataImagesItemStatus;
+  activeResultImage?: ResultImage | null;
 }
 export interface IResultImageItem {
-  uuid: string;
+  id: string;
   image: string;
   prompt: string;
   createdAt: Date;
+}
+export interface IDataResultImage {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  aiWebtoonSyntheticDataImageId: number;
+  image: string;
+  prompt: string;
+}
+export interface IResResultImage<IDataResultImage> extends IMeta {
+  data: {
+    data: IDataResultImage[];
+    pagination: IPagination;
+  };
 }
