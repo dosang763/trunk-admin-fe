@@ -1,8 +1,9 @@
-import { IPagination } from "@/app/shared/types/type";
-
 export interface ICategoriesData {
   data: ICategories[];
-  pagination: IPagination;
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface ICategories {

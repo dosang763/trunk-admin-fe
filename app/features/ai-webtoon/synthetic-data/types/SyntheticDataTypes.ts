@@ -3,7 +3,7 @@ import {
   EAiWebtoonSyntheticDataStatus,
   ESyntheticDataImagesItemStatus,
 } from "@/app/constants/enumBE";
-import { IMeta, IPagination } from "@/app/shared/types/type";
+import { IMeta } from "@/app/shared/types/type";
 
 export type IReqSyntheticData = {
   page: number;
@@ -107,6 +107,9 @@ export interface IDataResultImage {
 export interface IResResultImage<IDataResultImage> extends IMeta {
   data: {
     data: IDataResultImage[];
-    pagination: IPagination;
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
   };
 }

@@ -1,8 +1,9 @@
-import { IPagination } from "@/app/shared/types/type";
-
 export interface IFaqData {
   data: IFaq[];
-  pagination: IPagination;
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface IFaq {
