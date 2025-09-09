@@ -139,8 +139,8 @@ const faqSlice = createSlice({
     builder
       .addCase(fetchPostList.fulfilled, (state, action) => {
         state.listFaq = action.payload.data;
-        state.filters.total = action.payload.pagination.total;
-        state.filters.totalPage = action.payload.pagination.totalPages;
+        state.filters.total = action.payload.total;
+        state.filters.totalPage = action.payload.totalPages;
         state.loading = false;
       })
       .addCase(fetchPostList.rejected, (state) => {

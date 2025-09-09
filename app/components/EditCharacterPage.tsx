@@ -3,17 +3,22 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
-import { IGeneratedPrepare } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import {
+  IEditImageItem,
+  IGeneratedPrepare,
+  IImageInfo,
+} from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 // import { modalSliceActions } from "../features/modal/modal";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
+import { resizeTextareaByContent } from "../utils/utils";
 import { Button } from "./bases/Button";
 import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import DeleteOutlineIcon from "./icons/DeleteOutlineIcon";
 import LoadingIcon from "./icons/LoadingIcon";
+import ImageInfoSliderModal from "./modals/ImageInfoSliderModal";
 import ImageSliderModal from "./modals/ImageSliderModal";
 import SelectCutModal from "./modals/SelectCutModal";
-import { resizeTextareaByContent } from "../utils/utils";
 
 const EditCharacterPage = () => {
   const router = useRouter();
@@ -28,10 +33,10 @@ const EditCharacterPage = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [promptCharacter, setPromptCharacter] = useState<string>("");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [editImages, setEditImages] = useState<string[]>([]);
+  const [editImages, setEditImages] = useState<IEditImageItem[]>([]);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [modalResetTrigger, setModalResetTrigger] = useState(false);
-  const [alleditImages, setAllEditImages] = useState<string[]>([]);
+  const [alleditImages, setAllEditImages] = useState<IImageInfo[]>([]);
   const [previousEditLength, setPreviousEditLength] = useState(0);
   const [openModalImgSelected, setOpenModalImgSelected] = useState(false);
 
@@ -261,7 +266,7 @@ const EditCharacterPage = () => {
               onClick={() => handleImageClick(index)}
             >
               <Image
-                src={image}
+                src={image.image}
                 alt={`Cut image ${index + 1}`}
                 width={163}
                 height={163}
@@ -278,8 +283,11 @@ const EditCharacterPage = () => {
         resetSelection={resetModalSelection}
         modalResetTrigger={modalResetTrigger}
       />
-      <ImageSliderModal
-        images={editImages}
+      <ImageInfoSliderModal
+        images={editImages.map((img) => ({
+          image: img.image,
+          info: img?.prompt || "",
+        }))}
         isOpen={isModalSliderOpen}
         onClose={handleCloseModalSlider}
         startIndex={currentImageIndex}

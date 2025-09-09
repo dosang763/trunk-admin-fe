@@ -1,6 +1,9 @@
 export interface ICategoriesData {
   data: ICategories[];
-  pagination: IPagination;
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface ICategories {
@@ -16,11 +19,4 @@ export interface ICategories {
   updatedAt: Date;
   totalTickets: number;
   activeTickets: number;
-}
-
-export interface IPagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
 }

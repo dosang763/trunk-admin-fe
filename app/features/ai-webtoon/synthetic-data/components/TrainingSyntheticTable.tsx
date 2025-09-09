@@ -5,17 +5,17 @@ import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
 import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 import { resizeTextareaByContent } from "@/app/utils/utils";
 import classNames from "classnames";
+import { debounce } from "lodash";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { ISyntheticImage } from "../types/SyntheticDataTypes";
-import { debounce } from "lodash";
+import { SyntheticDataImage } from "../types/SyntheticDataTypes";
 
 interface TrainingSyntheticTableProps {
-  data: ISyntheticImage[];
+  data: SyntheticDataImage[];
   isProcessing?: boolean;
-  handleEditDescription?: (id: string, newDescription: string) => void;
-  handleOpenConfirmDelete?: (id: string) => void;
-  handleGenerateLabel?: (uuid: string) => void;
+  handleEditDescription?: (id: number, newDescription: string) => void;
+  handleOpenConfirmDelete?: (id: number) => void;
+  handleGenerateLabel?: (id: number) => void;
   loadingRows?: { [key: string]: boolean };
   prompt?: string;
   typeTraining: AiWebtoonSyntheticDataType;
@@ -41,18 +41,18 @@ export const TrainingSyntheticTable = memo(
 
     useEffect(() => {
       data.forEach((item) => {
-        const textarea = localTextareaRefs.current[item.uuid];
+        const textarea = localTextareaRefs.current[item.id];
         if (textarea) {
           resizeTextareaByContent(textarea);
         }
       });
     }, [data]);
 
-    const handleClick = debounce((uuid: string) => {
-      handleGenerateLabel?.(uuid);
+    const handleClick = debounce((id: number) => {
+      handleGenerateLabel?.(id);
     }, 1000);
 
-    const columnsFluxKontext: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsFluxKontext: IColumn<SyntheticDataImage>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -95,11 +95,11 @@ export const TrainingSyntheticTable = memo(
             return (
               <div className="flex flex-col gap-4">
                 <textarea
-                  ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
+                  ref={(el) => (localTextareaRefs.current[item?.id || ""] = el)}
                   value={item?.prompt || ""}
                   onChange={(e) => {
                     if (item && handleEditDescription) {
-                      handleEditDescription(item.uuid, e.target.value);
+                      handleEditDescription(item.id, e.target.value);
                       resizeTextareaByContent(e.target);
                     }
                   }}
@@ -111,7 +111,7 @@ export const TrainingSyntheticTable = memo(
                 <div className="flex justify-end">
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                    onClick={() => handleClick(item?.uuid)}
+                    onClick={() => handleClick(item?.id)}
                     disabled={isProcessing || item.status === "generating"}
                   >
                     {item.status === "generating" ? "Generating..." : "Generate"}
@@ -136,7 +136,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -145,7 +145,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -160,7 +162,7 @@ export const TrainingSyntheticTable = memo(
             if (!item) return null;
             return (
               <div className="flex flex-row items-center gap-2">
-                <Button onClick={() => handleOpenConfirmDelete?.(item.uuid)}>
+                <Button onClick={() => handleOpenConfirmDelete?.(item.id)}>
                   <DeleteOutlineIcon />
                 </Button>
               </div>
@@ -177,7 +179,7 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-    const columnsBLora: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsBLora: IColumn<SyntheticDataImage>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -212,7 +214,7 @@ export const TrainingSyntheticTable = memo(
 
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleClick(item?.uuid)}
+                  onClick={() => handleClick(item?.id)}
                   disabled={isProcessing || item.status === "generating"}
                 >
                   {item.status === "generating" ? "Generating..." : "Generate"}
@@ -236,7 +238,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -245,7 +247,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -260,7 +264,7 @@ export const TrainingSyntheticTable = memo(
             if (!item) return null;
             return (
               <div className="flex flex-row items-center gap-2">
-                <Button onClick={() => handleOpenConfirmDelete?.(item.uuid)}>
+                <Button onClick={() => handleOpenConfirmDelete?.(item.id)}>
                   <DeleteOutlineIcon />
                 </Button>
               </div>
@@ -277,7 +281,7 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-    const columnsQwenImageEdit: IColumn<ISyntheticImage>[] = useMemo(
+    const columnsQwenImageEdit: IColumn<SyntheticDataImage>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -320,11 +324,11 @@ export const TrainingSyntheticTable = memo(
             return (
               <div className="flex flex-col gap-4">
                 <textarea
-                  ref={(el) => (localTextareaRefs.current[item?.uuid || ""] = el)}
+                  ref={(el) => (localTextareaRefs.current[item?.id || ""] = el)}
                   value={item?.prompt || ""}
                   onChange={(e) => {
                     if (item && handleEditDescription) {
-                      handleEditDescription(item.uuid, e.target.value);
+                      handleEditDescription(item.id, e.target.value);
                       resizeTextareaByContent(e.target);
                     }
                   }}
@@ -336,7 +340,7 @@ export const TrainingSyntheticTable = memo(
                 <div className="flex justify-end">
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                    onClick={() => handleClick(item?.uuid)}
+                    onClick={() => handleClick(item?.id)}
                     disabled={isProcessing || item.status === "generating"}
                   >
                     {item.status === "generating" ? "Generating..." : "Generate"}
@@ -361,7 +365,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0] || ""}
+                    src={item.resultImages?.[0]?.image || ""}
                     alt=""
                     width={150}
                     height={150}
@@ -370,7 +374,9 @@ export const TrainingSyntheticTable = memo(
                 </div>
                 <Button
                   className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleDownloadImage(item?.resultImages?.[0].toString() || "")}
+                  onClick={() =>
+                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                  }
                 >
                   Download
                 </Button>
@@ -385,7 +391,7 @@ export const TrainingSyntheticTable = memo(
             if (!item) return null;
             return (
               <div className="flex flex-row items-center gap-2">
-                <Button onClick={() => handleOpenConfirmDelete?.(item.uuid)}>
+                <Button onClick={() => handleOpenConfirmDelete?.(item.id)}>
                   <DeleteOutlineIcon />
                 </Button>
               </div>
@@ -402,16 +408,16 @@ export const TrainingSyntheticTable = memo(
       ]
     );
 
-
-
     return (
       <>
         <Table
-          columns={typeTraining === AiWebtoonSyntheticDataType.BLoraImages
-            ? columnsBLora
-            : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
+          columns={
+            typeTraining === AiWebtoonSyntheticDataType.BLoraImages
+              ? columnsBLora
+              : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
               ? columnsFluxKontext
-              : columnsQwenImageEdit}
+              : columnsQwenImageEdit
+          }
           data={data}
           showPagination={false}
           displayIndexNumber={false}
@@ -427,7 +433,7 @@ export const TrainingSyntheticTable = memo(
           images={
             typeShowImage === "input_image"
               ? data.map((item) => item.image)
-              : data.map((item) => item.resultImages?.[0] || "")
+              : data.map((item) => item.resultImages?.[0]?.image || "")
           }
           isOpen={isModalOpen}
           onClose={() => {

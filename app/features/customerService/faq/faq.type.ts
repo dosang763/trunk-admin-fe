@@ -1,6 +1,9 @@
 export interface IFaqData {
   data: IFaq[];
-  pagination: IPagination;
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
 }
 
 export interface IFaq {
@@ -24,13 +27,6 @@ export interface ICategory {
   id: number;
   name: string;
   title: string;
-}
-
-export interface IPagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
 }
 
 export type IFaqDetail = IFaq & {

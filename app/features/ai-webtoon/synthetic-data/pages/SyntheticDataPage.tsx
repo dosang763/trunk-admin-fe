@@ -1,11 +1,11 @@
 import { Button } from "@/app/components/bases/Button";
 import Table, { IColumn } from "@/app/components/commons/Table";
 import PlusIconWhite from "@/app/components/icons/PlusIconWhite";
+import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 import { useMemo } from "react";
 import ModalNewStorySyntheticData from "../components/ModalNewStorySyntheticData";
 import { useSyntheticDataPage } from "../hooks/useSyntheticDataPage";
 import { IResListListSyntheticData } from "../types/SyntheticDataTypes";
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
 
 const SyntheticDataPage: React.FC = () => {
   const {
@@ -46,7 +46,7 @@ const SyntheticDataPage: React.FC = () => {
         render: (_text, item, _index) => {
           return (
             <div className="flex flex-row items-center gap-4">
-              {item?.qwenImageEditImages?.length || 0}
+              {item?.qwenImageEditImagesCount || 0}
               <Button
                 className="btn btn-primary btn-md h-[30px] text-[13px]"
                 onClick={() => {
@@ -66,7 +66,7 @@ const SyntheticDataPage: React.FC = () => {
         render: (_text, item, _index) => {
           return (
             <div className="flex flex-row items-center gap-4">
-              {item?.fluxContextImages?.length || 0}
+              {item?.fluxContextImagesCount || 0}
               <Button
                 className="btn btn-primary btn-md h-[30px] text-[13px]"
                 onClick={() => {
@@ -86,7 +86,7 @@ const SyntheticDataPage: React.FC = () => {
         render: (_text, item, _index) => {
           return (
             <div className="flex flex-row items-center gap-4">
-              {item?.bLoraImages?.length || 0}
+              {item?.bLoraImagesCount || 0}
               <Button
                 className="btn btn-primary btn-md h-[30px] text-[13px]"
                 onClick={() => {

@@ -81,3 +81,15 @@ export enum Currency {
   TH = "THB", // ภาษาไทย → Thailand
   KO = "KRW", // 한국어 → Korea
 }
+
+export enum ESyntheticDataImagesItemStatus {
+  NOT_GENERATED = "not_generated",
+  GENERATING = "generating",
+  GENERATED = "generated",
+}
+
+export enum EPrepareCharacterGeneratedColumnFilter {
+  COLLECTION_IMAGES = "collectionImages",
+  EDIT_IMAGES = "editImages",
+  CUT_IMAGES = "cutImages",
+}
