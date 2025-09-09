@@ -117,19 +117,19 @@ const GeneratedCharacter = () => {
           case EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION:
             return {
               ...item,
-              collectionImages: item.collectionImages.filter((img) => img.image !== imageUrl),
+              collectionImages: item.collectionImages.filter((img) => img.id !== itemDeleteId),
             };
 
           case EAiWebtoonPrepareCharacterGeneratedImageType.CUT:
             return {
               ...item,
-              cutImages: item.cutImages?.filter((item) => item.image !== imageUrl) ?? [],
+              cutImages: item.cutImages?.filter((item) => item.id !== itemDeleteId) ?? [],
             };
 
           case EAiWebtoonPrepareCharacterGeneratedImageType.EDIT:
             return {
               ...item,
-              editImages: item.editImages?.filter((item) => item.image !== imageUrl) ?? [],
+              editImages: item.editImages?.filter((item) => item.id !== itemDeleteId) ?? [],
             };
 
           default:
