@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useMemo } from "react";
-import { useAppDispatch } from "@/app/hooks/common";
 import { Button } from "@/app/components/bases/Button";
-import DatePicker from "@/app/components/commons/DatePicker";
-import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import { IUserStatsHourly, IUserStatsHourlyDataRequest } from "../types";
-import useStatistics from "../useStatistics";
 import SelectBox from "@/app/components/bases/SelectBox";
-import useLanguage from "../../admin/useLanguage";
+import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
+import DatePicker from "@/app/components/commons/DatePicker";
+import { useAppDispatch } from "@/app/hooks/common";
 import { formatIntBalance, shortenString } from "@/app/utils/format";
+import dayjs from "dayjs";
 import { sum } from "lodash";
 import { useRouter } from "next/router";
+import { useCallback, useEffect, useMemo } from "react";
+import useLanguage from "../../admin/useLanguage";
+import { IUserStatsHourly, IUserStatsHourlyDataRequest } from "../types";
+import useStatistics from "../useStatistics";
 
 const OverallStatisticsHourly = () => {
   const router = useRouter();
@@ -35,13 +36,27 @@ const OverallStatisticsHourly = () => {
   );
 
   const handleChangeDate = useCallback(
-    (date: { from?: string; to?: string }, isArrow?: boolean) => {
-      updateUserHourlyFilter({ date: date.from });
-      if (isArrow) {
-        handleSearch({ date: date.from });
+    (value: string | { from?: string; to?: string }, key?: string, isArrow?: boolean) => {
+      // Handle both old format (object) and new format (string, key, isArrow)
+      let dateValue: string;
+      let isArrowClick: boolean;
+
+      if (typeof value === "string") {
+        // New format from DatePicker: (value, key, isArrow)
+        dateValue = value;
+        isArrowClick = isArrow || false;
+      } else {
+        // Old format: (date, isArrow)
+        dateValue = value.from || "";
+        isArrowClick = isArrow || false;
+      }
+
+      updateUserHourlyFilter({ date: dateValue });
+      if (isArrowClick) {
+        handleSearch({ date: dateValue });
       }
     },
-    [dispatch, handleSearch]
+    [updateUserHourlyFilter, handleSearch]
   );
 
   const STATS_COLUMNS: CustomTableColumnDef<IUserStatsHourly>[] = [
@@ -362,10 +377,13 @@ const OverallStatisticsHourly = () => {
     getLanguage();
   }, [getLanguage]);
   useEffect(() => {
+    const currentDate = dayjs().format("YYYY-MM-DD");
+    const dateFromQuery = (router.query.date as string) || currentDate;
+
     fetchUserStatsHourly({
-      date: (router.query.date as string) || "",
+      date: dateFromQuery,
     });
-    updateUserHourlyFilter({ date: (router.query.date as string) || "" });
+    updateUserHourlyFilter({ date: dateFromQuery });
   }, [router.query.date]);
 
   return (
@@ -385,8 +403,8 @@ const OverallStatisticsHourly = () => {
         <DatePicker
           hasFromTo={false}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={userStatsHourlyFilter.date}
           customClass={"justify-start"}
           arrowForDate={true}

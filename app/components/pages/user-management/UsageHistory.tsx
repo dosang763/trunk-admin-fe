@@ -3,6 +3,7 @@ import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { UserContent } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import moment from "moment";
 import { TTabelName } from "./MemberDetailsComponent";
+import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -47,16 +48,21 @@ const UsageHistory = ({ handleClickView }: Props) => {
       dataIndex: "content",
       render: (content) => {
         if (content && typeof content === "object" && "title" in content) {
-          return <>{String(content.title)}</>;
+          return (
+            <AppTextWithTooltip text={String(content.title)}>
+              {String(content.title)}
+            </AppTextWithTooltip>
+          );
         }
-        return <>{String(content)}</>;
+        return <AppTextWithTooltip text={String(content)}>{String(content)}</AppTextWithTooltip>;
       },
+      customClassTd: "max-w-[238px]",
     },
     {
       title: "Episode",
       dataIndex: "episode",
       render: (_, item) => {
-        return <>{item?.episode?.title || "-"}</>;
+        return <>{item?.episode?.episodeNumber || "-"}</>;
       },
     },
     {

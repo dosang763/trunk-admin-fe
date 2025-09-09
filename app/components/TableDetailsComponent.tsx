@@ -19,14 +19,13 @@ import {
 } from "../features/memberSanctions/memberSanctionsSlice";
 import { modalSliceActions } from "../features/modal/modal";
 import { swapRequestAsyncActions } from "../features/swap/swapSlice";
-import userAPI from "../features/user/userAPI";
 import {
   IPaymentHistoryFilterParams,
   transactionAsyncActions,
 } from "../features/Transaction/transactionSlice";
+import userAPI from "../features/user/userAPI";
 
 import {
-  INftHistory,
   INftTransHisDetailFilter,
   INftTransOrSalesHistory,
   ITokenList,
@@ -50,21 +49,21 @@ import Tooltip from "./bases/Tooltip";
 import SearchTerm from "./commons/SearchTerm";
 import Table, { IColumn } from "./commons/Table";
 
-import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
+import Link from "next/link";
+import useLanguage from "../features/admin/useLanguage";
+import { contentHistoryAsyncActions } from "../features/content-history/contentHistorySlice";
+import { IContentHistoryData } from "../features/content-history/type";
+import useContentHistory from "../features/content-history/useContentHistory";
 import {
   TDataListQuestion,
   TQuestionAndAnswerFilters,
 } from "../features/customerService/question-answer/questionAndAnswerSlice";
-import useTransaction from "../features/Transaction/useTransaction";
-import AppTextWithTooltip from "./bases/AppTextWithTooltip";
 import { IPaymentData } from "../features/Transaction/types";
-import { formatDate } from "../utils/formatDate";
-import Link from "next/link";
+import useTransaction from "../features/Transaction/useTransaction";
 import { SEARCH_BY } from "../utils/enum";
-import useContentHistory from "../features/content-history/useContentHistory";
-import { contentHistoryAsyncActions } from "../features/content-history/contentHistorySlice";
-import { IContentHistoryData } from "../features/content-history/type";
-import useLanguage from "../features/admin/useLanguage";
+import { formatDate } from "../utils/formatDate";
+import AppTextWithTooltip from "./bases/AppTextWithTooltip";
+import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
 
 const listTypeNft = [
   { label: "All", value: "all" },
@@ -170,7 +169,6 @@ const PaidType = [
 const SelectType = [
   { label: "Title", value: "title" },
   { label: "Story Author", value: "storyAuthor" },
-  { label: "Illustrator", value: "illustrator" },
 ];
 
 const PurchaseType = [

@@ -11,7 +11,7 @@ import overallStatisticsAPI, {
 export interface TAdminActivityFilters {
   from: string;
   to: string;
-  // language: number;
+  languageCode?: string;
 }
 
 export type TTypeAdminStatisticsHeader = "Daily" | "Hourly" | "Monthly";
