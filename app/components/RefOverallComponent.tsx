@@ -85,12 +85,12 @@ const RefOverallComponent = () => {
   //   };
   // }, []);
 
-  // const handleClickOnRef = useCallback(
-  //   (ref: TRefList) => {
-  //     dispatch(refOverallActions.setRef(ref.ref));
-  //   },
-  //   [dispatch]
-  // );
+  const handleClickOnRef = useCallback(
+    (ref: TRefList) => {
+      dispatch(refOverallActions.setRef(ref.ref));
+    },
+    [dispatch]
+  );
 
   // const fetchSuggestList = useCallback(
   //   async (text: string) => {
@@ -171,7 +171,11 @@ const RefOverallComponent = () => {
       classNameCell: "!min-w-[162px] !text-center",
       render: (rowItem) => {
         if (!rowItem.ref) return "";
-        return <div>{rowItem.ref}</div>;
+        return (
+          <div onClick={() => handleClickOnRef(rowItem)} className="cursor-pointer">
+            {rowItem.ref}
+          </div>
+        );
       },
     },
     {

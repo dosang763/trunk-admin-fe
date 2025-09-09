@@ -1,124 +1,59 @@
 import classNames from "classnames";
-import moment from "moment";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { TRefOverall } from "../features/refOverall/refOverallAPI";
-import { refOverallActions } from "../features/refOverall/refOverallSlice";
+import { useCallback, useEffect, useState } from "react";
+import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
+import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 // import CustomTable from "./commons/CustomTable";
+import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
+import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
+import useLanguage from "../features/admin/useLanguage";
+import SelectBox from "./bases/SelectBox";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList } = useAppSelector((state) => state.refOverall);
-
   const [listBody, setListBody] = useState<any[]>([]);
+  const { languageManagementList, getLanguage } = useLanguage();
+
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [heightThSecondLine, setHeightTh] = useState(0);
 
   const handleSearch = useCallback(() => {
-    dispatch(refOverallActions.handleChangeStateSearch(true));
-  }, [dispatch]);
+    try {
+      const params: any = {};
 
-  // const handleChangeDate = useCallback(
-  //   (value: string, key: string, isArrow?: boolean) => {
-  //     dispatch(
-  //       refOverallActions.handleChangeFilterHourly({
-  //         [key]: value,
-  //       })
-  //     );
-  //     if (isArrow) {
-  //       handleSearch();
-  //     }
-  //   },
-  //   [dispatch, handleSearch]
-  // );
+      if (filtersHourly.languageCode && filtersHourly.languageCode !== "") {
+        params.languageCode = filtersHourly.languageCode;
+      }
+      if (filtersHourly.from && filtersHourly.from !== "") {
+        params.startDate = filtersHourly.from;
+      }
+      if (filtersHourly.to && filtersHourly.to !== "") {
+        params.endDate = filtersHourly.to;
+      }
 
-  const listHeader = useMemo(() => {
-    return [
-      {
-        listTd: [
-          {
-            value: "Ref",
-            rowSpan: 2,
-            customClass: "left-0 !z-[3] max-w-[100%] min-w-[170px]",
-          },
-          {
-            value: "Views",
-            rowSpan: 2,
-          },
-          {
-            value: "DAU",
-            rowSpan: 2,
-          },
-          {
-            value: "Log-in",
-            rowSpan: 2,
-          },
-          {
-            value: "Wallet Creation",
-            rowSpan: 2,
-          },
-          {
-            value: "Sign-up for TOO3",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-          {
-            value: "Sign-up for Toomics",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-          {
-            value: "First ENE Earning",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-        ],
-      },
-      {
-        listTd: [
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Sign-up Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Sign-up Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Earning Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-        ],
-      },
-    ];
-  }, [heightThSecondLine]);
+      dispatch(refOverallAsyncActions.fetchRefOverall(params));
+    } catch {
+      return;
+    }
+  }, [filtersHourly, dispatch]);
+
+  const handleChangeDate = useCallback(
+    (value: string, key: string, isArrow?: boolean) => {
+      dispatch(
+        refOverallActions.handleChangeFilterHourly({
+          [key]: value,
+        })
+      );
+      if (isArrow) {
+        handleSearch();
+      }
+    },
+    [dispatch, handleSearch]
+  );
 
   const calculateTotal = useCallback(() => {
     const total = {
@@ -172,181 +107,465 @@ const RefOverallHourly = () => {
     [indexHovered]
   );
 
-  const handleRenderBodyTable = useCallback(() => {
-    const total = calculateTotal();
-    const listBody = [...Array(24).fill(0), total].map((ele, index) => {
-      const indexReverse: number = 23 - index;
-      const newEle: any =
-        ele.Date === "Total"
-          ? ele
-          : hourlyList.find((e) => +moment(e.createdAtUnique).format("HH") === indexReverse);
-      return {
-        listTd: [
-          {
-            value:
-              ele.Date === "Total"
-                ? "Total"
-                : `${indexReverse < 10 ? "0" : ""}${indexReverse}~${
-                    indexReverse + 1 < 10 ? "0" : ""
-                  }${indexReverse + 1}`,
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                >
-                  {(text as string) + " "}
-                </td>
-              );
-            },
-          },
-          {
-            value: newEle && newEle.views ? newEle.views : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.DAU ? (newEle.ref === "Total" ? "-" : newEle.DAU) : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.login ? newEle.login : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value: newEle && newEle.mission1 ? newEle.mission1 : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value:
-              newEle && +newEle.mission1 !== 0 && +newEle.views !== 0
-                ? ((+newEle.mission1 / +newEle.views) * 100).toFixed(2)
-                : 0,
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                  style={{
-                    backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-                  }}
-                  onMouseEnter={() => setIndexHovered(index)}
-                  onMouseLeave={() => setIndexHovered(-1)}
-                >
-                  {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-                </td>
-              );
-            },
-          },
-          {
-            value: newEle && newEle.mission2 ? newEle.mission2 : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value:
-              newEle && +newEle.mission2 !== 0 && +newEle.mission1 !== 0
-                ? ((+newEle.mission2 / +newEle.mission1) * 100).toFixed(2)
-                : 0,
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                  style={{
-                    backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-                  }}
-                  onMouseEnter={() => setIndexHovered(index)}
-                  onMouseLeave={() => setIndexHovered(-1)}
-                >
-                  {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-                </td>
-              );
-            },
-          },
-          {
-            value: newEle && newEle.mission3 ? newEle.mission3 : 0,
-            render: (text: string, index: number) => {
-              return renderTd(ele, text, index);
-            },
-          },
-          {
-            value:
-              newEle && +newEle.mission3 !== 0 && +newEle.mission2 !== 0
-                ? ((+newEle.mission3 / +newEle.mission2) * 100).toFixed(2)
-                : 0,
-            render: (text: string, index: number) => {
-              return (
-                <td
-                  key={index}
-                  className={classNames(
-                    "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-                    ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-                    index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-                  )}
-                  style={{
-                    backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-                  }}
-                  onMouseEnter={() => setIndexHovered(index)}
-                  onMouseLeave={() => setIndexHovered(-1)}
-                >
-                  {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-                </td>
-              );
-            },
-          },
-        ],
-      };
-    });
-    setListBody(listBody as any[]);
-  }, [hourlyList, calculateTotal, indexHovered, renderTd]);
+  // const handleRenderBodyTable = useCallback(() => {
+  //   const total = calculateTotal();
+  //   const listBody = [...Array(24).fill(0), total].map((ele, index) => {
+  //     const indexReverse: number = 23 - index;
+  //     const newEle: any =
+  //       ele.Date === "Total"
+  //         ? ele
+  //         : hourlyList.find((e) => +moment(e.createdAtUnique).format("HH") === indexReverse);
+  //     return {
+  //       listTd: [
+  //         {
+  //           value:
+  //             ele.Date === "Total"
+  //               ? "Total"
+  //               : `${indexReverse < 10 ? "0" : ""}${indexReverse}~${
+  //                   indexReverse + 1 < 10 ? "0" : ""
+  //                 }${indexReverse + 1}`,
+  //           render: (text: string, index: number) => {
+  //             return (
+  //               <td
+  //                 key={index}
+  //                 className={classNames(
+  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
+  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
+  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+  //                 )}
+  //               >
+  //                 {(text as string) + " "}
+  //               </td>
+  //             );
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.views ? newEle.views : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.DAU ? (newEle.ref === "Total" ? "-" : newEle.DAU) : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.login ? newEle.login : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.mission1 ? newEle.mission1 : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value:
+  //             newEle && +newEle.mission1 !== 0 && +newEle.views !== 0
+  //               ? ((+newEle.mission1 / +newEle.views) * 100).toFixed(2)
+  //               : 0,
+  //           render: (text: string, index: number) => {
+  //             return (
+  //               <td
+  //                 key={index}
+  //                 className={classNames(
+  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
+  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+  //                 )}
+  //                 style={{
+  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
+  //                 }}
+  //                 onMouseEnter={() => setIndexHovered(index)}
+  //                 onMouseLeave={() => setIndexHovered(-1)}
+  //               >
+  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
+  //               </td>
+  //             );
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.mission2 ? newEle.mission2 : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value:
+  //             newEle && +newEle.mission2 !== 0 && +newEle.mission1 !== 0
+  //               ? ((+newEle.mission2 / +newEle.mission1) * 100).toFixed(2)
+  //               : 0,
+  //           render: (text: string, index: number) => {
+  //             return (
+  //               <td
+  //                 key={index}
+  //                 className={classNames(
+  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
+  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+  //                 )}
+  //                 style={{
+  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
+  //                 }}
+  //                 onMouseEnter={() => setIndexHovered(index)}
+  //                 onMouseLeave={() => setIndexHovered(-1)}
+  //               >
+  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
+  //               </td>
+  //             );
+  //           },
+  //         },
+  //         {
+  //           value: newEle && newEle.mission3 ? newEle.mission3 : 0,
+  //           render: (text: string, index: number) => {
+  //             return renderTd(ele, text, index);
+  //           },
+  //         },
+  //         {
+  //           value:
+  //             newEle && +newEle.mission3 !== 0 && +newEle.mission2 !== 0
+  //               ? ((+newEle.mission3 / +newEle.mission2) * 100).toFixed(2)
+  //               : 0,
+  //           render: (text: string, index: number) => {
+  //             return (
+  //               <td
+  //                 key={index}
+  //                 className={classNames(
+  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
+  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
+  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
+  //                 )}
+  //                 style={{
+  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
+  //                 }}
+  //                 onMouseEnter={() => setIndexHovered(index)}
+  //                 onMouseLeave={() => setIndexHovered(-1)}
+  //               >
+  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
+  //               </td>
+  //             );
+  //           },
+  //         },
+  //       ],
+  //     };
+  //   });
+  //   setListBody(listBody as any[]);
+  // }, [hourlyList, calculateTotal, indexHovered, renderTd]);
 
+  // useEffect(() => {
+  //   handleRenderBodyTable();
+  // }, [hourlyList, indexHovered]);
+
+  // useEffect(() => {
+  //   const heightTh = document.querySelector(".sign-ups-col")?.clientHeight;
+  //   if (heightTh) {
+  //     setHeightTh(heightTh + 1);
+  //   }
+  // }, [hourlyList]);
+
+  const RE_OVERALL_COLUMNS_HOURLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
+    {
+      field: "hour",
+      headerName: "Date",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "center",
+      isStickyHeader: true,
+      classNameCell: "!min-w-[162px] !text-center",
+      render(rowItem) {
+        return <>{`${rowItem.hour}~${rowItem.hour + 1}`}</>;
+      },
+    },
+    {
+      field: "viewCount",
+      headerName: "Views",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.viewCount)}</>;
+      },
+    },
+    {
+      field: "activeUsers",
+      headerName: "DAU",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "loginCount",
+      headerName: "Login",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "",
+      headerName: "Sign-ups",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "newRegistrations",
+      headerName: "Sign-ups",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "newRegistrations",
+      headerName: "Sign-up Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render: (rowItem: TDataRefOverallReturn) => {
+        const viewCount = Number(rowItem.viewCount) || 0;
+        const newRegistrations = Number(rowItem.newRegistrations) || 0;
+        const rate =
+          viewCount > 0 ? `${((newRegistrations / viewCount) * 100).toFixed(2)}%` : "0.00%";
+        return <div>{rate}</div>;
+      },
+    },
+    {
+      field: "deletedAccounts",
+      headerName: "Account Deletions",
+      colSpan: 1,
+      rowSpan: 2,
+      lineRow: 1,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "",
+      headerName: "Adult Verification",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "adultVerifiedCount",
+      headerName: "Verified",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "adultVerifiedCount",
+      headerName: "Verification Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const newRegistrations = +rowItem.newRegistrations || 0;
+        const adultVerifiedCount = +rowItem.adultVerifiedCount || 0;
+        const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+        return <>{value > 0 ? shortenString(value.toFixed(2).toString(), 10, true) : "0.00"}%</>;
+      },
+    },
+    {
+      field: "",
+      headerName: "First Purchase",
+      colSpan: 4,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "firstPurchaseAttemptCount",
+      headerName: "Purchase Attempt",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "firstPurchaseCount",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "firstPurchaseAmount",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "firstPurchaseCount",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = (+rowItem.firstPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
+    },
+    {
+      field: "",
+      headerName: "Re-Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "rePurchaseCount",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "rePurchaseAmount",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "rePurchaseCount",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = (+rowItem.rePurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
+    },
+    {
+      field: "",
+      headerName: "Total Purchase",
+      colSpan: 3,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "totalPurchase",
+      headerName: "Purchase",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "totalPurchaseAmount",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "totalPurchase",
+      headerName: "Purchase Rate",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
+        const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
+    },
+  ];
   useEffect(() => {
-    handleRenderBodyTable();
-  }, [hourlyList, indexHovered]);
-
-  useEffect(() => {
-    const heightTh = document.querySelector(".sign-ups-col")?.clientHeight;
-    if (heightTh) {
-      setHeightTh(heightTh + 1);
-    }
-  }, [hourlyList]);
-
+    getLanguage();
+  }, []);
   return (
     <>
-      <div className="flex items-center">
+      <div className="flex items-center gap-4">
+        <SelectBox
+          defaultValue={filtersHourly.languageCode}
+          options={[
+            { value: "all", label: "All" },
+            ...languageManagementList.map((i) => ({
+              label: i.value,
+              value: (i as TLanguageManagementData).key || i.value,
+            })),
+          ]}
+          onChange={(value) => {
+            handleChangeDate(value.toString(), "languageCode");
+          }}
+          customClassName="text-[14px] w-[200px] "
+          placeholder="Language"
+        />
         <div>Select Day</div>
         <DatePicker
           hasFromTo={false}
           hasArrow={true}
-          // handleChangeDate={handleChangeDate}
-          // handleBlurDate={handleChangeDate}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={filtersHourly.from}
           to={filtersHourly.to}
           customClass={"justify-start"}
@@ -362,6 +581,17 @@ const RefOverallHourly = () => {
       </div>
 
       <div className="mt-5">
+        <CustomTable
+          columns={RE_OVERALL_COLUMNS_HOURLY}
+          rows={
+            Array.isArray(hourlyList) && hourlyList.length > 0
+              ? hourlyList.map((item, index) => ({ ...item, id: index.toString() }))
+              : []
+          }
+          // rowEndDecorator={renderTotal()}
+          customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
+          customClassTable="!border-separate !border-spacing-0 !border-0"
+        />
         {/* <CustomTable
           listHeader={listHeader}
           listBody={listBody}

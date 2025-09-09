@@ -3,9 +3,11 @@ import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { IRefOverallDataResponse } from "./type";
 import { IRefOverallDataRequest } from "./type";
+import { IResponseData } from "@/app/shared/types/type";
 
 export type TDataRefOverallReturn = {
   ref: string;
+  hour: number;
   activeUsers: string;
   newRegistrations: string;
   deletedAccounts: string;
@@ -20,7 +22,9 @@ export type TDataRefOverallReturn = {
   loginCount: string;
   totalPurchase: string;
   totalPurchaseAmount: string;
-  [key: string]: string;
+  date: string;
+  month: string;
+  [key: string]: string | number;
 };
 
 export type TRefOverall = {
@@ -48,13 +52,15 @@ export type TRefOverallRequest = {
 export type TRefOverallDetailRequest = {
   startDate: string;
   endDate: string;
-  ref: string;
+  search: string;
   type: "Monthly" | "Daily" | "Hourly";
+  languageCode?: string;
 };
 
 type TRefOverallReturn = {
   data: TDataRefOverallReturn[];
 };
+export type IRefOverallReturnDataResponse = IResponseData<TDataRefOverallReturn[]>;
 
 const _fetchRefOverall: TRequest<IRefOverallDataResponse, IRefOverallDataRequest> = requestCreator<
   IRefOverallDataResponse,
@@ -71,11 +77,11 @@ const _fetchRefOverall: TRequest<IRefOverallDataResponse, IRefOverallDataRequest
   });
 });
 
-const _fetchRefOverallDetail: TRequest<TRefOverallReturn, TRefOverallDetailRequest> =
-  requestCreator<TRefOverallReturn, TRefOverallDetailRequest>((options) => {
+const _fetchRefOverallDetail: TRequest<IRefOverallReturnDataResponse, TRefOverallDetailRequest> =
+  requestCreator<IRefOverallReturnDataResponse, TRefOverallDetailRequest>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-stats-ref-by-ref`, {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/referral-stats`, {
           params: {
             ...options,
           },
@@ -88,9 +94,10 @@ const fetRefOverall = attachAbortController<IRefOverallDataResponse, IRefOverall
   _fetchRefOverall
 );
 
-const fetchRefOverallDetail = attachAbortController<TRefOverallReturn, TRefOverallDetailRequest>(
-  _fetchRefOverallDetail
-);
+const fetchRefOverallDetail = attachAbortController<
+  IRefOverallReturnDataResponse,
+  TRefOverallDetailRequest
+>(_fetchRefOverallDetail);
 
 const refOverallAPI = {
   fetRefOverall,

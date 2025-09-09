@@ -1,4 +1,3 @@
-import AccessOnOffSetting from "@/app/components/AccessOnOffSetting";
 import DefaultHeader from "@/app/components/commons/DefaultHeader";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import MenuDisplaySetting from "@/app/components/MenuDisplaySetting";
@@ -9,7 +8,7 @@ const MenuSetting = () => {
       <DefaultHeader title="Admin > System Configuration > Menu Setting" />
       <div className="h-full pb-7">
         <div className="px-9">
-          <AccessOnOffSetting />
+          {/* <AccessOnOffSetting /> */}
           <MenuDisplaySetting />
         </div>
       </div>

@@ -52,17 +52,20 @@ const AdminReferralOverallComponent = () => {
           return {
             startDate: filtersDaily.from,
             endDate: filtersDaily.to,
+            languageCode: filtersDaily.languageCode,
           };
         case HOURLY:
           return {
             startDate: filtersHourly.from,
-            endDate: filtersHourly.from,
+            endDate: filtersHourly.to,
+            languageCode: filtersHourly.languageCode,
           };
 
         case MONTHLY:
           return {
-            startDate: moment(filtersMonthly.from.toString()).startOf("month").format("YYYY-MM-DD"),
-            endDate: moment(filtersMonthly.to.toString()).endOf("month").format("YYYY-MM-DD"),
+            startDate: moment(filtersMonthly.from.toString()).startOf("month").format("YYYY/MM"),
+            endDate: moment(filtersMonthly.to.toString()).endOf("month").format("YYYY/MM"),
+            languageCode: filtersMonthly.languageCode,
           };
       }
     },
@@ -70,12 +73,13 @@ const AdminReferralOverallComponent = () => {
   );
 
   const handleGetData = useCallback(
-    (dateObject?: { startDate: string; endDate: string }) => {
+    (dateObject?: { startDate: string; endDate: string; languageCode?: string }) => {
       const dateObj = dateObject ? dateObject : handleGenerateDateObj(headerTab);
       const body = {
         ...dateObj,
+        search: currentRef,
         type: headerTab,
-        ref: currentRef,
+        languageCode: dateObj.languageCode,
       };
       dispatch(refOverallAsyncActions.fetchRefOverallDetail(body));
     },
@@ -93,8 +97,9 @@ const AdminReferralOverallComponent = () => {
     if (date) {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
-          startDate: date.toString(),
-          endDate: date.toString(),
+          from: date.toString(),
+          to: date.toString(),
+          languageCode: filtersHourly.languageCode,
         })
       );
       handleClickChangeHeaderTab(HOURLY);
@@ -110,6 +115,7 @@ const AdminReferralOverallComponent = () => {
         refOverallActions.handleChangeFilterDaily({
           startDate: objDate.from,
           endDate: objDate.to,
+          languageCode: filtersDaily.languageCode,
         })
       );
       const dateObj = {

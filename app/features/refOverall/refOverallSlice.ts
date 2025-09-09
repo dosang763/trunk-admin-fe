@@ -65,26 +65,32 @@ const initialState: TRefOverallState = {
   filtersDaily: {
     from: moment().startOf("month").format("YYYY-MM-DD"),
     to: moment().format("YYYY-MM-DD"),
+    languageCode: "",
   },
   filtersHourly: {
     from: moment().format("YYYY-MM-DD"),
     to: moment().format("YYYY-MM-DD"),
+    languageCode: "",
   },
   filtersMonthly: {
     from: moment().startOf("year").format("YYYY-MM"),
     to: moment().endOf("year").format("YYYY-MM"),
+    languageCode: "",
   },
   filtersDailyAfterSearch: {
     from: moment().startOf("month").format("YYYY-MM-DD"),
     to: moment().endOf("month").format("YYYY-MM-DD"),
+    languageCode: "",
   },
   filtersHourlyAfterSearch: {
     from: moment().format("YYYY-MM-DD"),
     to: moment().format("YYYY-MM-DD"),
+    languageCode: "",
   },
   filtersMonthlyAfterSearch: {
     from: moment().startOf("year").format("YYYY-MM"),
     to: moment().endOf("year").format("YYYY-MM"),
+    languageCode: "",
   },
   isSearching: false,
 };
@@ -182,7 +188,7 @@ const _handleChangeFilterMonthly: CaseReducer<
 };
 const _handleChangeFilterHourly: CaseReducer<
   TRefOverallState,
-  PayloadAction<IRefOverallFilters>
+  PayloadAction<Partial<TAdminActivityFilters>>
 > = (state, action) => {
   state.filtersHourly = {
     ...state.filtersHourly,
@@ -219,17 +225,17 @@ const refOverallSlice = createSlice({
     builder.addCase(fetchRefOverallDetail.fulfilled, (state, action) => {
       switch (state.headerTab) {
         case DAILY:
-          state.dailyList = action.payload;
+          state.dailyList = action.payload.data;
           state.isSearching = false;
           state.filtersDailyAfterSearch = { ...state.filtersDaily };
           break;
         case HOURLY:
-          state.hourlyList = action.payload;
+          state.hourlyList = action.payload.data;
           state.isSearching = false;
           state.filtersHourlyAfterSearch = { ...state.filtersHourly };
           break;
         case MONTHLY:
-          state.monthlyList = action.payload;
+          state.monthlyList = action.payload.data;
           state.isSearching = false;
           state.filtersMonthlyAfterSearch = { ...state.filtersMonthly };
           break;

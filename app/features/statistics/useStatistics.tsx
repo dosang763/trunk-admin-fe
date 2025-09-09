@@ -94,8 +94,8 @@ const useStatistics = () => {
   const fetchUsageStatList = useCallback(() => {
     dispatch(
       statisticsAsyncActions.fetchUsageStats({
-        startDate: formatDate(usageStatsFilter.from, "YYYY-MM-DD"),
-        endDate: formatDate(usageStatsFilter.to, "YYYY-MM-DD"),
+        startDate: formatDate(usageStatsFilter.from, "YYYY-MM"),
+        endDate: formatDate(usageStatsFilter.to, "YYYY-MM"),
         language: usageStatsFilter.language > -1 ? usageStatsFilter.language.toString() : "all",
       })
     );
@@ -116,8 +116,8 @@ const useStatistics = () => {
   const fetchUserStatsDaily = useCallback(
     (params?: Partial<IUserStatsDailyDataRequest>) => {
       const paramsObj = removeEmptyElementFromObj({
-        startDate: formatDate(params?.startDate ?? userStatsFilter.from, "YYYY/MM/DD"),
-        endDate: formatDate(params?.endDate ?? userStatsFilter.to, "YYYY/MM/DD"),
+        startDate: formatDate(params?.startDate ?? userStatsFilter.from, "YYYY-MM-DD"),
+        endDate: formatDate(params?.endDate ?? userStatsFilter.to, "YYYY-MM-DD"),
         language: params?.language ?? userStatsFilter.language,
       });
       dispatch(statisticsAsyncActions.fetchUserStatsDaily(paramsObj));
@@ -127,7 +127,7 @@ const useStatistics = () => {
   const fetchUserStatsHourly = useCallback(
     (params?: Partial<IUserStatsHourlyDataRequest>) => {
       const paramsObj = removeEmptyElementFromObj({
-        date: formatDate(params?.date ?? userStatsHourlyFilter.date, "YYYY/MM/DD"),
+        date: formatDate(params?.date ?? userStatsHourlyFilter.date, "YYYY-MM-DD"),
         language: params?.language ?? userStatsHourlyFilter.language,
       });
       dispatch(statisticsAsyncActions.fetchUserStatsHourly(paramsObj));
