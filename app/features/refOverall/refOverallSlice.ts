@@ -167,10 +167,10 @@ const _changeTabHeader: CaseReducer<
   state.headerTab = action.payload.tab;
 };
 
-const _handleChangeFilterDaily: CaseReducer<TRefOverallState, PayloadAction<IRefOverallFilters>> = (
-  state,
-  action
-) => {
+const _handleChangeFilterDaily: CaseReducer<
+  TRefOverallState,
+  PayloadAction<Partial<TAdminActivityFilters>>
+> = (state, action) => {
   state.filtersDaily = {
     ...state.filtersDaily,
     ...action.payload,
@@ -179,7 +179,7 @@ const _handleChangeFilterDaily: CaseReducer<TRefOverallState, PayloadAction<IRef
 
 const _handleChangeFilterMonthly: CaseReducer<
   TRefOverallState,
-  PayloadAction<IRefOverallFilters>
+  PayloadAction<Partial<TAdminActivityFilters>>
 > = (state, action) => {
   state.filtersMonthly = {
     ...state.filtersMonthly,

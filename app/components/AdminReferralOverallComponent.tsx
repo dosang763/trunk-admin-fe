@@ -113,8 +113,8 @@ const AdminReferralOverallComponent = () => {
       };
       dispatch(
         refOverallActions.handleChangeFilterDaily({
-          startDate: objDate.from,
-          endDate: objDate.to,
+          from: objDate.from,
+          to: objDate.to,
           languageCode: filtersDaily.languageCode,
         })
       );
