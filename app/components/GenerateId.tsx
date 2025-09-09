@@ -3,14 +3,14 @@ import moment from "moment";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
-import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "../constants/enumBE";
+import {
+  EAiBaseModelPrepareCharacterGenerateCollectionImages,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "../constants/enumBE";
 import { AiCharacterService } from "../features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
-  ICutImageItem,
-  IEditImageItem,
   IGeneratedPrepare,
   IImageInfo,
-  IReqSaveGeneratedPrepareCharacter,
 } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../hooks/common";
@@ -30,6 +30,7 @@ const GeneratedCharacter = () => {
 
   const [loading, setLoading] = useState(false);
   const [listGenerated, setListGenerated] = useState<IGeneratedPrepare[]>([]);
+  const [deletedIds, setDeletedIds] = useState<number[]>([]);
   const [characterName, setCharacterName] = useState<string>("");
   const [isDataChanged, setIsDataChanged] = useState(false);
   const [isModalSliderOpen, setIsModalSliderOpen] = useState(false);
@@ -65,20 +66,11 @@ const GeneratedCharacter = () => {
     getListGenerated();
   }, [getListGenerated]);
 
-  const handleSaveCharacter = async (
-    id: number,
-    collectionImages: string[],
-    cutImages: ICutImageItem[],
-    editImages: IEditImageItem[]
-  ) => {
+  const handleSaveCharacter = useCallback(async () => {
     try {
-      const data: IReqSaveGeneratedPrepareCharacter = {
-        collectionImages: collectionImages.length > 0 ? collectionImages : [],
-        cutImages: cutImages.length > 0 ? cutImages : [],
-        editImages: editImages.length > 0 ? editImages : [],
-      };
-      const res = await AiCharacterService.saveGeneratedPrepareCharacter(id, data);
+      const res = await AiCharacterService.saveDeleteGeneratedPrepareCharacter({ ids: deletedIds });
       if (res) {
+        setDeletedIds([]);
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Successfully",
@@ -106,32 +98,35 @@ const GeneratedCharacter = () => {
           })
         );
       }
+    } finally {
+      getListGenerated();
     }
-  };
+  }, [deletedIds]);
 
   const handleDeleteImage = (
-    imageType: "collection" | "cut" | "edit",
+    imageType: EAiWebtoonPrepareCharacterGeneratedImageType,
     imageUrl: string,
-    itemId: number
+    itemId: number,
+    itemDeleteId: number
   ) => {
     setListGenerated((prevList) =>
       prevList.map((item) => {
         if (item.id !== itemId) return item;
 
         switch (imageType) {
-          case "collection":
+          case EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION:
             return {
               ...item,
-              collectionImages: item.collectionImages.filter((img) => img !== imageUrl),
+              collectionImages: item.collectionImages.filter((img) => img.image !== imageUrl),
             };
 
-          case "cut":
+          case EAiWebtoonPrepareCharacterGeneratedImageType.CUT:
             return {
               ...item,
               cutImages: item.cutImages?.filter((item) => item.image !== imageUrl) ?? [],
             };
 
-          case "edit":
+          case EAiWebtoonPrepareCharacterGeneratedImageType.EDIT:
             return {
               ...item,
               editImages: item.editImages?.filter((item) => item.image !== imageUrl) ?? [],
@@ -142,6 +137,7 @@ const GeneratedCharacter = () => {
         }
       })
     );
+    setDeletedIds((prevIds) => [...prevIds, itemDeleteId]);
     setIsDataChanged(true);
   };
   const handleBack = () => {
@@ -254,17 +250,17 @@ const GeneratedCharacter = () => {
                           {item.collectionImages.map((img, index) => (
                             <div
                               className="relative w-[170px] cursor-pointer group"
-                              key={img + index + item.id}
+                              key={img.image + index + item.id}
                             >
                               <Image
-                                src={img}
+                                src={img.image}
                                 alt={""}
                                 width={163}
                                 height={163}
                                 className="w-[163px] h-[163px] object-cover border border-dashed border-[#D9D9D9] select-none"
                                 onClick={() =>
                                   handleImageClick(
-                                    item.collectionImages.map((img) => ({ image: img })),
+                                    item.collectionImages.map((img) => ({ image: img.image })),
                                     index
                                   )
                                 }
@@ -272,7 +268,14 @@ const GeneratedCharacter = () => {
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("collection", img, item.id)}
+                                  onClick={() =>
+                                    handleDeleteImage(
+                                      EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
+                                      img.image,
+                                      item.id,
+                                      img.id
+                                    )
+                                  }
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -290,7 +293,7 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.cutImages.map((img, index) => (
-                            <div className="relative w-[170px] cursor-pointer group" key={img.uuid}>
+                            <div className="relative w-[170px] cursor-pointer group" key={img.id}>
                               <Image
                                 src={img.image}
                                 alt={""}
@@ -307,7 +310,14 @@ const GeneratedCharacter = () => {
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("cut", img.image, item.id)}
+                                  onClick={() =>
+                                    handleDeleteImage(
+                                      EAiWebtoonPrepareCharacterGeneratedImageType.CUT,
+                                      img.image,
+                                      item.id,
+                                      img.id
+                                    )
+                                  }
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -324,7 +334,7 @@ const GeneratedCharacter = () => {
                         </label>
                         <div className="flex flex-wrap gap-2">
                           {item.editImages.map((img, index) => (
-                            <div className="relative w-[170px] cursor-pointer group" key={img.uuid}>
+                            <div className="relative w-[170px] cursor-pointer group" key={img.id}>
                               <Image
                                 src={img.image}
                                 alt={""}
@@ -335,7 +345,7 @@ const GeneratedCharacter = () => {
                                   handleImageClick(
                                     item.editImages.map((img) => ({
                                       image: img.image,
-                                      info: img.prompt,
+                                      info: img.prompt || "",
                                     })) || [],
                                     index
                                   )
@@ -344,7 +354,14 @@ const GeneratedCharacter = () => {
                               <div className="absolute top-2 right-2 flex flex-row gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <div
                                   className="rounded-full p-1 bg-white"
-                                  onClick={() => handleDeleteImage("edit", img.image, item.id)}
+                                  onClick={() =>
+                                    handleDeleteImage(
+                                      EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
+                                      img.image,
+                                      item.id,
+                                      img.id
+                                    )
+                                  }
                                 >
                                   <DeleteOutlineIcon />
                                 </div>
@@ -357,14 +374,7 @@ const GeneratedCharacter = () => {
                     <div className="flex justify-end">
                       <Button
                         className="btn btn-md btn-primary w-[100px]"
-                        onClick={() =>
-                          handleSaveCharacter(
-                            item.id,
-                            item.collectionImages,
-                            item.cutImages || [],
-                            item.editImages || []
-                          )
-                        }
+                        onClick={() => handleSaveCharacter()}
                         disabled={!isDataChanged}
                       >
                         Save

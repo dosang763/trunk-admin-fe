@@ -96,6 +96,12 @@ export const AiCharacterService = {
       config
     );
   },
+  saveDeleteGeneratedPrepareCharacter: (body: { ids: number[] }, config?: AxiosRequestConfig) => {
+    return axios.delete<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character-generated-image/bulk",
+      { data: body, ...config }
+    );
+  },
 
   // #region cut character
   genCutImages: (id: number, collectionImage: string, config?: AxiosRequestConfig) => {

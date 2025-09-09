@@ -1,4 +1,7 @@
-import { EAiBaseModelPrepareCharacterGenerateCollectionImages } from "@/app/constants/enumBE";
+import {
+  EAiBaseModelPrepareCharacterGenerateCollectionImages,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "@/app/constants/enumBE";
 import { IData, IMeta } from "@/app/shared/types/type";
 
 export type IReqPrepareCharacter = {
@@ -73,13 +76,24 @@ export interface IResDataPrepareCharacter {
   aiWebtoonCharacterId: number;
   adminId: number;
   prompt: string;
-  collectionImages: string[];
-  cutImages: ICutImageItem[];
-  editImages: IEditImageItem[];
+  collectionImages: IItemImageGenerated[];
+  cutImages: IItemImageGenerated[];
+  editImages: IItemImageGenerated[];
   numberOfImages: number;
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
+}
+
+export interface IItemImageGenerated {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  aiWebtoonPrepareCharacterGeneratedId: number;
+  type: EAiWebtoonPrepareCharacterGeneratedImageType;
+  image: string;
+  prompt?: string | null;
 }
 
 /// type generated
@@ -90,7 +104,7 @@ export interface IGeneratedPrepare {
   aiWebtoonCharacterId: number;
   adminId: number;
   prompt: string;
-  collectionImages: string[];
+  collectionImages: IItemImageGenerated[];
   createdAt: Date;
   updatedAt: Date;
   deletedAt: null;
@@ -99,21 +113,8 @@ export interface IGeneratedPrepare {
   loraStrength: number | string;
   model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
   seed?: string | null;
-  cutImages: ICutImageItem[];
-  editImages: IEditImageItem[];
-}
-
-export interface ICutImageItem {
-  uuid: string;
-  image: string;
-  createdAt: Date;
-}
-
-export interface IEditImageItem {
-  uuid: string;
-  image: string;
-  prompt: string;
-  createdAt: Date;
+  cutImages: IItemImageGenerated[];
+  editImages: IItemImageGenerated[];
 }
 
 export interface Admin {
@@ -134,9 +135,9 @@ export interface AIWebtoonCharacter {
   deletedAt: null;
 }
 export interface IReqSaveGeneratedPrepareCharacter {
-  collectionImages: string[];
-  cutImages: ICutImageItem[];
-  editImages: IEditImageItem[];
+  collectionImages: IItemImageGenerated[];
+  cutImages: IItemImageGenerated[];
+  editImages: IItemImageGenerated[];
 }
 export interface IResCutImage {
   collectionImage: string[];

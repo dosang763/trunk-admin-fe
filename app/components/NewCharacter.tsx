@@ -17,6 +17,7 @@ import { Button } from "./bases/Button";
 import SelectBox, { TOption } from "./bases/SelectBox";
 import PageHeaderWithoutState from "./commons/PageHeaderWithoutState";
 import LoadingIcon from "./icons/LoadingIcon";
+import { IItemImageGenerated } from "../features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
 
 const ImageSliderModal = dynamic(() => import("./modals/ImageSliderModal"), { ssr: false });
 const NewCharacterPage = () => {
@@ -36,7 +37,7 @@ const NewCharacterPage = () => {
       EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX
     );
   const [seed, setSeed] = useState<string | null>(null);
-  const [imageResult, setImageResult] = useState<string[]>([]);
+  const [imageResult, setImageResult] = useState<IItemImageGenerated[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -397,7 +398,7 @@ const NewCharacterPage = () => {
                 onClick={() => handleImageClick(index)}
               >
                 <img
-                  src={itemImg}
+                  src={itemImg.image}
                   alt={`Generated Image ${index}`}
                   width="251px"
                   height="251px"
@@ -409,7 +410,7 @@ const NewCharacterPage = () => {
         </div>
 
         <ImageSliderModal
-          images={imageResult}
+          images={imageResult.map((item) => item.image)}
           isOpen={isModalOpen}
           onClose={handleCloseModal}
           startIndex={currentImageIndex}
