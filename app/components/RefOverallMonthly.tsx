@@ -12,6 +12,7 @@ import moment from "moment";
 import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import SelectBox from "./bases/SelectBox";
 import useLanguage from "../features/admin/useLanguage";
+import { sum } from "lodash";
 
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
@@ -660,12 +661,82 @@ const RefOverallMonthly = () => {
     },
   ];
 
+  const renderTotal = useCallback(() => {
+    return [
+      () => <div>Total</div>,
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.viewCount))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.loginCount))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.newRegistrations))),
+      (data: TDataRefOverallReturn[]) => {
+        const totalViews = sum(data.map((i) => Number(i.viewCount)));
+        const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Sign-up Rate
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.deletedAccounts))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.adultVerifiedCount))),
+      (data: TDataRefOverallReturn[]) => {
+        const totalVerified = sum(data.map((i) => Number(i.adultVerifiedCount)));
+        const totalRegister = sum(data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Verification Rate
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseAttemptCount))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseCount))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseAmount))),
+      (data: TDataRefOverallReturn[]) => {
+        const totalFirstPurchase = sum(data.map((i) => Number(i.firstPurchaseCount)));
+        const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalFirstPurchase) / (Number(totalRegistrations) || 1)) * 100)
+            .toFixed(2)
+            .toString(),
+          10,
+          true
+        )}%`;
+      }, //First Purchase Rate
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.rePurchaseCount))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.rePurchaseAmount))),
+      (data: TDataRefOverallReturn[]) => {
+        const totalRePurchase = sum(data.map((i) => Number(i.rePurchaseCount)));
+        const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalRePurchase) / (Number(totalRegistrations) || 1)) * 100)
+            .toFixed(2)
+            .toString(),
+          10,
+          true
+        )}%`;
+      }, //Re-Purchase Rate
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.totalPurchase))),
+      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.totalPurchaseAmount))),
+      (data: TDataRefOverallReturn[]) => {
+        const totalPurchase = sum(
+          data.map((i) => Number(i.firstPurchaseCount) + Number(i.rePurchaseCount))
+        );
+        const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalPurchase) / (Number(totalRegistrations) || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Total Purchase Rate
+    ];
+  }, []);
+
   useEffect(() => {
     getLanguage();
   }, []);
   return (
     <>
-      <div className="flex items-center g">
+      <div className="flex items-center gap-4">
         <SelectBox
           defaultValue={filtersMonthly.languageCode}
           options={[
@@ -709,18 +780,10 @@ const RefOverallMonthly = () => {
               ? monthlyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
-          // rowEndDecorator={renderTotal()}
+          rowEndDecorator={renderTotal()}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
         />
-        {/* <CustomTable
-          listHeader={listHeader}
-          listBody={listBody}
-          isStickyHeader={true}
-          customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
-          customClassTable="!border-separate !border-spacing-0 !border-0"
-          hoverLineTable={true}
-        /> */}
       </div>
     </>
   );
