@@ -1,172 +1,159 @@
 import { Button } from "@/app/components/bases/Button";
 import ModalUI from "@/app/components/bases/ModalUI";
 import SelectBox from "@/app/components/bases/SelectBox";
+import CheckImageIcon from "@/app/components/icons/CheckImageIcon";
 import FolderIcon from "@/app/components/icons/FolderIcon";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import {
   AiWebtoonSyntheticDataType,
-  EPrepareCharacterGeneratedColumnFilter,
+  EAiBaseModelPrepareCharacterGenerateCollectionImages,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
-import { resizeTextareaByContent } from "@/app/utils/utils";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
-import { IDataResultImage } from "../types/SyntheticDataTypes";
-import { debounce } from "lodash";
-import { TableFilterParams } from "@/app/components/commons/Table";
-import CheckImageIcon from "@/app/components/icons/CheckImageIcon";
 import classNames from "classnames";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
+import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
+import { useModalState } from "../hooks/useModalState";
+import { useSyntheticDataImages } from "../hooks/useSyntheticDataImages";
 
 interface NewCharacterModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (characterName: string) => void;
+  onSave: (imageUrl: string) => void;
 }
+
 const defaultFilterTable = {
   page: 1,
   size: 9,
   total: 0,
 };
 
+const isImageEditType = (type: any): boolean =>
+  [
+    AiWebtoonSyntheticDataType.QwenImageEditImages,
+    AiWebtoonSyntheticDataType.FluxContextImages,
+  ].includes(type);
+
+const isCharacterType = (type: any): boolean =>
+  [
+    EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
+    EAiWebtoonPrepareCharacterGeneratedImageType.CUT,
+    EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
+  ].includes(type);
+
 const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   isOpen,
   onClose,
   onSave,
 }) => {
-  const [storyName, setStoryName] = useState("");
-  const storyNameRef = useRef<HTMLTextAreaElement>(null);
-  const [data, setData] = useState<IDataResultImage[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [featureSelected, setFeatureSelected] = useState<
-    EPrepareCharacterGeneratedColumnFilter | AiWebtoonSyntheticDataType
-  >(AiWebtoonSyntheticDataType.QwenImageEditImages);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [filterTable, setFilterTable] = React.useState<TableFilterParams>(defaultFilterTable);
-  const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
+  const [filterTable, setFilterTable] = useState(defaultFilterTable);
+  const {
+    selectedImageId,
+    setSelectedImageId,
+    featureSelected,
+    setFeatureSelected,
+    characterSelected,
+    setCharacterSelected,
+  } = useModalState();
 
-  const featuresOptions = [
-    {
-      value: EPrepareCharacterGeneratedColumnFilter.COLLECTION_IMAGES,
-      label: "Create character - new",
-    },
-    { value: EPrepareCharacterGeneratedColumnFilter.CUT_IMAGES, label: "Create character - cut" },
-    { value: EPrepareCharacterGeneratedColumnFilter.EDIT_IMAGES, label: "Create character - edit" },
-    { value: AiWebtoonSyntheticDataType.QwenImageEditImages, label: "Qwen edit images" },
-    { value: AiWebtoonSyntheticDataType.FluxContextImages, label: "Flux kontext images" },
-  ];
-  const storiesOptions = [
-    { value: "", label: "Qwen edit images" },
-    { value: "", label: "Flux kontext images" },
-  ];
+  const { data, loading, isLoadingMore, total, fetchListSyntheticData } = useSyntheticDataImages({
+    featureSelected,
+    characterSelected,
+    page: filterTable.page,
+    size: filterTable.size,
+  });
 
-  const fetchListSyntheticData = useCallback(
-    async (showLoading: boolean, isLoadMore: boolean = false) => {
-      try {
-        if (showLoading) setLoading(true);
-        if (isLoadMore) setIsLoadingMore(true);
+  const handleLoadMore = useCallback(() => {
+    setFilterTable((prev) => (prev.size < total ? { ...prev, size: prev.size + 9 } : prev));
+  }, [total]);
 
-        if (
-          featureSelected === AiWebtoonSyntheticDataType.QwenImageEditImages ||
-          featureSelected === AiWebtoonSyntheticDataType.FluxContextImages
-        ) {
-          const { data } = await SyntheticDataPageService.getSyntheticDataResultImages({
-            page: filterTable.page || 1,
-            limit: filterTable.size || 9,
-            type: featureSelected,
-          });
-
-          if (isLoadMore) {
-            // Nếu là load more, thêm dữ liệu vào mảng hiện tại
-            setData((prev) => [...prev, ...data.data.data]);
-          } else {
-            // Nếu là load mới, thay thế toàn bộ dữ liệu
-            setData(data.data.data);
-          }
-
-          // Cập nhật tổng số item
-          setFilterTable((prev) => ({
-            ...prev,
-            total: data.data.total || 0,
-          }));
-        } else {
-          setData([]);
-        }
-      } catch (error) {
-        console.error("Error fetching synthetic data:", error);
-      } finally {
-        if (showLoading) setLoading(false);
-        if (isLoadMore) setIsLoadingMore(false);
-      }
-    },
-    [featureSelected, filterTable.page, filterTable.size]
-  );
+  const containerRef = useInfiniteScroll({
+    isLoadingMore,
+    loading,
+    onLoadMore: handleLoadMore,
+  });
 
   useEffect(() => {
-    const handleScroll = debounce(() => {
-      const el = containerRef.current;
-      if (!el || isLoadingMore || loading) return;
-
-      const { scrollTop, scrollHeight, clientHeight } = el;
-
-      if (scrollTop + clientHeight >= scrollHeight - 100) {
-        setFilterTable((prev) => {
-          const currentSize = prev.size ?? 0;
-          const total = prev.total ?? 0;
-
-          if (currentSize < total) {
-            return {
-              ...prev,
-              size: currentSize + 9,
-            };
-          }
-          return prev;
-        });
-      }
-    }, 200);
-
-    const el = containerRef.current;
-    if (el) {
-      el.addEventListener("scroll", handleScroll);
-    }
-
-    return () => {
-      if (el) {
-        el.removeEventListener("scroll", handleScroll);
-      }
-      handleScroll.cancel();
-    };
-  }, [isLoadingMore, loading]);
-
-  useEffect(() => {
-    // Reset filter khi feature thay đổi
     setFilterTable(defaultFilterTable);
     fetchListSyntheticData(true, false);
-  }, [featureSelected]);
+  }, [featureSelected, characterSelected]);
 
   useEffect(() => {
-    if (filterTable.size && filterTable.size > defaultFilterTable.size) {
+    if (filterTable.size > defaultFilterTable.size) {
       fetchListSyntheticData(false, true);
     }
   }, [filterTable.size]);
 
-  if (!isOpen) return null;
-
-  const handleSave = () => {
-    onSave(storyName);
-    setStoryName("");
-  };
-
-  const handleClose = () => {
-    setStoryName("");
+  const handleSave = useCallback(() => {
+    onSave(data.filter((i) => i.id === selectedImageId)[0].image);
     onClose();
-  };
+  }, [onSave, selectedImageId, data]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setStoryName(e.target.value);
-    if (storyNameRef.current) {
-      resizeTextareaByContent(storyNameRef.current);
-    }
-  };
+  const handleClose = useCallback(() => {
+    setSelectedImageId(null);
+    onClose();
+  }, [onClose]);
+
+  const handleFeatureChange = useCallback(
+    (value: string) => {
+      const newFeature = value as any;
+      setSelectedImageId(null);
+      if (isImageEditType(newFeature)) {
+        setCharacterSelected("");
+      } else if (!characterSelected && isCharacterType(newFeature)) {
+        setCharacterSelected(EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN);
+      }
+
+      setFeatureSelected(newFeature);
+    },
+    [characterSelected]
+  );
+
+  const handleCharacterChange = useCallback((value: string) => {
+    setCharacterSelected(value as any);
+    setSelectedImageId(null);
+  }, []);
+
+  // Memoized options và điều kiện
+  const featuresOptions = useMemo(
+    () => [
+      {
+        value: EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
+        label: "Create character - new",
+      },
+      { value: EAiWebtoonPrepareCharacterGeneratedImageType.CUT, label: "Create character - cut" },
+      {
+        value: EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
+        label: "Create character - edit",
+      },
+      { value: AiWebtoonSyntheticDataType.QwenImageEditImages, label: "Qwen edit images" },
+      { value: AiWebtoonSyntheticDataType.FluxContextImages, label: "Flux kontext images" },
+    ],
+    []
+  );
+
+  const storiesOptions = useMemo(
+    () => [
+      {
+        value: EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN,
+        label: "Qwen edit images",
+      },
+      {
+        value: EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX,
+        label: "Flux kontext images",
+      },
+    ],
+    []
+  );
+
+  const isCharacterDisabled = useMemo(() => isImageEditType(featureSelected), [featureSelected]);
+
+  const characterClassName = useMemo(
+    () =>
+      classNames("!w-[240px] !border-[1px]", isCharacterDisabled && "!cursor-default opacity-50"),
+    [isCharacterDisabled]
+  );
+
+  if (!isOpen) return null;
 
   return (
     <ModalUI isOpen={isOpen} onClose={handleClose} className="w-[1000px]">
@@ -178,7 +165,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
             <SelectBox
               options={featuresOptions}
               defaultValue={featureSelected}
-              onChange={(value) => setFeatureSelected(value.toString() as any)}
+              onChange={(value) => handleFeatureChange(value.toString())}
               customClassName="!w-[240px] !border-[1px]"
               placeholder="Select feature"
             />
@@ -189,10 +176,11 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
             <label className="block text-[16px] font-bold">Select character:</label>
             <SelectBox
               options={storiesOptions}
-              defaultValue={""}
-              onChange={() => console.log("11111111111")}
-              customClassName="!w-[240px] !border-[1px]"
+              defaultValue={characterSelected}
+              onChange={(value) => handleCharacterChange(value.toString())}
+              customClassName={characterClassName}
               placeholder="Select story"
+              disabled={isCharacterDisabled}
             />
           </div>
         </div>
@@ -205,25 +193,25 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           ) : data.length > 0 ? (
             <>
               <div className="grid grid-cols-3 gap-[20px]">
-                {data.map((image, index) => (
+                {data.map((image) => (
                   <div
-                    className={classNames(
-                      "image-select relative cursor-pointer",
-                      selectedImageId === image.id ? "border-primary" : "border-[#171717/20]"
-                    )}
-                    key={`${image.id}-${index}`}
+                    className="image-select relative cursor-pointer"
+                    key={image.id}
                     onClick={() => setSelectedImageId(image.id)}
                   >
-                    <div>
-                      <img src={image.image} alt="" className="w-full h-full object-cover" />
+                    <div
+                      className={classNames(
+                        "border-2 rounded p-1 transition-colors",
+                        selectedImageId === image.id
+                          ? "border-primary shadow-md"
+                          : "border-transparent hover:border-gray-300"
+                      )}
+                    >
+                      <img src={image.image} alt="" className="w-full object-cover rounded" />
                     </div>
-                    {selectedImageId === image.id ? (
-                      <div className="flex justify-center mb-[10px]">
-                        <CheckImageIcon />
-                      </div>
-                    ) : (
-                      <div className="h-[20px] mb-[10px]"></div>
-                    )}
+                    <div className="h-6 flex justify-center mt-1">
+                      {selectedImageId === image.id && <CheckImageIcon />}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -240,11 +228,12 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
             </div>
           )}
         </div>
+
         <div className="flex gap-4 mt-4">
           <Button
             className="btn btn-primary px-4 py-2 rounded-lg w-[124px]"
             onClick={handleSave}
-            disabled={!storyName}
+            disabled={!selectedImageId}
           >
             Done
           </Button>

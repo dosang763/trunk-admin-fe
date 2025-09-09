@@ -52,7 +52,8 @@ export const TrainingSyntheticTable = memo(
       handleGenerateLabel?.(id);
     }, 1000);
 
-    const columnsFluxKontext: IColumn<SyntheticDataImage>[] = useMemo(
+    // Cột chung có thể tái sử dụng
+    const commonColumns: IColumn<SyntheticDataImage>[] = useMemo(
       () => [
         {
           title: "No.",
@@ -84,31 +85,7 @@ export const TrainingSyntheticTable = memo(
                     className="object-cover rounded"
                   />
                 </div>
-              </div>
-            );
-          },
-        },
-        {
-          title: "Prompt",
-          render: (_text, item, index) => {
-            if (!item) return null;
-            return (
-              <div className="flex flex-col gap-4">
-                <textarea
-                  ref={(el) => (localTextareaRefs.current[item?.id || ""] = el)}
-                  value={item?.prompt || ""}
-                  onChange={(e) => {
-                    if (item && handleEditDescription) {
-                      handleEditDescription(item.id, e.target.value);
-                      resizeTextareaByContent(e.target);
-                    }
-                  }}
-                  rows={3}
-                  className={classNames(
-                    "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[350px]"
-                  )}
-                />
-                <div className="flex justify-end">
+                {typeTraining === AiWebtoonSyntheticDataType.BLoraImages && (
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                     onClick={() => handleClick(item?.id)}
@@ -116,11 +93,48 @@ export const TrainingSyntheticTable = memo(
                   >
                     {item.status === "generating" ? "Generating..." : "Generate"}
                   </Button>
-                </div>
+                )}
               </div>
             );
           },
         },
+        ...(typeTraining !== AiWebtoonSyntheticDataType.BLoraImages
+          ? [
+              {
+                title: "Prompt",
+                render: (_text: any, item: any) => {
+                  if (!item) return null;
+                  return (
+                    <div className="flex flex-col gap-4">
+                      <textarea
+                        ref={(el) => (localTextareaRefs.current[item?.id || ""] = el)}
+                        value={item?.prompt || ""}
+                        onChange={(e) => {
+                          if (item && handleEditDescription) {
+                            handleEditDescription(item.id, e.target.value);
+                            resizeTextareaByContent(e.target);
+                          }
+                        }}
+                        rows={3}
+                        className={classNames(
+                          "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[350px]"
+                        )}
+                      />
+                      <div className="flex justify-end">
+                        <Button
+                          className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+                          onClick={() => handleClick(item?.id)}
+                          disabled={isProcessing || item.status === "generating"}
+                        >
+                          {item.status === "generating" ? "Generating..." : "Generate"}
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                },
+              },
+            ]
+          : []),
         {
           title: "Result Image",
           render: (_text, item, index) => {
@@ -143,207 +157,23 @@ export const TrainingSyntheticTable = memo(
                     className="object-cover rounded"
                   />
                 </div>
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() =>
-                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
-                  }
-                >
-                  Download
-                </Button>
-              </div>
-            );
-          },
-        },
-        {
-          title: "",
-          width: "100px",
-          render: (_text, item) => {
-            if (!item) return null;
-            return (
-              <div className="flex flex-row items-center gap-2">
-                <Button onClick={() => handleOpenConfirmDelete?.(item.id)}>
-                  <DeleteOutlineIcon />
-                </Button>
-              </div>
-            );
-          },
-        },
-      ],
-      [
-        handleDownloadImage,
-        handleEditDescription,
-        handleGenerateLabel,
-        handleOpenConfirmDelete,
-        typeTraining,
-      ]
-    );
-
-    const columnsBLora: IColumn<SyntheticDataImage>[] = useMemo(
-      () => [
-        {
-          title: "No.",
-          customHeaderTable: "w-[50px]",
-          render: (_text, _item, index) => {
-            const formattedId = (Number(index) + 1).toString().padStart(2, "0");
-            return <p className="font-primary">{formattedId}</p>;
-          },
-        },
-        {
-          title: "Input Image",
-          render: (_text, item, index) => {
-            if (!item) return null;
-            return (
-              <div className="flex items-center gap-5">
-                <div
-                  className="cursor-pointer min-w-[150px] h-[150px]"
-                  onClick={() => {
-                    setSelectedImageIndex(Number(index));
-                    setTypeShowImage("input_image");
-                    setIsModalOpen(true);
-                  }}
-                >
-                  <Image
-                    src={item.image || ""}
-                    alt=""
-                    width={150}
-                    height={150}
-                    className="object-cover rounded"
-                  />
-                </div>
-
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() => handleClick(item?.id)}
-                  disabled={isProcessing || item.status === "generating"}
-                >
-                  {item.status === "generating" ? "Generating..." : "Generate"}
-                </Button>
-              </div>
-            );
-          },
-        },
-        {
-          title: "Result Image",
-          render: (_text, item, index) => {
-            if (!item || item?.resultImages?.length === 0) return null;
-            return (
-              <div className="flex items-center gap-5">
-                <div
-                  className="cursor-pointer w-[150px]"
-                  onClick={() => {
-                    setSelectedImageIndex(Number(index));
-                    setTypeShowImage("result_image");
-                    setIsModalOpen(true);
-                  }}
-                >
-                  <Image
-                    src={item.resultImages?.[0]?.image || ""}
-                    alt=""
-                    width={150}
-                    height={150}
-                    className="object-cover rounded"
-                  />
-                </div>
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() =>
-                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
-                  }
-                >
-                  Download
-                </Button>
-              </div>
-            );
-          },
-        },
-        {
-          title: "",
-          width: "100px",
-          render: (_text, item) => {
-            if (!item) return null;
-            return (
-              <div className="flex flex-row items-center gap-2">
-                <Button onClick={() => handleOpenConfirmDelete?.(item.id)}>
-                  <DeleteOutlineIcon />
-                </Button>
-              </div>
-            );
-          },
-        },
-      ],
-      [
-        handleDownloadImage,
-        handleEditDescription,
-        handleGenerateLabel,
-        handleOpenConfirmDelete,
-        typeTraining,
-      ]
-    );
-
-    const columnsQwenImageEdit: IColumn<SyntheticDataImage>[] = useMemo(
-      () => [
-        {
-          title: "No.",
-          customHeaderTable: "w-[50px]",
-          render: (_text, _item, index) => {
-            const formattedId = (Number(index) + 1).toString().padStart(2, "0");
-            return <p className="font-primary">{formattedId}</p>;
-          },
-        },
-        {
-          title: "Input Image",
-          render: (_text, item, index) => {
-            if (!item) return null;
-            return (
-              <div className="flex items-center gap-5">
-                <div
-                  className="cursor-pointer min-w-[150px] h-[150px]"
-                  onClick={() => {
-                    setSelectedImageIndex(Number(index));
-                    setTypeShowImage("input_image");
-                    setIsModalOpen(true);
-                  }}
-                >
-                  <Image
-                    src={item.image || ""}
-                    alt=""
-                    width={150}
-                    height={150}
-                    className="object-cover rounded"
-                  />
-                </div>
-              </div>
-            );
-          },
-        },
-        {
-          title: "Prompt",
-          render: (_text, item, index) => {
-            if (!item) return null;
-            return (
-              <div className="flex flex-col gap-4">
-                <textarea
-                  ref={(el) => (localTextareaRefs.current[item?.id || ""] = el)}
-                  value={item?.prompt || ""}
-                  onChange={(e) => {
-                    if (item && handleEditDescription) {
-                      handleEditDescription(item.id, e.target.value);
-                      resizeTextareaByContent(e.target);
-                    }
-                  }}
-                  rows={3}
-                  className={classNames(
-                    "p-2 border rounded resize-none outline-none overflow-hidden font-normal w-[350px]"
-                  )}
-                />
-                <div className="flex justify-end">
+                <div className="flex flex-col gap-3">
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                    onClick={() => handleClick(item?.id)}
-                    disabled={isProcessing || item.status === "generating"}
+                    onClick={() =>
+                      handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                    }
                   >
-                    {item.status === "generating" ? "Generating..." : "Generate"}
+                    Download
+                  </Button>
+                  <Button
+                    className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
+                    disabled={item.resultImages?.length === 1}
+                    // onClick={() =>
+                    //   handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                    // }
+                  >
+                    Select Image
                   </Button>
                 </div>
               </div>
@@ -351,40 +181,6 @@ export const TrainingSyntheticTable = memo(
           },
         },
         {
-          title: "Result Image",
-          render: (_text, item, index) => {
-            if (!item || item?.resultImages?.length === 0) return null;
-            return (
-              <div className="flex items-center gap-5">
-                <div
-                  className="cursor-pointer w-[150px]"
-                  onClick={() => {
-                    setSelectedImageIndex(Number(index));
-                    setTypeShowImage("result_image");
-                    setIsModalOpen(true);
-                  }}
-                >
-                  <Image
-                    src={item.resultImages?.[0]?.image || ""}
-                    alt=""
-                    width={150}
-                    height={150}
-                    className="object-cover rounded"
-                  />
-                </div>
-                <Button
-                  className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
-                  onClick={() =>
-                    handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
-                  }
-                >
-                  Download
-                </Button>
-              </div>
-            );
-          },
-        },
-        {
           title: "",
           width: "100px",
           render: (_text, item) => {
@@ -405,19 +201,15 @@ export const TrainingSyntheticTable = memo(
         handleGenerateLabel,
         handleOpenConfirmDelete,
         typeTraining,
+        isProcessing,
+        handleClick,
       ]
     );
 
     return (
       <>
         <Table
-          columns={
-            typeTraining === AiWebtoonSyntheticDataType.BLoraImages
-              ? columnsBLora
-              : typeTraining === AiWebtoonSyntheticDataType.FluxContextImages
-              ? columnsFluxKontext
-              : columnsQwenImageEdit
-          }
+          columns={commonColumns}
           data={data}
           showPagination={false}
           displayIndexNumber={false}

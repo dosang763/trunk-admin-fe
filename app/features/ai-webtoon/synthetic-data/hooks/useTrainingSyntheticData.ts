@@ -227,15 +227,33 @@ export const useTrainingSyntheticData = () => {
     input.click();
   }, [characterId, typeTraining, showToast, fetchDetailStory]);
 
+  const onSaveImageSelectUpload = useCallback(async (url: string) => {
+    try {
+      const { data } = await SyntheticDataPageService.uploadImagesTrainingStory(
+        Number(characterId),
+        {
+          images: [url],
+          type: typeTraining as AiWebtoonSyntheticDataType,
+        }
+      );
+
+      if (data) {
+        showToast("Success", "Upload image successfully.", "success");
+        fetchDetailStory(false);
+      } else {
+        showToast("Error", "Upload image failed.", "danger");
+      }
+    } finally {
+      setIsUploading(false);
+    }
+  }, []);
+
   // Handle image removal
   const handleRemoveImage = useCallback(
     async (id: number) => {
       try {
         setIsProcessing(true);
-        await SyntheticDataPageService.deleteStory(Number(characterId), {
-          type: typeTraining as AiWebtoonSyntheticDataType,
-          id,
-        });
+        await SyntheticDataPageService.deleteStory(id);
         fetchDetailStory(false);
         showToast("Success", "Removed image successfully.", "success");
       } catch (error) {
@@ -346,5 +364,6 @@ export const useTrainingSyntheticData = () => {
     handleCharacterChange,
     handleDownloadImage,
     handleBack,
+    onSaveImageSelectUpload,
   };
 };

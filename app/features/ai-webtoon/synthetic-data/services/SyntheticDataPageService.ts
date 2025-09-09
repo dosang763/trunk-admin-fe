@@ -1,4 +1,8 @@
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonSyntheticDataType,
+  EAiBaseModelPrepareCharacterGenerateCollectionImages,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "@/app/constants/enumBE";
 import axios, { AxiosRequestConfig } from "axios";
 import {
   IDataResultImage,
@@ -45,17 +49,10 @@ export const SyntheticDataPageService = {
     );
   },
 
-  deleteStory: (
-    id: number,
-    data: {
-      type: AiWebtoonSyntheticDataType;
-      id: number;
-    },
-    config?: AxiosRequestConfig
-  ) => {
+  deleteStory: (syntheticDataImageId: number, config?: AxiosRequestConfig) => {
     return axios.delete<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${id}`,
-      { data, ...config }
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${syntheticDataImageId}`,
+      { ...config }
     );
   },
 
@@ -84,6 +81,20 @@ export const SyntheticDataPageService = {
   ) => {
     return axios.get<IResResultImage<IDataResultImage>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/result-images`,
+      { params: data, ...config }
+    );
+  },
+  getSyntheticDataGeneratedImages: (
+    data: {
+      page: number;
+      limit: number;
+      type: EAiWebtoonPrepareCharacterGeneratedImageType;
+      model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.get<IResResultImage<IDataResultImage>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-prepare-character-generated-image`,
       { params: data, ...config }
     );
   },

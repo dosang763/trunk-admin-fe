@@ -30,6 +30,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     handleCharacterChange,
     handleDownloadImage,
     handleBack,
+    onSaveImageSelectUpload,
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
@@ -155,7 +156,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
       <ModalSelectImageSynthenticData
         isOpen={openModalSelectImage}
         onClose={() => setOpenModalSelectImage(false)}
-        onSave={() => console.log("11111111111111111")}
+        onSave={(url) => onSaveImageSelectUpload(url)}
       />
     </div>
   );
