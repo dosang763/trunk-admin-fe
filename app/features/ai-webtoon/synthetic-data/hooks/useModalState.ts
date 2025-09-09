@@ -1,6 +1,5 @@
 import {
   AiWebtoonSyntheticDataType,
-  EAiBaseModelPrepareCharacterGenerateCollectionImages,
   EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
 import { useState } from "react";
@@ -10,16 +9,14 @@ export const useModalState = () => {
   const [featureSelected, setFeatureSelected] = useState<
     AiWebtoonSyntheticDataType | EAiWebtoonPrepareCharacterGeneratedImageType
   >(EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION);
-  const [characterSelected, setCharacterSelected] = useState<
-    EAiBaseModelPrepareCharacterGenerateCollectionImages | ""
-  >(EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN);
+  const [characterSelectedId, setCharacterSelectedId] = useState<string>("");
 
   return {
     selectedImageId,
     setSelectedImageId,
     featureSelected,
     setFeatureSelected,
-    characterSelected,
-    setCharacterSelected,
+    characterSelectedId,
+    setCharacterSelectedId,
   };
 };

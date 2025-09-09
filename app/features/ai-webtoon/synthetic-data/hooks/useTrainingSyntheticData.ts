@@ -14,6 +14,8 @@ import { useCallback, useEffect, useState } from "react";
 import { SyntheticDataPageService } from "../services/SyntheticDataPageService";
 import { IResDetailStoryByIdData, SyntheticDataImage } from "../types/SyntheticDataTypes";
 import { useSynthenticUpdate } from "./useSynthenticUpdate";
+import { AiCharacterService } from "../../create-character/services/ListPrepareCharacterService";
+import { IResPrepareCharacterAllItem } from "../../create-character/types/ListPrepareCharacterTypes";
 
 export const useTrainingSyntheticData = () => {
   const router = useRouter();
@@ -31,6 +33,7 @@ export const useTrainingSyntheticData = () => {
   const [characterOptions, setCharacterOptions] = useState<TOption[]>([]);
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
   const [openModalSelectImage, setOpenModalSelectImage] = useState<boolean>(false);
+  const [prepareCharacterAll, setPrepareCharacterAll] = useState<IResPrepareCharacterAllItem[]>([]);
 
   // Show toast message
   const showToast = useCallback(
@@ -76,6 +79,11 @@ export const useTrainingSyntheticData = () => {
     },
     [characterId, typeTraining]
   );
+
+  const getListPrepareCharacter = useCallback(async () => {
+    const res = await AiCharacterService.getPrepareCharacterAll();
+    setPrepareCharacterAll(res.data.data);
+  }, []);
 
   // Fetch all characters for selection
   const fetchAllCharacters = useCallback(
@@ -145,8 +153,11 @@ export const useTrainingSyntheticData = () => {
     try {
       setIsProcessing(true);
       await Promise.all(
-        data.map((item) => downloadImageFromUrl(item.resultImages?.[0].image || "", "png"))
+        data.map((item) =>
+          item.resultImages.map((resultImage) => downloadImageFromUrl(resultImage.image, "png"))
+        )
       );
+
       showToast("Success", "All images downloaded successfully.", "success");
     } catch (error) {
       console.error("Error downloading images:", error);
@@ -318,13 +329,14 @@ export const useTrainingSyntheticData = () => {
   useEffect(() => {
     fetchDetailStory(true);
     fetchAllCharacters(true);
+    getListPrepareCharacter();
 
     // const interval = setInterval(() => {
     //   fetchDetailStory(false);
     // }, 6000);
 
     // return () => clearInterval(interval);
-  }, [fetchDetailStory]);
+  }, [fetchDetailStory, getListPrepareCharacter, fetchDetailStory]);
 
   useSynthenticUpdate(
     Number(characterId),
@@ -365,5 +377,6 @@ export const useTrainingSyntheticData = () => {
     handleDownloadImage,
     handleBack,
     onSaveImageSelectUpload,
+    prepareCharacterAll,
   };
 };

@@ -6,11 +6,10 @@ import FolderIcon from "@/app/components/icons/FolderIcon";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import {
   AiWebtoonSyntheticDataType,
-  EAiBaseModelPrepareCharacterGenerateCollectionImages,
   EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
 import classNames from "classnames";
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { useModalState } from "../hooks/useModalState";
 import { useSyntheticDataImages } from "../hooks/useSyntheticDataImages";
@@ -19,6 +18,8 @@ interface NewCharacterModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (imageUrl: string) => void;
+  featuresOptions: any[];
+  storiesOptions: any[];
 }
 
 const defaultFilterTable = {
@@ -44,6 +45,8 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   isOpen,
   onClose,
   onSave,
+  featuresOptions,
+  storiesOptions,
 }) => {
   const [filterTable, setFilterTable] = useState(defaultFilterTable);
   const {
@@ -51,16 +54,17 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
     setSelectedImageId,
     featureSelected,
     setFeatureSelected,
-    characterSelected,
-    setCharacterSelected,
+    characterSelectedId,
+    setCharacterSelectedId,
   } = useModalState();
 
-  const { data, loading, isLoadingMore, total, fetchListSyntheticData } = useSyntheticDataImages({
-    featureSelected,
-    characterSelected,
-    page: filterTable.page,
-    size: filterTable.size,
-  });
+  const { data, loading, isLoadingMore, total, fetchListSyntheticData, setData } =
+    useSyntheticDataImages({
+      featureSelected,
+      characterSelectedId,
+      page: filterTable.page,
+      size: filterTable.size,
+    });
 
   const handleLoadMore = useCallback(() => {
     setFilterTable((prev) => (prev.size < total ? { ...prev, size: prev.size + 9 } : prev));
@@ -75,7 +79,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   useEffect(() => {
     setFilterTable(defaultFilterTable);
     fetchListSyntheticData(true, false);
-  }, [featureSelected, characterSelected]);
+  }, [featureSelected, characterSelectedId]);
 
   useEffect(() => {
     if (filterTable.size > defaultFilterTable.size) {
@@ -89,67 +93,45 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   }, [onSave, selectedImageId, data]);
 
   const handleClose = useCallback(() => {
-    setSelectedImageId(null);
     onClose();
   }, [onClose]);
+
+  useEffect(() => {
+    setSelectedImageId(null);
+    setCharacterSelectedId("");
+    setData([]);
+    setFilterTable(defaultFilterTable);
+    setFeatureSelected(EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION);
+  }, [isOpen]);
 
   const handleFeatureChange = useCallback(
     (value: string) => {
       const newFeature = value as any;
       setSelectedImageId(null);
       if (isImageEditType(newFeature)) {
-        setCharacterSelected("");
-      } else if (!characterSelected && isCharacterType(newFeature)) {
-        setCharacterSelected(EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN);
+        setCharacterSelectedId("");
+      } else if (!characterSelectedId && isCharacterType(newFeature)) {
+        setCharacterSelectedId("");
       }
 
       setFeatureSelected(newFeature);
     },
-    [characterSelected]
+    [characterSelectedId]
   );
 
   const handleCharacterChange = useCallback((value: string) => {
-    setCharacterSelected(value as any);
+    setCharacterSelectedId(value as any);
     setSelectedImageId(null);
   }, []);
-
-  // Memoized options và điều kiện
-  const featuresOptions = useMemo(
-    () => [
-      {
-        value: EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
-        label: "Create character - new",
-      },
-      { value: EAiWebtoonPrepareCharacterGeneratedImageType.CUT, label: "Create character - cut" },
-      {
-        value: EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
-        label: "Create character - edit",
-      },
-      { value: AiWebtoonSyntheticDataType.QwenImageEditImages, label: "Qwen edit images" },
-      { value: AiWebtoonSyntheticDataType.FluxContextImages, label: "Flux kontext images" },
-    ],
-    []
-  );
-
-  const storiesOptions = useMemo(
-    () => [
-      {
-        value: EAiBaseModelPrepareCharacterGenerateCollectionImages.QWEN,
-        label: "Qwen edit images",
-      },
-      {
-        value: EAiBaseModelPrepareCharacterGenerateCollectionImages.FLUX,
-        label: "Flux kontext images",
-      },
-    ],
-    []
-  );
 
   const isCharacterDisabled = useMemo(() => isImageEditType(featureSelected), [featureSelected]);
 
   const characterClassName = useMemo(
     () =>
-      classNames("!w-[240px] !border-[1px]", isCharacterDisabled && "!cursor-default opacity-50"),
+      classNames(
+        "!min-w-[240px] !border-[1px] overflow-hidden !max-w-[300px]",
+        isCharacterDisabled && "!cursor-default opacity-50"
+      ),
     [isCharacterDisabled]
   );
 
@@ -172,17 +154,18 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           </div>
 
           {/* Character Dropdown */}
-          <div className="flex gap-2 items-center">
-            <label className="block text-[16px] font-bold">Select character:</label>
-            <SelectBox
-              options={storiesOptions}
-              defaultValue={characterSelected}
-              onChange={(value) => handleCharacterChange(value.toString())}
-              customClassName={characterClassName}
-              placeholder="Select story"
-              disabled={isCharacterDisabled}
-            />
-          </div>
+          {!isCharacterDisabled && (
+            <div className="flex gap-2 items-center">
+              <label className="block text-[16px] font-bold">Select character:</label>
+              <SelectBox
+                options={storiesOptions}
+                onChange={(value) => handleCharacterChange(value.toString())}
+                customClassName={characterClassName}
+                placeholder="Select story"
+                disabled={isCharacterDisabled}
+              />
+            </div>
+          )}
         </div>
 
         <div className="h-[calc(100vh-300px)] overflow-auto mt-10 w-full" ref={containerRef}>
@@ -193,10 +176,10 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           ) : data.length > 0 ? (
             <>
               <div className="grid grid-cols-3 gap-[20px]">
-                {data.map((image) => (
+                {data.map((image, index) => (
                   <div
                     className="image-select relative cursor-pointer"
-                    key={image.id}
+                    key={image.createdAt + "-" + image.id + image.image + "-" + index}
                     onClick={() => setSelectedImageId(image.id)}
                   >
                     <div

@@ -1,6 +1,5 @@
 import {
   AiWebtoonSyntheticDataType,
-  EAiBaseModelPrepareCharacterGenerateCollectionImages,
   EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
 import axios, { AxiosRequestConfig } from "axios";
@@ -89,7 +88,7 @@ export const SyntheticDataPageService = {
       page: number;
       limit: number;
       type: EAiWebtoonPrepareCharacterGeneratedImageType;
-      model: EAiBaseModelPrepareCharacterGenerateCollectionImages;
+      aiWebtoonPrepareCharacterId: number;
     },
     config?: AxiosRequestConfig
   ) => {

@@ -1,6 +1,5 @@
 import {
   AiWebtoonSyntheticDataType,
-  EAiBaseModelPrepareCharacterGenerateCollectionImages,
   EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
 import { useCallback, useState } from "react";
@@ -9,14 +8,14 @@ import { IDataResultImage } from "../types/SyntheticDataTypes";
 
 interface UseSyntheticDataImagesProps {
   featureSelected: AiWebtoonSyntheticDataType | EAiWebtoonPrepareCharacterGeneratedImageType;
-  characterSelected: EAiBaseModelPrepareCharacterGenerateCollectionImages | "";
+  characterSelectedId: string;
   page: number;
   size: number;
 }
 
 export const useSyntheticDataImages = ({
   featureSelected,
-  characterSelected,
+  characterSelectedId,
   page,
   size,
 }: UseSyntheticDataImagesProps) => {
@@ -49,7 +48,7 @@ export const useSyntheticDataImages = ({
 
           setTotal(data.data.total || 0);
         } else if (
-          characterSelected &&
+          characterSelectedId &&
           (featureSelected === EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION ||
             featureSelected === EAiWebtoonPrepareCharacterGeneratedImageType.CUT ||
             featureSelected === EAiWebtoonPrepareCharacterGeneratedImageType.EDIT)
@@ -58,7 +57,7 @@ export const useSyntheticDataImages = ({
             page,
             limit: size,
             type: featureSelected,
-            model: characterSelected,
+            aiWebtoonPrepareCharacterId: Number(characterSelectedId),
           });
 
           if (isLoadMore) {
@@ -78,11 +77,12 @@ export const useSyntheticDataImages = ({
         if (isLoadMore) setIsLoadingMore(false);
       }
     },
-    [featureSelected, characterSelected, page, size]
+    [featureSelected, characterSelectedId, page, size]
   );
 
   return {
     data,
+    setData,
     loading,
     isLoadingMore,
     total,
