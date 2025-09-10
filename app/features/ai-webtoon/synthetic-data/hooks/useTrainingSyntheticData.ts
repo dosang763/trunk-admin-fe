@@ -238,12 +238,12 @@ export const useTrainingSyntheticData = () => {
     input.click();
   }, [characterId, typeTraining, showToast, fetchDetailStory]);
 
-  const onSaveImageSelectUpload = useCallback(async (url: string) => {
+  const onSaveImageSelectUpload = useCallback(async (urls: string[]) => {
     try {
       const { data } = await SyntheticDataPageService.uploadImagesTrainingStory(
         Number(characterId),
         {
-          images: [url],
+          images: urls,
           type: typeTraining as AiWebtoonSyntheticDataType,
         }
       );

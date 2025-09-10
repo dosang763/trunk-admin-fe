@@ -11,6 +11,8 @@ interface UseSyntheticDataImagesProps {
   characterSelectedId: string;
   page: number;
   size: number;
+  syntheticDataId?: number;
+  isChoosedSyntheticDataId?: boolean;
 }
 
 export const useSyntheticDataImages = ({
@@ -18,6 +20,8 @@ export const useSyntheticDataImages = ({
   characterSelectedId,
   page,
   size,
+  syntheticDataId,
+  isChoosedSyntheticDataId,
 }: UseSyntheticDataImagesProps) => {
   const [data, setData] = useState<IDataResultImage[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -32,12 +36,15 @@ export const useSyntheticDataImages = ({
 
         if (
           featureSelected === AiWebtoonSyntheticDataType.QwenImageEditImages ||
-          featureSelected === AiWebtoonSyntheticDataType.FluxContextImages
+          featureSelected === AiWebtoonSyntheticDataType.FluxContextImages ||
+          featureSelected === AiWebtoonSyntheticDataType.BLoraImages
         ) {
           const { data } = await SyntheticDataPageService.getSyntheticDataResultImages({
             page,
             limit: size,
             type: featureSelected,
+            ...(isChoosedSyntheticDataId &&
+              characterSelectedId && { syntheticDataId: Number(characterSelectedId) }),
           });
 
           if (isLoadMore) {
@@ -77,7 +84,7 @@ export const useSyntheticDataImages = ({
         if (isLoadMore) setIsLoadingMore(false);
       }
     },
-    [featureSelected, characterSelectedId, page, size]
+    [featureSelected, characterSelectedId, page, size, isChoosedSyntheticDataId]
   );
 
   return {
@@ -87,5 +94,6 @@ export const useSyntheticDataImages = ({
     isLoadingMore,
     total,
     fetchListSyntheticData,
+    syntheticDataId,
   };
 };

@@ -183,7 +183,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
       <ModalSelectImageSynthenticData
         isOpen={openModalSelectImage}
         onClose={() => setOpenModalSelectImage(false)}
-        onSave={(url) => onSaveImageSelectUpload(url)}
+        onSave={(urls) => onSaveImageSelectUpload(urls)}
         featuresOptions={featuresOptions}
         storiesOptions={storiesOptions}
       />

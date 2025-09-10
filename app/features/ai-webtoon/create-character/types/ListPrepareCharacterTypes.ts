@@ -169,7 +169,14 @@ export interface IResPrepareCharacterAllItem {
   id: number;
   name: string;
 }
+export interface IResponseListSyntheticDataAll<IResSyntheticDataAllItem> extends IMeta {
+  data: IResSyntheticDataAllItem[];
+}
 
+export interface IResSyntheticDataAllItem {
+  id: number;
+  storyName: string;
+}
 export interface IImageInfo {
   image: string;
   info?: string;

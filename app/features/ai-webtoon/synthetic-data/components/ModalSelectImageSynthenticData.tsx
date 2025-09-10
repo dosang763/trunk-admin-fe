@@ -17,9 +17,12 @@ import { useSyntheticDataImages } from "../hooks/useSyntheticDataImages";
 interface NewCharacterModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (imageUrl: string) => void;
+  onSave: (imageUrls: string[]) => void;
   featuresOptions: any[];
   storiesOptions: any[];
+  syntheticDataAll?: any[];
+  maxSelection?: number;
+  isChoosedSyntheticDataId?: boolean;
 }
 
 const defaultFilterTable = {
@@ -32,6 +35,7 @@ const isImageEditType = (type: any): boolean =>
   [
     AiWebtoonSyntheticDataType.QwenImageEditImages,
     AiWebtoonSyntheticDataType.FluxContextImages,
+    AiWebtoonSyntheticDataType.BLoraImages,
   ].includes(type);
 
 const isCharacterType = (type: any): boolean =>
@@ -47,11 +51,14 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   onSave,
   featuresOptions,
   storiesOptions,
+  maxSelection = Infinity,
+  isChoosedSyntheticDataId = false,
+  syntheticDataAll,
 }) => {
   const [filterTable, setFilterTable] = useState(defaultFilterTable);
   const {
-    selectedImageId,
-    setSelectedImageId,
+    selectedImageIds,
+    setSelectedImageIds,
     featureSelected,
     setFeatureSelected,
     characterSelectedId,
@@ -64,6 +71,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
       characterSelectedId,
       page: filterTable.page,
       size: filterTable.size,
+      isChoosedSyntheticDataId,
     });
 
   const handleLoadMore = useCallback(() => {
@@ -88,16 +96,17 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   }, [filterTable.size]);
 
   const handleSave = useCallback(() => {
-    onSave(data.filter((i) => i.id === selectedImageId)[0].image);
+    const selectedImages = data.filter((i) => selectedImageIds.includes(i.id));
+    onSave(selectedImages.map((img) => img.image));
     onClose();
-  }, [onSave, selectedImageId, data]);
+  }, [onSave, selectedImageIds, data]);
 
   const handleClose = useCallback(() => {
     onClose();
   }, [onClose]);
 
   useEffect(() => {
-    setSelectedImageId(null);
+    setSelectedImageIds([]);
     setCharacterSelectedId("");
     setData([]);
     setFilterTable(defaultFilterTable);
@@ -107,7 +116,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   const handleFeatureChange = useCallback(
     (value: string) => {
       const newFeature = value as any;
-      setSelectedImageId(null);
+      setSelectedImageIds([]);
       if (isImageEditType(newFeature)) {
         setCharacterSelectedId("");
       } else if (!characterSelectedId && isCharacterType(newFeature)) {
@@ -121,10 +130,59 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
 
   const handleCharacterChange = useCallback((value: string) => {
     setCharacterSelectedId(value as any);
-    setSelectedImageId(null);
+    setSelectedImageIds([]);
   }, []);
 
-  const isCharacterDisabled = useMemo(() => isImageEditType(featureSelected), [featureSelected]);
+  const handleImageSelect = useCallback(
+    (imageId: number) => {
+      setSelectedImageIds((prev) => {
+        if (prev.includes(imageId)) {
+          return prev.filter((id) => id !== imageId);
+        }
+
+        if (prev.length < maxSelection) {
+          return [...prev, imageId];
+        }
+
+        return prev;
+      });
+    },
+    [maxSelection]
+  );
+
+  const optonsCharacter = useMemo(() => {
+    if (isChoosedSyntheticDataId) {
+      switch (featureSelected) {
+        case EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION:
+          return storiesOptions;
+        case EAiWebtoonPrepareCharacterGeneratedImageType.CUT:
+          return storiesOptions;
+        case EAiWebtoonPrepareCharacterGeneratedImageType.EDIT:
+          return storiesOptions;
+        case AiWebtoonSyntheticDataType.FluxContextImages:
+          return syntheticDataAll;
+        case AiWebtoonSyntheticDataType.BLoraImages:
+          return syntheticDataAll;
+        case AiWebtoonSyntheticDataType.QwenImageEditImages:
+          return syntheticDataAll;
+        default:
+          return [];
+      }
+    } else {
+      return storiesOptions;
+    }
+  }, [
+    syntheticDataAll,
+    featuresOptions,
+    storiesOptions,
+    isChoosedSyntheticDataId,
+    featureSelected,
+  ]);
+
+  const isCharacterDisabled = useMemo(
+    () => !isChoosedSyntheticDataId && isImageEditType(featureSelected),
+    [featureSelected]
+  );
 
   const characterClassName = useMemo(
     () =>
@@ -158,7 +216,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
             <div className="flex gap-2 items-center">
               <label className="block text-[16px] font-bold">Select character:</label>
               <SelectBox
-                options={storiesOptions}
+                options={optonsCharacter || []}
                 onChange={(value) => handleCharacterChange(value.toString())}
                 customClassName={characterClassName}
                 placeholder="Select story"
@@ -176,27 +234,34 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           ) : data.length > 0 ? (
             <>
               <div className="grid grid-cols-3 gap-[20px]">
-                {data.map((image, index) => (
-                  <div
-                    className="image-select relative cursor-pointer"
-                    key={image.createdAt + "-" + image.id + image.image + "-" + index}
-                    onClick={() => setSelectedImageId(image.id)}
-                  >
+                {data.map((image, index) => {
+                  const isSelected = selectedImageIds?.includes(image.id);
+                  const isSelectable = isSelected || selectedImageIds?.length < maxSelection;
+
+                  return (
                     <div
-                      className={classNames(
-                        "border-2 rounded p-1 transition-colors",
-                        selectedImageId === image.id
-                          ? "border-primary shadow-md"
-                          : "border-transparent hover:border-gray-300"
-                      )}
+                      className={`image-select relative cursor-pointer ${
+                        isSelectable ? "" : "opacity-50"
+                      }`}
+                      key={image.createdAt + "-" + image.id + image.image + "-" + index}
+                      onClick={() => isSelectable && handleImageSelect(image.id)}
                     >
-                      <img src={image.image} alt="" className="w-full object-cover rounded" />
+                      <div
+                        className={classNames(
+                          "border-2 rounded p-1 transition-colors",
+                          isSelected
+                            ? "border-primary shadow-md"
+                            : "border-transparent hover:border-gray-300"
+                        )}
+                      >
+                        <img src={image.image} alt="" className="w-full object-cover rounded" />
+                      </div>
+                      <div className="h-6 flex justify-center mt-1">
+                        {isSelected && <CheckImageIcon />}
+                      </div>
                     </div>
-                    <div className="h-6 flex justify-center mt-1">
-                      {selectedImageId === image.id && <CheckImageIcon />}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               {isLoadingMore && (
                 <div className="flex justify-center items-center py-4">
@@ -216,7 +281,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           <Button
             className="btn btn-primary px-4 py-2 rounded-lg w-[124px]"
             onClick={handleSave}
-            disabled={!selectedImageId}
+            disabled={selectedImageIds.length === 0}
           >
             Done
           </Button>

@@ -75,6 +75,7 @@ export const SyntheticDataPageService = {
       page: number;
       limit: number;
       type: AiWebtoonSyntheticDataType;
+      syntheticDataId?: number;
     },
     config?: AxiosRequestConfig
   ) => {

@@ -5,15 +5,15 @@ import {
 import { useState } from "react";
 
 export const useModalState = () => {
-  const [selectedImageId, setSelectedImageId] = useState<number | null>(null);
+  const [selectedImageIds, setSelectedImageIds] = useState<number[]>([]);
   const [featureSelected, setFeatureSelected] = useState<
     AiWebtoonSyntheticDataType | EAiWebtoonPrepareCharacterGeneratedImageType
   >(EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION);
   const [characterSelectedId, setCharacterSelectedId] = useState<string>("");
 
   return {
-    selectedImageId,
-    setSelectedImageId,
+    selectedImageIds,
+    setSelectedImageIds,
     featureSelected,
     setFeatureSelected,
     characterSelectedId,
