@@ -1,18 +1,19 @@
 import classNames from "classnames";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
-import { refOverallActions } from "../features/refOverall/refOverallSlice";
+import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 import DatePicker from "./commons/DatePicker";
 
-import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
+import { sum } from "lodash";
 import moment from "moment";
+import useLanguage from "../features/admin/useLanguage";
 import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import SelectBox from "./bases/SelectBox";
-import useLanguage from "../features/admin/useLanguage";
-import { sum } from "lodash";
+import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
+import { MONTHLY } from "../constants/constant";
 
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
@@ -22,10 +23,6 @@ const RefOverallMonthly = () => {
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const { languageManagementList, getLanguage } = useLanguage();
   const [errorMsg] = useState<string>("");
-
-  const [listBody, setListBody] = useState<any[]>([]);
-
-  const [heightThSecondLine, setHeightTh] = useState(0);
 
   const getDataBaseOnDate = useCallback(() => {
     const cloneDateObj = { ...filtersMonthlyAfterSearch };
@@ -42,8 +39,28 @@ const RefOverallMonthly = () => {
   }, [filtersMonthlyAfterSearch]);
 
   const handleSearch = useCallback(() => {
-    dispatch(refOverallActions.handleChangeStateSearch(true));
-  }, [dispatch]);
+    try {
+      const params: any = {};
+
+      if (filtersMonthly.languageCode && filtersMonthly.languageCode !== "") {
+        params.languageCode = filtersMonthly.languageCode;
+      }
+      if (filtersMonthly.from && filtersMonthly.from !== "") {
+        params.startDate = filtersMonthly.from;
+      }
+      if (filtersMonthly.to && filtersMonthly.to !== "") {
+        params.endDate = filtersMonthly.to;
+      }
+      if (currentRef && currentRef !== "") {
+        params.search = currentRef;
+      }
+      params.type = MONTHLY;
+
+      dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
+    } catch {
+      return;
+    }
+  }, [filtersMonthly, dispatch]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -58,91 +75,6 @@ const RefOverallMonthly = () => {
     },
     [dispatch, handleSearch]
   );
-
-  const listHeader = useMemo(() => {
-    return [
-      {
-        listTd: [
-          {
-            value: "Ref",
-            rowSpan: 2,
-            customClass: "left-0 !z-[3] max-w-[100%] min-w-[170px]",
-          },
-          {
-            value: "Views",
-            rowSpan: 2,
-          },
-          {
-            value: "DAU",
-            rowSpan: 2,
-          },
-          {
-            value: "Log-in",
-            rowSpan: 2,
-          },
-          {
-            value: "Wallet Creation",
-            rowSpan: 2,
-          },
-          {
-            value: "Sign-up for TOO3",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-          {
-            value: "Sign-up for Toomics",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-          {
-            value: "First ENE Earning",
-            columnSpan: 2,
-            customClass: "sign-ups-col",
-          },
-        ],
-      },
-      {
-        listTd: [
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Sign-up Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Sign-up Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Count",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-          {
-            value: "Earning Rate",
-            customStyle: {
-              top: heightThSecondLine,
-            },
-          },
-        ],
-      },
-    ];
-  }, [heightThSecondLine]);
 
   const generateDefaultBodyRow = useCallback((date?: string) => {
     return {
@@ -734,6 +666,8 @@ const RefOverallMonthly = () => {
   useEffect(() => {
     getLanguage();
   }, []);
+
+  console.log(filtersMonthly);
   return (
     <>
       <div className="flex items-center gap-4">
@@ -783,6 +717,7 @@ const RefOverallMonthly = () => {
           rowEndDecorator={renderTotal()}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
+          hoverLineTable
         />
       </div>
     </>

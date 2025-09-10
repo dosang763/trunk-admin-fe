@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { sum } from "lodash";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
+import { DAILY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
 import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
@@ -45,8 +46,12 @@ const RefOverallDaily = () => {
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
       }
+      if (currentRef && currentRef !== "") {
+        params.search = currentRef;
+      }
+      params.type = DAILY;
 
-      dispatch(refOverallAsyncActions.fetchRefOverall(params));
+      dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
     } catch {
       return;
     }
@@ -742,15 +747,8 @@ const RefOverallDaily = () => {
           rowEndDecorator={renderTotal()}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
+          hoverLineTable
         />
-        {/* <CustomTable
-          listHeader={listHeader}
-          listBody={listBody}
-          isStickyHeader={true}
-          customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
-          customClassTable="!border-separate !border-spacing-0 !border-0"
-          hoverLineTable={true}
-        /> */}
       </div>
     </>
   );
