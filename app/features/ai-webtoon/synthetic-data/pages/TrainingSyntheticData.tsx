@@ -36,6 +36,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     onSaveImageSelectUpload,
     prepareCharacterAll,
     onSaveSlectImage,
+    characterId,
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
@@ -190,6 +191,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         onSave={(urls) => onSaveImageSelectUpload(urls)}
         featuresOptions={featuresOptions}
         storiesOptions={storiesOptions}
+        characterId={characterId}
       />
     </div>
   );
