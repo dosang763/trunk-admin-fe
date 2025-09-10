@@ -141,14 +141,22 @@ export const TrainingSyntheticTable = memo(
           : []),
         {
           title: "Result Image",
-          render: (_text, item, index) => {
+          render: (_text, item, _index) => {
             if (!item || item?.resultImages?.length === 0) return null;
+            const indexImage = data
+              .flatMap((item) => {
+                return item.activeResultImage && item.activeResultImage.image
+                  ? [item.activeResultImage.image]
+                  : [];
+              })
+              .findIndex((image) => image === item.activeResultImage?.image);
+
             return (
               <div className="flex items-center gap-5">
                 <div
                   className="cursor-pointer w-[150px]"
                   onClick={() => {
-                    setSelectedImageIndex(Number(index));
+                    setSelectedImageIndex(Number(indexImage));
                     setTypeShowImage("result_image");
                     setIsModalOpen(true);
                   }}
@@ -165,7 +173,7 @@ export const TrainingSyntheticTable = memo(
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                     onClick={() =>
-                      handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
+                      handleDownloadImage(item?.activeResultImage?.image.toString() || "")
                     }
                   >
                     Download
@@ -227,9 +235,11 @@ export const TrainingSyntheticTable = memo(
           images={
             typeShowImage === "input_image"
               ? data.map((item) => item.image)
-              : data.flatMap((item) =>
-                  item.activeResultImage ? [item.activeResultImage.image] : []
-                )
+              : data.flatMap((item) => {
+                  return item.activeResultImage && item.activeResultImage.image
+                    ? [item.activeResultImage.image]
+                    : [];
+                })
           }
           isOpen={isModalOpen}
           onClose={() => {
