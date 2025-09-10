@@ -52,6 +52,7 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
         dateFieldFilter: filter.date_type === "all" ? "" : filter.date_type,
         dateFieldFilterStart: filter.fromDate,
         dateFieldFilterEnd: filter.toDate,
+        inputFieldFilter: filter.searchBy,
       });
 
       const res = await userAPI.getUserList({ ...params });

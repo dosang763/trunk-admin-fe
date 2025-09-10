@@ -13,7 +13,6 @@ import useLanguage from "../features/admin/useLanguage";
 import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
-
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
   const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
