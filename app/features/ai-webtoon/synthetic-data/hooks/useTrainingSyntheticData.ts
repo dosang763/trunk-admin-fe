@@ -326,19 +326,14 @@ export const useTrainingSyntheticData = () => {
     await downloadImageFromUrl(imageUrl, "png");
   }, []);
 
-  const onSaveSlectImage = useCallback(
-    async (resultImageId: number) => {
-      try {
-        await SyntheticDataPageService.selectResultActiveImage(Number(characterId), {
-          resultImageId,
-        });
-        fetchDetailStory(false);
-      } catch (error) {
-        console.log(error);
-      }
-    },
-    [characterId]
-  );
+  const onSaveSlectImage = useCallback(async (resultImageId: number) => {
+    try {
+      await SyntheticDataPageService.selectResultActiveImage(Number(resultImageId));
+      fetchDetailStory(false);
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
 
   useEffect(() => {
     fetchDetailStory(true);
