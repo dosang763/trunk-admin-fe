@@ -12,10 +12,11 @@ import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import useLanguage from "../features/admin/useLanguage";
 import SelectBox from "./bases/SelectBox";
 import { sum } from "lodash";
+import { HOURLY } from "../constants/constant";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
-  const { filtersHourly, hourlyList } = useAppSelector((state) => state.refOverall);
+  const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
   const [listBody, setListBody] = useState<any[]>([]);
   const { languageManagementList, getLanguage } = useLanguage();
 
@@ -35,8 +36,12 @@ const RefOverallHourly = () => {
       if (filtersHourly.to && filtersHourly.to !== "") {
         params.endDate = filtersHourly.to;
       }
+      if (currentRef && currentRef !== "") {
+        params.search = currentRef;
+      }
+      params.type = HOURLY;
 
-      dispatch(refOverallAsyncActions.fetchRefOverall(params));
+      dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
     } catch {
       return;
     }
@@ -663,6 +668,7 @@ const RefOverallHourly = () => {
           rowEndDecorator={renderTotal()}
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
+          hoverLineTable
         />
       </div>
     </>

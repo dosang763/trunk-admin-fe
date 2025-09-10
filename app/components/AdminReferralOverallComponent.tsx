@@ -63,8 +63,8 @@ const AdminReferralOverallComponent = () => {
 
         case MONTHLY:
           return {
-            startDate: moment(filtersMonthly.from.toString()).startOf("month").format("YYYY/MM"),
-            endDate: moment(filtersMonthly.to.toString()).endOf("month").format("YYYY/MM"),
+            startDate: moment(filtersMonthly.from.toString()).startOf("month").format("YYYY-MM"),
+            endDate: moment(filtersMonthly.to.toString()).endOf("month").format("YYYY-MM"),
             languageCode: filtersMonthly.languageCode,
           };
       }
