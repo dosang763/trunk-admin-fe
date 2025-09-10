@@ -35,6 +35,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     handleBack,
     onSaveImageSelectUpload,
     prepareCharacterAll,
+    onSaveSlectImage,
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
@@ -170,6 +171,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         handleGenerateLabel={handleGenerateLabel}
         handleDownloadImage={handleDownloadImage}
         isProcessing={isProcessing}
+        onSaveSlectImage={onSaveSlectImage}
       />
       <div className="flex justify-center mt-10 gap-[30px]">
         <Button

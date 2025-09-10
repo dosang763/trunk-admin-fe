@@ -8,7 +8,8 @@ import classNames from "classnames";
 import { debounce } from "lodash";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { SyntheticDataImage } from "../types/SyntheticDataTypes";
+import { ResultImage, SyntheticDataImage } from "../types/SyntheticDataTypes";
+import ModalSelectImageResult from "./ModalSelectImageResult";
 
 interface TrainingSyntheticTableProps {
   data: SyntheticDataImage[];
@@ -21,6 +22,7 @@ interface TrainingSyntheticTableProps {
   typeTraining: AiWebtoonSyntheticDataType;
   handleDownloadImage: (imageUrl: string) => void;
   loading?: boolean;
+  onSaveSlectImage?: (resultImageId: number) => void;
 }
 
 export const TrainingSyntheticTable = memo(
@@ -33,11 +35,13 @@ export const TrainingSyntheticTable = memo(
     handleDownloadImage,
     loading,
     isProcessing,
+    onSaveSlectImage,
   }: TrainingSyntheticTableProps) => {
     const localTextareaRefs = useRef<{ [key: string]: HTMLTextAreaElement | null }>({});
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const [typeShowImage, setTypeShowImage] = useState<"input_image" | "result_image" | null>(null);
+    const [resultImages, setResultImages] = useState<ResultImage[]>([]);
 
     useEffect(() => {
       data.forEach((item) => {
@@ -169,9 +173,7 @@ export const TrainingSyntheticTable = memo(
                   <Button
                     className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
                     disabled={item.resultImages?.length === 1}
-                    // onClick={() =>
-                    //   handleDownloadImage(item.resultImages?.[0]?.image.toString() || "")
-                    // }
+                    onClick={() => setResultImages(item.resultImages)}
                   >
                     Select Image
                   </Button>
@@ -233,6 +235,15 @@ export const TrainingSyntheticTable = memo(
             setTypeShowImage(null);
           }}
           startIndex={selectedImageIndex}
+        />
+        <ModalSelectImageResult
+          isOpen={resultImages.length > 0}
+          onClose={() => setResultImages([])}
+          onSave={(id) => {
+            onSaveSlectImage?.(id);
+            setResultImages([]);
+          }}
+          data={resultImages}
         />
       </>
     );
