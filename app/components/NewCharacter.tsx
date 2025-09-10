@@ -26,6 +26,7 @@ const NewCharacterPage = () => {
   const { idCharacter } = router.query;
   const [loading, setLoading] = useState(false);
   const [characterName, setCharacterName] = useState<string>("");
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const [promptCharacter, setPromptCharacter] = useState<string>("");
   const [characterOptions, setCharacterOptions] = useState<TOption[]>([]);
@@ -117,7 +118,7 @@ const NewCharacterPage = () => {
     const characterId = selectCharacter?.id || null;
 
     try {
-      setLoading(true);
+      setIsGenerating(true);
       setImageResult([]);
       const data = {
         characterId,
@@ -152,7 +153,7 @@ const NewCharacterPage = () => {
                   type: "success",
                 })
               );
-              setLoading(false);
+              setIsGenerating(false);
             }
           }
         } catch (error) {
@@ -163,7 +164,7 @@ const NewCharacterPage = () => {
       setTimeout(() => {
         clearInterval(pollInterval);
         if (loading) {
-          setLoading(false);
+          setIsGenerating(false);
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
@@ -191,7 +192,7 @@ const NewCharacterPage = () => {
           })
         );
       }
-      setLoading(false);
+      setIsGenerating(false);
     }
   };
 
@@ -285,16 +286,16 @@ const NewCharacterPage = () => {
               Clear
             </Button>
             <Button
-              className="btn btn-primary btn-md w-[100px] gap-[5px]"
+              className="btn btn-primary btn-md min-w-[100px] gap-[5px]"
               onClick={handleGenerate}
-              disabled={loading || !promptCharacter || !numberOfImages || !loraStrength}
+              disabled={isGenerating || !promptCharacter || !numberOfImages || !loraStrength}
             >
-              {loading && (
+              {isGenerating && (
                 <div className="w-icon-sm h-icon-sm grow-0 shrink-0 mr-4 last:mr-0">
                   <LoadingIcon className="fill-icon-disabled animate-spin w-full h-full" />
                 </div>
               )}
-              Generate
+              {isGenerating ? "Generating" : "Generate"}
             </Button>
           </div>
           <label className="block text-[16px] font-bold mb-[10px]">Select model</label>
