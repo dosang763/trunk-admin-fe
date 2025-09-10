@@ -288,7 +288,7 @@ const RefOverallHourly = () => {
   const RE_OVERALL_COLUMNS_HOURLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
       field: "hour",
-      headerName: "Date",
+      headerName: "Time",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
