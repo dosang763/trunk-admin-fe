@@ -67,9 +67,12 @@ const ModalSelectImageResult: React.FC<ModalSelectImageResultProps> = ({
                   {image.prompt && (
                     <div className="mt-2">
                       <label className="block text-[16px] font-bold mt-[11px]">Prompt:</label>
-                      <div className="p-3 border rounded-md w-full mt-[10px] border-[#D9D9D9] overflow-hidden resize-none min-h-[100px]">
-                        {image.prompt}
-                      </div>
+                      <div
+                        className="p-3 border rounded-md w-full mt-[10px] border-[#D9D9D9] overflow-hidden resize-none min-h-[100px]"
+                        dangerouslySetInnerHTML={{
+                          __html: image.prompt.replace(/\n/g, "<br/>"),
+                        }}
+                      ></div>
                     </div>
                   )}
                 </div>
