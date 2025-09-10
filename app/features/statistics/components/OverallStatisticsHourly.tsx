@@ -1,7 +1,7 @@
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker from "@/app/components/commons/DatePicker";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 import { useAppDispatch } from "@/app/hooks/common";
 import { formatIntBalance, shortenString } from "@/app/utils/format";
 import dayjs from "dayjs";
@@ -36,27 +36,13 @@ const OverallStatisticsHourly = () => {
   );
 
   const handleChangeDate = useCallback(
-    (value: string | { from?: string; to?: string }, key?: string, isArrow?: boolean) => {
-      // Handle both old format (object) and new format (string, key, isArrow)
-      let dateValue: string;
-      let isArrowClick: boolean;
-
-      if (typeof value === "string") {
-        // New format from DatePicker: (value, key, isArrow)
-        dateValue = value;
-        isArrowClick = isArrow || false;
-      } else {
-        // Old format: (date, isArrow)
-        dateValue = value.from || "";
-        isArrowClick = isArrow || false;
-      }
-
-      updateUserHourlyFilter({ date: dateValue });
-      if (isArrowClick) {
-        handleSearch({ date: dateValue });
+    (date: { from?: string; to?: string }, isArrow?: boolean) => {
+      updateUserHourlyFilter({ date: date.from });
+      if (isArrow) {
+        handleSearch({ date: date.from });
       }
     },
-    [updateUserHourlyFilter, handleSearch]
+    [dispatch, handleSearch]
   );
 
   const STATS_COLUMNS: CustomTableColumnDef<IUserStatsHourly>[] = [
@@ -400,7 +386,7 @@ const OverallStatisticsHourly = () => {
           placeholder="Language"
         />
         <div>Select Day</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={false}
           hasArrow={true}
           handleChangeDate={handleChangeDate}

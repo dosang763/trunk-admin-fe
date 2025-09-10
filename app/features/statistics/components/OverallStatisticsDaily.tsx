@@ -1,4 +1,7 @@
 import SelectBox from "@/app/components/bases/SelectBox";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { HOURLY } from "@/app/constants/constant";
+import { formatIntBalance, shortenString } from "@/app/utils/format";
 import classNames from "classnames";
 import { sum } from "lodash";
 import moment from "moment";
@@ -6,12 +9,9 @@ import Link from "next/link";
 import { useCallback, useEffect } from "react";
 import { Button } from "../../../components/bases/Button";
 import CustomTable, { CustomTableColumnDef } from "../../../components/commons/CustomTable";
-import DatePicker from "../../../components/commons/DatePicker";
 import useLanguage from "../../admin/useLanguage";
 import { IUserStats, IUserStatsDailyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { formatIntBalance, shortenString } from "@/app/utils/format";
-import { HOURLY } from "@/app/constants/constant";
 
 const OverallStatisticsDaily = () => {
   const { languageManagementList, getLanguage } = useLanguage();
@@ -410,11 +410,11 @@ const OverallStatisticsDaily = () => {
           placeholder="Language"
         />
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={userStatsFilter.from}
           to={userStatsFilter.to}
           customClass={"justify-start"}
