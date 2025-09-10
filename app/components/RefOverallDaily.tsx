@@ -4,11 +4,11 @@ import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
 import { DAILY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
-import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
+import { TDataRefOverallReturn } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
-import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
+import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
@@ -19,19 +19,9 @@ const RefOverallDaily = () => {
   const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
     (state) => state.refOverall
   );
+  const [isSearching, setIsSearching] = useState(false);
   const { languageManagementList, getLanguage } = useLanguage();
   const [errorMsg] = useState<string>("");
-
-  const getDataBaseOnDate = useCallback(() => {
-    const rangeOfDate =
-      (moment(filtersDailyAfterSearch.to).valueOf() -
-        moment(filtersDailyAfterSearch.from).valueOf()) /
-      1000 /
-      60 /
-      60 /
-      24;
-    return rangeOfDate;
-  }, [filtersDailyAfterSearch.to, filtersDailyAfterSearch.from]);
 
   const handleSearch = useCallback(() => {
     try {
@@ -41,7 +31,7 @@ const RefOverallDaily = () => {
         params.languageCode = filtersDaily.languageCode;
       }
       if (filtersDaily.from && filtersDaily.from !== "") {
-        params.startDate = filtersDaily.from;
+        params.startDate = filtersDailyAfterSearch.from;
       }
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
@@ -65,68 +55,45 @@ const RefOverallDaily = () => {
         })
       );
       if (isArrow) {
-        handleSearch();
+        // handleSearch();
+        setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
   );
 
-  const generateDefaultBodyRow = useCallback((date?: string) => {
-    return {
-      views: "0",
-      DAU: "0",
-      login: "0",
-      walletCreation: "0",
-      signUpCount: "0",
-      mission1: "0",
-      mission2: "0",
-      mission3: "0",
-      ref: "0",
-      ownerEmail: "0",
-      ownerId: "0",
-      Date: date ? date : "Total",
+  const handleChangeLanguage = useCallback(
+    (languageCode: string) => {
+      dispatch(
+        refOverallActions.handleChangeFilterDaily({
+          languageCode,
+        })
+      );
+    },
+    [dispatch]
+  );
+
+  const handleGetData = useCallback(async () => {
+    const params = {
+      startDate: filtersDaily.from || "",
+      endDate: filtersDaily.to || "",
+      languageCode: filtersDaily.languageCode || "",
+      search: currentRef || "",
+      type: DAILY as "Daily",
     };
-  }, []);
+    await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
+    setIsSearching(false);
+  }, [dispatch, filtersDaily, currentRef]);
 
-  const calculateTotal = useCallback(() => {
-    const total = generateDefaultBodyRow() as TRefOverall;
-    if (Array.isArray(dailyList)) {
-      dailyList.forEach((ele, index) => {
-        for (const props in ele) {
-          if (props !== "Date") {
-          }
-        }
-      });
+  useEffect(() => {
+    handleGetData();
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (isSearching) {
+      handleGetData();
     }
-    return total;
-  }, [dailyList, generateDefaultBodyRow]);
-
-  const generateDateString = useCallback((previousDate: string) => {
-    const maxDate = moment(previousDate.toString()).endOf("month").format("DD");
-    const [year, month, date] = previousDate.split("-");
-    return `${+month === 12 && +date === +maxDate ? +year + 1 : year}-${
-      +date === +maxDate ? convertDateNumber(+month === 12 ? "01" : +month + 1) : month
-    }-${+date === +maxDate ? "01" : convertDateNumber(+date + 1)}`;
-  }, []);
-
-  const generateArrayDate = useCallback(() => {
-    const row = getDataBaseOnDate() + 1;
-    let previousDate = filtersDailyAfterSearch.from,
-      date = "";
-    const newArr = Array(row)
-      .fill(generateDefaultBodyRow())
-      .map((ele, index) => {
-        if (index !== 0) {
-          date = generateDateString(previousDate);
-          previousDate = date;
-        }
-        return {
-          ...ele,
-          Date: index === 0 ? filtersDailyAfterSearch.from : date,
-        };
-      });
-    return newArr.reverse();
-  }, [filtersDailyAfterSearch, getDataBaseOnDate, generateDateString, generateDefaultBodyRow]);
+  }, [isSearching]);
 
   // const renderTd = useCallback(
   //   (ele: TRefOverall, text: string, index: number, addFloatNumber = false) => {
@@ -709,8 +676,7 @@ const RefOverallDaily = () => {
             })),
           ]}
           onChange={(value) => {
-            console.log("value", value);
-            handleChangeDate(value.toString(), "languageCode");
+            handleChangeLanguage(value.toString());
           }}
           customClassName="text-[14px] w-[200px]"
           placeholder="Language"

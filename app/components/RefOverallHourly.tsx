@@ -17,11 +17,8 @@ import { HOURLY } from "../constants/constant";
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
-  const [listBody, setListBody] = useState<any[]>([]);
   const { languageManagementList, getLanguage } = useLanguage();
-
   const [indexHovered, setIndexHovered] = useState<number>(-1);
-  const [heightThSecondLine, setHeightTh] = useState(0);
 
   const handleSearch = useCallback(() => {
     try {
@@ -32,9 +29,7 @@ const RefOverallHourly = () => {
       }
       if (filtersHourly.from && filtersHourly.from !== "") {
         params.startDate = filtersHourly.from;
-      }
-      if (filtersHourly.to && filtersHourly.to !== "") {
-        params.endDate = filtersHourly.to;
+        params.endDate = filtersHourly.from;
       }
       if (currentRef && currentRef !== "") {
         params.search = currentRef;
@@ -49,12 +44,23 @@ const RefOverallHourly = () => {
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
-      dispatch(
-        refOverallActions.handleChangeFilterHourly({
-          [key]: value,
-        })
-      );
+      if (key === "from") {
+        dispatch(
+          refOverallActions.handleChangeFilterHourly({
+            from: value,
+            to: value,
+          })
+        );
+      } else {
+        dispatch(
+          refOverallActions.handleChangeFilterHourly({
+            [key]: value,
+          })
+        );
+      }
+
       if (isArrow) {
+        // setIsSearching(true);
         handleSearch();
       }
     },

@@ -1,10 +1,10 @@
 import { Button } from "@/app/components/bases/Button";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker from "@/app/components/commons/DatePicker";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { sum } from "@/app/utils/utils";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -289,7 +289,7 @@ const OverallStatisticsMonthly = () => {
     <>
       <div className="flex items-center">
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
           handleChangeDate={handleChangeDate as any}

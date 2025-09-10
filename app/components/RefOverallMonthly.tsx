@@ -1,6 +1,5 @@
-import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
-import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
+import { TDataRefOverallReturn } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { convertDateNumber, formatIntBalance, shortenString } from "../utils/format";
@@ -9,18 +8,18 @@ import DatePicker from "./commons/DatePicker";
 
 import { sum } from "lodash";
 import moment from "moment";
+import { MONTHLY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
 import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
-import { MONTHLY } from "../constants/constant";
 
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
   const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
     (state) => state.refOverall
   );
-  const [indexHovered, setIndexHovered] = useState<number>(-1);
+  const [isSearching, setIsSearching] = useState(false);
   const { languageManagementList, getLanguage } = useLanguage();
   const [errorMsg] = useState<string>("");
 
@@ -70,83 +69,34 @@ const RefOverallMonthly = () => {
         }) as any
       );
       if (isArrow) {
-        handleSearch();
+        // handleSearch();
+        setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
   );
 
-  const generateDefaultBodyRow = useCallback((date?: string) => {
-    return {
-      views: "0",
-      DAU: "0",
-      login: "0",
-      walletCreation: "0",
-      signUpCount: "0",
-      mission1: "0",
-      mission2: "0",
-      mission3: "0",
-      ref: "0",
-      ownerEmail: "0",
-      ownerId: "0",
-      Date: date ? date : "Total",
+  const handleGetData = useCallback(async () => {
+    const params = {
+      startDate: filtersMonthly.from || "",
+      endDate: filtersMonthly.to || "",
+      languageCode: filtersMonthly.languageCode || "",
+      search: currentRef || "",
+      type: MONTHLY as "Monthly",
     };
-  }, []);
+    await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
+    setIsSearching(false);
+  }, [dispatch, filtersMonthly, currentRef]);
 
-  const calculateTotal = useCallback(() => {
-    const total = generateDefaultBodyRow() as TRefOverall;
-    monthlyList.forEach((ele, index) => {
-      for (const props in ele) {
-        if (props !== "Date") {
-          total[props] = (+ele[props] + (index > 0 ? +total[props] : 0)).toString();
-        }
-      }
-    });
-    return total;
-  }, [monthlyList, generateDefaultBodyRow]);
+  useEffect(() => {
+    handleGetData();
+  }, [dispatch]);
 
-  const renderTd = useCallback(
-    (ele: TRefOverall, text: string, index: number, addFloatNumber = false) => {
-      return (
-        <td
-          key={index}
-          className={classNames(
-            "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-            ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-          )}
-          style={{
-            backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-          }}
-          onMouseEnter={() => setIndexHovered(index)}
-          onMouseLeave={() => setIndexHovered(-1)}
-        >
-          {`${
-            ele.Date === "Total" && text === "-"
-              ? text
-              : addFloatNumber
-              ? shortenString((+text).toFixed(2).toString(), 10, true)
-              : shortenString(formatIntBalance(text as string), 10, true)
-          }`}
-        </td>
-      );
-    },
-    [indexHovered]
-  );
-
-  const generateArrayDate = useCallback(() => {
-    const arrDate = [...getDataBaseOnDate()];
-    arrDate.unshift(filtersMonthlyAfterSearch.to);
-    const newArr = Array(arrDate.length)
-      .fill(generateDefaultBodyRow())
-      .map((ele, index) => {
-        return {
-          ...ele,
-          Date: arrDate[index],
-        };
-      });
-    return newArr;
-  }, [filtersMonthlyAfterSearch, getDataBaseOnDate, generateDefaultBodyRow]);
+  useEffect(() => {
+    if (isSearching) {
+      handleGetData();
+    }
+  }, [isSearching]);
 
   // const handleRenderBodyTable = useCallback(() => {
   //   const total = calculateTotal();
@@ -667,7 +617,6 @@ const RefOverallMonthly = () => {
     getLanguage();
   }, []);
 
-  console.log(filtersMonthly);
   return (
     <>
       <div className="flex items-center gap-4">
