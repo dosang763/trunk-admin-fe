@@ -197,8 +197,6 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
     featureSelected as AiWebtoonSyntheticDataType
   );
 
-  console.log(isValidFeature);
-
   if (!isOpen) return null;
 
   return (
