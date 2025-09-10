@@ -48,7 +48,7 @@ export const useSyntheticDataImages = ({
           });
 
           if (isLoadMore) {
-            setData((prev) => [...prev, ...data.data.data]);
+            setData(data.data.data);
           } else {
             setData(data.data.data);
           }

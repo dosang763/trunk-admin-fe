@@ -154,7 +154,7 @@ export const TrainingSyntheticTable = memo(
                   }}
                 >
                   <Image
-                    src={item.resultImages?.[0]?.image || ""}
+                    src={item.activeResultImage?.image || ""}
                     alt=""
                     width={150}
                     height={150}

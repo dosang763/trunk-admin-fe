@@ -99,16 +99,9 @@ export const SyntheticDataPageService = {
     );
   },
 
-  selectResultActiveImage: (
-    resultImageId: number,
-    body: {
-      resultImageId: number;
-    },
-    config?: AxiosRequestConfig
-  ) => {
+  selectResultActiveImage: (resultImageId: number) => {
     return axios.put<unknown>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/select-result-active-image/${resultImageId}`,
-      { ...body, ...config }
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/select-result-active-image/${resultImageId}`
     );
   },
 };
