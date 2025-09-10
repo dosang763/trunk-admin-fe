@@ -516,20 +516,22 @@ const TrainNew = memo(
               className="btn btn-secondary px-3 py-[10px] rounded-lg max-h-[40px]"
               disabled={isUploading || isProcessing}
             >
-              Select Image
+              <div className="text-sm">Select Image</div>
             </Button>
             <Button
               onClick={handleUpload2}
               className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] "
               disabled={isUploading || isTraining || isProcessing}
             >
-              {isUploading ? (
-                "Uploading..."
-              ) : (
-                <>
-                  <span className="mr-2">+</span> Upload
-                </>
-              )}
+              <div className="text-sm">
+                {isUploading ? (
+                  "Uploading..."
+                ) : (
+                  <>
+                    <span className="mr-2">+</span> Upload
+                  </>
+                )}
+              </div>
             </Button>
           </div>
         </div>

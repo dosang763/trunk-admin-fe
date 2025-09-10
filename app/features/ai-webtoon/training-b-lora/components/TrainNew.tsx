@@ -98,13 +98,15 @@ export const TrainNew = memo(
               className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] "
               disabled={isUploading || isTraining || isProcessing}
             >
-              {isUploading ? (
-                "Uploading..."
-              ) : (
-                <>
-                  <span className="mr-2">+</span> Upload
-                </>
-              )}
+              <div className="text-sm">
+                {isUploading ? (
+                  "Uploading..."
+                ) : (
+                  <>
+                    <span className="mr-2">+</span> Upload
+                  </>
+                )}
+              </div>
             </Button>
           </div>
         </div>
