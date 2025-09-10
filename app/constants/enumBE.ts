@@ -93,3 +93,9 @@ export enum EPrepareCharacterGeneratedColumnFilter {
   EDIT_IMAGES = "editImages",
   CUT_IMAGES = "cutImages",
 }
+
+export enum EAiWebtoonPrepareCharacterGeneratedImageType {
+  COLLECTION = "collection",
+  CUT = "cut",
+  EDIT = "edit",
+}

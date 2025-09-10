@@ -9,8 +9,10 @@ import {
   IResListRefinedPrepareCharacter,
   IResponseListPrepareCharacter,
   IResponseListPrepareCharacterAll,
+  IResponseListSyntheticDataAll,
   IResPrepareCharacter,
   IResPrepareCharacterAllItem,
+  IResSyntheticDataAllItem,
 } from "../types/ListPrepareCharacterTypes";
 import axiosInstance from "@/app/features/configuration/AxiosSetup";
 import { IData } from "@/app/shared/types/type";
@@ -96,6 +98,12 @@ export const AiCharacterService = {
       config
     );
   },
+  saveDeleteGeneratedPrepareCharacter: (body: { ids: number[] }, config?: AxiosRequestConfig) => {
+    return axios.delete<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character-generated-image/bulk",
+      { data: body, ...config }
+    );
+  },
 
   // #region cut character
   genCutImages: (id: number, collectionImage: string, config?: AxiosRequestConfig) => {
@@ -155,6 +163,15 @@ export const AiCharacterService = {
   getPrepareCharacterAll: (config?: AxiosRequestConfig) => {
     return axios.get<IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character/all",
+      {
+        ...config,
+      }
+    );
+  },
+
+  getSyntheticDataAll: (config?: AxiosRequestConfig) => {
+    return axios.get<IResponseListSyntheticDataAll<IResSyntheticDataAllItem>>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-synthetic-data/all",
       {
         ...config,
       }

@@ -76,16 +76,16 @@ const SelectCutModal: React.FC<ASelectCutModalProps> = ({
                     {item.collectionImages.map((img) => (
                       <div
                         className={"relative w-[170px] cursor-pointer group "}
-                        key={img}
-                        onClick={() => handleImageSelect(img, item.id)}
+                        key={img.id + item.id}
+                        onClick={() => handleImageSelect(img.image, item.id)}
                       >
                         <div
                           className={`w-[163px] h-[163px] object-cover rounded-lg border overflow-hidden ${
-                            selectedImage === img ? "border-primary" : ""
+                            selectedImage === img.image ? "border-primary" : ""
                           }`}
                         >
                           <Image
-                            src={img}
+                            src={img.image}
                             alt={""}
                             width={163}
                             height={163}
@@ -93,7 +93,7 @@ const SelectCutModal: React.FC<ASelectCutModalProps> = ({
                           />
                         </div>
 
-                        {selectedImage === img ? (
+                        {selectedImage === img.image ? (
                           <div className="flex justify-center items-center gap-[6px] mt-[10px]">
                             <CheckedSumIcon />
                           </div>

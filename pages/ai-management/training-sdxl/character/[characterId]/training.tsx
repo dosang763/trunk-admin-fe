@@ -11,14 +11,19 @@ import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import TrainingIcon from "@/app/components/icons/TrainingIcon";
 import DefaultLayout from "@/app/components/layouts/DefaultLayout";
 import ImageSliderModal from "@/app/components/modals/ImageSliderModal";
-import SelectCutRefineModal from "@/app/components/modals/SelectCutRefineModal";
 import { MAX_LIMIT } from "@/app/constants/constant";
-import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonContentImageServerType,
+  AiWebtoonSyntheticDataType,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "@/app/constants/enumBE";
 import { AiCharacterService } from "@/app/features/ai-webtoon/create-character/services/ListPrepareCharacterService";
 import {
   IGeneratedPrepare,
   IResPrepareCharacterAllItem,
+  IResSyntheticDataAllItem,
 } from "@/app/features/ai-webtoon/create-character/types/ListPrepareCharacterTypes";
+import ModalSelectImageSynthenticData from "@/app/features/ai-webtoon/synthetic-data/components/ModalSelectImageSynthenticData";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { resizeTextareaByContent } from "@/app/utils/utils";
@@ -82,6 +87,7 @@ const TrainCharacter: NextPage = () => {
   const [prompt, setPrompt] = useState("");
   const [loadingRows, setLoadingRows] = useState<{ [key: string]: boolean }>({});
   const [prepareCharacterAll, setPrepareCharacterAll] = useState<IResPrepareCharacterAllItem[]>([]);
+  const [syntheticDataAll, setSyntheticDataAll] = useState<IResSyntheticDataAllItem[]>([]);
 
   const handleSelectImageClick = () => {
     setSelectModalOpen(true);
@@ -276,9 +282,19 @@ const TrainCharacter: NextPage = () => {
   }, [idPrepCharacter]);
 
   const getListPrepareCharacter = useCallback(async () => {
-    const res = await AiCharacterService.getPrepareCharacterAll();
-    setPrepareCharacterAll(res.data.data);
+    try {
+      const [resPrepareCharacter, resSyntheticData] = await Promise.all([
+        AiCharacterService.getPrepareCharacterAll(),
+        AiCharacterService.getSyntheticDataAll(),
+      ]);
+
+      setPrepareCharacterAll(resPrepareCharacter.data.data);
+      setSyntheticDataAll(resSyntheticData.data.data);
+    } catch (error) {
+      console.error("Error fetching prepare character list:", error);
+    }
   }, []);
+
   useEffect(() => {
     getListPrepareCharacter();
   }, [getListPrepareCharacter]);
@@ -394,6 +410,7 @@ const TrainCharacter: NextPage = () => {
             loadingRows={loadingRows}
             setImages={setImages}
             prepareCharacterAll={prepareCharacterAll}
+            syntheticDataAll={syntheticDataAll}
             setIdPrepCharacter={setIdPrepCharacter}
             idPrepCharacter={idPrepCharacter}
           />
@@ -430,6 +447,7 @@ const TrainNew = memo(
     loadingRows,
     setImages,
     prepareCharacterAll,
+    syntheticDataAll,
     setIdPrepCharacter,
     idPrepCharacter,
   }: {
@@ -456,6 +474,7 @@ const TrainNew = memo(
     loadingRows: { [key: string]: boolean };
     setImages: React.Dispatch<React.SetStateAction<ImageItem[]>>;
     prepareCharacterAll: IResPrepareCharacterAllItem[];
+    syntheticDataAll: IResSyntheticDataAllItem[];
     setIdPrepCharacter: (id: number | null) => void;
     idPrepCharacter: number | null;
   }) => {
@@ -467,6 +486,37 @@ const TrainNew = memo(
         resizeTextareaByContent(textareaRef.current);
       }
     }, []);
+
+    const featuresOptions = useMemo(
+      () => [
+        {
+          value: EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
+          label: "Create character - new",
+        },
+        {
+          value: EAiWebtoonPrepareCharacterGeneratedImageType.CUT,
+          label: "Create character - cut",
+        },
+        {
+          value: EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
+          label: "Create character - edit",
+        },
+        { value: AiWebtoonSyntheticDataType.QwenImageEditImages, label: "Qwen edit images" },
+        { value: AiWebtoonSyntheticDataType.FluxContextImages, label: "Flux kontext images" },
+        { value: AiWebtoonSyntheticDataType.BLoraImages, label: "B lora images" },
+      ],
+      []
+    );
+
+    const storiesOptions = prepareCharacterAll.map((item) => ({
+      value: item.id,
+      label: item.name,
+    }));
+
+    const syntheticDataAllOptions = syntheticDataAll.map((item) => ({
+      value: item.id,
+      label: item.storyName,
+    }));
 
     return (
       <>
@@ -547,15 +597,15 @@ const TrainNew = memo(
             <span className="ml-2">{isTraining ? "Training..." : "Train AI"}</span>
           </Button>
         </div>
-        <SelectCutRefineModal
+
+        <ModalSelectImageSynthenticData
           isOpen={isSelectModalOpen}
           onClose={handleCloseModal}
-          listGenerated={listGenerated}
-          modalResetTrigger={modalResetTrigger}
-          selectedImages={selectedImages.map((img) => img.url)}
-          prepareCharacterAll={prepareCharacterAll}
-          setIdPrepCharacter={setIdPrepCharacter}
-          idPrepCharacter={idPrepCharacter}
+          onSave={(urls) => handleCloseModal(urls)}
+          featuresOptions={featuresOptions}
+          storiesOptions={storiesOptions}
+          syntheticDataAll={syntheticDataAllOptions}
+          isChoosedSyntheticDataId={true}
         />
       </>
     );

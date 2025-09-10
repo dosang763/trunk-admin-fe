@@ -1,6 +1,9 @@
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonSyntheticDataType,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "@/app/constants/enumBE";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import { useAppDispatch } from "@/app/hooks/common";
 import { useCallback, useMemo } from "react";
@@ -30,6 +33,9 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     handleCharacterChange,
     handleDownloadImage,
     handleBack,
+    onSaveImageSelectUpload,
+    prepareCharacterAll,
+    onSaveSlectImage,
   } = useTrainingSyntheticData();
 
   const handleOpenConfirmDelete = useCallback(
@@ -53,6 +59,32 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
     },
     [dispatch, handleRemoveImage]
   );
+
+  const featuresOptions = useMemo(
+    () => [
+      {
+        value: EAiWebtoonPrepareCharacterGeneratedImageType.COLLECTION,
+        label: "Create character - new",
+      },
+      { value: EAiWebtoonPrepareCharacterGeneratedImageType.CUT, label: "Create character - cut" },
+      {
+        value: EAiWebtoonPrepareCharacterGeneratedImageType.EDIT,
+        label: "Create character - edit",
+      },
+      ...(typeTraining === AiWebtoonSyntheticDataType.BLoraImages
+        ? [
+            { value: AiWebtoonSyntheticDataType.QwenImageEditImages, label: "Qwen edit images" },
+            { value: AiWebtoonSyntheticDataType.FluxContextImages, label: "Flux kontext images" },
+          ]
+        : []),
+    ],
+    []
+  );
+
+  const storiesOptions = prepareCharacterAll.map((item) => ({
+    value: item.id,
+    label: item.name,
+  }));
 
   const showTitle = useMemo(() => {
     switch (typeTraining) {
@@ -111,9 +143,6 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
           <Button
             className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px]"
             onClick={() => setOpenModalSelectImage(true)}
-            // disabled={isUploading || isProcessing || !data.some(
-            //   (item) => Array.isArray(item.resultImages) && item.resultImages.length > 0
-            // )}
           >
             <div className="text-sm">Select Image</div>
           </Button>
@@ -142,6 +171,7 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
         handleGenerateLabel={handleGenerateLabel}
         handleDownloadImage={handleDownloadImage}
         isProcessing={isProcessing}
+        onSaveSlectImage={onSaveSlectImage}
       />
       <div className="flex justify-center mt-10 gap-[30px]">
         <Button
@@ -155,7 +185,9 @@ const TrainingBLoraPageAddCharacter: React.FC = () => {
       <ModalSelectImageSynthenticData
         isOpen={openModalSelectImage}
         onClose={() => setOpenModalSelectImage(false)}
-        onSave={() => console.log("11111111111111111")}
+        onSave={(urls) => onSaveImageSelectUpload(urls)}
+        featuresOptions={featuresOptions}
+        storiesOptions={storiesOptions}
       />
     </div>
   );

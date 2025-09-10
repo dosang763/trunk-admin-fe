@@ -1,4 +1,7 @@
-import { AiWebtoonSyntheticDataType } from "@/app/constants/enumBE";
+import {
+  AiWebtoonSyntheticDataType,
+  EAiWebtoonPrepareCharacterGeneratedImageType,
+} from "@/app/constants/enumBE";
 import axios, { AxiosRequestConfig } from "axios";
 import {
   IDataResultImage,
@@ -45,17 +48,10 @@ export const SyntheticDataPageService = {
     );
   },
 
-  deleteStory: (
-    id: number,
-    data: {
-      type: AiWebtoonSyntheticDataType;
-      id: number;
-    },
-    config?: AxiosRequestConfig
-  ) => {
+  deleteStory: (syntheticDataImageId: number, config?: AxiosRequestConfig) => {
     return axios.delete<boolean>(
-      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${id}`,
-      { data, ...config }
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${syntheticDataImageId}`,
+      { ...config }
     );
   },
 
@@ -79,12 +75,40 @@ export const SyntheticDataPageService = {
       page: number;
       limit: number;
       type: AiWebtoonSyntheticDataType;
+      syntheticDataId?: number;
     },
     config?: AxiosRequestConfig
   ) => {
     return axios.get<IResResultImage<IDataResultImage>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/result-images`,
       { params: data, ...config }
+    );
+  },
+  getSyntheticDataGeneratedImages: (
+    data: {
+      page: number;
+      limit: number;
+      type: EAiWebtoonPrepareCharacterGeneratedImageType;
+      aiWebtoonPrepareCharacterId: number;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.get<IResResultImage<IDataResultImage>>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-prepare-character-generated-image`,
+      { params: data, ...config }
+    );
+  },
+
+  selectResultActiveImage: (
+    resultImageId: number,
+    body: {
+      resultImageId: number;
+    },
+    config?: AxiosRequestConfig
+  ) => {
+    return axios.put<unknown>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/select-result-active-image/${resultImageId}`,
+      { ...body, ...config }
     );
   },
 };
