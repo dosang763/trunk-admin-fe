@@ -256,6 +256,7 @@ export const TrainingSyntheticTable = memo(
             setResultImages([]);
           }}
           data={resultImages}
+          isShowPrompt={typeTraining === AiWebtoonSyntheticDataType.BLoraImages ? false : true}
         />
       </>
     );

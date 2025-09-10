@@ -10,6 +10,7 @@ interface ModalSelectImageResultProps {
   onClose: () => void;
   onSave: (imageUrl: number) => void;
   data: ResultImage[];
+  isShowPrompt?: boolean;
 }
 
 const ModalSelectImageResult: React.FC<ModalSelectImageResultProps> = ({
@@ -17,6 +18,7 @@ const ModalSelectImageResult: React.FC<ModalSelectImageResultProps> = ({
   onClose,
   onSave,
   data,
+  isShowPrompt = true,
 }) => {
   const [selectImageId, setSelectImageId] = React.useState<number | null>(null);
 
@@ -64,7 +66,7 @@ const ModalSelectImageResult: React.FC<ModalSelectImageResultProps> = ({
                   <div className="h-6 flex justify-center mt-1">
                     {isSelected && <CheckImageIcon />}
                   </div>
-                  {image.prompt && (
+                  {image.prompt && isShowPrompt && (
                     <div className="mt-2">
                       <label className="block text-[16px] font-bold mt-[11px]">Prompt:</label>
                       <div
