@@ -228,7 +228,7 @@ export const TrainingSyntheticTable = memo(
             typeShowImage === "input_image"
               ? data.map((item) => item.image)
               : data.flatMap((item) =>
-                  item.resultImages?.[0]?.image ? [item.resultImages[0].image] : []
+                  item.activeResultImage ? [item.activeResultImage.image] : []
                 )
           }
           isOpen={isModalOpen}
