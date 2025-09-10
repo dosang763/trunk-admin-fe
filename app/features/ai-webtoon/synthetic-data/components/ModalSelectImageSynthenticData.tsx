@@ -193,6 +193,12 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
     [isCharacterDisabled]
   );
 
+  const isValidFeature = Object.values(AiWebtoonSyntheticDataType).includes(
+    featureSelected as AiWebtoonSyntheticDataType
+  );
+
+  console.log(isValidFeature);
+
   if (!isOpen) return null;
 
   return (
@@ -214,12 +220,14 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           {/* Character Dropdown */}
           {!isCharacterDisabled && (
             <div className="flex gap-2 items-center">
-              <label className="block text-[16px] font-bold">Select character:</label>
+              <label className="block text-[16px] font-bold">
+                {isValidFeature ? "Select story" : "Select character"}:
+              </label>
               <SelectBox
                 options={optonsCharacter || []}
                 onChange={(value) => handleCharacterChange(value.toString())}
                 customClassName={characterClassName}
-                placeholder="Select story"
+                placeholder={isValidFeature ? "Select story" : "Select character"}
                 disabled={isCharacterDisabled}
               />
             </div>
