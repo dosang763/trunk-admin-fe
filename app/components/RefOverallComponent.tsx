@@ -38,7 +38,7 @@ const RefOverallComponent = () => {
       }
 
       if (filters.search && filters.search.trim() !== "") {
-        params.ref = filters.search.trim();
+        params.search = filters.search.trim();
       }
 
       dispatch(refOverallAsyncActions.fetchRefOverall(params));
