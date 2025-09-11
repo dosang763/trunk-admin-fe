@@ -13,6 +13,7 @@ interface UseSyntheticDataImagesProps {
   size: number;
   syntheticDataId?: number;
   isChoosedSyntheticDataId?: boolean;
+  characterId?: number;
 }
 
 export const useSyntheticDataImages = ({
@@ -22,6 +23,7 @@ export const useSyntheticDataImages = ({
   size,
   syntheticDataId,
   isChoosedSyntheticDataId,
+  characterId,
 }: UseSyntheticDataImagesProps) => {
   const [data, setData] = useState<IDataResultImage[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -43,6 +45,7 @@ export const useSyntheticDataImages = ({
             page,
             limit: size,
             type: featureSelected,
+            ...(characterId && { syntheticDataId: characterId }),
             ...(isChoosedSyntheticDataId &&
               characterSelectedId && { syntheticDataId: Number(characterSelectedId) }),
           });
@@ -84,7 +87,7 @@ export const useSyntheticDataImages = ({
         if (isLoadMore) setIsLoadingMore(false);
       }
     },
-    [featureSelected, characterSelectedId, page, size, isChoosedSyntheticDataId]
+    [featureSelected, characterSelectedId, page, size, isChoosedSyntheticDataId, characterId]
   );
 
   return {

@@ -23,6 +23,7 @@ interface NewCharacterModalProps {
   syntheticDataAll?: any[];
   maxSelection?: number;
   isChoosedSyntheticDataId?: boolean;
+  characterId?: number;
 }
 
 const defaultFilterTable = {
@@ -54,6 +55,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
   maxSelection = Infinity,
   isChoosedSyntheticDataId = false,
   syntheticDataAll,
+  characterId,
 }) => {
   const [filterTable, setFilterTable] = useState(defaultFilterTable);
   const {
@@ -72,6 +74,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
       page: filterTable.page,
       size: filterTable.size,
       isChoosedSyntheticDataId,
+      characterId,
     });
 
   const handleLoadMore = useCallback(() => {
