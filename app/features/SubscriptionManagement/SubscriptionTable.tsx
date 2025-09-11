@@ -46,22 +46,62 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
     },
 
     {
-      title: "usagePeriod",
-      dataIndex: "durationDays",
+      title: "Product Subheader",
+      dataIndex: "subheader",
       render: (value, item) => {
         return item?.action === "add" ? (
           <Input
             value={value as string}
             onChange={(e) => {
               if (item?.id) {
-                onHandleChangeValue(item?.id, e.target.value, "durationDays");
+                onHandleChangeValue(item?.id, e.target.value, "subheader");
               }
             }}
             onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          (value as string)
+          (value as string) || "-"
+        );
+      },
+    },
+    {
+      title: "Discount Rate",
+      dataIndex: "discountRate",
+      render: (value, item) => {
+        return item?.action === "add" ? (
+          <Input
+            value={value as string}
+            onChange={(e) => {
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "discountRate");
+            }}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
+        ) : !value ? (
+          "-"
+        ) : (
+          <div className="text-center">
+            {`${value}%`}
+            <br />
+            {item?.discountPrice && `(${item?.discountPrice})`}
+          </div>
+        );
+      },
+    },
+    {
+      title: "Usage Period",
+      dataIndex: "durationDays",
+      render: (value, item) => {
+        return item?.action === "add" ? (
+          <Input
+            value={value as string}
+            onChange={(e) => {
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "durationDays");
+            }}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
+        ) : (
+          <div className="text-center">{(value as string) || "-"}</div>
         );
       },
     },
@@ -109,6 +149,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
           (value as string)
         );
       },
+      customClassTd: "max-w-[343px]",
     },
     {
       title: "Date of Registration",
@@ -192,6 +233,11 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         status: STATUS.INACTIVE,
         discountPrice: 0,
         isPopular: false,
+        subheader: "",
+        createdAt: "",
+        updatedAt: "",
+        deletedAt: "",
+        action: "add",
       })
     );
   };
@@ -255,6 +301,8 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 status: i.status,
                 price: Number(i.price),
                 durationDays: Number(i.durationDays),
+                discountRate: i.discountRate ? Number(i.discountRate) : undefined,
+                subheader: i.subheader,
               })
             ).unwrap()
           );
@@ -265,9 +313,14 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
           promises.push(
             dispatch(
               subscriptionAsyncActions.createSubscription({
-                ...i,
+                name: i.name,
+                description: i.description,
+                currency: i.currency.toUpperCase(),
+                status: i.status,
                 price: Number(i.price),
                 durationDays: Number(i.durationDays),
+                discountRate: i.discountRate ? Number(i.discountRate) : undefined,
+                subheader: i.subheader,
               })
             ).unwrap()
           );
@@ -309,9 +362,10 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
       <Table
         columns={columns}
         data={listData}
-        customDisplayData="flex flex-row items-center justify-start"
+        customDisplayData="flex flex-row items-center justify-center"
         loading={loading}
         showPagination={false}
+        isDisplayHeaderCenter
       />
     </div>
   );

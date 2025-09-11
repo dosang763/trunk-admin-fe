@@ -22,18 +22,21 @@ const SubscriptionManagement = () => {
 
   return (
     <>
-      <DefaultHeader title="Admin > System Configuration > Language Management" />
+      <DefaultHeader title="Admin > System Configuration > Subscription" />
       <div className="px-8 py-8 flex flex-col gap-5">
-        <SelectBox
-          defaultValue={languageSelected}
-          options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
-            label: i.value,
-            value: i.id,
-          }))}
-          onChange={(value) => setLanguageSelected(value as number)}
-          customClassName="text-[14px] w-[200px]"
-          placeholder="Language"
-        />
+        <div className="flex gap-5">
+          <SelectBox
+            defaultValue={languageSelected}
+            options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
+              label: i.value,
+              value: i.id,
+            }))}
+            onChange={(value) => setLanguageSelected(value as number)}
+            customClassName="text-[14px] !w-[200px]"
+            placeholder="Language"
+          />
+          <></>
+        </div>
         {languageDisplay.map((i) => {
           return <SubscriptionTable title={i.language} currency={i.currency} key={i.id} />;
         })}

@@ -2,19 +2,23 @@ import { STATUS } from "@/app/utils/enum";
 
 export interface ISubscription {
   id: number;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: null;
   name: string;
   description: string;
   price: string;
+  durationDays: number | undefined;
   currency: string;
   status: STATUS;
-  subscriptions: any[];
-
-  discountPrice: number;
   isPopular: boolean;
-  durationDays: number;
+  discountPrice: number;
+  action?: "init" | "add" | "edit" | "delete" | "registered";
+  // subheader: string;
+
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string;
+  subheader: string;
+  discountRate?: string;
+  subscriptions?: Subscription[];
 }
 
 export type ISubscriptionManagementState = {
@@ -28,7 +32,28 @@ export type ISubscriptionManagementState = {
   isPopular: boolean;
   discountPrice: number;
   action?: "init" | "add" | "edit" | "delete" | "registered";
+
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string;
+  subheader: string;
+  discountRate?: string;
+  subscriptions?: Subscription[];
 };
+
+export interface Subscription {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string;
+  currency: string;
+  status: string;
+  startedAt: string;
+  expiresAt: string;
+  autoRenew: boolean;
+  isTrial: boolean;
+  trialDays: number;
+}
 
 export type ISubscriptionAddNewData = ISubscriptionManagementState;
 
@@ -39,6 +64,8 @@ export type IAddSubscriptionRequest = {
   durationDays: number;
   currency: string;
   status: STATUS;
+  discountRate?: number;
+  subheader: string;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
