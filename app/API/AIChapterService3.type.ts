@@ -154,9 +154,11 @@ export interface IEffect3 {
   isDisable?: boolean;
   flipX?: boolean;
   flipY?: boolean;
+  text?: string;
 }
 
 export interface IText3 {
+  image?: string;
   text: string;
   textJson: string;
   fontFamily: string;

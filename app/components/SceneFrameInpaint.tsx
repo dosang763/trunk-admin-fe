@@ -444,6 +444,11 @@ const SceneFrameInpaint = memo(
         }
       }
     };
+
+    const dataInit = useMemo(() => {
+      return itemCut.images[itemCut?.imageIndex];
+    }, [itemCut]);
+
     return (
       <>
         <div className="flex items-center mb-[12px] gap-4">
@@ -478,6 +483,7 @@ const SceneFrameInpaint = memo(
                 fontSettings={fontSettings}
                 aiWebtoonStory={aiWebtoonStory}
                 configBorderDefault={configBorderDefault}
+                dataInit={dataInit}
               />
             ) : null}
             <div className="flex relative group">
