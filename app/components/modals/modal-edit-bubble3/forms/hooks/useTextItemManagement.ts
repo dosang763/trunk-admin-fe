@@ -342,7 +342,7 @@ export const useTextItemManagement = (
         const existingObj = fabricCanvas.getObjects().find((obj: any) => obj.id === item.zIndex);
 
         if (!existingObj) {
-          if ((item as IEffect3).image) {
+          if (!!(item as IEffect3).image) {
             await renderEffect(item as IEffect3);
           } else {
             await renderText(item as IText3);

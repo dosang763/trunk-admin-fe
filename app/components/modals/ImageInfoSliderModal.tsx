@@ -82,7 +82,10 @@ const ImageInfoSliderModal: React.FC<ImageInfoSliderModalProps> = ({
     slidesToShow: 1,
     slidesToScroll: 1,
     initialSlide: currentSlide,
+    adaptiveHeight: true,
     beforeChange: (_: number, next: number) => setCurrentSlide(next),
+    draggable: false,
+    swipe: false,
   };
 
   const isFirstSlide = currentSlide === 0;
@@ -124,13 +127,26 @@ const ImageInfoSliderModal: React.FC<ImageInfoSliderModalProps> = ({
                   }}
                 />
                 {item.info && (
-                  <div className="mt-2">
+                  <div className="mt-2 w-full max-w-full">
                     <label className="block text-[16px] font-bold mt-[11px]">
                       Character Prompt:
                     </label>
-                    <div className="p-3 border rounded-md w-full mt-[10px] border-[#D9D9D9] overflow-hidden resize-none min-h-[100px]">
-                      {item.info}
-                    </div>
+                    <textarea
+                      readOnly
+                      value={item.info}
+                      className="p-3 border rounded-md w-full mt-[10px] border-[#D9D9D9] overflow-auto resize-none min-h-[100px] bg-white outline-none focus:outline-none focus:border-[#D9D9D9] focus:ring-0"
+                      style={{
+                        userSelect: "all",
+                        cursor: "text",
+                      }}
+                      onFocus={(e) => {
+                        e.target.blur();
+                        e.target.select();
+                      }}
+                      onClick={(e) => {
+                        e.currentTarget.select();
+                      }}
+                    />
                   </div>
                 )}
               </div>

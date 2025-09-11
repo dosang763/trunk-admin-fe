@@ -21,7 +21,7 @@ import ModalUI from "../../bases/ModalUI";
 import PlusIconWhite from "../../icons/PlusIconWhite";
 import { FontSettings } from "../../ListChapById3";
 import { BubbleDetail } from "./Bubbles3";
-import EditArea, { IEditAreaRef, IImageState } from "./EditArea";
+import { IEditAreaRef, IImageState } from "./EditArea";
 import { FormBorders } from "./forms/FormBorders";
 import FormEdit from "./forms/FormEdit";
 import FormFrame from "./forms/FormFrame";
@@ -43,6 +43,7 @@ const PlaygroundEditorText = dynamic(
 );
 
 const EditableScene = dynamic(() => import("./EditableScene"), { ssr: false });
+const EditArea = dynamic(() => import("./EditArea"), { ssr: false });
 interface ModalEditBubbleProps {
   isOpen: boolean;
   idImage?: number;
@@ -63,6 +64,7 @@ interface ModalEditBubbleProps {
   fontSettings: FontSettings;
   aiWebtoonStory?: AIWebtoonStory;
   configBorderDefault: IBorderConfig | null;
+  dataInit: ImageType;
 }
 
 export type TypeTabEditModal = "bubble" | "text" | "image" | "edit" | "borders" | "frame";
@@ -88,6 +90,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   fontSettings,
   aiWebtoonStory,
   configBorderDefault,
+  dataInit,
 }) => {
   const { languages, letteringTypes } = useLetteringManagerPage();
   const cachedConfigRef = useRef(configBorderDefault);
@@ -107,9 +110,10 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   const [isExportMode, setIsExportMode] = useState(false);
   const [positionListForm, setPositionListForm] = useState<IPositionListForm[]>(listItem || []);
 
+  const selectedText = listForm.find((p) => p.zIndex === selectedItemIndex) as IText3;
+
   useEffect(() => {
-    if (!item) return;
-    const dataInit = item?.images[item?.imageIndex];
+    if (!dataInit) return;
 
     setEditState({
       left: dataInit?.editConfig?.left || 0,
@@ -148,16 +152,14 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
         bottomRight: null,
       },
     });
-  }, [item]);
+  }, [dataInit]);
 
   useEffect(() => {
-    if (!item) return;
+    if (!dataInit) return;
 
     if (!cachedConfigRef.current) {
       cachedConfigRef.current = configBorderDefault;
     }
-
-    const dataInit = item?.images[item?.imageIndex];
 
     setEditState((prev) => {
       if (!prev) return prev;
@@ -168,7 +170,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
         borderWeight: dataInit.borderConfig?.borderWeight || cachedConfigRef.current?.borderWeight,
       };
     });
-  }, [item]);
+  }, [dataInit]);
 
   const onChangeTabActive = (tab: TypeTabEditModal) => {
     setSelectedTab(tab);
@@ -180,6 +182,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   const handleAdd = useCallback(() => {
     setBubbleForm((prev) => {
       const newFormValues = [...prev];
+      console.log(prev, "handleAdd");
       newFormValues.push({
         type: "add",
         characterUuid: "",
@@ -234,6 +237,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   const handleAddText = () => {
     setListForm((prev) => {
       const highestZIndex = Math.max(1, ...prev.map((item) => item.zIndex ?? 0));
+      console.log(prev, highestZIndex, "Add Text");
       const newZIndex = highestZIndex + 1;
 
       setSelectedItemIndex(newZIndex);
@@ -592,7 +596,6 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
       try {
         console.time("Total save process");
 
-        const dataInit = item?.images[item?.imageIndex];
         console.time("Step 1: Initial setup");
         console.timeEnd("Step 1: Initial setup");
 
@@ -686,8 +689,7 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
       }
     }, 100);
   }, [
-    item?.images,
-    item?.imageIndex,
+    dataInit,
     uploadFile,
     editState?.isEdited,
     editState?.borderType,
@@ -729,8 +731,6 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
   useEffect(() => {
     if (selectedIndex !== undefined) setSelectedTab("bubble");
   }, [selectedIndex]);
-
-  const selectedText = listForm.find((p) => p.zIndex === selectedItemIndex) as IText3;
 
   return (
     <ModalUI
@@ -796,9 +796,9 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
                   setPositionListForm={setPositionListForm}
                   setSelectedItemIndex={setSelectedItemIndex}
                   setSelectedTab={setSelectedTab}
-                  imageHeight={item?.images[item?.imageIndex]?.imageHeight}
-                  height={item?.images[item?.imageIndex]?.imageHeight}
-                  imageWidth={item?.images[item?.imageIndex]?.imageWidth}
+                  imageHeight={dataInit?.imageHeight}
+                  height={dataInit?.imageHeight}
+                  imageWidth={dataInit?.imageWidth}
                   editState={editState}
                   setEditState={setEditState}
                   isExporting={isExportMode}
@@ -922,8 +922,8 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
                 cropImage={() => editAreaRef.current?.cropImage()}
                 undoStack={undoStack}
                 redoStack={redoStack}
-                imageWidth={item?.images[item?.imageIndex]?.imageWidth}
-                imageHeight={item?.images[item?.imageIndex]?.imageHeight}
+                imageWidth={dataInit?.imageWidth}
+                imageHeight={dataInit?.imageHeight}
                 setEditState={setEditState}
                 editState={editState}
               />

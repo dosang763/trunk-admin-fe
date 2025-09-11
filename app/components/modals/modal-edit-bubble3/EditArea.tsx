@@ -107,7 +107,7 @@ const EditArea = ({
       ctx.scale(editState.scaleX || 1, editState.scaleY || 1);
 
       ctx.drawImage(canvas, 0, 0, resizedCanvas.width, resizedCanvas.height);
-      const dataUrl = resizedCanvas.toDataURL(`image/jpeg`);
+      const dataUrl = resizedCanvas.toDataURL("image/jpeg");
       return dataUrl;
     } else {
       throw new Error("Failed to create canvas context");

@@ -48,13 +48,21 @@ import AddCharacterInCutModal from "./modals/AddCharacterInCutModal";
 import AnnoucementModal from "./modals/ConfirmModal";
 import { BubbleDetail } from "./modals/modal-edit-bubble3/Bubbles3";
 import { IImageState } from "./modals/modal-edit-bubble3/EditArea";
-import ModalEditBubble from "./modals/modal-edit-bubble3/ModalEditBubble";
+// import ModalEditBubble from "./modals/modal-edit-bubble3/ModalEditBubble";
 import InpaintNormalModal from "./modals/modal-image3/InpaintNormalModal";
 import SketchModal from "./modals/modal-image3/SketchModal";
 import ModalKO from "./modals/ModalKO";
 import { MAX_SEED_NUMBER } from "../constants/constant";
 
 const Scene3 = dynamic(() => import("./modals/modal-edit-bubble3/Scene3"), { ssr: false });
+const ModalEditBubble = dynamic(() => import("./modals/modal-edit-bubble3/ModalEditBubble"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center h-screen">
+      <LoadingIcon className="animate-spin" />
+    </div>
+  ),
+});
 
 const IMAGE_SIZE_OPTIONS = [
   { label: "Default", value: EAiFrameImageSize3Type.DEFAULT },
@@ -1176,6 +1184,10 @@ const SceneFrameItem3 = memo(
       selectedModel,
     ]);
 
+    const dataInit = useMemo(() => {
+      return item?.images[item?.imageIndex];
+    }, [item]);
+
     return (
       <>
         <div className="flex items-center mb-[12px] gap-4">
@@ -1198,6 +1210,7 @@ const SceneFrameItem3 = memo(
               <ModalEditBubble
                 idImage={Number(idImage3)}
                 key={editingImage?.image}
+                dataInit={dataInit}
                 isOpen={!!editingImage}
                 bubbles={bubblesList}
                 useCharacter={useCharacter}
@@ -2041,132 +2054,116 @@ const SceneFrameItem3 = memo(
                 </div>
               </div>
             </div>
-            {isModalOpen && (
-              <ModalSelectImage3
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                item={item}
-                useCharacter={useCharacter || []}
-                selectedIndex={item.imageIndex}
-                cutId={String(item?.id)}
-                idImage={Number(idImage3)}
-                index={index}
-                onImageSelect={(newIndex) => {
-                  onChange({ ...item, imageIndex: newIndex });
-                }}
-                fetchListFrame={fetchListFrame}
-                isGenerating={isGenerating || isWaiting}
-              />
-            )}
-            {cancelWaitingId !== undefined && (
-              <AnnoucementModal
-                title="Would you like to cancel your wait request for image generation?"
-                onConfirmHandler={handleOnConfirm}
-                container={document.body}
-                onCancelHandler={onCloseCancelWaiting}
-              />
-            )}
           </>
         </div>
 
+        {cancelWaitingId !== undefined && (
+          <AnnoucementModal
+            title="Would you like to cancel your wait request for image generation?"
+            onConfirmHandler={handleOnConfirm}
+            container={document.body}
+            onCancelHandler={onCloseCancelWaiting}
+          />
+        )}
+        <ModalSelectImage3
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          item={item}
+          useCharacter={useCharacter || []}
+          selectedIndex={item.imageIndex}
+          cutId={String(item?.id)}
+          idImage={Number(idImage3)}
+          index={index}
+          onImageSelect={(newIndex) => {
+            onChange({ ...item, imageIndex: newIndex });
+          }}
+          fetchListFrame={fetchListFrame}
+          isGenerating={isGenerating || isWaiting}
+        />
         {/* Export Modal */}
-        {showExportModal && (
-          <ModalDownImage
-            isOpen={showExportModal}
-            onClose={() => setShowExportModal(false)}
-            onConfirm={(selectedOption) => exportToImage(selectedOption)}
-            type={exportType}
-          />
-        )}
+        <ModalDownImage
+          isOpen={showExportModal}
+          onClose={() => setShowExportModal(false)}
+          onConfirm={(selectedOption) => exportToImage(selectedOption)}
+          type={exportType}
+        />
 
-        {showKOModal && (
-          <ModalKO
-            isOpen={showKOModal}
-            onClose={() => setShowKOModal(false)}
-            translatedText={translatedText}
-            isLoading={isTranslating}
-          />
-        )}
+        <ModalKO
+          isOpen={showKOModal}
+          onClose={() => setShowKOModal(false)}
+          translatedText={translatedText}
+          isLoading={isTranslating}
+        />
 
-        {isSketchModalOpen && (
-          <SketchModal
-            isOpen={isSketchModalOpen}
-            onClose={() => setIsSketchModalOpen(false)}
-            cutId={item?.id}
-            listSketchImage={
-              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? listControlNetCannyImage
-                : listControlNetDepthImage
-            }
-            controlNetCannyIndex={
-              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? item.controlNetCannyIndex
-                : item.controlNetDepthIndex
-            }
-            listCharacter={listCharacter}
-            fetchListFrame={fetchListFrame}
-            sketchModalType={sketchModalType}
-            setWidthHeight={(width, height) => {
-              setTempImageWidth(width.toString());
-              setTempImageHeight(height.toString());
-              onChange({
-                ...item,
-                imageWidth: width,
-                imageHeight: height,
-                isDaft: true,
-              });
-            }}
-          />
-        )}
-        {isInpaintModalOpen && (
-          <InpaintNormalModal
-            isOpen={isInpaintModalOpen}
-            onClose={() => setIsInpaintModalOpen(false)}
-            cut={item}
-            listCharacter={listCharacter}
-            fetchListFrame={fetchListFrame}
-          />
-        )}
-        {isDetailCharacterModalOpen && (
-          <DetailCharacterModal
-            image={selectedAvatar}
-            idCharacter={selectIdCharacter}
-            type={selectType}
-            isOpen={isDetailCharacterModalOpen}
-            onClose={() => setIsDetailCharacterModalOpen(false)}
-          />
-        )}
-        {isDetailSketchModalOpen && (
-          <DetailCharacterModal
-            isOpen={isDetailSketchModalOpen}
-            onClose={() => setIsDetailSketchModalOpen(false)}
-            image={
-              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.image || ""
-                : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.image || ""
-            }
-            showDetailLink={false}
-            imageWidth={
-              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.imageWidth
-                : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.imageWidth
-            }
-            imageHeight={
-              sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
-                ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.imageHeight
-                : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.imageHeight
-            }
-          />
-        )}
-        {isAddCharacterModalOpen && (
-          <AddCharacterInCutModal
-            isOpen={isAddCharacterModalOpen}
-            onClose={() => setIsAddCharacterModalOpen(false)}
-            onSave={handleAddCharacter}
-            characterFlux={characterFlux}
-            listCharacter={listCharacter}
-          />
-        )}
+        <SketchModal
+          isOpen={isSketchModalOpen}
+          onClose={() => setIsSketchModalOpen(false)}
+          cutId={item?.id}
+          listSketchImage={
+            sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+              ? listControlNetCannyImage
+              : listControlNetDepthImage
+          }
+          controlNetCannyIndex={
+            sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+              ? item.controlNetCannyIndex
+              : item.controlNetDepthIndex
+          }
+          listCharacter={listCharacter}
+          fetchListFrame={fetchListFrame}
+          sketchModalType={sketchModalType}
+          setWidthHeight={(width, height) => {
+            setTempImageWidth(width.toString());
+            setTempImageHeight(height.toString());
+            onChange({
+              ...item,
+              imageWidth: width,
+              imageHeight: height,
+              isDaft: true,
+            });
+          }}
+        />
+        <InpaintNormalModal
+          isOpen={isInpaintModalOpen}
+          onClose={() => setIsInpaintModalOpen(false)}
+          cut={item}
+          listCharacter={listCharacter}
+          fetchListFrame={fetchListFrame}
+        />
+        <DetailCharacterModal
+          image={selectedAvatar}
+          idCharacter={selectIdCharacter}
+          type={selectType}
+          isOpen={isDetailCharacterModalOpen}
+          onClose={() => setIsDetailCharacterModalOpen(false)}
+        />
+        <DetailCharacterModal
+          isOpen={isDetailSketchModalOpen}
+          onClose={() => setIsDetailSketchModalOpen(false)}
+          image={
+            sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+              ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.image || ""
+              : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.image || ""
+          }
+          showDetailLink={false}
+          imageWidth={
+            sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+              ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.imageWidth
+              : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.imageWidth
+          }
+          imageHeight={
+            sketchModalType === EAiFrameImageSizeType.CONTROLNET_CANNY
+              ? item?.controlNetCannyImages?.[item?.controlNetCannyIndex ?? 0]?.imageHeight
+              : item?.controlNetDepthImages?.[item?.controlNetDepthIndex ?? 0]?.imageHeight
+          }
+        />
+        <AddCharacterInCutModal
+          isOpen={isAddCharacterModalOpen}
+          onClose={() => setIsAddCharacterModalOpen(false)}
+          onSave={handleAddCharacter}
+          characterFlux={characterFlux}
+          listCharacter={listCharacter}
+        />
       </>
     );
   },

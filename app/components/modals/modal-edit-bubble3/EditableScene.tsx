@@ -2,12 +2,7 @@ import { IEffect3, IText3 } from "@/app/API/AIChapterService3.type";
 import { SceneConstant } from "@/app/constants/scene";
 import classNames from "classnames";
 import * as fabric from "fabric";
-import React, {
-  HTMLAttributes,
-  useImperativeHandle,
-  useRef,
-  memo,
-} from "react";
+import React, { HTMLAttributes, useImperativeHandle, useRef, memo } from "react";
 import isEqual from "lodash/isEqual";
 import Bubbles, { BubbleDetail } from "./Bubbles3";
 import { IImageState } from "./EditArea";
@@ -39,9 +34,7 @@ interface SceneProps extends HTMLAttributes<HTMLDivElement> {
   setSelectedIndex?: React.Dispatch<React.SetStateAction<number | undefined>>;
   handleDeleteItem?: (idx: number) => void;
   handleChangeItem?: (b: Partial<IText3>) => void;
-  setSelectedItemIndex?: React.Dispatch<
-    React.SetStateAction<number | undefined>
-  >;
+  setSelectedItemIndex?: React.Dispatch<React.SetStateAction<number | undefined>>;
   setSelectedTab?: React.Dispatch<React.SetStateAction<TypeTabEditModal>>;
   editState: IImageState;
   setEditState: React.Dispatch<React.SetStateAction<IImageState | undefined>>;
@@ -90,14 +83,8 @@ const EditableScene = ({
 
   const parentRef = useRef<HTMLDivElement>(null);
 
-  const { layerImageRef, fabricCanvasRef } = useFabricCanvas(
-    scaleWidth,
-    scaleHeight
-  );
-  const { bubblesRef, updateParent, exportBubbleAsImage } = useBubbleManagement(
-    bubbles,
-    parentRef
-  );
+  const { layerImageRef, fabricCanvasRef } = useFabricCanvas(scaleWidth, scaleHeight);
+  const { bubblesRef, updateParent, exportBubbleAsImage } = useBubbleManagement(bubbles, parentRef);
   const { stopEditing, deleteText } = useTextItemManagement(
     fabricCanvasRef,
     listItem,
