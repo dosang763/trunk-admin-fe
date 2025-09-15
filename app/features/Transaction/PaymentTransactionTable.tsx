@@ -23,10 +23,18 @@ const PaymentTransactionTable = () => {
     {
       title: "Purchase Type",
       dataIndex: "purchaseType",
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
+      },
     },
     {
       title: "Product Type",
       dataIndex: "productType",
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
+      },
     },
     {
       title: "REF",
@@ -75,6 +83,10 @@ const PaymentTransactionTable = () => {
     {
       title: "Payment Type",
       dataIndex: "paymentType",
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
+      },
     },
     {
       title: "Language",

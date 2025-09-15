@@ -118,12 +118,20 @@ const MemberDetails = ({ email, id }: Props) => {
 
   const handleClickView = useCallback(
     (tableName: keyof TTabelName) => {
-      const newWindow = window.open(
-        `/user-management/member-list/member-details/${tableName}?email=${encodeURIComponent(
-          String(email)
-        )}&id=${id}`,
-        "_blank"
-      );
+      let newWindow: Window | null = null;
+      if (tableName === "paymentHistory") {
+        newWindow = window.open(
+          `/transaction/payment-history?email=${encodeURIComponent(String(email))}`,
+          "_blank"
+        );
+      } else {
+        newWindow = window.open(
+          `/user-management/member-list/member-details/${tableName}?email=${encodeURIComponent(
+            String(email)
+          )}&id=${id}`,
+          "_blank"
+        );
+      }
       newWindow?.focus();
     },
     [email, id]

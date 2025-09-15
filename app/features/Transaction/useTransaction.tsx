@@ -1,5 +1,5 @@
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import {
   IPaymentHistoryFilterParams,
   transactionActions,
@@ -8,8 +8,11 @@ import {
 import { SEARCH_BY } from "@/app/utils/enum";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import transactionAPI from "./transactionAPI";
+import { useRouter } from "next/router";
 
 const useTransaction = () => {
+  const router = useRouter();
+  const { email } = router.query;
   const dispatch = useAppDispatch();
   const transactionState = useAppSelector((state) => state.transaction);
   const { paymentHistoryFilter } = transactionState;
@@ -47,7 +50,7 @@ const useTransaction = () => {
           data: data.payments.map((item) => {
             switch (paymentHistoryFilter.searchBy) {
               case SEARCH_BY.ID:
-                return item.no?.toString() || null;
+                return item.paymentId || null;
               case SEARCH_BY.REF:
                 return item.ref || null;
               case SEARCH_BY.PURCHASE_IP:
@@ -80,6 +83,28 @@ const useTransaction = () => {
     },
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
+
+  useEffect(() => {
+    if (email) {
+      updateFilter({ search: email as string });
+      onHandleSearch({ ...paymentHistoryFilter, search: email as string });
+    }
+  }, [email]);
+
+  const onRemoveEmail = useCallback(() => {
+    updateFilter({ search: "" });
+    if (email) {
+      onHandleSearch({ ...paymentHistoryFilter, search: "" });
+      const params = new URLSearchParams(router.query as Record<string, string>);
+      params.delete("email");
+
+      router.push({
+        pathname: router.pathname,
+        query: params.toString() ? Object.fromEntries(params) : {},
+      });
+    }
+  }, [router, paymentHistoryFilter, updateFilter, onHandleSearch, email]);
+
   return {
     ...transactionState,
     updateFilter,
@@ -87,6 +112,7 @@ const useTransaction = () => {
     fetchQuerySearch,
     onHandleChangePage,
     onHandleChangePerPage,
+    onRemoveEmail,
   };
 };
 
