@@ -51,27 +51,30 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
                 min={moment().format("YYYY-MM-DD HH:mm")}
                 className={classNames("input-border input-sm w-full", error && "!border-red-400")}
                 disabled={isExpiredRelease && !isEditExpiredRelease}
+                onClick={() => {
+                  setValue(name, moment().format("YYYY-MM-DD HH:mm") as any);
+                }}
               />
               {error && <p className="text-red-400">{error.message}</p>}
             </div>
             <div>
               {isExpiredRelease && (
-                <Button
-                  type="button"
-                  className="btn btn-md btn-third"
-                  onClick={() => {
-                    if (isExpiredRelease && isEditExpiredRelease) {
-                      setValue(
-                        name,
-                        moment(comic?.expectedReleaseDate).format("YYYY-MM-DD HH:mm") as any
-                      );
-                    }
+              <Button
+                type="button"
+                className="btn btn-md btn-third"
+                onClick={() => {
+                  if (isExpiredRelease && isEditExpiredRelease) {
+                    setValue(
+                      name,
+                      moment(comic?.expectedReleaseDate).format("YYYY-MM-DD HH:mm") as any
+                    );
+                  }
 
-                    setIsEditExpiredRelease((pre) => !pre);
-                  }}
-                >
-                  Edit
-                </Button>
+                  setIsEditExpiredRelease((pre) => !pre);
+                }}
+              >
+                Edit
+              </Button>
               )}
             </div>
           </div>

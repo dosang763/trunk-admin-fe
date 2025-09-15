@@ -29,10 +29,13 @@ const PaymentAmount = ({ control }: PaymentAmountProps) => {
         <>
           <Input
             {...field}
+            type="number"
+            step="0.01"
+            min="0"
             value={value as number}
             onChange={(e) => {
               const value = e.target.value;
-              if (!REG_EXP.DECIMAL_NUMBER.test(value)) return;
+              if (value !== "" && (!REG_EXP.DECIMAL_NUMBER.test(value) || value === ".")) return;
 
               onChange(value);
             }}

@@ -259,11 +259,15 @@ const ComicsManagementComponent = () => {
       title: "Classification",
       dataIndex: "settingClassification.setting.value",
       width: "150px",
+      render: (_, item) => (
+        <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
+      ),
     },
     {
       title: "Day",
       dataIndex: "settingDate.setting.value",
       width: "100px",
+      render: (_, item) => <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>,
     },
     {
       title: "Episode",
