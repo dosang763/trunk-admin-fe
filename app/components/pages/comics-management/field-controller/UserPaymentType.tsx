@@ -40,7 +40,7 @@ const UserPaymentType = ({ control }: UserPaymentTypeProps) => {
               className="w-5 h-5 cursor-pointer"
             />
             <label htmlFor="KRW" className="cursor-pointer">
-              KRW
+              Subscribe
             </label>
           </div>
         </div>
