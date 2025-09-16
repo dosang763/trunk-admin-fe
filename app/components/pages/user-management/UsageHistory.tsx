@@ -76,15 +76,25 @@ const UsageHistory = ({ handleClickView }: Props) => {
       title: "Story Author",
       dataIndex: "content",
       render: (_, item) => {
-        return <>{"-"}</>;
+        return <>{item?.content?.author?.name || "-"}</>;
       },
     },
 
     {
       title: "Language",
-      dataIndex: "content",
+      dataIndex: "language",
       render: (_, item) => {
-        return <>{"-"}</>;
+        // const renderTextLanguage = (text: string) => {
+        //   switch (text) {
+        //     case "en":
+        //       return "English";
+        //     case "ko":
+        //       return "Korean";
+        //     default:
+        //       return text;
+        //   }
+        // };
+        return <>{item?.user?.language || ""}</>;
       },
     },
     {
