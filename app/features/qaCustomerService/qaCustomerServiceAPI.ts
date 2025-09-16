@@ -178,6 +178,10 @@ export interface UserContent {
   lastUpdateTime: string;
   episode: Episode;
   content: Content;
+  language: string;
+  user?: {
+    language: string;
+  };
 }
 
 export interface Content {
@@ -193,6 +197,16 @@ export interface Content {
   isAdult: boolean;
   status: string;
   viewCount: number;
+  author?: {
+    id: number;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: any;
+    name: string;
+    email: string;
+    bankNumber: string;
+    memo: string;
+  };
 }
 
 export interface Episode {

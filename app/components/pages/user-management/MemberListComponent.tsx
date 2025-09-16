@@ -6,7 +6,6 @@ import userAPI, { TUserManagement } from "../../../features/user/userAPI";
 import { IMemberListFilterParams, IPlayer, userActions } from "../../../features/user/userSlice";
 import { useAppDispatch } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
-import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 import { Button } from "../../bases/Button";
 import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
 import SearchFilter from "./SearchFilter";
@@ -14,6 +13,7 @@ import {
   adminNotificationsActions,
   adminNotificationsAsyncActions,
 } from "@/app/features/customerService/notifications/notificationsSlice";
+import Image from "next/image";
 
 const MemberList = () => {
   const router = useRouter();
@@ -207,16 +207,21 @@ const MemberList = () => {
       lineRow: 1,
       bodyAlign: "right",
       render(rowItem) {
-        // const findInfoSocial =
-        //   ele?.social && listLoginSNS.find((item) => item.type === ele.social?.type);
         return (
-          <div className="flex flex-row items-center gap-2">
-            {/* <div className="w-[27px] h-[27px]">
-                        {findInfoSocial && (
-                          <div className={findInfoSocial?.class}>{findInfoSocial?.icon}</div>
-                        )}
-                      </div> */}
-            <AppTextWithTooltip text={rowItem.email}>{rowItem.email}</AppTextWithTooltip>
+          <div className="flex flex-row items-center gap-[5px]">
+            {rowItem.loginType === "google" ? (
+              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
+                <Image src="/svg/icon-gg.svg" alt="icon-gg" width={16} height={15} />
+              </div>
+            ) : rowItem.loginType === "facebook" ? (
+              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
+                <Image src="/svg/icon-fb.svg" alt="icon-fb" width={16} height={15} />
+              </div>
+            ) : (
+              <></>
+            )}
+            <div>{rowItem.email}</div>
+            {/* <AppTextWithTooltip className="w-full overflow-hidden" text={rowItem.email}>{rowItem.email}</AppTextWithTooltip> */}
           </div>
         );
       },
