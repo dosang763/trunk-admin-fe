@@ -235,6 +235,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     listQuestion,
     updateFilter,
     fetchQuestionAndAnswer,
+    fetchQuestionAndAnswerDetailById,
     filters: filtersQA,
   } = useQuestionAndAnswer();
 
@@ -1543,12 +1544,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       case "inquiryHistory":
         Promise.all([
           dispatch(getBasicInfoMemberDetail({ id })),
-          dispatch(userActivityAsyncActions.fetchUserActivityTrackingTotalAmount(Number(id))),
-          dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation()),
+          // dispatch(userActivityAsyncActions.fetchUserActivityTrackingTotalAmount(Number(id))),
+          // dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation()),
         ]).then(() => {
           // Fetch question and answer after getting member detail
           if (email) {
-            fetchQuestionAndAnswer({ email: email as string });
+            fetchQuestionAndAnswerDetailById(Number(id));
           }
           setLoading(false);
         });

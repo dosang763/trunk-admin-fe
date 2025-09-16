@@ -15,6 +15,13 @@ export type TQuestionAndAnswerReturn = IResponseData<TListQuestion>;
 
 export type TQuestionAndAnswerDetailReturn = IResponseData<TDataListQuestion>;
 
+export type TQuestionAndAnswerDetailByUserParams = {
+  userId: number;
+  page: number;
+  limit: number;
+};
+
+export type TQuestionAndAnswerDetailByUserReturn = IResponseData<TListQuestion>;
 export type TAddOrUpdateReplyReturn = {
   data: boolean;
 };
@@ -73,6 +80,21 @@ const _fetchQuestionAndAnswerDetails: TRequest<
   }
 );
 
+const _fetchQuestionAndAnswerDetailById: TRequest<
+  TQuestionAndAnswerDetailByUserReturn,
+  TQuestionAndAnswerDetailByUserParams
+> = requestCreator<TQuestionAndAnswerDetailByUserReturn, TQuestionAndAnswerDetailByUserParams>(
+  ({ userId, page, limit }: TQuestionAndAnswerDetailByUserParams) => {
+    return new Promise((resolve) => {
+      resolve(
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/user/${userId}`, {
+          params: { page, limit },
+        })
+      );
+    });
+  }
+);
+
 const _fetchStatisticsAnalyse: TRequest<TQuestionAndAnswerStatisticsReturn> = requestCreator<
   TQuestionAndAnswerStatisticsReturn,
   unknown
@@ -123,6 +145,11 @@ const fetchQuestionAndAnswerDetails = attachAbortController<
   TQuestionAndAnswerDetailsParams
 >(_fetchQuestionAndAnswerDetails);
 
+const fetchQuestionAndAnswerDetailById = attachAbortController<
+  TQuestionAndAnswerDetailByUserReturn,
+  TQuestionAndAnswerDetailByUserParams
+>(_fetchQuestionAndAnswerDetailById);
+
 const fetchStatisticsAnalyse =
   attachAbortController<TQuestionAndAnswerStatisticsReturn>(_fetchStatisticsAnalyse);
 
@@ -140,6 +167,7 @@ const questionAndAnswerAPI = {
   fetchQuestionAndAnswer,
   fetchQuestionAndAnswerDetails,
   updateQuestionAndAnswerDetails,
+  fetchQuestionAndAnswerDetailById,
   fetchStatisticsAnalyse,
   addNewResponse,
 };

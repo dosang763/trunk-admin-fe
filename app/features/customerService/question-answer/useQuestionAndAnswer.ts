@@ -53,12 +53,30 @@ const useQuestionAndAnswer = () => {
     },
     [filters, dispatch, setIsLoading]
   );
+
   const fetchQuestionAndAnswerDetail = useCallback(
     (id: number) => {
       dispatch(adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetail({ id }));
     },
     [dispatch]
   );
+
+  const fetchQuestionAndAnswerDetailById = useCallback(
+    (id: number) => {
+      setIsLoading(true);
+      dispatch(
+        adminQuestionAndAnswerAsyncActions.fetchQuestionAndAnswerDetailById({
+          userId: id,
+          page: filters.page,
+          limit: filters.limit,
+        })
+      )
+        .unwrap()
+        .finally(() => setIsLoading(false));
+    },
+    [filters, dispatch, setIsLoading]
+  );
+
   const addNewReponse = useCallback(
     (params: TQuestionAndAnswerOptionsDetails) => {
       return dispatch(adminQuestionAndAnswerAsyncActions.addNewReponse(params));
@@ -91,6 +109,7 @@ const useQuestionAndAnswer = () => {
     updateFilter,
     fetchQuestionAndAnswer,
     fetchQuestionAndAnswerDetail,
+    fetchQuestionAndAnswerDetailById,
     setIsLoading,
     addNewReponse,
     updateQuestionAndAnserDetail,
