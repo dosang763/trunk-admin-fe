@@ -46,7 +46,7 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
   const canvasInpaintRef = useRef<HTMLCanvasElement>(null);
   const fabricInpaintRef = useRef<fabric.Canvas | null>(null);
   const [srcImg, setSrcImg] = useState<string>(
-    cut?.images[cut.imageIndex].finishedImage || cut?.images[cut.imageIndex].image || ""
+    cut?.images[cut.imageIndex]?.finishedImage || cut?.images[cut.imageIndex]?.image || ""
   );
 
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
@@ -61,7 +61,7 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
   const eraserColor = "#FFFFFF";
   const brushColorRef = useRef(brushColor);
   const srcImgRef = useRef<string>(
-    cut?.images[cut.imageIndex].finishedImage || cut?.images[cut.imageIndex].image || ""
+    cut?.images[cut.imageIndex]?.finishedImage || cut?.images[cut.imageIndex]?.image || ""
   );
   const [selectedCharacters, setSelectedCharacters] = useState<Character3[]>([]);
   const [selectedModel, setSelectedModel] = useState<EAiBaseModelInpaintType>(
@@ -81,12 +81,14 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    setSrcImg(cut?.images[cut.imageIndex].finishedImage || cut?.images[cut.imageIndex].image || "");
+    setSrcImg(
+      cut?.images[cut.imageIndex]?.finishedImage || cut?.images[cut.imageIndex]?.image || ""
+    );
   }, [cut]);
 
   useEffect(() => {
     srcImgRef.current =
-      cut?.images[cut.imageIndex].finishedImage || cut?.images[cut.imageIndex].image || "";
+      cut?.images[cut.imageIndex]?.finishedImage || cut?.images[cut.imageIndex]?.image || "";
   }, [cut]);
 
   useEffect(() => {
