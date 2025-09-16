@@ -13,6 +13,7 @@ import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
+import Link from "next/link";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
@@ -315,26 +316,28 @@ const RefOverallDaily = () => {
         return (
           <div className="flex justify-center gap-[5px]">
             <div>{(rowItem.date as string) + " "}</div>
-            {rowItem.date !== "Total" && (
-              <div
-                // href=""
-                // href={{
-                //   pathname: "/statistics/referral-stats",
-                //   query: {
-                //     date: moment(row Item.date).format("YYYY-MM-DD"),
-                //     currentRef,
-                //   },
-                // }}
-                className={classNames(
-                  "text-[#000]",
-                  moment(rowItem.date).format("ddd") === "Sat" && "!text-[#006dff]",
-                  moment(rowItem.date).format("ddd") === "Sun" && "!text-[#DC413A]"
-                )}
-                // target="_blank"
-              >
-                ({moment(rowItem.date).format("ddd")})
-              </div>
-            )}
+            <Link
+              href={{
+                pathname: "/statistics/referral-stats",
+                query: {
+                  date: moment(rowItem.date).format("YYYY-MM-DD"),
+                  currentRef,
+                },
+              }}
+            >
+              {rowItem.date !== "Total" && (
+                <a
+                  className={classNames(
+                    "text-[#000]",
+                    moment(rowItem.date).format("ddd") === "Sat" && "!text-[#006dff]",
+                    moment(rowItem.date).format("ddd") === "Sun" && "!text-[#DC413A]"
+                  )}
+                  target="_blank"
+                >
+                  ({moment(rowItem.date).format("ddd")})
+                </a>
+              )}
+            </Link>
           </div>
         );
       },
