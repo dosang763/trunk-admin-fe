@@ -453,7 +453,6 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
       });
 
       if (res) {
-        // Tạo bản sao của cut và cập nhật danh sách images
         const updatedCut = {
           ...cut,
           images: cut.images.filter((_, idx) => idx !== index),
