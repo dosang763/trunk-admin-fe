@@ -90,6 +90,7 @@ export type TUserManagement = {
   refreshToken: null;
   refreshTokenExpiresAt: null;
   sanctions: [];
+  loginType: string;
 
   gender: string;
   agreeUseInfomation: boolean;
