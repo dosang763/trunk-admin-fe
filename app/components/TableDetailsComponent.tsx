@@ -1114,12 +1114,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
           dispatch(userActions.setWalletTransFilter({ ...walletTransactionHistory, page }));
           break;
         case "inquiryHistory":
-          updateFilter({ page, limit: 1 });
+          updateFilter({ page });
           fetchQuestionAndAnswer({ page, email: email as string });
           break;
         case "contentHistory":
-          updateContentHistoryFilter({ page, limit: 1 });
-          fetchContentHistory({ ...contentHistoryFilters, page, limit: 1, userId: Number(id) });
+          updateContentHistoryFilter({ page });
+          fetchContentHistory({ ...contentHistoryFilters, page, userId: Number(id) });
           break;
         case "memberSanctions":
           dispatch(memberSanctionsActions.setFilters({ ...filters, page }));
@@ -2088,7 +2088,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
               isDisplayHeaderCenter={true}
               customDisplayData="flex flex-row items-center justify-center"
               handleChangePage={handleChangePage}
-              filter={{ ...filtersQA, size: filtersQA.limit }}
+              filter={{ ...filtersQA, size: filtersQA.limit, page: filtersQA.page }}
               handleChangeItemPerPage={handleChangeItemPerPage}
               isRevertIndexNumber={true}
             />
