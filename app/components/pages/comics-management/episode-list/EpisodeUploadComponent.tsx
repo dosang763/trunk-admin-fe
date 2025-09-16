@@ -7,6 +7,7 @@ import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSli
 import { useAppDispatch } from "@/app/hooks/common";
 import { naturalSort, removeEmptyElementFromObj } from "@/app/utils/utils";
 import moment from "moment";
+import { PAYMENT_TYPE } from "@/app/utils/enum";
 
 const EpisodeUploadComponent = () => {
   const router = useRouter();
@@ -28,6 +29,8 @@ const EpisodeUploadComponent = () => {
             path: item,
           })),
           noneUserViewing: data.noneUserViewing,
+          paymentAmount:
+            transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         };
         const res = await comicApi.createEpisode(params);
         if (res.status === 201) {

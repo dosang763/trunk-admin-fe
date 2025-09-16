@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useRef } from "react";
 import { LOCAL_STORAGE_KEYS } from "../../classes/Storage";
-import { accessibilityActions } from "../../features/accessibility/accessibilitySlice";
 import { menuManagementActions } from "../../features/admin/menuManagementSlice";
 import { authActions } from "../../features/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
@@ -34,10 +33,6 @@ export default function Sidebar() {
   const handleOnClicked = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
   }, []);
-
-  const handleOnCloseBtnClicked = useCallback(() => {
-    dispatch(accessibilityActions.toggleSidebar());
-  }, [dispatch]);
 
   const handleOnLogoutBtnClicked = useCallback(() => {
     dispatch(menuManagementActions.resetMenuAllowAdminAccess());
