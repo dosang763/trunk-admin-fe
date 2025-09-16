@@ -12,11 +12,7 @@ import {
 } from "../features/activityTracking/userTrackingSlice";
 import { mintingPolicyConfigurationAsyncActions } from "../features/configuration/mintingPolicyConfigurationSlice";
 import useQuestionAndAnswer from "../features/customerService/question-answer/useQuestionAndAnswer";
-import {
-  TMemberSanctionsInfo,
-  memberSanctionsActions,
-  memberSanctionsAsyncActions,
-} from "../features/memberSanctions/memberSanctionsSlice";
+import { memberSanctionsActions } from "../features/memberSanctions/memberSanctionsSlice";
 import { modalSliceActions } from "../features/modal/modal";
 import { swapRequestAsyncActions } from "../features/swap/swapSlice";
 import {
@@ -58,6 +54,8 @@ import {
   TDataListQuestion,
   TQuestionAndAnswerFilters,
 } from "../features/customerService/question-answer/questionAndAnswerSlice";
+import { IMemberSanctionsItem } from "../features/memberSanctions/memberSanctionsAPI";
+import userMemberSanctions from "../features/memberSanctions/userMemberSanctions";
 import { IPaymentData } from "../features/Transaction/types";
 import useTransaction from "../features/Transaction/useTransaction";
 import { SEARCH_BY } from "../utils/enum";
@@ -245,8 +243,9 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     onHandleChangePage,
     onHandleChangePerPage,
     updateFilter: updatePaymentHistoryFilter,
-    onHandleSearch,
   } = useTransaction();
+
+  const { memberSanctionsFilters, memberSanctions, fetchSanctionedUsers } = userMemberSanctions();
 
   const {
     listContentHistory,
@@ -259,7 +258,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
 
   const { totalAmount } = useAppSelector((state) => state.activityTracking);
   const { list } = useAppSelector((state) => state.mintingPolicyConfiguration);
-  const { memberSanctionsInfo, filters } = useAppSelector((state) => state.memberSanctions);
+  const { filters } = useAppSelector((state) => state.memberSanctions);
 
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -939,7 +938,58 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
   ];
 
-  const columnMemberSanctionsInfo: IColumn<TMemberSanctionsInfo>[] = [];
+  const columnMemberSanctionsInfo: IColumn<IMemberSanctionsItem>[] = [
+    {
+      title: "Actions",
+      dataIndex: "type",
+      render: (_text) => {
+        return "Banned";
+      },
+    },
+    {
+      title: "Date",
+      dataIndex: "createdAt",
+      render: (text) => {
+        return <>{text}</>;
+      },
+    },
+    {
+      title: "Sanctions period",
+      dataIndex: "type",
+      render: (text, item) => {
+        if (text === "period") {
+          const startDate = item?.startDate ? formatDate(item?.startDate) : "";
+          const endDate = item?.endDate ? formatDate(item?.endDate) : "";
+          return <>{startDate + " - " + endDate}</>;
+        }
+        return "-";
+      },
+    },
+    {
+      title: "Reasons",
+      dataIndex: "reason",
+      render: (text) => {
+        if (!text) return "-";
+        return <AppTextWithTooltip text={text as string} />;
+      },
+    },
+    {
+      title: "Admin notes",
+      dataIndex: "adminNote",
+      render: (text) => {
+        if (!text) return "-";
+        return <AppTextWithTooltip text={text as string} />;
+      },
+    },
+    {
+      title: "Created by",
+      dataIndex: "id",
+      render: (_text, item) => {
+        return <AppTextWithTooltip text={item?.user?.email} />;
+      },
+    },
+  ];
+
   const columnPaymentHistory: IColumn<IPaymentData>[] = [
     {
       title: "No",
@@ -1568,18 +1618,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
         ]).then(() => setLoading(false));
         break;
       case "memberSanctions":
-        Promise.all([
-          dispatch(getBasicInfoMemberDetail({ id })),
-          dispatch(userActivityAsyncActions.fetchUserActivityTrackingTotalAmount(Number(id))),
-          dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation()),
-          dispatch(
-            memberSanctionsAsyncActions.getMemberSanctionsInfo({
-              page: filters.page,
-              limit: filters.size,
-              userId: Number(id),
-            })
-          ),
-        ]).then(() => setLoading(false));
+        Promise.all([dispatch(getBasicInfoMemberDetail({ id }))]).then(() => {
+          if (email) {
+            fetchSanctionedUsers(email as string);
+          }
+          setLoading(false);
+        });
         break;
       case "paymentHistory":
         Promise.all([]).then(() => {
@@ -1621,7 +1665,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     contentHistoryFilters.page,
     contentHistoryFilters.limit,
   ]);
-  // eslint-disable-next-line no-console
 
   return (
     <div
@@ -2097,13 +2140,17 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
             <Table
               displayTotal
               columns={columnMemberSanctionsInfo}
-              data={memberSanctionsInfo}
+              data={memberSanctions}
               displayIndexNumber={true}
               customBodyTable="text-[15px]"
               isDisplayHeaderCenter={true}
               customDisplayData="flex flex-row items-center justify-center"
+              filter={{
+                ...memberSanctionsFilters,
+                size: memberSanctionsFilters.size,
+                page: memberSanctionsFilters.page,
+              }}
               handleChangePage={handleChangePage}
-              filter={{ ...filters }}
               handleChangeItemPerPage={handleChangeItemPerPage}
               isRevertIndexNumber={true}
             />

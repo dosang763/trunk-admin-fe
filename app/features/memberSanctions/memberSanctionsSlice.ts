@@ -1,7 +1,9 @@
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import moment from "moment";
 import memberSanctionAPI, {
+  IMemberSanctionsItem,
   TGetMemberSanctionsInfoRequest,
+  TGetSanctionedUsersParams,
   TMemberSanctionsOptions,
   TSancionsStatus,
   TTypeSanctions,
@@ -45,6 +47,8 @@ type TMemberSanctionsState = {
   filters: TFiltersMemberSanctionInfo;
   bSuccess?: TActionStage;
   bGetInfo?: boolean;
+  loading: boolean;
+  memberSanctions: IMemberSanctionsItem[];
 };
 
 const initialState: TMemberSanctionsState = {
@@ -87,6 +91,8 @@ const initialState: TMemberSanctionsState = {
     size: DEFAULT_PAGE_LIMIT,
     totalPage: 0,
   },
+  memberSanctions: [],
+  loading: false,
 };
 
 const sanctionsMember = createAsyncThunk(
@@ -125,6 +131,14 @@ const getMemberSanctionsInfo = createAsyncThunk(
   }
 );
 
+const getSanctionedUsers = createAsyncThunk(
+  "fetch/getSanctionedUsers",
+  async (params: TGetSanctionedUsersParams) => {
+    const res = await memberSanctionAPI.getSanctionedUsers(params);
+    return res.data;
+  }
+);
+
 const _setMemberSanctionsParams: CaseReducer<
   TMemberSanctionsState,
   PayloadAction<TParamsMemberSanctions>
@@ -142,7 +156,12 @@ const _setBGetInfo: CaseReducer<TMemberSanctionsState, PayloadAction<boolean>> =
 ) => {
   state.bGetInfo = action.payload;
 };
-
+const _handleSetLoading: CaseReducer<TMemberSanctionsState, PayloadAction<boolean>> = (
+  state,
+  action
+) => {
+  state.loading = action.payload;
+};
 const _setFilters: CaseReducer<TMemberSanctionsState, PayloadAction<TFiltersMemberSanctionInfo>> = (
   state,
   action
@@ -163,6 +182,7 @@ const memberSanctionsSlice = createSlice({
     setBGetInfo: _setBGetInfo,
     setFilters: _setFilters,
     resetFilters: _resetFilters,
+    handleSetLoading: _handleSetLoading,
   },
   extraReducers: (builder) => {
     builder.addCase(sanctionsMember.fulfilled, (state) => {
@@ -208,6 +228,15 @@ const memberSanctionsSlice = createSlice({
       });
       // state.memberSanctionsInfo = memberSanctionInfo;
     });
+    builder.addCase(getSanctionedUsers.fulfilled, (state, action) => {
+      state.filters.total = action.payload.data.total;
+      state.filters.page = action.payload.data.page;
+      state.filters.size = action.payload.data.limit;
+      state.filters.totalPage = action.payload.data.totalPage;
+      state.loading = false;
+      // console.log(action.payload.data);
+      state.memberSanctions = action.payload.data.data;
+    });
     builder.addCase(getBasicInfoMemberDetail.fulfilled, (state, action) => {
       // const userSanctions = action.payload.userSanctions;
       // if (userSanctions) {
@@ -248,6 +277,10 @@ const memberSanctionsSlice = createSlice({
 });
 
 export const memberSanctionsActions = memberSanctionsSlice.actions;
-export const memberSanctionsAsyncActions = { sanctionsMember, getMemberSanctionsInfo };
+export const memberSanctionsAsyncActions = {
+  sanctionsMember,
+  getMemberSanctionsInfo,
+  getSanctionedUsers,
+};
 
 export default memberSanctionsSlice.reducer;
