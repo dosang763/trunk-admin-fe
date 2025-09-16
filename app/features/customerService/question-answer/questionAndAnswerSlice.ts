@@ -1,5 +1,6 @@
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import questionAndAnswerAPI, {
+  TQuestionAndAnswerDetailByUserParams,
   TQuestionAndAnswerDetailsParams,
   TQuestionAndAnswerOptionsDetails,
   TQuestionAndAnswerParams,
@@ -204,6 +205,14 @@ const fetchQuestionAndAnswerDetail = createAsyncThunk(
   }
 );
 
+const fetchQuestionAndAnswerDetailById = createAsyncThunk(
+  "fetch/questionAndAnswerDetailById",
+  async (params: TQuestionAndAnswerDetailByUserParams) => {
+    const res = await questionAndAnswerAPI.fetchQuestionAndAnswerDetailById(params);
+    return res.data;
+  }
+);
+
 const fetchQuestionAndAnswerStatistics = createAsyncThunk(
   "fetch/questionAnswerStatistics",
   async () => {
@@ -376,6 +385,12 @@ const adminQuestionAndAnswerSlice = createSlice({
         state.bodyDetail = initialState.bodyDetail;
       }
     });
+    builder.addCase(fetchQuestionAndAnswerDetailById.fulfilled, (state, action) => {
+      const { data, total } = action.payload.data;
+      state.listQuestion = data;
+      state.filters.total = total;
+      state.loading = false;
+    });
     builder
       .addCase(addNewReponse.fulfilled, (state) => {
         state.bUpdating = "fulfilled";
@@ -410,6 +425,7 @@ export const adminQuestionAndAnswerActions = adminQuestionAndAnswerSlice.actions
 export const adminQuestionAndAnswerAsyncActions = {
   fetchQuestionAndAnswer,
   fetchQuestionAndAnswerDetail,
+  fetchQuestionAndAnswerDetailById,
   fetchQuestionAndAnswerStatistics,
   updateQuestionAndAnserDetail,
   addNewReponse,

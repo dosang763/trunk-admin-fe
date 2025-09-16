@@ -7,19 +7,21 @@ import { useEffect } from "react";
 
 const PaymentHistory = () => {
   const dispatch = useAppDispatch();
-  const { paymentHistoryFilter, updateFilter, onHandleSearch, fetchQuerySearch } = useTransaction();
+  const { paymentHistoryFilter, updateFilter, onHandleSearch, fetchQuerySearch, onRemoveEmail } =
+    useTransaction();
   useEffect(() => {
     onHandleSearch(paymentHistoryFilter);
   }, [dispatch]);
   return (
     <>
-      <DefaultHeader title="Admin > System Configuration > Language Management" />
+      <DefaultHeader title="Admin > Transaction > Payment History" />
       <div className="px-8 py-8 flex flex-col gap-5">
         <SearchFilter
           filter={paymentHistoryFilter}
           onChangeFilters={updateFilter}
           onSearch={onHandleSearch.bind(null, paymentHistoryFilter)}
           onSearchQuery={fetchQuerySearch}
+          onRemoveEmail={onRemoveEmail}
         />
         <PaymentTransactionTable />
       </div>

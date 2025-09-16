@@ -2,6 +2,7 @@ import { useAppSelector } from "@/app/hooks/common";
 import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { TTabelName } from "./MemberDetailsComponent";
+import { formatDate } from "@/app/utils/formatDate";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -22,22 +23,26 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     {
       title: "Purchase Date",
       dataIndex: "createdAt",
-      render: (text) => {
-        return <>{text}</>;
+      render(value) {
+        if (!value) return "";
+        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
       },
     },
     {
       title: "Purchase Type",
       dataIndex: "method",
-      render: (text) => {
-        return <>{text}</>;
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
       },
     },
     {
       title: "Purchase Product",
       dataIndex: "platform",
-      render: (text) => {
-        return <>{text}</>;
+
+      render(value) {
+        if (!value) return "";
+        return <span className="uppercase">{value}</span>;
       },
     },
     {

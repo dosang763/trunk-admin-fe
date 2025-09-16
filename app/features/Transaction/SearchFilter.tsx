@@ -32,9 +32,16 @@ interface ISearchFilter {
     total: number;
     data: Array<string | null>;
   } | null>;
+  onRemoveEmail?: () => void;
 }
 
-const SearchFilter = ({ filter, onChangeFilters, onSearch, onSearchQuery }: ISearchFilter) => {
+const SearchFilter = ({
+  filter,
+  onChangeFilters,
+  onSearch,
+  onSearchQuery,
+  onRemoveEmail,
+}: ISearchFilter) => {
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
       minValue: moment("0000-01-01").valueOf(),
@@ -156,7 +163,13 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch, onSearchQuery }: ISea
       </div>
       <div className="flex flex-row flex-wrap items-center gap-4">
         <SearchTerm
-          handleChangeInput={(value) => onChangeFilters?.({ search: value })}
+          handleChangeInput={(value) => {
+            if (!value && onRemoveEmail) {
+              onRemoveEmail();
+            } else {
+              onChangeFilters?.({ search: value });
+            }
+          }}
           filters={filter}
           callbackApi={onSearchQuery}
           placeHolder={filter.searchBy.toUpperCase()}
