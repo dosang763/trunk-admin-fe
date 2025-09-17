@@ -83,8 +83,9 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     {
       title: "Payment Status",
       dataIndex: "status",
-      render: (text) => {
-        return <>{text}</>;
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
       },
     },
   ];
