@@ -83,7 +83,7 @@ const BasicInformation = ({
             Purchases
           </div>
           <div className="self-center text-center cursor-pointer">
-            {memberDetail?.totalPurchases || "-"}
+            {memberDetail?.totalPaymentPurchase || "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             Recent Payment Type

@@ -56,7 +56,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       title: "Payment Type",
       dataIndex: "method",
       render: (text) => {
-        return <>{text}</>;
+        return <span className="capitalize">{text}</span>;
       },
     },
     {

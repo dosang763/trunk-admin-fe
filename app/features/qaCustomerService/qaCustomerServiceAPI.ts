@@ -13,6 +13,7 @@ export interface IResponseQA {
   signUpIp: string;
   verificationIp: string;
   totalPurchases: number;
+  totalPaymentPurchase: number;
   platform: string;
   ref: string;
   gender: string;
@@ -37,7 +38,6 @@ export interface IResponseQA {
   lastActiveTime: string;
   sessionCount: number;
   recentPaymentMethod: string | null;
-
   admin?: { username: string };
   responseCompletedTime?: string;
 }
