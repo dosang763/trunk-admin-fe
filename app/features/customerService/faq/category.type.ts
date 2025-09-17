@@ -20,3 +20,7 @@ export interface ICategory {
   totalTickets: number;
   activeTickets: number;
 }
+export type CategoryOrderRequest = {
+  title: string;
+  order: number;
+};

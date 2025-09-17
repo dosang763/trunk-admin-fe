@@ -4,11 +4,14 @@ import axios from "axios";
 import { attachAbortController } from "../../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../../classes/API";
 import axiosInstance from "../../configuration/AxiosSetup";
-import { IFaqData, IFaqDetail } from "./faq.type";
-import { ICategoryData } from "./category.type";
-import { GenresCreateResponse, GenresDeleteResponse } from "../../content/genre/genreType";
-import { GenreCreateRequest } from "../../content/genre/genreType";
+import {
+  GenresCreateResponse,
+  GenresDeleteResponse,
+  GenresUpdateResponse,
+} from "../../content/genre/genreType";
 import { CategoryCreateRequest } from "../categories.type";
+import { CategoryOrderRequest, ICategoryData } from "./category.type";
+import { IFaqData, IFaqDetail } from "./faq.type";
 
 export type TFaqReturn = IResponseData<IFaqData>;
 export type TCategoryReturn = IResponseData<ICategoryData>;
@@ -133,18 +136,28 @@ const _createCategory: TRequest<GenresCreateResponse, CategoryCreateRequest> = r
   });
 });
 
-const _deleteCategory: TRequest<GenresDeleteResponse, string> = requestCreator<
+const _deleteCategory: TRequest<GenresDeleteResponse, number[]> = requestCreator<
   GenresDeleteResponse,
-  string
->((id) => {
+  number[]
+>((ids) => {
   return new Promise((resolve) => {
     resolve(
       axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/support/categories`, {
-        data: { id },
+        data: { ids },
       })
     );
   });
 });
+
+const _updateCategory: TRequest<GenresUpdateResponse, CategoryOrderRequest & { id: number }> =
+  requestCreator<GenresUpdateResponse, CategoryOrderRequest & { id: number }>((params) => {
+    const { id, ...body } = params;
+    return new Promise((resolve) => {
+      resolve(
+        axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/support/categories/${id}`, body)
+      );
+    });
+  });
 
 const createNewPost = attachAbortController<TNewPostReturn, TFaqOptionDetailParams>(_createNewPost);
 const getPostList = attachAbortController<TFaqReturn, Partial<TFaqRequestOption>>(_getPostList);
@@ -155,7 +168,11 @@ const getCategoryList = attachAbortController<TCategoryReturn, TCategoriesParams
 const createCategory = attachAbortController<GenresCreateResponse, CategoryCreateRequest>(
   _createCategory
 );
-const deleteCategory = attachAbortController<GenresDeleteResponse, string>(_deleteCategory);
+const deleteCategory = attachAbortController<GenresDeleteResponse, number[]>(_deleteCategory);
+const updateCategory = attachAbortController<
+  GenresUpdateResponse,
+  CategoryOrderRequest & { id: number }
+>(_updateCategory);
 const faqAPI = {
   createNewPost,
   getPostList,
@@ -165,6 +182,7 @@ const faqAPI = {
   getCategoryList,
   createCategory,
   deleteCategory,
+  updateCategory,
 };
 
 export default faqAPI;

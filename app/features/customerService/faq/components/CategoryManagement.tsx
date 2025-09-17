@@ -8,9 +8,19 @@ import { Input } from "../../../../components/bases/Input";
 import FormGrid from "../../../../components/commons/FormGrid";
 import DeleteIcon from "../../../../components/icons/DeleteIcon";
 import PlusIcon from "../../../../components/icons/PlusIcon";
-import { getCategories } from "../categoryFAQSlice";
+import { categoryActions, getCategories } from "../categoryFAQSlice";
 import faqAPI from "../faqAPI";
 import router from "next/router";
+import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
+
+// a little function to help us with reordering the result
+const reorder = <T,>(list: T[], startIndex: number, endIndex: number) => {
+  const result = Array.from(list);
+  const [removed] = result.splice(startIndex, 1);
+  result.splice(endIndex, 0, removed);
+
+  return result;
+};
 
 const CategoryManagement = () => {
   const { categories } = useAppSelector((state) => state.categoryFAQ);
@@ -18,6 +28,7 @@ const CategoryManagement = () => {
   const [isCreatingNewCategory, setIsCreatingNewCategory] = useState(false);
   const [categoryName, setCategoryName] = useState("");
   const [categoryError, setCategoryError] = useState("");
+  const [originalOrder, setOriginalOrder] = useState<number[]>([]);
 
   const handleCreateNewCategory = useCallback(() => {
     setIsCreatingNewCategory(true);
@@ -60,7 +71,7 @@ const CategoryManagement = () => {
         })
       );
     }
-  }, [dispatch, categoryName]);
+  }, [dispatch, categoryName, categories]);
 
   const handleChangeCategoryName = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setCategoryError("");
@@ -74,9 +85,9 @@ const CategoryManagement = () => {
   }, []);
 
   const handleDeleteCategory = useCallback(
-    async (categoryId: string) => {
+    async (categoryId: number) => {
       try {
-        const res = await faqAPI.deleteCategory(categoryId);
+        const res = await faqAPI.deleteCategory([Number(categoryId)]);
         if (res.status === 200) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -89,7 +100,7 @@ const CategoryManagement = () => {
       } catch (err: any) {
         dispatch(
           toastMessageActions.addToastMessage({
-            title: "Something went wrong",
+            title: err.response.data.message,
             type: "danger",
           })
         );
@@ -99,12 +110,12 @@ const CategoryManagement = () => {
   );
 
   const handleOpenDeleteCategoryConfirmModal = useCallback(
-    (categoryId: string) => {
+    (categoryId: number) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Are you sure want to delete this genre?",
-          onActionHandler: () => handleDeleteCategory(categoryId),
+          onActionHandler: () => handleDeleteCategory(Number(categoryId)),
         })
       );
     },
@@ -113,39 +124,73 @@ const CategoryManagement = () => {
 
   const rows = [
     <FormGrid.Column
-      key="Category"
-      title="Category"
+      key="Genres"
+      title="Genres"
       item={
         <ul className="flex flex-col gap-2">
-          <div>
-            <div>
-              <div
-                style={{
-                  maxWidth: "50%",
-                }}
-              >
-                {categories.map((item, index) => (
-                  <div key={item.id}>
-                    <li className="py-1">
-                      <div className="flex items-center gap-2">
-                        <div>
-                          {index + 1}. {item.title}
-                        </div>
-                        <div className="opacity-30">
-                          <div
-                            className="w-5 cursor-pointer"
-                            onClick={() => handleOpenDeleteCategoryConfirmModal(`${item.id}`)}
-                          >
-                            <DeleteIcon className="fill-[#171717] !w-auto" />
+          <DragDropContext
+            onDragEnd={function (result) {
+              if (!result.destination) {
+                return;
+              }
+
+              const newItems = reorder(categories, result.source.index, result.destination.index);
+
+              dispatch(categoryActions.setCategories(newItems));
+            }}
+          >
+            <Droppable droppableId="droppable">
+              {(provided) => (
+                <div
+                  {...provided.droppableProps}
+                  ref={provided.innerRef}
+                  style={{
+                    maxWidth: "50%",
+                  }}
+                >
+                  {categories.map((item, index) => (
+                    <Draggable
+                      key={item.id}
+                      draggableId={String(item.id)}
+                      index={index}
+                      isDragDisabled={isCreatingNewCategory}
+                    >
+                      {(provided) => (
+                        <li
+                          className="py-1"
+                          ref={provided.innerRef}
+                          {...provided.draggableProps}
+                          {...provided.dragHandleProps}
+                        >
+                          <div className="flex items-center gap-2">
+                            <div
+                              className={cn(
+                                isCreatingNewCategory ? "cursor-text" : "cursor-grab",
+                                "flex-1"
+                              )}
+                            >
+                              {index + 1}. {item.title}
+                            </div>
+                            <div className="opacity-30">
+                              <div
+                                className="w-5 cursor-pointer"
+                                onClick={() =>
+                                  handleOpenDeleteCategoryConfirmModal(Number(item.id))
+                                }
+                              >
+                                <DeleteIcon className="fill-[#171717] !w-auto" />
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-                    </li>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+                        </li>
+                      )}
+                    </Draggable>
+                  ))}
+                  {provided.placeholder}
+                </div>
+              )}
+            </Droppable>
+          </DragDropContext>
 
           {isCreatingNewCategory && (
             <li className="flex items-center gap-2">
@@ -181,14 +226,50 @@ const CategoryManagement = () => {
   ];
 
   const handleUpdateCategories = useCallback(async () => {
-    await dispatch(
-      toastMessageActions.addToastMessage({
-        title: "Update Genres Sucessfully!",
-        type: "success",
-      })
-    );
-    router.push("/customer-service/faq");
-  }, [dispatch]);
+    try {
+      const changedCategories = categories.filter((category, index) => {
+        const originalIndex = originalOrder.findIndex((id) => id === category.id);
+        return originalIndex !== index;
+      });
+
+      if (changedCategories.length === 0) {
+        router.push("/customer-service/faq");
+        return;
+      }
+
+      const updatePromises = changedCategories.map(async (category) => {
+        const newIndex = categories.findIndex((cat) => cat.id === category.id);
+        const updateData = {
+          id: Number(category.id),
+          title: category.title,
+          order: newIndex + 1,
+        };
+
+        return faqAPI.updateCategory(updateData);
+      });
+
+      const results = await Promise.all(updatePromises);
+
+      const allSuccess = results.every((res) => res.status === 200);
+
+      if (allSuccess) {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Update Categories Successfully!",
+            type: "success",
+          })
+        );
+        router.push("/customer-service/faq");
+      }
+    } catch {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Something went wrong",
+          type: "danger",
+        })
+      );
+    }
+  }, [dispatch, categories, originalOrder]);
 
   const handleNavigateToComicManagement = useCallback(() => {
     router.back();
@@ -197,6 +278,13 @@ const CategoryManagement = () => {
   useEffect(() => {
     dispatch(getCategories());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (categories.length > 0) {
+      setOriginalOrder(categories.map((cat) => cat.id));
+    }
+  }, [categories.length]);
+
   return (
     <div className="grid grid-cols-none grid-rows-[80px_1fr] pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
