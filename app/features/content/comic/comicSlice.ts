@@ -47,7 +47,7 @@ export enum EWebtoonLandingSiteFilter {
   TOOMICS = "toomics",
 }
 
-export enum DateFeildFilter {
+export enum DateFieldFilter {
   CREATED_AT = "createdAt",
   EXPECTED_RELEASE_DATE = "expectedReleaseDate",
 }
@@ -61,7 +61,7 @@ export type ComicFilter = {
   genre?: number;
   classification?: number;
   authorPaymentFormat?: string;
-  searchByDate?: "" | DateFeildFilter;
+  searchByDate?: "" | DateFieldFilter;
   author?: string;
   title?: string;
   day?: number;

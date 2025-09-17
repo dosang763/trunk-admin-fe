@@ -18,7 +18,7 @@ const NoneUserViewCheckbox = ({ control }: NoneUserViewCheckboxProps) => {
             {...field}
             type="checkbox"
             className="w-5 h-5 cursor-pointer"
-            checked={value}
+            checked={value ?? false}
             // disabled={getValues("paymentType") !== EWebtoonEpisodePaymentType.FREE}
           />
         </div>

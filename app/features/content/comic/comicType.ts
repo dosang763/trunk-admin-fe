@@ -1,7 +1,7 @@
 import { PAYMENT_TYPE, STATUS } from "@/app/utils/enum";
 import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
-import { DateFeildFilter } from "./comicSlice";
+import { DateFieldFilter } from "./comicSlice";
 import { IResponseData, IResponsePage, TRequestPage } from "@/app/shared/types/type";
 import { Content } from "@/app/shared/types/comics";
 
@@ -145,9 +145,9 @@ export interface ComicParams extends TRequestPage {
   genre?: number;
   classification?: number;
   authorPaymentFormat?: string;
-  dateFeildFilter?: "" | DateFeildFilter;
-  dateFeildStart?: string;
-  dateFeildEnd?: string;
+  dateFieldFilter?: "" | DateFieldFilter;
+  dateFieldStart?: string;
+  dateFieldEnd?: string;
   author?: string;
   title?: string;
 }
@@ -194,7 +194,7 @@ export interface EpisodeInfo {
   title: string;
   expectedReleaseDate: Date;
   thumbnail: string;
-  nonUserViewing: boolean;
+  noneUserViewing: boolean;
   bgColor: string;
   content: Content;
   images: Image[];
@@ -238,7 +238,7 @@ export interface EpisodeForm {
   expectedReleaseDate: string;
   bgColor: string;
   thumbnail: string;
-  noneUserViewing: boolean;
+  noneUserViewing: boolean | null;
   images: string[];
   isEnableEpisodeString: boolean;
 

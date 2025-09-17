@@ -53,9 +53,9 @@ const ComicsManagementComponent = () => {
     const transformFilter: ComicParams = {
       title: searchFilter.searchBy === "title" ? searchFilter.search : undefined,
       author: searchFilter.searchBy === "author" ? searchFilter.search : undefined,
-      dateFeildStart: searchFilter.fromTime,
-      dateFeildEnd: searchFilter.toTime,
-      dateFeildFilter: searchFilter.searchByDate,
+      dateFieldStart: searchFilter.fromTime,
+      dateFieldEnd: searchFilter.toTime,
+      dateFieldFilter: searchFilter.searchByDate,
       limit: searchFilter.limit,
       page: searchFilter.page,
       classification: searchFilter.classification,

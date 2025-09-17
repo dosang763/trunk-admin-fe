@@ -24,7 +24,7 @@ export interface GenreInfo {
 export type TGenreResponse = IResponseData<GenreInfo[]>;
 
 export type GenreCreateRequest = {
-  title: string;
+  name: string;
 };
 
 export type GenresCreateResponse = {

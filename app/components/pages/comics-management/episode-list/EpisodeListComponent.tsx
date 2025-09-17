@@ -186,7 +186,7 @@ const EpisodeListComponent = () => {
     {
       title: "Non-User Viewing",
       width: "200px",
-      render: (_, item) => <>{item?.nonUserViewing ? "◯" : "-"}</>,
+      render: (_, item) => <>{item?.noneUserViewing ? "◯" : "-"}</>,
     },
     {
       title: "Views",
