@@ -295,3 +295,17 @@ export interface NextEpisode {
 }
 
 export type TNextEpisode = IResponseData<NextEpisode>;
+
+export type TClassificationResponse = IResponseData<TClassificationItem[]>;
+
+export interface TClassificationItem {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  key: string;
+  value: string;
+  group: string;
+  order: number;
+  status: STATUS;
+}

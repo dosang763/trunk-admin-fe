@@ -5,6 +5,7 @@ import {
   ContentSettingType,
   EpisodeInfo,
   EpisodeParams,
+  TClassificationItem,
 } from "./comicType";
 import comicApi from "./comicApi";
 import { TError } from "../../../classes/API";
@@ -92,6 +93,7 @@ type ComicState = {
   nextEpisode: number | undefined;
   isUploadingImagePC: boolean;
   isUploadingImageMobile: boolean;
+  classifications: TClassificationItem[];
 };
 
 const initialState: ComicState = {
@@ -126,6 +128,7 @@ const initialState: ComicState = {
   nextEpisode: undefined,
   isUploadingImagePC: false,
   isUploadingImageMobile: false,
+  classifications: [],
 };
 
 const _resetState: CaseReducer<ComicState> = (state) => {
@@ -269,6 +272,24 @@ export const getNextEpisode = createAsyncThunk(
   }
 );
 
+export const getClassificationList = createAsyncThunk(
+  "content/getClassificationList",
+  (_, { rejectWithValue }) => {
+    const res = comicApi
+      .getClassificationList({})
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  }
+);
+
 const comicSlice = createSlice({
   name: "comic",
   initialState,
@@ -330,6 +351,12 @@ const comicSlice = createSlice({
       })
       .addCase(getNextEpisode.rejected, (state) => {
         state.nextEpisode = undefined;
+      })
+      .addCase(getClassificationList.fulfilled, (state, action) => {
+        state.classifications = action.payload.data;
+      })
+      .addCase(getClassificationList.rejected, (state) => {
+        state.classifications = [];
       });
   },
 });
@@ -341,6 +368,7 @@ export const comicAsyncActions = {
   getEpisodes,
   getEpisodeDetail,
   getNextEpisode,
+  getClassificationList,
 };
 
 export default comicSlice.reducer;
