@@ -148,6 +148,7 @@ const PaymentTransactionTable = () => {
         }}
         handleChangePage={onHandleChangePage}
         handleChangeItemPerPage={onHandleChangePerPage}
+        customClassForListBtn={"mt-5"}
       />
     </div>
   );
