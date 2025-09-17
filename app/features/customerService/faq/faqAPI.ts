@@ -8,6 +8,7 @@ import { IFaqData, IFaqDetail } from "./faq.type";
 import { ICategoryData } from "./category.type";
 import { GenresCreateResponse, GenresDeleteResponse } from "../../content/genre/genreType";
 import { GenreCreateRequest } from "../../content/genre/genreType";
+import { CategoryCreateRequest } from "../categories.type";
 
 export type TFaqReturn = IResponseData<IFaqData>;
 export type TCategoryReturn = IResponseData<ICategoryData>;
@@ -121,9 +122,9 @@ const _getCategoryList: TRequest<TCategoryReturn, TCategoriesParams> = requestCr
   });
 });
 
-const _createCategory: TRequest<GenresCreateResponse, GenreCreateRequest> = requestCreator<
+const _createCategory: TRequest<GenresCreateResponse, CategoryCreateRequest> = requestCreator<
   GenresCreateResponse,
-  GenreCreateRequest
+  CategoryCreateRequest
 >((params) => {
   return new Promise((resolve) => {
     resolve(
@@ -151,7 +152,7 @@ const deletePost = attachAbortController<unknown, TDeleteOption>(_deletePost);
 const fetchFaqDetail = attachAbortController<TFaqDetailReturn, TFaqDetailRequest>(_fetchFaqDetail);
 const updateFaqDetail = attachAbortController<boolean, TFaqUpdateDetailParams>(_updateFaqDetail);
 const getCategoryList = attachAbortController<TCategoryReturn, TCategoriesParams>(_getCategoryList);
-const createCategory = attachAbortController<GenresCreateResponse, GenreCreateRequest>(
+const createCategory = attachAbortController<GenresCreateResponse, CategoryCreateRequest>(
   _createCategory
 );
 const deleteCategory = attachAbortController<GenresDeleteResponse, string>(_deleteCategory);
