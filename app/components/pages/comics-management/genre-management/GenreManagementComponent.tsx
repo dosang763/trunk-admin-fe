@@ -288,4 +288,3 @@ const GenreManagementComponent = () => {
 };
 
 export default GenreManagementComponent;
-g;
