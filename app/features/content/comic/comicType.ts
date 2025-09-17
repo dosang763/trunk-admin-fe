@@ -1,7 +1,7 @@
 import { PAYMENT_TYPE, STATUS } from "@/app/utils/enum";
 import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
-import { DateFeildFilter } from "./comicSlice";
+import { DateFieldFilter } from "./comicSlice";
 import { IResponseData, IResponsePage, TRequestPage } from "@/app/shared/types/type";
 import { Content } from "@/app/shared/types/comics";
 
@@ -145,9 +145,9 @@ export interface ComicParams extends TRequestPage {
   genre?: number;
   classification?: number;
   authorPaymentFormat?: string;
-  dateFeildFilter?: "" | DateFeildFilter;
-  dateFeildStart?: string;
-  dateFeildEnd?: string;
+  dateFieldFilter?: "" | DateFieldFilter;
+  dateFieldStart?: string;
+  dateFieldEnd?: string;
   author?: string;
   title?: string;
 }

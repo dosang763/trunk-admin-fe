@@ -73,8 +73,8 @@ export const dayOptions = [
 ];
 
 export const dateOptions = [
-  { label: "Registerd Date", value: "registered_date" },
-  { label: "Release Date", value: "release_date" },
+  { label: "Registerd Date", value: "createdAt" },
+  { label: "Release Date", value: "expectedReleaseDate" },
 ];
 export const searchOptions = [
   { label: "Author", value: "author" },
