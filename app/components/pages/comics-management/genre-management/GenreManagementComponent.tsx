@@ -156,6 +156,7 @@ const GenreManagementComponent = () => {
   const rows = [
     <FormGrid.Column
       key="Genres"
+      reorder
       title="Genres"
       item={
         <ul className="flex flex-col gap-2">
@@ -165,7 +166,7 @@ const GenreManagementComponent = () => {
                 return;
               }
 
-              const newItems = reorder(genres, result.source.index, result.destination.index);
+              const newItems = (genres, result.source.index, result.destination.index);
 
               dispatch(genreActions.setGenres(newItems));
             }}

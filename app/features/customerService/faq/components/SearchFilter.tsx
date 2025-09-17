@@ -10,8 +10,10 @@ import moment from "moment";
 import { useAppDispatch } from "@/app/hooks/common";
 import useCategories from "../../useCategories";
 import useFAQ from "../useFAQ";
+import { useRouter } from "next/router";
 
 const SearchFilter = () => {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const { filters, updateFilters, fetchFaqList, setIsLoading } = useFAQ();
   const { categoriesList, fetchCategoriesList } = useCategories();
@@ -117,6 +119,10 @@ const SearchFilter = () => {
     fetchCategoriesList();
   }, [fetchCategoriesList]);
 
+  const handleCategoryManagement = useCallback(() => {
+    router.push("/customer-service/faq/category-management");
+  }, [router]);
+
   return (
     <div className="relative flex flex-col gap-5">
       <p className="font-bold text-[#171717]/90 w-full text-[18px] underline pl-6">FAQ List</p>
@@ -158,6 +164,12 @@ const SearchFilter = () => {
         />
         <Button className="btn btn-primary btn-md max-w-[120px] w-full" onClick={handleClickSearch}>
           Search
+        </Button>
+        <Button
+          className="btn btn-primary btn-md w-full max-w-[240px]"
+          onClick={handleCategoryManagement}
+        >
+          Category Manager
         </Button>
       </div>
     </div>

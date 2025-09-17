@@ -1,15 +1,14 @@
+import Table, { IColumn } from "@/app/components/commons/Table";
+import { useAppDispatch } from "@/app/hooks/common";
 import moment from "moment";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
-import SearchFilter from "./SearchFilter";
-import { useAppDispatch } from "@/app/hooks/common";
-import Table, { IColumn } from "@/app/components/commons/Table";
-import { faqActions } from "../faqSlice";
 import { modalSliceActions } from "../../../modal/modal";
 import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
-import useFAQ from "../useFAQ";
 import { IFaq } from "../faq.type";
-
+import { faqActions } from "../faqSlice";
+import useFAQ from "../useFAQ";
+import SearchFilter from "./SearchFilter";
 const FAQComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -172,6 +171,7 @@ const FAQComponent = () => {
         Admin {">"} Customer Service {">"} FAQ
       </div>
       <SearchFilter />
+
       <div className="row-span-2 border-t pt-4">
         <Table
           displayCheckbox
