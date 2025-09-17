@@ -61,8 +61,9 @@ export interface Payment {
   status: string;
   method: string;
   idempotencyKey: string;
-  providerTransactionId: string;
-  providerTransactionStatus: string;
+  providerCaptureId: string;
+  providerOrderId: string;
+  providerOrderStatus: string;
   ip: string;
   platform: string;
 }

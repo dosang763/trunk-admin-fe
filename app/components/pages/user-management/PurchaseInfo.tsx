@@ -75,7 +75,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "providerTransactionId",
+      dataIndex: "providerOrderId",
       render: (text) => {
         return <>{text}</>;
       },

@@ -424,6 +424,7 @@ const initialState: UserState = {
     signUpIp: "",
     verificationIp: "",
     totalPurchases: 0,
+    totalPaymentPurchase: 0,
     platform: "",
     ref: "",
     gender: "",
