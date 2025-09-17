@@ -8,6 +8,7 @@ import {
   EpisodeDetailResponse,
   EpisodeParams,
   EpisodeRequest,
+  TClassificationResponse,
   TComicResponse,
   TEpisodeEditRequest,
   TEpisodeResponse,
@@ -159,6 +160,15 @@ const _getNextEpisode: TRequest<TNextEpisode, number> = requestCreator<TNextEpis
   }
 );
 
+const _getClassificationList: TRequest<TClassificationResponse, unknown> =
+  requestCreator<TClassificationResponse, unknown>(() => {
+    return new Promise((resolve) => {
+      resolve(
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-classification`)
+      );
+    });
+  });
+
 const getComics = attachAbortController<TComicResponse, ComicParams>(_getComics);
 const getComicDetail = attachAbortController<ComicDetailResponse, number>(_getComicDetail);
 const createComic = attachAbortController<ComicUploadResponse, ComicUploadRequest>(_createComic);
@@ -172,6 +182,9 @@ const updateEpisode = attachAbortController<ComicUploadResponse, TEpisodeEditReq
 );
 
 const getNextEpisode = attachAbortController<TNextEpisode, number>(_getNextEpisode);
+const getClassificationList = attachAbortController<TClassificationResponse, unknown>(
+  _getClassificationList
+);
 
 const comicApi = {
   getComics,
@@ -184,6 +197,7 @@ const comicApi = {
   createEpisode,
   updateEpisode,
   getNextEpisode,
+  getClassificationList,
 };
 
 export default comicApi;

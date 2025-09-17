@@ -6,22 +6,18 @@ import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
 import SelectBox from "../../bases/SelectBox";
 import { paymentFormatOptions } from "./ComicsManagementComponent";
-import {
-  classificationOptions,
-  dateOptions,
-  dayOptions,
-  searchOptions,
-  statusOptions,
-} from "./helper";
+import { dateOptions, dayOptions, searchOptions, statusOptions } from "./helper";
 import { TDatePicker } from "./type";
+import { TClassificationItem } from "@/app/features/content/comic/comicType";
 
 interface ISearchFilter {
   filter: ComicFilter;
+  classifications: TClassificationItem[];
   onChangeFilters?: (value: string | number, keyToChange: keyof ComicFilter) => void;
   onSearch?: () => void;
 }
 
-const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
+const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
   const { languageManagementList } = useAppSelector((state) => state.languageManagement);
 
@@ -90,7 +86,10 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           />
           <SelectBox
             defaultValue={filter.classification}
-            options={classificationOptions}
+            options={classifications.map((classification: TClassificationItem) => ({
+              label: classification.value,
+              value: classification.id,
+            }))}
             onChange={(value) => onChangeFilters?.(value, "classification")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Classification"

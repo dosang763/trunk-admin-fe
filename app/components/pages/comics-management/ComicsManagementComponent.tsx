@@ -34,7 +34,9 @@ export const paymentFormatOptions = [
 const ComicsManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { searchFilter, comics, comicTotal } = useAppSelector((state) => state.comic);
+  const { searchFilter, comics, comicTotal, classifications } = useAppSelector(
+    (state) => state.comic
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChangeFilters = useCallback(
@@ -363,6 +365,10 @@ const ComicsManagementComponent = () => {
     [router]
   );
 
+  const fetchClassification = useCallback(() => {
+    dispatch(comicAsyncActions.getClassificationList());
+  }, [dispatch]);
+
   useEffect(() => {
     dispatch(getGenres());
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
@@ -376,7 +382,8 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     fetchList();
-  }, [fetchList]);
+    fetchClassification();
+  }, [fetchList, fetchClassification]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
@@ -389,6 +396,7 @@ const ComicsManagementComponent = () => {
             filter={searchFilter}
             onChangeFilters={handleChangeFilters}
             onSearch={handleSearch}
+            classifications={classifications}
           />
           <div className="flex gap-4 self-end">
             <Button
