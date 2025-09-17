@@ -57,7 +57,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
     (page: number) => {
       dispatch(detailBasicInfoActions.setFilterLoginHistory({ ...loginHistoryFilter, page }));
     },
-    [dispatch, loginHistoryFilter],
+    [dispatch, loginHistoryFilter]
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -67,10 +67,10 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
           ...loginHistoryFilter,
           page,
           limit: size,
-        }),
+        })
       );
     },
-    [dispatch, loginHistoryFilter],
+    [dispatch, loginHistoryFilter]
   );
 
   useEffect(() => {
@@ -78,7 +78,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
       detailBasicInfoAsyncActions.fetchLoginHistoryList({
         ...loginHistoryFilter,
         userId: Number(userId),
-      }),
+      })
     );
   }, [dispatch, userId, loginHistoryFilter.page, loginHistoryFilter.limit]);
 

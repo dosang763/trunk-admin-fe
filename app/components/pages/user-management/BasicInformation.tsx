@@ -1,8 +1,8 @@
+import useLanguage from "@/app/features/admin/useLanguage";
 import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import moment from "moment";
-import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
-import useLanguage from "@/app/features/admin/useLanguage";
 import { useEffect } from "react";
+import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 
 interface BasicInformationProps {
   memberDetail: IResponseQA;
@@ -115,7 +115,7 @@ const BasicInformation = ({
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             # of Log-in
           </div>
-          <div className="self-center text-center cursor-pointer">
+          <div className="self-center text-center cursor-pointer" onClick={handleClickLoginCount}>
             {memberDetail?.sessionCount || "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">

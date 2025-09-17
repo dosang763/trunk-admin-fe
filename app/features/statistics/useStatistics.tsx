@@ -94,8 +94,8 @@ const useStatistics = () => {
   const fetchUsageStatList = useCallback(() => {
     dispatch(
       statisticsAsyncActions.fetchUsageStats({
-        startDate: formatDate(usageStatsFilter.from, "YYYY-MM"),
-        endDate: formatDate(usageStatsFilter.to, "YYYY-MM"),
+        startDate: formatDate(usageStatsFilter.from, "YYYY-MM-DD"),
+        endDate: formatDate(usageStatsFilter.to, "YYYY-MM-DD"),
         language: usageStatsFilter.language > -1 ? usageStatsFilter.language.toString() : "all",
       })
     );

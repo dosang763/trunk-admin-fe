@@ -20,3 +20,10 @@ export interface ICategories {
   totalTickets: number;
   activeTickets: number;
 }
+export type CategoryCreateRequest = {
+  title: string;
+};
+
+export type CategoryDeleteRequest = {
+  id: number;
+};

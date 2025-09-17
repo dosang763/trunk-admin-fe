@@ -73,7 +73,7 @@ export interface Episode {
   title: string;
   expectedReleaseDate: Date;
   thumbnail: string;
-  nonUserViewing: boolean;
+  noneUserViewing: boolean;
   viewCount: number;
   paymentType: string;
   paymentUnit: string;
