@@ -101,7 +101,6 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
         <Controller
           name="email"
           control={control}
-          rules={{ required: "The field is required" }}
           render={({ field, fieldState: { error } }) => (
             <div className="w-1/2">
               <Input
@@ -121,7 +120,6 @@ const AuthorRegistrationForm: React.FC<Props> = ({ onSubmit, author }) => {
         <Controller
           name="bankNumber"
           control={control}
-          rules={{ required: "The field is required" }}
           render={({ field }) => (
             <div>
               <Input
