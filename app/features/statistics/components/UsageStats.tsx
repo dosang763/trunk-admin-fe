@@ -21,8 +21,8 @@ const UsageStats = () => {
   }, []);
 
   const handleChangeDate = useCallback(
-    (data: { from?: string; to?: string }) => {
-      updateFilter(data);
+    (data: string, key: string) => {
+      updateFilter({ [key]: data });
     },
     [updateFilter]
   );
@@ -33,6 +33,8 @@ const UsageStats = () => {
   useEffect(() => {
     getLanguage();
   }, []);
+
+  console.log(usageStatsFilter, "usageStatsFilterusageStatsFilter");
 
   const STATS_COLUMNS: CustomTableColumnDef<IUsageStats>[] = [
     {
