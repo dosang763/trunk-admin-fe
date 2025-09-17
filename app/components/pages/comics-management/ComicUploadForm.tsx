@@ -85,7 +85,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     if (comic) {
       setValue("languageId", comic.settingLanguage.setting.id || null);
       setValue("isAdult", !!comic.isAdult ? 1 : 0);
-      setValue("genreId", comic.genre.id || null);
+      setValue("genreId", comic?.genre?.id || null);
       setValue("authorId", comic.author.id || null);
       setValue(
         "classificationIds",
