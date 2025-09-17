@@ -1066,6 +1066,10 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     {
       title: "Payment Status",
       dataIndex: "paymentStatus",
+      render(value) {
+        if (!value) return "";
+        return <span className="capitalize">{value}</span>;
+      },
     },
     {
       title: "Details",
