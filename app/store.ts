@@ -69,7 +69,7 @@ import previewReducer from "./features/ai-webtoon/preview/previewSlice";
 import preview3Reducer from "./features/ai-webtoon/preview3/preview3Slice";
 import contentHistoryReducer from "./features/content-history/contentHistorySlice";
 import categoryFAQReducer from "./features/customerService/faq/categoryFAQSlice";
-
+import loginHistoryReducer from "./features/detailBasicInfo/loginHistorySlice";
 const rootReducer = combineReducers({
   route: routeReducer,
   toastMessage: toastMessageReducer,
@@ -134,6 +134,7 @@ const rootReducer = combineReducers({
   preview3: preview3Reducer,
   contentHistory: contentHistoryReducer,
   categoryFAQ: categoryFAQReducer,
+  loginHistory: loginHistoryReducer,
 });
 
 const authTransform = createTransform<TAuthState, TAuthState>(

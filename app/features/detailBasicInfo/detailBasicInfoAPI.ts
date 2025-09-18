@@ -1,12 +1,34 @@
+import { IResponseData } from "@/app/shared/types/type";
 import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import { ILoginHistoryData } from "./loginHistory.type";
 
+export type TLoginHistoryReturn = IResponseData<ILoginHistoryData>;
 export type TLoginHistoryData = {
   ip: string;
   device: string;
   createdAt: string;
+
+  id: number;
+  uuid: string;
+  ipAddress: string;
+  userAgent: string;
+  platform: string;
+  browser: string;
+  os: string;
+  status: string;
+  lastUpdateTimestamp: string;
+  updatedAt: string;
+  user: User;
+  isActive: boolean;
+  loginDuration: number;
+  lastActiveTime: null;
 };
+export interface User {
+  id: number;
+  email: string;
+}
 
 export type TWalletHistoryData = {
   walletType: string;
@@ -21,16 +43,6 @@ export type TUserPartnerHistory = {
   relationUuid: string;
   createdAt: string;
   updatedAt: string;
-};
-
-export type TLoginHistoryReturn = {
-  data: {
-    page: number;
-    size: number;
-    totalRow: number;
-    totalPage: number;
-    data: TLoginHistoryData[];
-  };
 };
 
 export type TWalletHistoryReturn = {
@@ -57,7 +69,8 @@ export type TUserPartnerHistoryReturn = {
 export type THistoryRequest = {
   page: number;
   limit: number;
-  userId: number;
+  userId?: number;
+  userEmail?: string;
 };
 
 const _getLoginHistoryByUserId: TRequest<TLoginHistoryReturn, THistoryRequest> = requestCreator<
@@ -66,7 +79,7 @@ const _getLoginHistoryByUserId: TRequest<TLoginHistoryReturn, THistoryRequest> =
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-login-history`, {
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/sessions`, {
         params: { ...options },
       })
     );

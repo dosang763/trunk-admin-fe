@@ -1,15 +1,13 @@
 import moment from "moment";
-import { useCallback, useEffect } from "react";
-import { DESKTOP, IPAD, MOBILE, PC, SMART_PHONE, TABLET } from "../../constants/constant";
-import {
-  detailBasicInfoActions,
-  detailBasicInfoAsyncActions,
-  ILoginHistoryList,
-} from "../../features/detailBasicInfo/detailBasicInfoSlice";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { MOBILE, PC } from "../../constants/constant";
+import { ILoginHistory } from "../../features/detailBasicInfo/loginHistory.type";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { capitalizeFirstLetter } from "../../utils/utils";
 import Modal from "../bases/Modal";
 import Table, { IColumn } from "../commons/Table";
+import { loginHistoryAsyncActions } from "@/app/features/detailBasicInfo/loginHistorySlice";
 
 export interface ILoginHistoryModalProps {
   container: HTMLElement;
@@ -17,10 +15,14 @@ export interface ILoginHistoryModalProps {
 }
 
 const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
-  const { loginHistoryList, loginHistoryFilter } = useAppSelector((state) => state.detailBasicInfo);
+  const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const columnLoginHistory: IColumn<ILoginHistoryList>[] = [
+  const { loginHistoryList } = useAppSelector((state) => state.loginHistory);
+
+  const { email } = router.query;
+
+  const columnLoginHistory: IColumn<ILoginHistory>[] = [
     {
       title: "Date",
       dataIndex: "createdAt",
@@ -30,22 +32,21 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
     },
     {
       title: "Login IP",
-      dataIndex: "ip",
+      dataIndex: "ipAddress",
       render: (text) => {
-        return <>{text || "-"}</>;
+        return <>{text || "-"} </>;
       },
     },
     {
       title: "Access Device",
-      dataIndex: "device",
+      dataIndex: "platform",
       render: (text) => {
         switch (text) {
-          case DESKTOP:
-            return <>{capitalizeFirstLetter(String(PC)) || "-"}</>;
-          case SMART_PHONE:
+          case "mobile":
             return <>{capitalizeFirstLetter(String(MOBILE)) || "-"}</>;
-          case TABLET:
-            return <>{capitalizeFirstLetter(String(IPAD)) || "-"}</>;
+
+          case "pc":
+            return <>{capitalizeFirstLetter(String(PC)) || "-"}</>;
           default:
             return "-";
         }
@@ -53,38 +54,19 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
     },
   ];
 
-  const handleChangePage = useCallback(
-    (page: number) => {
-      dispatch(detailBasicInfoActions.setFilterLoginHistory({ ...loginHistoryFilter, page }));
-    },
-    [dispatch, loginHistoryFilter]
-  );
-
-  const handleChangeItemPerPage = useCallback(
-    (size: number, page: number) => {
-      dispatch(
-        detailBasicInfoActions.setFilterLoginHistory({
-          ...loginHistoryFilter,
-          page,
-          limit: size,
-        })
-      );
-    },
-    [dispatch, loginHistoryFilter]
-  );
-
   useEffect(() => {
     dispatch(
-      detailBasicInfoAsyncActions.fetchLoginHistoryList({
-        ...loginHistoryFilter,
-        userId: Number(userId),
+      loginHistoryAsyncActions.fetchLoginHistoryList({
+        page: 1,
+        limit: 999,
+        userEmail: email as string,
       })
     );
-  }, [dispatch, userId, loginHistoryFilter.page, loginHistoryFilter.limit]);
+  }, [dispatch, email]);
 
   return (
     <Modal
-      className="max-h-[690px] overflow-auto scrollbar-thin flex flex-col h-max pb-7 px-9 mt-3"
+      className="max-h-[690px] max-w-[600px] min-w-[600px] overflow-auto scrollbar-thin flex flex-col h-max pb-7 px-9 mt-3"
       container={container}
     >
       <div className="w-modal text-[28px] text-[#171717] leading-[40px] font-bold">
@@ -97,9 +79,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
           displayIndexNumber={true}
           customBodyTable="text-[15px] text-center"
           isDisplayHeaderCenter={true}
-          handleChangePage={handleChangePage}
-          filter={{ ...loginHistoryFilter, size: loginHistoryFilter.limit }}
-          handleChangeItemPerPage={handleChangeItemPerPage}
+          showPagination={false}
         />
       </div>
     </Modal>

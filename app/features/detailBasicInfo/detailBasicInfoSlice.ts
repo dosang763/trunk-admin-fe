@@ -156,14 +156,6 @@ const detailBasicInfoSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchLoginHistoryList.fulfilled, (state, action) => {
-        state.loginHistoryFilter.total = action.payload.totalRow;
-        state.loginHistoryList = action.payload.data;
-      })
-      .addCase(fetchLoginHistoryList.rejected, (state) => {
-        state.loginHistoryList = initialState.loginHistoryList;
-      });
-    builder
       .addCase(fetchWalletHistoryList.fulfilled, (state, action) => {
         state.walletHistoryFilter.total = action.payload.totalRow;
         state.walletHistoryList = action.payload.data;
