@@ -44,10 +44,25 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   const router = useRouter();
   const { comicId } = router.query;
   const dispatch = useAppDispatch();
-  const { nextEpisode } = useAppSelector((state) => state.comic);
+  const { nextEpisode, episodes, episodeFilter } = useAppSelector((state) => state.comic);
 
-  const currentEpisodeRef = useRef<number | undefined>(nextEpisode);
-  currentEpisodeRef.current = nextEpisode;
+  // Calculate next episode number from existing episodes
+  const calculatedNextEpisode = useMemo(() => {
+    if (episodes.length === 0) return 1;
+
+    // Find the highest episode number from existing episodes
+    const maxEpisodeNumber = episodes.reduce((max, ep) => {
+      const episodeNum = ep.episodeNumber || 0;
+      return Math.max(max, episodeNum);
+    }, 0);
+
+    return maxEpisodeNumber + 1;
+  }, [episodes]);
+
+  // Use calculated value instead of API value
+  const currentNextEpisode = calculatedNextEpisode;
+  const currentEpisodeRef = useRef<number | undefined>(currentNextEpisode);
+  currentEpisodeRef.current = currentNextEpisode;
 
   const methods = useForm<EpisodeForm>({
     defaultValues,
@@ -81,6 +96,14 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   useEffect(() => {
     if (comicId) {
       dispatch(comicAsyncActions.getComicDetail(Number(comicId)));
+      dispatch(
+        comicAsyncActions.getEpisodes({
+          id: Number(comicId),
+          ...episodeFilter,
+        })
+      )
+        .unwrap()
+        .finally(() => {});
     }
     dispatch(comicAsyncActions.getNextEpisode(Number(comicId)));
   }, [comicId, dispatch]);
@@ -107,10 +130,10 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         thumbnail: episode.thumbnail,
         isEnableEpisodeString: !!episode.episodeString,
       });
-    } else if (nextEpisode) {
-      reset({ ...defaultValues, episodeNumber: nextEpisode });
+    } else if (currentNextEpisode) {
+      reset({ ...defaultValues, episodeNumber: currentNextEpisode });
     }
-  }, [nextEpisode, episode]);
+  }, [currentNextEpisode, episode]);
 
   const rows = [
     <FormGrid.Column
