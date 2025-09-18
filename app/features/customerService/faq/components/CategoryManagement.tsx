@@ -114,7 +114,7 @@ const CategoryManagement = () => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
-          content: "Are you sure want to delete this genre?",
+          content: "Are you sure want to delete this category?",
           onActionHandler: () => handleDeleteCategory(Number(categoryId)),
         })
       );
@@ -124,8 +124,8 @@ const CategoryManagement = () => {
 
   const rows = [
     <FormGrid.Column
-      key="Genres"
-      title="Genres"
+      key="Category"
+      title="Category"
       item={
         <ul className="flex flex-col gap-2">
           <DragDropContext
@@ -288,7 +288,7 @@ const CategoryManagement = () => {
   return (
     <div className="grid grid-cols-none grid-rows-[80px_1fr] pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
-        Admin {">"} Custemer Service {">"} FAQ {">"} Category Management
+        Admin {">"} Customer Service {">"} FAQ {">"} Category Manager
       </div>
       <div className="flex justify-end  mb-6">
         <Button className="btn btn-md btn-secondary" onClick={handleCreateNewCategory}>

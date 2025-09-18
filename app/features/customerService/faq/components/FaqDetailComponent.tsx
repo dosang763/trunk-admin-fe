@@ -72,7 +72,7 @@ const FaqDetailComponent = () => {
                   Category
                 </div>
                 <div className="px-3 py-5 border border-solid border-[#1717171a] text-center w-[70%]">
-                  {faqDetail?.category?.title || "Preparing"}
+                  {faqDetail?.category?.title || "-"}
                 </div>
               </div>
 
