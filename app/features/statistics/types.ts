@@ -122,6 +122,7 @@ export interface IUserStats {
   rePurchaseCount: number;
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
+  viewCount: number;
 }
 export interface IUserStatsHourly {
   date: string;
@@ -139,15 +140,25 @@ export interface IUserStatsHourly {
   rePurchaseCount: number;
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
+  viewCount: number;
 }
 export interface IUserStatsMonthly {
   month: string;
-  totalViews: number;
-  userActive: number;
-  signup: number;
-  signupRate: number;
-  deleteAccount: number;
+  language: string;
+  activeUsers: number;
+  newRegistrations: number;
+  deletedAccounts: number;
+  loginCount: number;
+  uniqueLogins: number;
+  adultVerifiedCount: number;
+  firtPurchaseCount: number;
+  firstPurchaseAttemptCount: number;
+  firstPurchaseAmount: number;
+  rePurchaseCount: number;
+  rePurchaseAttemptCount: number;
+  rePurchaseAmount: number;
   avgDailyActiveUsers: number;
+  viewCount: number;
 }
 
 export interface IContentStatsRankingData {

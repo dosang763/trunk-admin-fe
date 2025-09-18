@@ -138,8 +138,8 @@ const useStatistics = () => {
     (params?: Partial<IUserStatsMonthlyDataRequest>) => {
       dispatch(
         statisticsAsyncActions.fetchUserStatsMonthly({
-          startMonth: formatDate(userStatsMonthlyFilter.startMonth, "YYYY-MM"),
-          endMonth: formatDate(userStatsMonthlyFilter.endMonth, "YYYY-MM"),
+          startMonth: formatDate(userStatsMonthlyFilter.startMonth, "YYYY/MM"),
+          endMonth: formatDate(userStatsMonthlyFilter.endMonth, "YYYY/MM"),
           ...params,
         })
       );

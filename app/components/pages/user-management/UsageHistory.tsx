@@ -15,9 +15,9 @@ const UsageHistory = ({ handleClickView }: Props) => {
   const columns: IGridColumn<UserContent>[] = [
     {
       title: "Date",
-      dataIndex: "createdAt",
+      dataIndex: "lastUpdateTime",
       render: (text) => {
-        return <>{moment(String(text)).format("YYYY-MM-DD HH:mm:ss")}</>;
+        return <>{moment(Number(text)).format("YYYY-MM-DD HH:mm:ss")}</>;
       },
     },
     {
@@ -94,7 +94,7 @@ const UsageHistory = ({ handleClickView }: Props) => {
         //       return text;
         //   }
         // };
-        return <>{item?.user?.language || ""}</>;
+        return <>{item?.language || ""}</>;
       },
     },
     {
