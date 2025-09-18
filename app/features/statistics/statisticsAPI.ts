@@ -66,7 +66,7 @@ const _fetchUserStatsMonthly: TRequest<
 > = requestCreator<IUserStatsMonthlyDataResponse, IUserStatsMonthlyDataRequest>((params) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/monthly`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/monthly-v2`, {
         params,
       })
     );

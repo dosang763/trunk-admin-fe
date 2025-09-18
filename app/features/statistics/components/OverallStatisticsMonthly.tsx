@@ -5,6 +5,7 @@ import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { formatIntBalance, shortenString } from "@/app/utils/format";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -41,34 +42,31 @@ const OverallStatisticsMonthly = () => {
       isStickyHeader: true,
     },
     {
-      field: "totalViews",
+      field: "viewCount",
       headerName: "Views",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
-      field: "month",
+      field: "activeUsers",
       headerName: "MAU",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
-      field: "totalViews",
+      field: "loginCount",
       headerName: "Login",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render() {
-        return <></>;
-      },
     },
     {
       field: "",
@@ -79,28 +77,38 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
     },
     {
-      field: "signup",
+      field: "newRegistrations",
       headerName: "Sign-ups",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
-      field: "signupRate",
+      field: "month",
       headerName: "Sign-up Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        const value = ((+rowItem.newRegistrations / 1) * 100).toFixed(2);
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
     },
     {
-      field: "deleteAccount",
+      field: "deletedAccounts",
       headerName: "Account Deletions",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "",
@@ -111,25 +119,26 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "adultVerifiedCount",
       headerName: "Verified",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "adultVerifiedCount",
       headerName: "Verification Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -141,47 +150,48 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAttemptCount",
       headerName: "Purchase Attempt",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "firtPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAmount",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "firstPurchaseAmount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -193,36 +203,37 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "rePurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
-      headerName: "Amount",
+      field: "rePurchaseAmount",
+      headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "rePurchaseAmount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = (+rowItem.rePurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
     {
@@ -234,56 +245,110 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
     },
     {
-      field: "totalViews",
+      field: "month",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "month",
       headerName: "Amount",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
-      field: "totalViews",
+      field: "month",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      render() {
-        return <></>;
+      render(rowItem) {
+        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
+        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
   ];
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => sum(i.totalViews))),
-      () => <></>,
-      () => <></>,
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.signup)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.signupRate)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.deleteAccount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => sum(i.viewCount))),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.activeUsers)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.loginCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.newRegistrations)),
+      (data: IUserStatsMonthly[]) => {
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        const totalViewers = 0 || 1;
+        return `${shortenString(
+          ((+totalRegister / totalViewers) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Sign-up Rate
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.deletedAccounts)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.adultVerifiedCount)),
+      (data: IUserStatsMonthly[]) => {
+        const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((+totalVerified / (+totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Verification Rate
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firtPurchaseCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAmount)),
+      (data: IUserStatsMonthly[]) => {
+        const totalPurchase = sum(...data.map((i) => i.firtPurchaseCount));
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseAmount)),
+      (data: IUserStatsMonthly[]) => {
+        const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseAmount)),
+      (data: IUserStatsMonthly[]) => {
+        const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Purchase Rate
     ];
   }, []);
 
   useEffect(() => {
     fetchUserStatsMonthly();
   }, []);
-
-  console.log(userStatMonthlyList);
 
   return (
     <>
