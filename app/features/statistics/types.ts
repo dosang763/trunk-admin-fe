@@ -122,6 +122,7 @@ export interface IUserStats {
   rePurchaseCount: number;
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
+  viewCount: number;
 }
 export interface IUserStatsHourly {
   date: string;
@@ -139,6 +140,7 @@ export interface IUserStatsHourly {
   rePurchaseCount: number;
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
+  viewCount: number;
 }
 export interface IUserStatsMonthly {
   month: string;

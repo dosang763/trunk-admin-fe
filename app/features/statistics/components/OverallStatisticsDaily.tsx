@@ -84,14 +84,14 @@ const OverallStatisticsDaily = () => {
       },
     },
     {
-      field: "date",
+      field: "viewCount",
       headerName: "Views",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render() {
-        return <>0</>;
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
