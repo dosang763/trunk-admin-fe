@@ -1,22 +1,32 @@
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
-import { useAppDispatch } from "@/app/hooks/common";
 import moment from "moment";
 import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
 import { convertToHTML } from "@/app/utils/format";
 import Image from "next/image";
+import { saveAs } from "file-saver";
+import { useCallback } from "react";
 
 const InquiryDescription = () => {
   const router = useRouter();
-  const dispatch = useAppDispatch();
-  const { questionAndAnswerDetail, bodyDetail, bUpdating } = useQuestionAndAnswer();
+  const { questionAndAnswerDetail } = useQuestionAndAnswer();
 
-  // const handleDownload = useCallback(async (image: string) => {
-  //   const arrSplitUrl = image.split("/");
-  //   saveAs(image, arrSplitUrl[arrSplitUrl.length - 1]);
-  // }, []);
+  const handleDownload = useCallback(async (imageUrl: string) => {
+    try {
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const arrSplitUrl = imageUrl.split("/");
+      const fileName = arrSplitUrl[arrSplitUrl.length - 1] || "attachment";
+      saveAs(blob, fileName);
+    } catch {
+      // Error downloading image - silently fail
+    }
+  }, []);
 
-  console.log(questionAndAnswerDetail.files);
+  const isImageFile = useCallback((url: string) => {
+    const imageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".svg"];
+    return imageExtensions.some(ext => url.toLowerCase().includes(ext));
+  }, []);
 
   return (
     <div>
@@ -95,17 +105,40 @@ const InquiryDescription = () => {
           <div className="px-3 py-5 border border-solid border-[#1717171a] text-center flex-1 flex flex-wrap justify-center gap-[10px]">
             {questionAndAnswerDetail.files &&
               questionAndAnswerDetail.files.length > 0 &&
-              questionAndAnswerDetail.files.map((imageUrl: string) => (
-                <Image
-                  key={imageUrl}
-                  width={150}
-                  height={150}
-                  alt="preview"
-                  // onClick={() => handleDownload(imageUrl)}
-                  src={imageUrl}
-                  className="cursor-pointer"
-                />
-              ))}
+              questionAndAnswerDetail.files.map((fileUrl: string, _index: number) => {
+                const isImage = isImageFile(fileUrl);
+                return (
+                  <div key={fileUrl} className="relative group">
+                    {isImage ? (
+                      <div className="relative">
+                        <Image
+                          width={150}
+                          height={150}
+                          alt="preview"
+                          src={fileUrl}
+                          className="cursor-pointer border border-gray-200 rounded-lg hover:border-blue-400 transition-colors"
+                          onClick={() => handleDownload(fileUrl)}
+                          title="Click to download"
+                        />
+                      </div>
+                    ) : (
+                      <div 
+                        className="w-[150px] h-[150px] border border-gray-200 rounded-lg flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer"
+                        onClick={() => handleDownload(fileUrl)}
+                        title="Click to download"
+                      >
+                        <div className="text-gray-500 text-sm mb-2">📄</div>
+                        <div className="text-xs text-gray-600 text-center px-2 break-all">
+                          {fileUrl.split("/").pop()?.substring(0, 20)}...
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            {(!questionAndAnswerDetail.files || questionAndAnswerDetail.files.length === 0) && (
+              <div className="text-gray-500 italic">No attachments</div>
+            )}
           </div>
         </div>
       </div>
