@@ -1,4 +1,4 @@
-import { PAYMENT_TYPE, STATUS } from "@/app/utils/enum";
+import { EXCLUSIVENESS, PAYMENT_TYPE, STATUS } from "@/app/utils/enum";
 import { AuthorInfo } from "../author/authorType";
 import { GenreInfo } from "../genre/genreType";
 import { DateFieldFilter } from "./comicSlice";
@@ -103,6 +103,9 @@ export interface ComicItem {
   settingLanguage: Setting;
   settingClassification: Setting[];
   settingDate: Setting[];
+  exclusiveness: EXCLUSIVENESS;
+  mainBanner: string;
+  isFifteen: boolean;
 }
 
 export interface ComicTableItem {
@@ -165,6 +168,9 @@ export interface ComicUploadRequest {
   authorPaymentFormatId: number | null;
   imagePc: string;
   imageMobile: string;
+  mainBanner: string;
+  isFifteen: boolean;
+  exclusiveness: EXCLUSIVENESS;
 }
 
 export interface ComicUploadStatusRequest {

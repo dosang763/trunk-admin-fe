@@ -19,6 +19,9 @@ import ExpectedReleaseDateField from "./field-controller/ExpectedReleaseDateFiel
 import ImageField from "./field-controller/ImageField";
 import { comicActions } from "@/app/features/content/comic/comicSlice";
 import AdultSelectField from "./field-controller/AdultSelectField";
+import { EXCLUSIVENESS } from "@/app/utils/enum";
+import ExclusivenessField from "./field-controller/ExclusivenessField";
+import FifteenField from "./field-controller/FifteenField";
 
 interface Props {
   comic?: ComicItem;
@@ -39,6 +42,9 @@ export interface ComicForm {
   authorPaymentFormatId: number | null;
   imagePc: string;
   imageMobile: string;
+  mainBanner: string;
+  exclusiveness: EXCLUSIVENESS;
+  isFifteen: boolean;
 }
 
 const defaultValues = {
@@ -47,6 +53,7 @@ const defaultValues = {
   title: "",
   description: "",
   genreId: null,
+  genreId2: null, // Thêm default value cho Genres 2
   authorId: null,
   classificationIds: [],
   dateIds: [],
@@ -54,6 +61,8 @@ const defaultValues = {
   authorPaymentFormatId: null,
   imagePc: "",
   imageMobile: "",
+  mainBanner: "",
+  exclusiveness: EXCLUSIVENESS.SOLD_OUT,
 };
 
 const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
@@ -74,6 +83,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
 
   const imagePC = useWatch({ control, name: "imagePc" });
   const imageMobile = useWatch({ control, name: "imageMobile" });
+  const mainBanner = useWatch({ control, name: "mainBanner" });
+  const isAdult = useWatch({ control, name: "isAdult" });
   const now = useMemo(() => moment(), []);
 
   const isExpiredRelease = useMemo(
@@ -85,6 +96,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     if (comic) {
       setValue("languageId", comic.settingLanguage.setting.id || null);
       setValue("isAdult", !!comic.isAdult ? 1 : 0);
+      setValue("isFifteen", comic.isFifteen);
       setValue("genreId", comic?.genre?.id || null);
       setValue("authorId", comic.author.id || null);
       setValue(
@@ -100,6 +112,10 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       setValue("expectedReleaseDate", comic.expectedReleaseDate);
       setValue("imagePc", comic.imagePc);
       setValue("imageMobile", comic.imageMobile);
+      setValue("mainBanner", comic.mainBanner);
+      setValue("exclusiveness", comic.exclusiveness);
+      setValue("mainBanner", comic.mainBanner);
+      setValue("isFifteen", comic.isFifteen);
     }
     return () => {
       reset(defaultValues);
@@ -113,15 +129,35 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       item={<LanguageField name="languageId" control={control} />}
     />,
     <FormGrid.Column
+      key="Exclusiveness"
+      title="Exclusiveness"
+      item={<ExclusivenessField control={control} name="exclusiveness" />}
+    />,
+    <FormGrid.Column
       key="adult-non-adult"
       title="Adult / Non-adult"
       item={<AdultSelectField control={control} name="isAdult" />}
     />,
+    ...(isAdult === 0
+      ? [
+          <FormGrid.Column
+            key="fifteen"
+            title="15+"
+            item={<FifteenField control={control} name="isFifteen" />}
+          />,
+        ]
+      : []),
     <FormGrid.Column
-      key="Genres"
-      title="Genres"
+      key="Genres 1"
+      title="Genres 1"
       item={<GenresField control={control} name="genreId" />}
     />,
+
+    // <FormGrid.Column
+    //   key="Genres 2"
+    //   title="Genres 2"
+    //   item={<GenresField2 control={control} name="genreId2" />}
+    // />,
     <FormGrid.Column
       key="Authors"
       title="Authors"
@@ -191,6 +227,26 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
           minWidth={840}
           minHeight={760}
           initImage={imageMobile}
+          onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImageMobile(state))}
+        />
+      }
+    />,
+    <FormGrid.Column
+      key="Main Banner"
+      title={
+        <div className="flex flex-col">
+          <span>Main Banner</span>
+          <span>(1920 x 1080)</span>
+        </div>
+      }
+      item={
+        <ImageField
+          key="Main Banner"
+          name="mainBanner"
+          control={control}
+          minWidth={840}
+          minHeight={760}
+          initImage={mainBanner}
           onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImageMobile(state))}
         />
       }

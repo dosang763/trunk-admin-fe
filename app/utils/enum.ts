@@ -84,3 +84,9 @@ export enum LEGAL_TYPE {
   PRIVACY_POLICY = "privacy_policy",
   COOKIE_SETTINGS = "cookie_policy",
 }
+
+export enum EXCLUSIVENESS {
+  SOLD_OUT = "sold_out",
+  EXCLUSIVE = "exclusive",
+  non_exclusive = "non_exclusive",
+}

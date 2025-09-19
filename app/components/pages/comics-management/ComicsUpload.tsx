@@ -20,7 +20,12 @@ const ComicsCreateComponent = () => {
         title: data.title.trim(),
         description: data.description.trim(),
       });
-      const res = await comicApi.createComic({ ...params, isAdult: !!data.isAdult });
+      const res = await comicApi.createComic({
+        ...params,
+        isAdult: !!data.isAdult,
+        isFifteen: !!data.isFifteen,
+        exclusiveness: data.exclusiveness,
+      });
       if (res.status === 201) {
         dispatch(
           toastMessageActions.addToastMessage({
