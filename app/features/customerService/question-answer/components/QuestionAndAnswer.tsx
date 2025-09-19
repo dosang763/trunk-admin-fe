@@ -13,7 +13,7 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import { listLoginSNS } from "@/app/constants/social";
 import { Button } from "@/app/components/bases/Button";
 import { otherStatAsyncActions } from "../../../configuration/otherStatSlice";
-import { priorityOrder, typeOptions } from "../helper";
+import {priorityOrder, typeOptions } from "../helper";
 import SearchFilters from "./SearchFilters";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import { formatDate } from "@/app/utils/formatDate";
@@ -35,9 +35,14 @@ const QuestionAndAnswer = () => {
 
   const renderStatus = useCallback((res: TResQuestion[] | undefined): TStatusQA => {
     if (!res || !res.length) return "unanswered";
-    const arrStatus = res.map((item) => item.status);
-    const status = arrStatus.sort((a, b) => priorityOrder.indexOf(a) - priorityOrder.indexOf(b))[0];
-    return status;
+    // const arrStatus = res.map((item) => item.status);
+    // const status = arrStatus.sort((a, b) => priorityOrder.indexOf(a) - priorityOrder.indexOf(b))[0];
+    // return status;
+    // Use the latest response's status by createdAt
+    const latest = [...res].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    )[res.length - 1];
+    return latest.status;
   }, []);
 
   const renderColorStatus = useCallback((res: TResQuestion[] | undefined) => {
@@ -73,15 +78,6 @@ const QuestionAndAnswer = () => {
   );
 
   const columns: IColumn<TDataListQuestion>[] = [
-    {
-      title: "No.",
-      dataIndex: "id",
-      sortable: false,
-      customClassTd: "text-center",
-      render: (text) => {
-        return <>{text?.toString().padStart(2, "0")}</>;
-      },
-    },
     {
       title: "Submitted Date",
       dataIndex: "createdAt",
@@ -344,7 +340,8 @@ const QuestionAndAnswer = () => {
             handleChangeItemPerPage={handleChangeSize}
             isDisplayHeaderCenter={true}
             isBorderForNo={false}
-            displayIndexNumber={false}
+            displayIndexNumber={true}
+            isRevertIndexNumber={true}
             loading={loading}
             propertiesCheckForActiveTr="isRead"
           />
