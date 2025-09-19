@@ -13,13 +13,45 @@ const InquiryDescription = () => {
 
   const handleDownload = useCallback(async (imageUrl: string) => {
     try {
-      const response = await fetch(imageUrl);
-      const blob = await response.blob();
+      // Try multiple download methods for better compatibility
       const arrSplitUrl = imageUrl.split("/");
       const fileName = arrSplitUrl[arrSplitUrl.length - 1] || "attachment";
-      saveAs(blob, fileName);
+      
+      // Method 1: Try fetch + saveAs first
+      try {
+        const response = await fetch(imageUrl, {
+          mode: "cors",
+          credentials: "omit"
+        });
+        
+        if (response.ok) {
+          const blob = await response.blob();
+          saveAs(blob, fileName);
+          return;
+        }
+      } catch {
+        // Fallback to direct link method
+      }
+      
+      // Method 2: Direct link download (fallback)
+      const link = document.createElement("a");
+      link.href = imageUrl;
+      link.download = fileName;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      
+      // Add to DOM temporarily
+      document.body.appendChild(link);
+      link.click();
+      
+      // Clean up
+      setTimeout(() => {
+        document.body.removeChild(link);
+      }, 100);
+      
     } catch {
-      // Error downloading image - silently fail
+      // Final fallback: open in new tab
+      window.open(imageUrl, "_blank", "noopener,noreferrer");
     }
   }, []);
 
