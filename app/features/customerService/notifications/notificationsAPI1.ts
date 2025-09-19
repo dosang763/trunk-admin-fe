@@ -21,6 +21,7 @@ export type TNotificationsParams = {
   page: number;
   limit: number;
   status: STATUS | "";
+  notificationType: string;
 };
 
 export type TNotificationsDetailsParams = {
@@ -32,6 +33,7 @@ export type TNotificationsBody = {
   title: string;
   content: string;
   status: string;
+  notificationType: string;
 };
 
 export type TNotificationIndividualBody = {
@@ -41,6 +43,8 @@ export type TNotificationIndividualBody = {
   startTheActiveTime: string;
   endTheActiveTime: string;
   userIds: number[];
+  notificationType: string;
+  content: string;
 };
 
 export type TNotificationsOptionsDetail = {
@@ -74,7 +78,7 @@ const _fetchSystemNotifications: TRequest<TNotificationsReturn, TNotificationsPa
   requestCreator<TNotificationsReturn, TNotificationsParams>((params: TNotificationsParams) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system`, {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
           params,
         })
       );
@@ -84,7 +88,7 @@ const _fetchUserNotifications: TRequest<TUserNotificationsReturn, TNotifications
   requestCreator<TUserNotificationsReturn, TNotificationsParams>((params: TNotificationsParams) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
           params,
         })
       );
@@ -95,9 +99,7 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
   requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
     ({ id }: TNotificationsDetailsParams) => {
       return new Promise((resolve) => {
-        resolve(
-          axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${id}`)
-        );
+        resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${id}`));
       });
     }
   );
@@ -108,9 +110,7 @@ const _fetchIndividualNotificationsDetail: TRequest<
 > = requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
   ({ id }: TNotificationsDetailsParams) => {
     return new Promise((resolve) => {
-      resolve(
-        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user/${id}`)
-      );
+      resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${id}`));
     });
   }
 );
@@ -133,15 +133,15 @@ const _addSystemNotifications: TRequest<boolean, TNotificationsBody> = requestCr
   TNotificationsBody
 >((body: TNotificationsBody) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system`, body));
+    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, body));
   });
 });
-const _addUserNotifications: TRequest<boolean, TNotificationsBody> = requestCreator<
+const _addUserNotifications: TRequest<boolean, TNotificationIndividualBody> = requestCreator<
   boolean,
-  TNotificationsBody
->((body: TNotificationsBody) => {
+  TNotificationIndividualBody
+>((body: TNotificationIndividualBody) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, body));
+    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, body));
   });
 });
 
@@ -151,7 +151,7 @@ const _deleteSystemNotification: TRequest<boolean, TDeleteSystemNotificationBody
 >((options: TDeleteSystemNotificationBody) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system`, {
+      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
         data: options,
       })
     );
@@ -163,7 +163,7 @@ const _deleteUserNotification: TRequest<boolean, TDeleteUserNotificationBody> = 
 >((options: TDeleteUserNotificationBody) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, {
+      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
         data: options,
       })
     );
@@ -225,7 +225,7 @@ const fetchIndividualNotificationsDetail = attachAbortController<
 const addSystemNotifications = attachAbortController<boolean, TNotificationsBody>(
   _addSystemNotifications
 );
-const addUserNotifications = attachAbortController<boolean, TNotificationsBody>(
+const addUserNotifications = attachAbortController<boolean, TNotificationIndividualBody>(
   _addUserNotifications
 );
 

@@ -11,7 +11,7 @@ import SelectBox from "../../../../components/bases/SelectBox";
 import Table, { IColumn } from "../../../../components/commons/Table";
 import useNotifications from "../useNotifications";
 import { typeOptions } from "../helper";
-import { STATUS } from "@/app/utils/enum";
+import { STATUS, TYPE_NOTIFICATION } from "@/app/utils/enum";
 
 const NotificationsSystemTable = () => {
   const router = useRouter();
@@ -22,8 +22,8 @@ const NotificationsSystemTable = () => {
     bSystemDeleting,
     loading,
     currentType,
-    fetchSystemNotifications,
-    updateSystemFilters,
+    fetchNotifications,
+    updateFilters,
     onDeleteNotification,
   } = useNotifications();
 
@@ -47,7 +47,7 @@ const NotificationsSystemTable = () => {
               modalSliceActions.addToQueue({
                 type: "popup/confirm",
                 confirmText: "Delete",
-                onActionHandler: () => onDeleteNotification(listCheckbox),
+                onActionHandler: () => onDeleteNotification(listCheckbox, TYPE_NOTIFICATION.SYSTEM),
                 content: "Are you sure you want to delete this record?",
                 customClassnameContent: "font-bold text-[#171717]",
               })
@@ -61,10 +61,14 @@ const NotificationsSystemTable = () => {
 
   const handleChangeType = useCallback(
     (value: string | number) => {
-      updateSystemFilters({ status: value as STATUS, page: 1 });
-      fetchSystemNotifications({ status: value as STATUS, page: 1 });
+      updateFilters({ status: value as STATUS, page: 1 });
+      fetchNotifications({
+        status: value as STATUS,
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.SYSTEM,
+      });
     },
-    [updateSystemFilters, fetchSystemNotifications]
+    [updateFilters, fetchNotifications]
   );
 
   const columnsSystem: IColumn<TDataListNotifications>[] = [
@@ -157,6 +161,11 @@ const NotificationsSystemTable = () => {
           type: "success",
         })
       );
+      fetchNotifications({
+        status: systemfilters.status,
+        page: systemfilters.page,
+        notificationType: TYPE_NOTIFICATION.SYSTEM,
+      });
     } else if (bSystemDeleting === "rejected") {
       dispatch(
         toastMessageActions.addToastMessage({
@@ -166,14 +175,16 @@ const NotificationsSystemTable = () => {
         })
       );
     }
-    updateSystemFilters({ page: 1 });
+    updateFilters({ page: 1 });
     dispatch(adminNotificationsActions.resetDeleting());
   }, [bSystemDeleting, dispatch]);
 
   useEffect(() => {
-    fetchSystemNotifications();
+    fetchNotifications({
+      notificationType: TYPE_NOTIFICATION.SYSTEM,
+    });
+
     return () => {
-      // Reset state when component unmounts
       dispatch(adminNotificationsActions.resetNotificationsDetail());
     };
   }, [dispatch]);
@@ -196,9 +207,9 @@ const NotificationsSystemTable = () => {
         columns={columnsSystem}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={(value) => updateSystemFilters({ page: value })}
+        handleChangePage={(value) => updateFilters({ page: value })}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={(value) => updateSystemFilters({ limit: value })}
+        handleChangeItemPerPage={(value) => updateFilters({ limit: value })}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

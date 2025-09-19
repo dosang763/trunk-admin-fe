@@ -13,6 +13,7 @@ import FormWithEditor from "@/app/components/commons/FormWithEditor";
 import { Input } from "@/app/components/bases/Input";
 import { adminNotificationsActions, adminNotificationsAsyncActions } from "../notificationsSlice";
 import useNotifications from "../useNotifications";
+import { TYPE_NOTIFICATION } from "@/app/utils/enum";
 
 const NotificationRegistration = () => {
   const router = useRouter();
@@ -112,6 +113,7 @@ const NotificationRegistration = () => {
         const body: TNotificationsOptionsDetail | TNotificationsBody = {
           ...formValues,
           content: dataEditor,
+          notificationType: TYPE_NOTIFICATION.SYSTEM,
         };
         if (id !== -1) {
           (body as TNotificationsOptionsDetail).id = id;

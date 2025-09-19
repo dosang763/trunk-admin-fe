@@ -15,6 +15,7 @@ import { Input } from "./bases/Input";
 import DatePicker from "./commons/DatePicker";
 import FormWithEditor from "./commons/FormWithEditor";
 import useNotifications from "../features/customerService/notifications/useNotifications";
+import { TYPE_NOTIFICATION } from "../utils/enum";
 
 const NotificationIndividualRegistration = () => {
   const router = useRouter();
@@ -36,7 +37,7 @@ const NotificationIndividualRegistration = () => {
     listUserIdRegistrationIndividual,
     bUserAdding,
     bUserUpdating,
-    updateUserFilters,
+    updateFilters,
   } = useNotifications();
 
   const { control, getValues, reset, setValue, watch } = useForm<{
@@ -222,6 +223,7 @@ const NotificationIndividualRegistration = () => {
           const updateBody = {
             ...body,
             id: +id,
+            notificationType: TYPE_NOTIFICATION.USER,
           };
 
           await dispatch(adminNotificationsAsyncActions.updateNotificationsDetailUser(updateBody));
@@ -230,6 +232,7 @@ const NotificationIndividualRegistration = () => {
             adminNotificationsAsyncActions.addUserNotifications({
               ...body,
               userIds: userListId,
+              notificationType: TYPE_NOTIFICATION.USER,
             })
           );
         }
@@ -237,7 +240,7 @@ const NotificationIndividualRegistration = () => {
         handleResetFormData();
 
         dispatch(adminNotificationsActions.setCurrentType("individual"));
-        updateUserFilters({ page: 1 });
+        updateFilters({ page: 1 });
         router.push("/customer-service/notifications");
         dispatch(adminNotificationsActions.resetBodyDetail());
       }
@@ -247,7 +250,7 @@ const NotificationIndividualRegistration = () => {
       dispatch,
       bodyDetail,
       handleResetFormData,
-      updateUserFilters,
+      updateFilters,
       userListId,
       router,
       id,
@@ -302,10 +305,10 @@ const NotificationIndividualRegistration = () => {
 
   const handleCancel = useCallback(() => {
     dispatch(adminNotificationsActions.setCurrentType("individual"));
-    updateUserFilters({ page: 1 });
+    updateFilters({ page: 1 });
     router.push("/customer-service/notifications");
     dispatch(adminNotificationsActions.resetBodyDetail());
-  }, [router, dispatch, updateUserFilters]);
+  }, [router, dispatch, updateFilters]);
 
   useEffect(() => {
     if (id && notificationsDetail && (notificationsDetail as any).recipients) {

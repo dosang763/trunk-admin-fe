@@ -118,7 +118,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       setEpisodeImages(episode.images.length ? episode.images.map((image) => image.path) : []);
       reset({
         title: episode.title,
-        episodeNumber: episode.episodeString ? null : episode.episodeNumber,
+        episodeNumber: episode.episodeNumber,
         episodeString: episode.episodeString,
         expectedReleaseDate: moment(episode.expectedReleaseDate).format("YYYY-MM-DD HH:mm"),
         paymentType: episode.paymentType as PAYMENT_TYPE,
@@ -128,7 +128,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         noneUserViewing: episode.noneUserViewing,
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
-        isEnableEpisodeString: !!episode.episodeString,
+        isEnableEpisodeString: false,
       });
     } else if (currentNextEpisode) {
       reset({ ...defaultValues, episodeNumber: currentNextEpisode });
@@ -139,7 +139,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     <FormGrid.Column
       key="Episode"
       title="Episode"
-      item={<EpisodeNumberField name="episodeNumber" control={control} disabled={isEdit} />}
+      item={<EpisodeNumberField name="episodeNumber" control={control} />}
     />,
     <FormGrid.Column
       key="Episode Title"
@@ -148,7 +148,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     />,
     <FormGrid.Column
       key="Expected Release Date"
-      title={isExpiredRelease ? "Release Date" : "Expected Release Date"}
+      title={isExpiredRelease && isEdit ? "Release Date" : "Expected Release Date"}
       item={<ExpectedReleaseDateField name="expectedReleaseDate" control={control} withDay />}
     />,
     <FormGrid.Column

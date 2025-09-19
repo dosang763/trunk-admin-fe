@@ -5,19 +5,21 @@ import { TUserListOption } from "../../user/userAPI";
 import notificationsAPI, {
   TBodyDeleteUserIdIndividual,
   TDeleteNotificationBody,
+  TNotificationIndividualBody,
   TNotificationsBody,
   TNotificationsDetailsParams,
   TNotificationsOptionsDetail,
 } from "../notificationsAPI";
 import notificationsAPI1, { TNotificationsParams } from "./notificationsAPI1";
 import { NOTIFICATION_TYPE } from "@/app/constants/constant";
-import { STATUS } from "@/app/utils/enum";
+import { STATUS, TYPE_NOTIFICATION } from "@/app/utils/enum";
 
 export interface TNotificationsFilter {
   page: number;
   limit: number;
   status: STATUS | "";
   total?: number;
+  notificationType: TYPE_NOTIFICATION | "";
 }
 
 export type TUserIndividual = {
@@ -54,6 +56,7 @@ export interface TDataListNotifications {
   createdAt: string;
   updatedAt: string;
   viewCount: number;
+  recipientCount: number;
 }
 export interface INotificationDetail {
   status: string;
@@ -137,12 +140,14 @@ const initialState: TNotificationsState = {
     limit: 20,
     status: "",
     total: -1,
+    notificationType: "",
   },
   userfilters: {
     page: 1,
     limit: 20,
     status: "",
     total: -1,
+    notificationType: "",
   },
   listNotifications: [],
   listUserNotifications: [],
@@ -231,7 +236,7 @@ const addSystemNotifications = createAsyncThunk(
 );
 const addUserNotifications = createAsyncThunk(
   "add/addUserNotifications",
-  async (params: TNotificationsBody) => {
+  async (params: TNotificationIndividualBody) => {
     const res = await notificationsAPI1.addUserNotifications(params);
     return res;
   }

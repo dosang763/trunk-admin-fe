@@ -80,7 +80,7 @@ const EpisodeNumberField = ({ name, control, disabled }: EpisodeNumberFieldProps
                 "input-border input-sm w-[100px]",
                 errors.episodeNumber && "!border-red-400"
               )}
-              disabled={isEnableEpisodeString || isExpiredRelease || disabled}
+              // disabled={isEnableEpisodeString || isExpiredRelease || disabled}
               onBlur={handleOpenConfirmEditEpisode}
               onKeyPress={(e) => !/[0-9.]/.test(e.key) && e.preventDefault()}
             />

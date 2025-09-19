@@ -31,6 +31,7 @@ export type TNotificationsBody = {
   title: string;
   content: string;
   status: string;
+  notificationType: string;
 };
 
 export type TNotificationIndividualBody = {
@@ -40,6 +41,8 @@ export type TNotificationIndividualBody = {
   startTheActiveTime: string;
   endTheActiveTime: string;
   userIds: number[];
+  notificationType: string;
+  content: string;
 };
 
 export type TNotificationsOptionsDetail = {
@@ -114,10 +117,7 @@ const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> 
   }
   return new Promise((resolve) => {
     resolve(
-      axios.put(
-        `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${body.id}`,
-        cloneBody
-      )
+      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`, cloneBody)
     );
   });
 });

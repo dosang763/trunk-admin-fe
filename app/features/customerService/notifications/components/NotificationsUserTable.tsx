@@ -1,29 +1,29 @@
+import { STATUS, TYPE_NOTIFICATION } from "@/app/utils/enum";
+import { formatDateByTimestamp } from "@/app/utils/formatDate";
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
-import { adminNotificationsActions, TDataListUserNotifications } from "../notificationsSlice";
-import { modalSliceActions } from "../../../modal/modal";
-import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
-import { useAppDispatch } from "../../../../hooks/common";
 import SelectBox from "../../../../components/bases/SelectBox";
 import Table, { IColumn } from "../../../../components/commons/Table";
-import useNotifications from "../useNotifications";
+import { useAppDispatch } from "../../../../hooks/common";
+import { modalSliceActions } from "../../../modal/modal";
+import { toastMessageActions } from "../../../toastMessage/toastMessageSlice";
 import { typeOptions } from "../helper";
-import { formatDateByTimestamp } from "@/app/utils/formatDate";
-import { STATUS } from "@/app/utils/enum";
+import { adminNotificationsActions, TDataListNotifications } from "../notificationsSlice";
+import useNotifications from "../useNotifications";
 
 const NotificationsUserTable = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const {
-    userfilters,
-    listUserNotifications,
+    systemfilters,
+    listNotifications,
     bUserDeleting,
     loading,
     currentType,
-    fetchUserNotifications,
-    updateUserFilters,
-    onDeleteUserNotification,
+    fetchNotifications,
+    updateFilters,
+    onDeleteNotification,
   } = useNotifications();
 
   const handleBtnNotifications = useCallback(
@@ -35,7 +35,7 @@ const NotificationsUserTable = () => {
               modalSliceActions.addToQueue({
                 type: "popup/confirm",
                 confirmText: "Delete",
-                onActionHandler: () => onDeleteUserNotification(listCheckbox),
+                onActionHandler: () => onDeleteNotification(listCheckbox, TYPE_NOTIFICATION.USER),
                 content: "Are you sure you want to delete this record?",
                 customClassnameContent: "font-bold text-[#171717]",
               })
@@ -54,14 +54,23 @@ const NotificationsUserTable = () => {
           break;
       }
     },
-    [router, dispatch, onDeleteUserNotification, currentType]
+    [router, dispatch, onDeleteNotification, currentType]
   );
 
   const handleChangeType = useCallback(
     (value: string | number) => {
-      updateUserFilters({ status: value as STATUS, page: 1 });
+      updateFilters({
+        status: value as STATUS,
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
+      fetchNotifications({
+        status: value as STATUS,
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
     },
-    [updateUserFilters]
+    [updateFilters, fetchNotifications]
   );
   const handleShowPopupIndividual = useCallback(
     (id: number | string | undefined) => {
@@ -79,7 +88,7 @@ const NotificationsUserTable = () => {
     [dispatch]
   );
 
-  const columnsUser: IColumn<TDataListUserNotifications>[] = [
+  const columnsUser: IColumn<TDataListNotifications>[] = [
     {
       title: "Title",
       dataIndex: "title",
@@ -156,7 +165,7 @@ const NotificationsUserTable = () => {
           <div className="w-fit mx-auto text-black">
             <SelectBox
               onChange={(value) => handleChangeType(value)}
-              defaultValue={userfilters.status}
+              defaultValue={systemfilters.status}
               options={typeOptions}
             />
           </div>
@@ -185,6 +194,12 @@ const NotificationsUserTable = () => {
           type: "success",
         })
       );
+      // Fetch the list again after successful deletion
+      fetchNotifications({
+        status: systemfilters.status,
+        page: systemfilters.page,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
     } else if (bUserDeleting === "rejected") {
       dispatch(
         toastMessageActions.addToastMessage({
@@ -200,25 +215,27 @@ const NotificationsUserTable = () => {
       })
     );
     dispatch(adminNotificationsActions.resetDeleting());
-  }, [bUserDeleting, dispatch]);
+  }, [bUserDeleting, dispatch, fetchNotifications, systemfilters.status, systemfilters.page]);
 
   useEffect(() => {
-    fetchUserNotifications();
+    fetchNotifications({
+      notificationType: TYPE_NOTIFICATION.USER,
+    });
+
     return () => {
-      // Reset state when component unmounts
       dispatch(adminNotificationsActions.resetNotificationsDetail());
     };
-  }, [fetchUserNotifications, dispatch]);
+  }, [dispatch]);
 
   return (
     <div className="col-span-1 border-t">
       <Table
         columns={columnsUser}
-        data={listUserNotifications}
+        data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={(value) => updateUserFilters({ page: value })}
-        filter={{ ...userfilters, size: userfilters.limit }}
-        handleChangeItemPerPage={(value) => updateUserFilters({ limit: value })}
+        handleChangePage={(value) => updateFilters({ page: value })}
+        filter={{ ...systemfilters, size: systemfilters.limit }}
+        handleChangeItemPerPage={(value) => updateFilters({ limit: value })}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

@@ -14,6 +14,11 @@ export enum STATUS {
   INACTIVE = "inactive",
 }
 
+export enum TYPE_NOTIFICATION {
+  SYSTEM = "system",
+  USER = "user",
+}
+
 export enum ROLE_ADMIN {
   ADMIN = "admin",
   SUPPER_ADMIN = "super_admin",

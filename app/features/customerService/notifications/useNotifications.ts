@@ -6,8 +6,9 @@ import {
   TCurrentType,
   TNotificationsFilter,
 } from "./notificationsSlice";
-import { TNotificationsBody } from "./notificationsAPI1";
+import { TNotificationIndividualBody, TNotificationsBody } from "./notificationsAPI1";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import { TYPE_NOTIFICATION } from "@/app/utils/enum";
 
 const useNotifications = () => {
   const dispatch = useAppDispatch();
@@ -21,30 +22,35 @@ const useNotifications = () => {
     },
     [dispatch]
   );
-  const fetchSystemNotifications = useCallback(
+  const fetchNotifications = useCallback(
     async (params?: Partial<TNotificationsFilter>) => {
       setIsLoading(true);
       const paramsObj = removeEmptyElementFromObj({
         page: params?.page ?? systemfilters.page,
         limit: params?.limit ?? systemfilters.limit,
         status: params?.status ?? systemfilters.status,
+        notificationType: params?.notificationType ?? systemfilters.notificationType,
       });
       await dispatch(adminNotificationsAsyncActions.fetchSystemNotifications(paramsObj));
       setIsLoading(false);
     },
     [dispatch, systemfilters]
   );
-  const fetchUserNotifications = useCallback(async () => {
-    setIsLoading(true);
-    const params = removeEmptyElementFromObj({
-      page: userfilters.page,
-      limit: userfilters.limit,
-      status: userfilters.status,
-    });
-    await dispatch(adminNotificationsAsyncActions.fetchUserNotifications(params));
-    setIsLoading(false);
-  }, [dispatch, userfilters]);
-  const updateSystemFilters = useCallback(
+  const fetchUserNotifications = useCallback(
+    async (params?: Partial<TNotificationsFilter>) => {
+      setIsLoading(true);
+      const paramsObj = removeEmptyElementFromObj({
+        page: params?.page ?? userfilters.page,
+        limit: params?.limit ?? userfilters.limit,
+        status: params?.status ?? userfilters.status,
+        notificationType: params?.notificationType ?? userfilters.notificationType,
+      });
+      await dispatch(adminNotificationsAsyncActions.fetchUserNotifications(paramsObj));
+      setIsLoading(false);
+    },
+    [dispatch, userfilters]
+  );
+  const updateFilters = useCallback(
     (data: Partial<TNotificationsFilter>) => {
       dispatch(
         adminNotificationsActions.handleChangeFilter({
@@ -52,6 +58,7 @@ const useNotifications = () => {
           page: data.page ?? systemfilters.page,
           status: data.status ?? systemfilters.status,
           total: data.total ?? systemfilters.total,
+          notificationType: data.notificationType ?? systemfilters.notificationType,
         })
       );
     },
@@ -65,17 +72,22 @@ const useNotifications = () => {
           page: data.page ?? userfilters.page,
           status: data.status ?? userfilters.status,
           total: data.total ?? userfilters.total,
+          notificationType: data.notificationType ?? userfilters.notificationType,
         })
       );
     },
     [dispatch, userfilters]
   );
   const onDeleteNotification = useCallback(
-    (listCheckbox: boolean[]) => {
+    (listCheckbox: boolean[], type: TYPE_NOTIFICATION) => {
       const body = {
         ids: listNotifications.filter((_, index) => listCheckbox[index]).map((ele) => ele.id),
       };
-      dispatch(adminNotificationsAsyncActions.deleteSystemNotification(body));
+      if (type === TYPE_NOTIFICATION.SYSTEM) {
+        dispatch(adminNotificationsAsyncActions.deleteSystemNotification(body));
+      } else {
+        dispatch(adminNotificationsAsyncActions.deleteUserNotification(body));
+      }
     },
     [dispatch, listNotifications]
   );
@@ -86,7 +98,7 @@ const useNotifications = () => {
       };
       dispatch(adminNotificationsAsyncActions.deleteUserNotification(body));
     },
-    [dispatch, listUserNotifications]
+    [dispatch, listUserNotifications, userfilters, fetchUserNotifications]
   );
   const onAddSystemNotification = useCallback(
     (body: TNotificationsBody) => {
@@ -95,7 +107,7 @@ const useNotifications = () => {
     [dispatch]
   );
   const onAddUserNotification = useCallback(
-    (body: TNotificationsBody) => {
+    (body: TNotificationIndividualBody) => {
       dispatch(adminNotificationsAsyncActions.addUserNotifications(body));
     },
     [dispatch]
@@ -132,9 +144,9 @@ const useNotifications = () => {
 
   return {
     ...notificationState,
-    fetchSystemNotifications,
+    fetchNotifications,
     fetchUserNotifications,
-    updateSystemFilters,
+    updateFilters,
     updateUserFilters,
     onDeleteNotification,
     onDeleteUserNotification,
