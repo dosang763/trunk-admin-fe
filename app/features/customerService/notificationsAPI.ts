@@ -85,9 +85,7 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
   requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
     ({ id }: TNotificationsDetailsParams) => {
       return new Promise((resolve) => {
-        resolve(
-          axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${id}`)
-        );
+        resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${id}`));
       });
     }
   );
