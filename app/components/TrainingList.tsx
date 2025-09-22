@@ -539,7 +539,7 @@ const TrainingListPage: React.FC<TrainingProps> = ({ type }) => {
           dispatch(
             toastMessageActions.addToastMessage({
               title: "Error",
-              description: error?.response?.data?.message.message,
+              description: error?.response?.data?.message,
               type: "danger",
             })
           );
