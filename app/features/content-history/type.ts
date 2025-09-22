@@ -23,6 +23,7 @@ export interface IContentHistoryData {
   lastUpdateTime: string;
   episode: Episode;
   user: User;
+  language: string;
   content: Content;
 }
 

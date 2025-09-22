@@ -925,7 +925,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       dataIndex: "user.language",
       sortable: false,
       render: (_, item) => {
-        return <>{getLanguageValue(String(item?.user?.language))}</>;
+        return <>{item?.language}</>;
       },
     },
     {

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { adminActions } from "../../../features/admin/adminSlice";
+// import { adminActions } from "../../../features/admin/adminSlice";
 import { detailBasicInfoActions } from "../../../features/detailBasicInfo/detailBasicInfoSlice";
-import { distributeNftActions } from "../../../features/distributeNft/distributeNftSlice";
+// import { distributeNftActions } from "../../../features/distributeNft/distributeNftSlice";
 import { modalSliceActions } from "../../../features/modal/modal";
 import { getBasicInfoMemberDetail, userActions } from "../../../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
@@ -86,15 +86,15 @@ const MemberDetails = ({ email, id }: Props) => {
     [dispatch]
   );
 
-  const handleClickPopupRequest = useCallback(() => {
-    dispatch(adminActions.resetAdminRequestStats());
-    dispatch(modalSliceActions.addToQueue({ type: "popup/admin-request", userId: Number(id) }));
-  }, [dispatch, id]);
+  // const handleClickPopupRequest = useCallback(() => {
+  //   dispatch(adminActions.resetAdminRequestStats());
+  //   dispatch(modalSliceActions.addToQueue({ type: "popup/admin-request", userId: Number(id) }));
+  // }, [dispatch, id]);
 
-  const handleClickPopupDistribute = useCallback(() => {
-    dispatch(distributeNftActions.resetState());
-    dispatch(modalSliceActions.addToQueue({ type: "popup/distribute-nft", userId: Number(id) }));
-  }, [dispatch, id]);
+  // const handleClickPopupDistribute = useCallback(() => {
+  //   dispatch(distributeNftActions.resetState());
+  //   dispatch(modalSliceActions.addToQueue({ type: "popup/distribute-nft", userId: Number(id) }));
+  // }, [dispatch, id]);
 
   const handleClickPopupMemberSanctions = useCallback(() => {
     dispatch(
