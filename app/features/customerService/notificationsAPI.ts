@@ -100,10 +100,7 @@ const _updateNotificationDetailUser: TRequest<boolean, TNotificationsOptionsDeta
     }
     return new Promise((resolve) => {
       resolve(
-        axios.put(
-          `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user/${body.id}`,
-          cloneBody
-        )
+        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`, cloneBody)
       );
     });
   });
@@ -157,7 +154,7 @@ const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> 
 >((data) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, {
+      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
         data,
       })
     );
