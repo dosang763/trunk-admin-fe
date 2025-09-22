@@ -16,7 +16,7 @@ import TitleField from "../field-controller/TitleField";
 import EpisodeNumberField from "../field-controller/EpisodeNumberField";
 import ExpectedReleaseDateField from "../field-controller/ExpectedReleaseDateField";
 import UserPaymentType from "../field-controller/UserPaymentType";
-import PaymentAmount from "../field-controller/PaymentAmount";
+// import PaymentAmount from "../field-controller/PaymentAmount";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
 
 interface Props {
@@ -156,11 +156,11 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       title="User Payment Type"
       item={<UserPaymentType name="paymentType" control={control} />}
     />,
-    <FormGrid.Column
-      key="Amount"
-      title="Amount"
-      item={<PaymentAmount name="paymentAmount" control={control} />}
-    />,
+    // <FormGrid.Column
+    //   key="Amount"
+    //   title="Amount"
+    //   item={<PaymentAmount name="paymentAmount" control={control} />}
+    // />,
     <FormGrid.Column
       key="Image"
       title="Image (200 x 120)"
