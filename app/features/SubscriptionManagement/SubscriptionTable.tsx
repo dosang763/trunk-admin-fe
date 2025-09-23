@@ -25,7 +25,7 @@ const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTablePro
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
   const listData = subscriptionList.filter(
-    (item) => item.action !== "delete" && item.currency?.toLowerCase() === currency.toLowerCase()
+    (item) => item.action !== "delete" && item.languageId === languageId
   );
 
   const calcDiscountAmount = (price: number, discountRate: number): number => {
