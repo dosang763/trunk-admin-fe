@@ -5,7 +5,7 @@ export interface ISubscription {
   name: string;
   description: string;
   price: string;
-  durationDays: number | undefined;
+  duration: number;
   currency: string;
   status: STATUS;
   isPopular: boolean;
@@ -19,6 +19,7 @@ export interface ISubscription {
   subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
+  languageId: number;
 }
 
 export type ISubscriptionManagementState = {
@@ -26,7 +27,7 @@ export type ISubscriptionManagementState = {
   name: string;
   description: string;
   price: string;
-  durationDays: number | undefined;
+  duration: number;
   currency: string;
   status: STATUS;
   isPopular: boolean;
@@ -39,6 +40,7 @@ export type ISubscriptionManagementState = {
   subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
+  languageId: number;
 };
 
 export interface Subscription {
@@ -60,12 +62,15 @@ export type ISubscriptionAddNewData = ISubscriptionManagementState;
 export type IAddSubscriptionRequest = {
   name: string;
   description: string;
+  subheader?: string;
   price: number;
-  durationDays: number;
+  duration: number;
   currency: string;
   status: STATUS;
+  isPopular: boolean;
+  discountPrice?: number;
   discountRate?: number;
-  subheader: string;
+  languageId: number;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {

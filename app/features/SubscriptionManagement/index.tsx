@@ -38,7 +38,14 @@ const SubscriptionManagement = () => {
           <></>
         </div>
         {languageDisplay.map((i) => {
-          return <SubscriptionTable title={i.language} currency={i.currency} key={i.id} />;
+          return (
+            <SubscriptionTable
+              title={i.language}
+              currency={i.currency}
+              languageId={i.id}
+              key={i.id}
+            />
+          );
         })}
       </div>
     </>
