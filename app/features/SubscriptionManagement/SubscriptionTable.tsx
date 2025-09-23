@@ -101,7 +101,7 @@ const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTablePro
       },
     },
     {
-      title: "Usage Period",
+      title: "Usage Period (Month)",
       dataIndex: "duration",
       render: (value, item) => {
         return item?.action === "add" ? (
