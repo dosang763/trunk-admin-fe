@@ -87,8 +87,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         ) : (
           <div className="text-center">
             {`${value}%`}
-            <br />
-            ($
+            <br />(
             {formatSmartNumber(
               calcDiscountAmount(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
                 2
