@@ -35,6 +35,7 @@ const NotificationRegistration = () => {
       name: notificationsDetail.name || user.username || "",
       title: notificationsDetail.title || "",
       status: notificationsDetail.status || "active",
+      notificationType: notificationsDetail.notificationType,
     },
   });
   const cols = [
@@ -71,25 +72,28 @@ const NotificationRegistration = () => {
             name="status"
             control={control}
             render={({ field }) => (
-              <div className="flex items-center gap-2">
-                <Input {...field} type="radio" value="active" checked={field.value === "active"} />
-                <label>Active</label>
-              </div>
-            )}
-          />
-          <Controller
-            name="status"
-            control={control}
-            render={({ field }) => (
-              <div className="flex items-center gap-2">
-                <Input
-                  {...field}
-                  type="radio"
-                  value="inactive"
-                  checked={field.value === "inactive"}
-                />
-                <label>Inactive</label>
-              </div>
+              <>
+                <div className="flex items-center gap-2">
+                  <Input
+                    {...field}
+                    type="radio"
+                    value="active"
+                    checked={field.value === "active"}
+                    onChange={() => field.onChange("active")}
+                  />
+                  <label>Active</label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input
+                    {...field}
+                    type="radio"
+                    value="inactive"
+                    checked={field.value === "inactive"}
+                    onChange={() => field.onChange("inactive")}
+                  />
+                  <label>Inactive</label>
+                </div>
+              </>
             )}
           />
         </div>
@@ -178,6 +182,7 @@ const NotificationRegistration = () => {
         title: notificationsDetail.title || "",
         status: notificationsDetail.status || "active",
         // content: notificationsDetail.content || "",
+        notificationType: notificationsDetail.notificationType || TYPE_NOTIFICATION.SYSTEM,
       });
     } else {
       setValue("name", user.username || "");

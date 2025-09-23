@@ -54,6 +54,7 @@ export type TNotificationsOptionsDetail = {
   from?: string;
   to?: string;
   userIds?: string[];
+  notificationType: string;
 };
 
 export type TDeleteNotificationBody = {

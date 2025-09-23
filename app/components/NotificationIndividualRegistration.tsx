@@ -46,6 +46,7 @@ const NotificationIndividualRegistration = () => {
     title: string;
     date: string;
     status: string;
+    notificationType: string;
   }>({
     defaultValues: {
       name: bodyDetail.name || user.username || "",
@@ -53,6 +54,7 @@ const NotificationIndividualRegistration = () => {
       title: bodyDetail.title || "",
       date: "",
       status: bodyDetail.status || "active",
+      notificationType: bodyDetail.notificationType,
     },
   });
 
@@ -154,33 +156,34 @@ const NotificationIndividualRegistration = () => {
     <FormWithEditor.Column
       title="Status"
       item={
-        <div className="flex justify-center gap-4">
-          <Controller
-            name="status"
-            control={control}
-            render={({ field }) => (
+        <Controller
+          name="status"
+          control={control}
+          render={({ field }) => (
+            <div className="flex justify-center gap-4">
               <div className="flex items-center gap-2">
-                <Input {...field} type="radio" value="active" checked={field.value === "active"} />
+                <Input
+                  {...field}
+                  type="radio"
+                  value="active"
+                  checked={field.value === "active"}
+                  onChange={() => field.onChange("active")}
+                />
                 <label>Active</label>
               </div>
-            )}
-          />
-          <Controller
-            name="status"
-            control={control}
-            render={({ field }) => (
               <div className="flex items-center gap-2">
                 <Input
                   {...field}
                   type="radio"
                   value="inactive"
                   checked={field.value === "inactive"}
+                  onChange={() => field.onChange("inactive")}
                 />
                 <label>Inactive</label>
               </div>
-            )}
-          />
-        </div>
+            </div>
+          )}
+        />
       }
       key="Status"
     />,
@@ -288,7 +291,9 @@ const NotificationIndividualRegistration = () => {
     setValue("userNumber", userNumber);
     const titleToSet = id && notificationsDetail ? notificationsDetail.title : title;
     setValue("title", titleToSet);
-    setValue("status", status);
+
+    const statusToSet = id && notificationsDetail ? notificationsDetail.status : status;
+    setValue("status", statusToSet);
   }, [bodyDetail, setValue, notificationsDetail, id]);
 
   const handleGetData = useCallback(async () => {

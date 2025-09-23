@@ -15,6 +15,7 @@ interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
   minHeight?: number;
   initImage?: string;
   onProgressUploading?: (isState: boolean) => void;
+  required?: boolean;
 }
 
 const ImageField = <TFieldValues extends FieldValues = FieldValues>({
@@ -24,6 +25,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   minWidth = 300,
   minHeight = 300,
   onProgressUploading,
+  required = true,
 }: ImageFieldProps<TFieldValues>) => {
   const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
@@ -86,7 +88,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       key={name}
       name={name}
       control={control}
-      rules={{ required: "The field is required" }}
+      rules={{ required: required ? "The field is required" : false }}
       render={({ field: { onChange, value: _, ...rest }, fieldState: { error } }) => {
         return (
           <>

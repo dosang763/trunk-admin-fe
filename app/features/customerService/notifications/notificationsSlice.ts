@@ -72,6 +72,7 @@ export interface INotificationDetailData {
   createdAt: string;
   updatedAt: string;
   deletedAt: null;
+  notificationType: string;
 }
 
 export interface TUserNotifications {
@@ -161,6 +162,7 @@ const initialState: TNotificationsState = {
     status: "",
     title: "",
     updatedAt: "",
+    notificationType: "",
   },
   bodyDetail: {
     name: "",
@@ -168,6 +170,7 @@ const initialState: TNotificationsState = {
     title: "",
     status: "",
     id: -1,
+    notificationType: "",
   },
   userListId: [],
   currentType: "all_user",
@@ -305,7 +308,11 @@ const _resetBodyDetail: CaseReducer<TNotificationsState> = (state) => {
     title: "",
     status: "",
     id: -1,
+    notificationType: "",
   };
+  // Reset user list when resetting body detail
+  state.userListId = [];
+  state.listUserIdRegistrationIndividual = [];
 };
 const _resetNotificationsDetail: CaseReducer<TNotificationsState> = (state) => {
   state.notificationsDetail = initialState.notificationsDetail;

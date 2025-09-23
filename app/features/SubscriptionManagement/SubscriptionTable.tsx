@@ -14,6 +14,7 @@ import useSubscription from "./useSubscription";
 import { toastMessageActions } from "../toastMessage/toastMessageSlice";
 import { languageManagementAsyncActions } from "../admin/languageManagementSlice";
 import { validateRequiredFields } from "@/app/utils/utils";
+import { formatSmartNumber } from "@/app/utils/FormatNumber";
 
 interface SubscriptionTableProps {
   title: string;
@@ -25,6 +26,10 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
   const listData = subscriptionList.filter(
     (item) => item.action !== "delete" && item.currency?.toLowerCase() === currency.toLowerCase()
   );
+
+  const calcDiscountAmount = (price: number, discountRate: number): number => {
+    return (price * discountRate) / 100;
+  };
 
   const columns: IColumn<ISubscriptionManagementState>[] = [
     {
@@ -82,8 +87,14 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         ) : (
           <div className="text-center">
             {`${value}%`}
-            {/* <br />
-            {item?.discountPrice && `(${item?.discountPrice})`} */}
+            <br />
+            (${" "}
+            {formatSmartNumber(
+              calcDiscountAmount(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
+                2
+              )
+            )}
+            )
           </div>
         );
       },
@@ -101,7 +112,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          <div className="text-center">{(value as string) || "-"}</div>
+          <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
         );
       },
     },
@@ -129,7 +140,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          (value as string)
+          formatSmartNumber(value as string)
         );
       },
     },
