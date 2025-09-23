@@ -80,6 +80,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             onChange={(e) => {
               if (item?.id) onHandleChangeValue(item?.id, e.target.value, "discountRate");
             }}
+            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : !value ? (
@@ -108,6 +109,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             onChange={(e) => {
               if (item?.id) onHandleChangeValue(item?.id, e.target.value, "durationDays");
             }}
+            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
