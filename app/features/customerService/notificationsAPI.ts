@@ -86,9 +86,7 @@ const _fetchNotificationsDetail: TRequest<TNotificationsDetailReturn, TNotificat
   requestCreator<TNotificationsDetailReturn, TNotificationsDetailsParams>(
     ({ id }: TNotificationsDetailsParams) => {
       return new Promise((resolve) => {
-        resolve(
-          axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/system/${id}`)
-        );
+        resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${id}`));
       });
     }
   );
@@ -155,7 +153,7 @@ const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> 
 >((data) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user`, {
+      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
         data,
       })
     );
