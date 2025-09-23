@@ -57,7 +57,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 onHandleChangeValue(item?.id, e.target.value, "subheader");
               }
             }}
-            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            // onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
@@ -82,8 +82,8 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         ) : (
           <div className="text-center">
             {`${value}%`}
-            <br />
-            {item?.discountPrice && `(${item?.discountPrice})`}
+            {/* <br />
+            {item?.discountPrice && `(${item?.discountPrice})`} */}
           </div>
         );
       },
