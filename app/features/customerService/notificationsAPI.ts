@@ -54,6 +54,7 @@ export type TNotificationsOptionsDetail = {
   from?: string;
   to?: string;
   userIds?: string[];
+  notificationType: string;
 };
 
 export type TDeleteNotificationBody = {
@@ -100,10 +101,7 @@ const _updateNotificationDetailUser: TRequest<boolean, TNotificationsOptionsDeta
     }
     return new Promise((resolve) => {
       resolve(
-        axios.put(
-          `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/user/${body.id}`,
-          cloneBody
-        )
+        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`, cloneBody)
       );
     });
   });

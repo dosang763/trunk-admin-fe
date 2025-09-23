@@ -236,16 +236,17 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       title={
         <div className="flex flex-col">
           <span>Main Banner</span>
-          <span>(1920 x 1080)</span>
+          <span>(800 x 400)</span>
         </div>
       }
       item={
         <ImageField
+          required={false}
           key="Main Banner"
           name="mainBanner"
           control={control}
-          minWidth={840}
-          minHeight={760}
+          minWidth={800}
+          minHeight={400}
           initImage={mainBanner}
           onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImageMobile(state))}
         />
