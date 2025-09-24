@@ -14,17 +14,23 @@ import useSubscription from "./useSubscription";
 import { toastMessageActions } from "../toastMessage/toastMessageSlice";
 import { languageManagementAsyncActions } from "../admin/languageManagementSlice";
 import { validateRequiredFields } from "@/app/utils/utils";
+import { formatSmartNumber } from "@/app/utils/FormatNumber";
 
 interface SubscriptionTableProps {
   title: string;
   currency: string;
+  languageId: number;
 }
-const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
+const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
   const listData = subscriptionList.filter(
-    (item) => item.action !== "delete" && item.currency?.toLowerCase() === currency.toLowerCase()
+    (item) => item.action !== "delete" && item.languageId === languageId
   );
+
+  const calcDiscountAmount = (price: number, discountRate: number): number => {
+    return (price * discountRate) / 100;
+  };
 
   const columns: IColumn<ISubscriptionManagementState>[] = [
     {
@@ -57,7 +63,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 onHandleChangeValue(item?.id, e.target.value, "subheader");
               }
             }}
-            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            // onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
@@ -75,6 +81,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             onChange={(e) => {
               if (item?.id) onHandleChangeValue(item?.id, e.target.value, "discountRate");
             }}
+            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : !value ? (
@@ -82,26 +89,32 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         ) : (
           <div className="text-center">
             {`${value}%`}
-            <br />
-            {item?.discountPrice && `(${item?.discountPrice})`}
+            <br />(
+            {formatSmartNumber(
+              calcDiscountAmount(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
+                2
+              )
+            )}
+            )
           </div>
         );
       },
     },
     {
-      title: "Usage Period",
-      dataIndex: "durationDays",
+      title: "Usage Period (Month)",
+      dataIndex: "duration",
       render: (value, item) => {
         return item?.action === "add" ? (
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "durationDays");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "duration");
             }}
+            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          <div className="text-center">{(value as string) || "-"}</div>
+          <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
         );
       },
     },
@@ -129,7 +142,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          (value as string)
+          formatSmartNumber(value as string)
         );
       },
     },
@@ -163,15 +176,16 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
       title: "Status",
       dataIndex: "status",
       render: (status, item) => {
+        const checkValid = item?.id && item.action !== "add" && item.action !== "registered";
         return (
           <Button
             className={classNames("btn btn-md", {
               "btn-primary": status === STATUS.ACTIVE,
               "btn-third": status === STATUS.INACTIVE,
             })}
+            disabled={!checkValid}
             onClick={() => {
-              if (item?.id && item.action !== "add" && item.action !== "registered")
-                handleOpenConfirmChangeStatus(item?.id, status as STATUS);
+              if (checkValid) handleOpenConfirmChangeStatus(item?.id, status as STATUS);
             }}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
@@ -182,6 +196,13 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
     {
       title: "Delete/Add",
       render: (_text, item) => {
+        const checkValid = validateRequiredFields({
+          id: item?.id,
+          name: item?.name,
+          description: item?.description,
+          price: item?.price,
+          duration: item?.duration,
+        });
         return (
           <>
             {!(item?.action === "add") ? (
@@ -194,16 +215,9 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
             ) : (
               <Button
                 className="btn btn-md btn-third"
+                disabled={!checkValid}
                 onClick={() => {
-                  if (
-                    validateRequiredFields({
-                      id: item?.id,
-                      name: item?.name,
-                      description: item?.description,
-                      price: item?.price,
-                      durationDays: item?.durationDays,
-                    })
-                  ) {
+                  if (checkValid) {
                     handleRegister(item?.id);
                   }
                 }}
@@ -228,7 +242,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         name: "",
         description: "",
         price: "",
-        durationDays: undefined,
+        duration: 1,
         currency,
         status: STATUS.INACTIVE,
         discountPrice: 0,
@@ -238,6 +252,7 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
         updatedAt: "",
         deletedAt: "",
         action: "add",
+        languageId: languageId,
       })
     );
   };
@@ -300,9 +315,11 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 currency: i.currency.toUpperCase(),
                 status: i.status,
                 price: Number(i.price),
-                durationDays: Number(i.durationDays),
+                duration: Number(i.duration),
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
+                discountPrice: i.discountPrice,
+                languageId: i.languageId,
               })
             ).unwrap()
           );
@@ -318,9 +335,12 @@ const SubscriptionTable = ({ title, currency }: SubscriptionTableProps) => {
                 currency: i.currency.toUpperCase(),
                 status: i.status,
                 price: Number(i.price),
-                durationDays: Number(i.durationDays),
+                duration: Number(i.duration) ?? undefined,
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
+                discountPrice: i.discountPrice,
+                languageId: i.languageId,
+                isPopular: i.isPopular,
               })
             ).unwrap()
           );

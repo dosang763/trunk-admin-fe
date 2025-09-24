@@ -104,11 +104,11 @@ export interface SubscriptionPlan {
   updatedAt: string;
   deletedAt: string;
   name: string;
-  description: string;
+  description?: string;
   price: string;
   discountPrice: string;
   isPopular: boolean;
-  durationDays: number;
+  duration: number;
   currency: string;
   status: string;
 }

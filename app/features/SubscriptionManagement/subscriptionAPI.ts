@@ -34,7 +34,7 @@ const _updateSubscription: TRequest<boolean, IUpdateSubscriptionRequest> = reque
 >(({ id, ...options }) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.patch(`${process.env.NEXT_PUBLIC_API_URL}/admin/subscription-plans/${id}`, {
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/subscription-plans/${id}`, {
         ...options,
       })
     );
