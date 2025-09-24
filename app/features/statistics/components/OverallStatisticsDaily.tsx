@@ -401,9 +401,9 @@ const OverallStatisticsDaily = () => {
       <div className="flex items-center">
         <SelectBox
           defaultValue={userStatsFilter.language}
-          options={[{ language: "All", value: "" }, ...languageManagementList].map((i) => ({
+          options={[{ language: "All", key: "" }, ...languageManagementList].map((i) => ({
             label: i.language,
-            value: i.value,
+            value: i.key,
           }))}
           onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"
