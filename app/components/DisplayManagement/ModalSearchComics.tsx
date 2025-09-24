@@ -131,7 +131,7 @@ export default function ModalSearchComics({
     {
       title: "Genre",
       width: "150px",
-      render: (_, item) => <>{item?.genre.title}</>,
+      render: (_, item) => <>{item?.genre?.name}</>,
     },
     {
       title: "Classification",
