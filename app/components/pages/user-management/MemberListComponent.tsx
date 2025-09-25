@@ -321,15 +321,12 @@ const MemberList = () => {
       },
     },
     {
-      field: "totalPurchases",
+      field: "purchasesCount",
       headerName: "Purchases",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
-      render(rowItem) {
-        return rowItem.totalPurchases || "-";
-      },
     },
     {
       field: "id",
