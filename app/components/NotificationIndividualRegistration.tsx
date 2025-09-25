@@ -139,8 +139,8 @@ const NotificationIndividualRegistration = () => {
               <DatePicker
                 hasFromTo={true}
                 hasArrow={false}
-                // handleChangeDate={handleChangeDate}
-                // handleBlurDate={handleChangeDate}
+                handleChangeDate={handleChangeDate}
+                handleBlurDate={handleChangeDate}
                 from={bodyDetail.from}
                 to={bodyDetail.to}
                 customClass={"justify-start"}
@@ -295,6 +295,20 @@ const NotificationIndividualRegistration = () => {
     const statusToSet = id && notificationsDetail ? notificationsDetail.status : status;
     setValue("status", statusToSet);
   }, [bodyDetail, setValue, notificationsDetail, id]);
+
+  // Concise: sync date once when server values are present
+  useEffect(() => {
+    if (!id) return;
+    const startUnix = (notificationsDetail as any)?.startTime;
+    const endUnix = (notificationsDetail as any)?.endTime;
+    if (!startUnix && !endUnix) return;
+    dispatch(
+      adminNotificationsActions.handleChangeOptionsDetail({
+        from: startUnix ? moment.unix(Number(startUnix)).format("YYYY-MM-DD") : undefined,
+        to: endUnix ? moment.unix(Number(endUnix)).format("YYYY-MM-DD") : undefined,
+      })
+    );
+  }, [id, (notificationsDetail as any)?.startTime, (notificationsDetail as any)?.endTime, dispatch]);
 
   const handleGetData = useCallback(async () => {
     const params = JSON.parse(localStorage.getItem("paramsList") || "{}");
