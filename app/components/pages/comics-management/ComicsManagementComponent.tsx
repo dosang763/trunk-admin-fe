@@ -370,7 +370,7 @@ const ComicsManagementComponent = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({ type: "content" }));
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 

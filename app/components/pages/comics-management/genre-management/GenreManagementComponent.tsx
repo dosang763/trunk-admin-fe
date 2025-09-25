@@ -70,7 +70,7 @@ const GenreManagementComponent = () => {
         );
         setIsCreatingNewGenre(false);
         setGenreName("");
-        dispatch(getGenres());
+        dispatch(getGenres({}));
       }
     } catch {
       dispatch(
@@ -123,7 +123,7 @@ const GenreManagementComponent = () => {
               type: "success",
             })
           );
-          dispatch(getGenres());
+          dispatch(getGenres({}));
         }
       } catch (err: any) {
         dispatch(
@@ -257,7 +257,7 @@ const GenreManagementComponent = () => {
   }, [router]);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({}));
   }, [dispatch]);
 
   return (

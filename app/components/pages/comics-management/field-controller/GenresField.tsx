@@ -1,8 +1,9 @@
 import SelectBox from "@/app/components/bases/SelectBox";
 import { useAppSelector } from "@/app/hooks/common";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Control, useWatch } from "react-hook-form";
 import { ComicForm } from "../ComicUploadForm";
+import { getGenres } from "@/app/features/content/genre/genreSlice";
 
 interface GenresFieldProps {
   name: keyof ComicForm;
@@ -44,6 +45,10 @@ const GenresField = ({ control, setValue, field }: GenresFieldProps) => {
       setValue("genreIds", newGenreIds);
     }
   };
+
+  useEffect(() => {
+    getGenres({ type: "content" });
+  }, []);
 
   return (
     <SelectBox

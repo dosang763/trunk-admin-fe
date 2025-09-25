@@ -63,7 +63,7 @@ export const GenreDisplay = () => {
   const { genres } = useAppSelector((state) => state.genre);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({}));
   }, [dispatch]);
 
   const genreOptions = useMemo(() => {

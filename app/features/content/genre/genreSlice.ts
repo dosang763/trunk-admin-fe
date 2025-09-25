@@ -15,20 +15,23 @@ const _setGenres: CaseReducer<GenreState, PayloadAction<GenreInfo[]>> = (state, 
   state.genres = action.payload;
 };
 
-export const getGenres = createAsyncThunk("content/getGenres", (_, { rejectWithValue }) => {
-  const res = genreApi
-    .getGenres({})
-    .then((response) => {
-      return response.data.data;
-    })
-    .catch((err) => {
-      const error: TError = {
-        status: err.response?.status,
-      };
-      return rejectWithValue({ error });
-    });
-  return res;
-});
+export const getGenres = createAsyncThunk(
+  "content/getGenres",
+  (params: { type?: string } = {}, { rejectWithValue }) => {
+    const res = genreApi
+      .getGenres(params)
+      .then((response) => {
+        return response.data.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  }
+);
 
 const genreSlice = createSlice({
   name: "genre",

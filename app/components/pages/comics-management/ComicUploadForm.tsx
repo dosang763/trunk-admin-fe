@@ -273,7 +273,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   ].filter((r) => r);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({ type: "content" }));
     dispatch(authorAsyncActions.getAllAuthors());
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
