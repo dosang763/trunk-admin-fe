@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from "react";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useWatch, Controller } from "react-hook-form";
 import { authorAsyncActions } from "../../../features/content/author/authorSlice";
 import { ComicItem } from "../../../features/content/comic/comicType";
 import { getGenres } from "../../../features/content/genre/genreSlice";
@@ -71,6 +71,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
 
   const methods = useForm<ComicForm>({
     defaultValues,
+    mode: "onChange",
   });
 
   const {
@@ -150,7 +151,24 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     <FormGrid.Column
       key="Genres 1"
       title="Genres 1"
-      item={<GenresField setValue={setValue} control={control} name="genreIds" />}
+      item={
+        <Controller
+          name="genreIds"
+          control={control}
+          rules={{
+            required: "This field is required",
+            validate: (value) => {
+              return Array.isArray(value) && value.length > 0 ? true : "This field is required";
+            },
+          }}
+          render={({ field, fieldState: { error } }) => (
+            <div>
+              <GenresField setValue={setValue} control={control} name="genreIds" field={field} />
+              {error && <p className="text-red-400 text-sm mt-1">{error.message}</p>}
+            </div>
+          )}
+        />
+      }
     />,
 
     <FormGrid.Column

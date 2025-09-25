@@ -8,13 +8,16 @@ interface GenresFieldProps {
   name: keyof ComicForm;
   control?: Control<ComicForm>;
   setValue: (name: keyof ComicForm, value: any) => void;
+  field?: {
+    value: any;
+    onChange: (value: any) => void;
+  };
 }
 
-const GenresField = ({ control, setValue }: GenresFieldProps) => {
+const GenresField = ({ control, setValue, field }: GenresFieldProps) => {
   const { genres } = useAppSelector((state) => state.genre);
 
-  // Watch giá trị từ form state thay vì dùng local state
-  const selectedGenreIds = useWatch({ control, name: "genreIds" });
+  const selectedGenreIds = field?.value || useWatch({ control, name: "genreIds" });
   const firstGenreId = Array.isArray(selectedGenreIds) ? selectedGenreIds[0] : null;
 
   const genreOptions = useMemo(() => {
@@ -24,30 +27,31 @@ const GenresField = ({ control, setValue }: GenresFieldProps) => {
     }));
   }, [genres]);
 
+  const handleChange = (value: any) => {
+    const secondGenreId =
+      Array.isArray(selectedGenreIds) && selectedGenreIds.length > 1 ? selectedGenreIds[1] : null;
+    const newGenreIds = value
+      ? secondGenreId
+        ? [value, secondGenreId]
+        : [value]
+      : secondGenreId
+      ? [secondGenreId]
+      : [];
+
+    if (field?.onChange) {
+      field.onChange(newGenreIds);
+    } else {
+      setValue("genreIds", newGenreIds);
+    }
+  };
+
   return (
     <SelectBox
       options={genreOptions}
       customClassName="text-[14px] w-full"
       placeholder="Genres"
-      defaultValue={firstGenreId || ""} // Sử dụng defaultValue
-      onChange={(value) => {
-        console.log("GenresField - onChange value:", value);
-        // Lấy genre thứ 2 hiện tại (nếu có)
-        const secondGenreId =
-          Array.isArray(selectedGenreIds) && selectedGenreIds.length > 1
-            ? selectedGenreIds[1]
-            : null;
-        // Tạo array mới với genre đầu tiên mới và giữ nguyên genre thứ 2
-        const newGenreIds = value
-          ? secondGenreId
-            ? [value, secondGenreId]
-            : [value]
-          : secondGenreId
-          ? [secondGenreId]
-          : [];
-        console.log("GenresField - newGenreIds:", newGenreIds);
-        setValue("genreIds", newGenreIds);
-      }}
+      defaultValue={firstGenreId || ""}
+      onChange={handleChange}
     />
   );
 };
