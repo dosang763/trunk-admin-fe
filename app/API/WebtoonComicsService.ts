@@ -3,8 +3,10 @@ import { IComicsDisplay } from "../shared/types/comics";
 import {
   IComicsDisplayResponse,
   IReqPutDisplay,
+  IReqPutGenre,
   IResGetDisplayWithGenres,
   IResGetDisplayWithPopular,
+  UpdateGenreContentParams,
 } from "./WebtoonComicsService.types";
 import axiosInstance from "../features/configuration/AxiosSetup";
 import { DISPLAY_TYPE } from "../utils/enum";
@@ -66,6 +68,29 @@ export const WebtoonComicsService = {
     return axiosInstance.post<boolean>(
       process.env.NEXT_PUBLIC_API_URL + "/display-management/create-display",
       data,
+      config
+    );
+  },
+  putGenre: (data: IReqPutGenre, config?: AxiosRequestConfig) => {
+    return axiosInstance.post<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/content-management/create-genre",
+      data,
+      config
+    );
+  },
+  deleteGenreSection: (id: number, config?: AxiosRequestConfig) => {
+    return axiosInstance.delete<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/content-management/delete-genre",
+      {
+        data: { id },
+        ...config,
+      }
+    );
+  },
+  updateGenreContents: (params: UpdateGenreContentParams, config?: AxiosRequestConfig) => {
+    return axiosInstance.post<boolean>(
+      process.env.NEXT_PUBLIC_API_URL + "/content-management/add-content-to-genre-v2",
+      params,
       config
     );
   },

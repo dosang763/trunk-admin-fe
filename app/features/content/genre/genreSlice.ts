@@ -1,14 +1,18 @@
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { GenreInfo } from "./genreType";
+import { DataSactionItem, GenreContentRequest, GenreInfo } from "./genreType";
 import { TError } from "../../../classes/API";
 import genreApi from "./genreApi";
 
 type GenreState = {
   genres: GenreInfo[];
+  sections: DataSactionItem[];
+  isLoading: boolean;
 };
 
 const initialState: GenreState = {
   genres: [],
+  sections: [],
+  isLoading: true,
 };
 
 const _setGenres: CaseReducer<GenreState, PayloadAction<GenreInfo[]>> = (state, action) => {
@@ -30,6 +34,24 @@ export const getGenres = createAsyncThunk("content/getGenres", (_, { rejectWithV
   return res;
 });
 
+export const getGenreContent = createAsyncThunk(
+  "content/getGenreContent",
+  (params: GenreContentRequest, { rejectWithValue }) => {
+    const res = genreApi
+      .getGenreContent(params)
+      .then((response) => {
+        return response.data.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  }
+);
+
 const genreSlice = createSlice({
   name: "genre",
   initialState,
@@ -43,6 +65,18 @@ const genreSlice = createSlice({
       })
       .addCase(getGenres.rejected, (state) => {
         state.genres = [];
+      });
+    builder
+      .addCase(getGenreContent.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(getGenreContent.fulfilled, (state, action) => {
+        state.sections = action.payload;
+        state.isLoading = false;
+      })
+      .addCase(getGenreContent.rejected, (state) => {
+        state.sections = [];
+        state.isLoading = false;
       });
   },
 });

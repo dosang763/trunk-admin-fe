@@ -2,346 +2,556 @@ import {
   closestCenter,
   DndContext,
   DragEndEvent,
-  DragStartEvent,
   MouseSensor,
   TouchSensor,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { arrayMove, rectSortingStrategy, SortableContext } from "@dnd-kit/sortable";
 import {
+  arrayMove,
+  rectSortingStrategy,
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import {
+  memo,
   MouseEventHandler,
   PropsWithChildren,
   useCallback,
   useEffect,
-  useMemo,
+  useRef,
   useState,
 } from "react";
-import { uuid } from "uuidv4";
+import { v4 as uuidv4 } from "uuid";
 import { WebtoonComicsService } from "../../API/WebtoonComicsService";
-import { getGenres } from "../../features/content/genre/genreSlice";
+import { getGenreContent, getGenres } from "../../features/content/genre/genreSlice";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { IComicsDisplay } from "../../shared/types/comics";
 import { Button } from "../bases/Button";
-import SelectBox from "../bases/SelectBox";
 import ButtonAddNew from "../commons/ButtonAddNew";
 import { ComicsItemProps } from "../commons/ComicItem";
 import ConfigurationSection from "../commons/ConfigurationSection";
-import TooltipWrapper from "../TooltipWrapper";
+
+import { CSS } from "@dnd-kit/utilities";
+import { Input } from "../bases/Input";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
-import { DISPLAY_TYPE } from "@/app/utils/enum";
-
-const scrollToError = () => {
-  setTimeout(() => {
-    document
-      .getElementsByClassName("triangle")?.[0]
-      ?.closest(".bg-white")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }, 0);
-};
 
 const autoFill = (arr: IComicsDisplay[]) => {
   return Array(5)
-    .fill({ id: uuid(), itemNew: true })
-    .map((v, i) => (arr[i] ? arr[i] : { ...v, id: uuid() }));
+    .fill({ id: uuidv4(), itemNew: true })
+    .map((v, i) => (arr[i] ? { ...arr[i], itemNew: false } : { ...v, id: uuidv4() }));
 };
 
-type TComicsById = { [key: number]: IComicsDisplay[] };
-type TErrorById = { [key: number]: string };
+interface GenreSection {
+  id: number;
+  name: string;
+  type: string;
+  order: number;
+  contentCount: number;
+  contents?: IComicsDisplay[];
+  displays?: IComicsDisplay[];
+}
+
+interface GenreDisplayState {
+  sections: GenreSection[];
+  errors: { [key: number]: string };
+}
+
+interface GenreItemProps {
+  section: GenreSection;
+  index: number;
+  error?: string;
+  onRemoveGenre: (idGenre: number) => void;
+  onSectionNameChange: (id: number, name: string) => void;
+  onSwapItem: (id: number, newArr: IComicsDisplay[]) => void;
+  onRemoveComics: (item: IComicsDisplay, idGenre: number) => void;
+  onAddComics: (item: IComicsDisplay, idGenre: number) => void;
+}
+
+const GenreItem = memo(
+  ({
+    section,
+    index,
+    error,
+    onRemoveGenre,
+    onSectionNameChange,
+    onSwapItem,
+    onRemoveComics,
+    onAddComics,
+  }: GenreItemProps) => {
+    const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+      id: section.id,
+    });
+
+    const style: React.CSSProperties = {
+      transform: CSS.Transform.toString(transform),
+      transition,
+      opacity: isDragging ? 0.5 : 1,
+    };
+
+    const handleNameChange = useCallback(
+      (e: React.ChangeEvent<HTMLInputElement>) => {
+        onSectionNameChange(section.id, e.target.value);
+      },
+      [section.id, onSectionNameChange]
+    );
+
+    const handleRemoveGenre = useCallback(() => {
+      onRemoveGenre(section.id);
+    }, [section.id, onRemoveGenre]);
+
+    const handleSwapItem = useCallback(
+      (newArr: IComicsDisplay[]) => {
+        onSwapItem(section.id, newArr);
+      },
+      [section.id, onSwapItem]
+    );
+
+    const handleRemoveComics = useCallback(
+      (item: IComicsDisplay) => {
+        onRemoveComics(item, section.id);
+      },
+      [section.id, onRemoveComics]
+    );
+
+    const handleAddComics = useCallback(
+      (item: IComicsDisplay) => {
+        onAddComics(item, section.id);
+      },
+      [section.id, onAddComics]
+    );
+
+    const displayItems = section.displays || autoFill(section.contents || []);
+
+    return (
+      <div ref={setNodeRef} style={style} {...attributes} className="mb-4">
+        <table className="min-w-full border border-gray-300 divide-y divide-gray-200">
+          <tbody className="divide-y divide-gray-200">
+            <tr className="bg-white">
+              <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-1/5">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    {...listeners}
+                    aria-label={`drag ${section.id}`}
+                    className="p-1 rounded hover:bg-slate-100 cursor-grab"
+                  >
+                    ⠿
+                  </button>
+                  <div className="flex items-center">
+                    <Button className="btn btn-primary btn-md mr-10" onClick={handleRemoveGenre}>
+                      Delete
+                    </Button>
+                    <p className="text-lg flex">{index + 1} Section</p>
+                  </div>
+                </div>
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-4/5">
+                <div className="flex items-center">
+                  <Input
+                    type="text"
+                    className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
+                    value={section.name}
+                    onChange={handleNameChange}
+                    placeholder="Enter section name"
+                  />
+                  {error && <span className="text-red-500 ml-2">{error}</span>}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td className="px-6 py-4 whitespace-nowrap border border-gray-300" colSpan={2}>
+                <BoxOrder
+                  items={displayItems}
+                  swapItem={handleSwapItem}
+                  onRemove={handleRemoveComics}
+                  onAdd={handleAddComics}
+                  genreId={section.id}
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+);
+
+GenreItem.displayName = "GenreItem";
 
 export const GenreDisplay = () => {
   const dispatch = useAppDispatch();
-  //
-  const [loading, setLoading] = useState(true);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
   const [updating, setUpdating] = useState(false);
-  const [idsGenre, setIdsGenre] = useState<number[]>([]);
-  const [comicsById, setComicsById] = useState<TComicsById>({});
-  const [errsById, setErrsById] = useState<TErrorById>({});
-  const { genres } = useAppSelector((state) => state.genre);
+  const [state, setState] = useState<GenreDisplayState>({
+    sections: [],
+    errors: {},
+  });
+
+  const { sections: apiSections, isLoading } = useAppSelector((state) => state.genre);
+
+  // Validation functions
+  const validateSectionName = useCallback(
+    (name: string, sections: GenreSection[], currentId?: number): string => {
+      if (!name.trim()) {
+        return "Section name is required";
+      }
+
+      if (name.length > 50) {
+        return "Section name must be less than 50 characters";
+      }
+
+      const isDuplicate = sections.some(
+        (section) => section.name.toLowerCase() === name.toLowerCase() && section.id !== currentId
+      );
+
+      if (isDuplicate) {
+        return "Section name must be unique";
+      }
+
+      return "";
+    },
+    []
+  );
+
+  const validateAllSections = useCallback(
+    (sections: GenreSection[]) => {
+      const errors: { [key: number]: string } = {};
+      let isValid = true;
+
+      sections.forEach((section) => {
+        const error = validateSectionName(section.name, sections, section.id);
+        if (error) {
+          errors[section.id] = error;
+          isValid = false;
+        }
+      });
+
+      return { errors, isValid };
+    },
+    [validateSectionName]
+  );
+
+  // Helper functions
+  const updateSection = useCallback(
+    (id: number, updates: Partial<GenreSection>) => {
+      setState((prev) => {
+        const updatedSections = prev.sections.map((section) =>
+          section.id === id ? { ...section, ...updates } : section
+        );
+
+        // Validate the updated section
+        const updatedSection = updatedSections.find((s) => s.id === id);
+        if (updatedSection && updates.name !== undefined) {
+          const error = validateSectionName(updates.name, updatedSections, id);
+          return {
+            sections: updatedSections,
+            errors: { ...prev.errors, [id]: error },
+          };
+        }
+
+        return {
+          ...prev,
+          sections: updatedSections,
+        };
+      });
+    },
+    [validateSectionName]
+  );
+
+  const removeSection = useCallback((idGenre: number) => {
+    setState((prev) => ({
+      sections: prev.sections.filter((section) => section.id !== idGenre),
+      errors: Object.fromEntries(
+        Object.entries(prev.errors).filter(([key]) => Number(key) !== idGenre)
+      ),
+    }));
+  }, []);
+
+  const addSection = useCallback(
+    (name: string = "New Section") => {
+      const newSection: GenreSection = {
+        id: Date.now() * -1,
+        name,
+        type: "display",
+        order: state.sections.length + 1,
+        contentCount: 0,
+        contents: [],
+        displays: autoFill([]),
+      };
+
+      setState((prev) => {
+        const newSections = [...prev.sections, newSection];
+        const error = validateSectionName(name, newSections, newSection.id);
+
+        return {
+          sections: newSections,
+          errors: { ...prev.errors, [newSection.id]: error },
+        };
+      });
+    },
+    [state.sections.length, validateSectionName]
+  );
+
+  const reorderSections = useCallback((newSections: GenreSection[]) => {
+    setState((prev) => ({
+      ...prev,
+      sections: newSections.map((section, index) => ({
+        ...section,
+        order: index + 1,
+      })),
+    }));
+  }, []);
 
   useEffect(() => {
     dispatch(getGenres());
+    dispatch(getGenreContent({ limit: 5, type: "display" }));
   }, [dispatch]);
 
-  const genreOptions = useMemo(() => {
-    return [
-      { label: "Genre", value: 0 },
-      ...genres.map((genre) => ({
-        label: genre.name,
-        value: genre.id,
-      })),
-    ];
-  }, [genres]);
-
-  const getGenreDisplay = async () => {
-    try {
-      setLoading(true);
-      const res = await WebtoonComicsService.getDisplayWithGenres();
-      const data = res.data.data.genres?.map((i) => {
-        return {
-          ...i,
-          displays: autoFill(i.displays),
-        };
-      });
-      setIdsGenre(data.map((v) => v.id));
-      setComicsById((preV) => {
-        const comicsById = data.reduce((acc, current) => {
-          acc[current.id] = current.displays;
-          return acc;
-        }, {} as TComicsById);
-
-        return { ...preV, ...comicsById };
-      });
-    } catch (error) {
-      console.log("Error fetching genre display:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
   useEffect(() => {
-    getGenreDisplay();
-  }, []);
+    if (apiSections && apiSections.length > 0) {
+      const formattedSections: any[] = apiSections.map((section) => ({
+        ...section,
+        displays: autoFill((section.contents as IComicsDisplay[]) || []),
+      }));
 
-  const existGenre0 = useCallback(() => {
-    return idsGenre.includes(0);
-  }, [idsGenre]);
+      const { errors } = validateAllSections(formattedSections);
 
-  const checkGenreEmptyItem = useCallback(() => {
-    const checkBlank: {
-      id: number;
-      isBlank: boolean;
-    } = { id: -1, isBlank: false };
-    //
-    Object.keys(comicsById).forEach((k) => {
-      // if (Number(k) === 0) return; // No check genre `0` = blank
-      if (checkBlank.isBlank) return;
-
-      checkBlank.id = Number(k);
-      // checkBlank.isBlank = comicsById[Number(k)].every((i) => i.itemNew);
-    });
-
-    return checkBlank;
-  }, [comicsById]);
-
-  const handleUpdate = useCallback(() => {
-    // Check exist genre
-    if (existGenre0()) {
-      setErrsById((preV) => ({ ...preV, 0: "The field is required" }));
-      scrollToError();
-      return;
-    }
-    // Check comic blank item
-    const hasRowBlank = checkGenreEmptyItem();
-    if (hasRowBlank.isBlank) {
-      setErrsById({ [hasRowBlank.id]: "Minimum number of comics is 1" });
-      scrollToError();
-      return;
-    }
-    // Check has `errsById`
-    if (Object.keys(errsById).filter((v) => errsById[Number(v)].length > 0).length > 0) {
-      scrollToError();
-      return;
-    }
-    // Loading
-    setUpdating(true);
-    const merged = Object.values(comicsById).flatMap((arr) =>
-      arr.filter((item) => !item.itemNew).map((v, index) => ({ contentId: v.id, order: index + 1 }))
-    );
-    WebtoonComicsService.putDisplay({
-      displays: merged,
-      type: DISPLAY_TYPE.GENRE_DISPLAY,
-    })
-      .then((d) => {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Changes saved",
-            description: "All your changes have been saved",
-            type: "success",
-          })
-        );
-      })
-      .catch(() => {
-        toastMessageActions.addToastMessage({
-          title: "Update unsuccessfully",
-          description: "Invalid config",
-          type: "danger",
-        });
-      })
-      .finally(() => {
-        setUpdating(false);
+      setState({
+        sections: formattedSections,
+        errors,
       });
-  }, [checkGenreEmptyItem, comicsById, dispatch, errsById, existGenre0]);
-
-  const handleRemoveGenre = (idGenre: number) => {
-    // Remove ids
-    setIdsGenre((ids) => ids.filter((id) => id !== idGenre));
-    // Remove comics
-    setComicsById((data) => {
-      delete data[idGenre];
-      return { ...data };
-    });
-    // Remove error
-    setErrsById((errorsById) => {
-      delete errorsById[idGenre];
-      return errorsById;
-    });
-  };
-
-  const handleAddComics = (item: IComicsDisplay, idGenre: number) => {
-    if (idGenre === 0) {
-      setErrsById((err) => ({ ...err, [idGenre]: "The field is required" }));
-      return;
-    } else {
-      setErrsById((err) => ({ ...err, [idGenre]: "" }));
     }
+  }, [apiSections, validateAllSections]);
 
-    dispatch(
-      modalSliceActions.addToQueue({
-        type: "popup/search-comics",
-        idsSelected: comicsById[idGenre].map((i) => i.id),
-        filterDefault: {
-          genre: idGenre,
-        },
-        onActionHandler: (data: IComicsDisplay[]) => {
-          setComicsById((prev) => {
-            prev[idGenre] = autoFill([...prev[idGenre].filter((i) => !i.itemNew), ...data]);
-            return { ...prev };
-          });
-        },
-      })
-    );
-  };
+  const handleUpdate = useCallback(async () => {
+    // Validate all sections before update
+    const { errors, isValid } = validateAllSections(state.sections);
 
-  const handleRemoveComics = (item: IComicsDisplay, idGenre: number) => {
-    setComicsById((data) => {
-      data[idGenre] = autoFill(data[idGenre].filter((i) => i.id !== item.id));
-      return { ...data };
-    });
-  };
-
-  const handleSwapItem = (id: number, newArr: IComicsDisplay[]) => {
-    setComicsById((data) => {
-      return { ...data, [id]: autoFill(newArr.filter((i) => !i.itemNew)) };
-    });
-  };
-
-  const handleAddNew: MouseEventHandler<HTMLButtonElement> = (e) => {
-    e.stopPropagation();
-    // Check exits Genre = 0
-    if (existGenre0()) {
-      setErrsById((preV) => ({ ...preV, 0: "The field is required" }));
-      scrollToError();
+    if (!isValid) {
+      setState((prev) => ({ ...prev, errors }));
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Validation Error",
+          description: "Please fix all errors before saving",
+          type: "danger",
+        })
+      );
       return;
     }
-    // Add new box genre
-    setIdsGenre((ids) => [...ids, 0]);
-    setComicsById((preV) => {
-      preV[0] = autoFill([]);
-      return { ...preV };
-    });
-  };
 
-  const handleChangeGenre = (idNew: string | number, idOld: number, index: number) => {
-    const idGNew = Number(idNew);
-    if (idsGenre.includes(idGNew)) {
-      setErrsById((err) => ({ ...err, [idOld]: "The genre already exists in the system" }));
-      return;
-    } else {
-      setErrsById((err) => ({ ...err, [idOld]: "" }));
-    }
-    setIdsGenre((idsGenre) => {
-      idsGenre[index] = Number(idNew);
-      return [...idsGenre];
-    });
-    setComicsById((preV) => {
-      if (preV[idOld]) {
-        // Case change
-        preV[idGNew] = autoFill([]); // [...preV[idOld]]; keep
-        idGNew !== idOld && delete preV[idOld];
-        return { ...preV };
-      } else {
-        // Case add new -> Fill 5 item blank
-        preV[idGNew] = autoFill([]);
-        return preV;
+    setUpdating(true);
+
+    try {
+      const currentApiSections = apiSections;
+      const currentApiSectionIds = currentApiSections.map((s) => s.id);
+
+      const sectionsToCreate = state.sections.filter((section) => section.id < 0);
+      const sectionsToUpdate = state.sections.filter((section) => section.id > 0);
+
+      const sectionsToDelete = currentApiSectionIds.filter(
+        (apiId) => !state.sections.some((section) => section.id === apiId)
+      );
+
+      // Xử lý xóa sections
+      for (const sectionId of sectionsToDelete) {
+        await WebtoonComicsService.deleteGenreSection(sectionId);
       }
-    });
-  };
 
-  const GenreItem = ({ id, index }: { id: number; index: number }) => {
-    return (
-      <table className="min-w-full border border-gray-300 divide-y divide-gray-200">
-        <tbody className=" divide-y divide-gray-200">
-          {/* Row 1 */}
-          <tr className="bg-white">
-            <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-1/5">
-              <div className="flex items-center ">
-                <Button
-                  className="btn btn-primary btn-md mr-10"
-                  onClick={() => {
-                    handleRemoveGenre(id);
-                  }}
-                >
-                  Delete
-                </Button>
-                <p className="text-lg">{index + 1} Genres</p>
-              </div>
-            </td>
-            <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-4/5">
-              <div className="flex items-center ">
-                <TooltipWrapper message={errsById[id]}>
-                  <SelectBox
-                    defaultValue={id}
-                    customClassName="w-[300px]"
-                    options={genreOptions}
-                    allowBlank={true}
-                    placeholder="Genre"
-                    onChange={(idNew) => handleChangeGenre(idNew, id, index)}
-                  />
-                </TooltipWrapper>
-              </div>
-            </td>
-          </tr>
-          {/* Row 2 */}
-          <tr>
-            <td className="px-6 py-4 whitespace-nowrap border border-gray-300" colSpan={2}>
-              <BoxOrder
-                items={comicsById[id]}
-                swapItem={(newArr) => handleSwapItem(id, newArr)}
-                onRemove={(item) => handleRemoveComics(item, id)}
-                onAdd={(item) => handleAddComics(item, id)}
-                genreId={id}
-              />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    );
-  };
+      const newGenres = sectionsToCreate.map((section) => ({
+        name: section.name,
+        type: "display",
+        order: section.order,
+        contents: (section.displays || [])
+          .filter((display) => !display.itemNew)
+          .map((display, index) => ({
+            contentId: display.id,
+            order: index + 1,
+          })),
+      }));
+
+      const updateGenres = sectionsToUpdate.map((section) => ({
+        genreId: section.id,
+        name: section.name,
+        order: section.order,
+        contents: (section.displays || [])
+          .filter((display) => !display.itemNew)
+          .map((display, index) => ({
+            contentId: display.id,
+            order: index + 1,
+          })),
+      }));
+
+      await WebtoonComicsService.updateGenreContents({ newGenres, updateGenres });
+
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "All your changes have been saved successfully",
+          type: "success",
+        })
+      );
+
+      // Refresh data from API to get latest state
+      dispatch(getGenres());
+    } catch (err: any) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Update failed",
+          description: err?.response?.data?.message || "Something went wrong",
+          type: "danger",
+        })
+      );
+    } finally {
+      setUpdating(false);
+    }
+  }, [state.sections, dispatch, validateAllSections]);
+
+  const handleRemoveGenre = useCallback(
+    (idGenre: number) => {
+      removeSection(idGenre);
+    },
+    [removeSection]
+  );
+
+  const handleAddComics = useCallback(
+    (item: IComicsDisplay, idGenre: number) => {
+      const section = state.sections.find((s) => s.id === idGenre);
+      if (!section) return;
+
+      // console.log(idGenre);
+
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/search-comics",
+          idsSelected: (section.displays || []).filter((i) => !i.itemNew).map((i) => i.id),
+          filterDefault: { genre: undefined },
+          onActionHandler: (data: IComicsDisplay[]) => {
+            const currentItems = section.displays || [];
+            const existingItems = currentItems.filter((i) => !i.itemNew);
+            updateSection(idGenre, {
+              displays: autoFill([...existingItems, ...data]),
+            });
+          },
+        })
+      );
+    },
+    [state.sections, dispatch, updateSection]
+  );
+
+  const handleRemoveComics = useCallback(
+    (item: IComicsDisplay, idGenre: number) => {
+      const section = state.sections.find((s) => s.id === idGenre);
+      if (!section) return;
+
+      const currentItems = section.displays || [];
+      const filteredItems = currentItems.filter((i) => i.id !== item.id);
+
+      updateSection(idGenre, {
+        displays: autoFill(filteredItems.filter((i) => !i.itemNew)),
+      });
+    },
+    [state.sections, updateSection]
+  );
+
+  const handleSwapItem = useCallback(
+    (id: number, newArr: IComicsDisplay[]) => {
+      updateSection(id, {
+        displays: autoFill(newArr.filter((i) => !i.itemNew)),
+      });
+    },
+    [updateSection]
+  );
+
+  const handleSectionNameChange = useCallback(
+    (id: number, name: string) => {
+      updateSection(id, { name });
+    },
+    [updateSection]
+  );
+
+  const handleAddNew: MouseEventHandler<HTMLButtonElement> = useCallback(() => {
+    addSection("New Section");
+
+    setTimeout(() => {
+      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 100);
+  }, [addSection]);
+
+  const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
+
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over) return;
+
+      if (active.id !== over.id) {
+        const oldIndex = state.sections.findIndex((s) => s.id === active.id);
+        const newIndex = state.sections.findIndex((s) => s.id === over.id);
+
+        const newSections = arrayMove(state.sections, oldIndex, newIndex);
+        reorderSections(newSections);
+      }
+    },
+    [state.sections, reorderSections]
+  );
 
   return (
     <ConfigurationSection
-      title="Genre Display Management"
-      isLoading={loading}
+      title="Section Display Management"
+      isLoading={isLoading}
       isUpdating={updating}
       isButtonUpdate={true}
       onUpdateBtnClickedHandler={handleUpdate}
-      additionalActionNode={<ButtonAddNew onClick={handleAddNew}>Add new Genres</ButtonAddNew>}
+      additionalActionNode={
+        <ButtonAddNew onClick={handleAddNew} disabled={updating}>
+          Add new Section
+        </ButtonAddNew>
+      }
       contentProps={{
         className: "bg-[#f2f2f2]",
       }}
     >
-      {idsGenre && idsGenre.length > 0 ? (
-        idsGenre.map((v, index) => <GenreItem key={v} id={v} index={index} />)
-      ) : (
-        <NoData />
-      )}
+      <div ref={containerRef}>
+        {state.sections.length > 0 ? (
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext
+              items={state.sections.map((s) => s.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              {state.sections.map((section, index) => (
+                <GenreItem
+                  key={section.id}
+                  section={section}
+                  index={index}
+                  error={state.errors[section.id]}
+                  onRemoveGenre={handleRemoveGenre}
+                  onSectionNameChange={handleSectionNameChange}
+                  onSwapItem={handleSwapItem}
+                  onRemoveComics={handleRemoveComics}
+                  onAddComics={handleAddComics}
+                />
+              ))}
+            </SortableContext>
+          </DndContext>
+        ) : (
+          <NoData />
+        )}
+      </div>
     </ConfigurationSection>
   );
 };
 
+// BoxOrder và Grid components giữ nguyên
 interface BoxOrderProps {
   items: IComicsDisplay[];
   swapItem: (items: IComicsDisplay[]) => void;
@@ -352,35 +562,27 @@ interface BoxOrderProps {
 
 const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) => {
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
-  function handleDragStart(_event: DragStartEvent) {
-    // setActiveId(Number(event.active.id));
-  }
-  function handleDragCancel() {
-    // setActiveId(null);
-  }
-  function handleDragEnd(event: DragEndEvent) {
-    const { active, over } = event;
 
-    if (active.id !== over?.id) {
-      const oldIndex = items.findIndex((i) => i.id === active.id);
-      const newIndex = items.findIndex((i) => i.id === over?.id);
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
 
-      const newArr = arrayMove(items, oldIndex, newIndex);
-      swapItem(newArr);
-    }
-  }
+      if (active.id !== over?.id) {
+        const oldIndex = items.findIndex((i) => i.id === active.id);
+        const newIndex = items.findIndex((i) => i.id === over?.id);
+
+        const newArr = arrayMove(items, oldIndex, newIndex);
+        swapItem(newArr);
+      }
+    },
+    [items, swapItem]
+  );
 
   return (
-    <DndContext
-      sensors={sensors}
-      collisionDetection={closestCenter}
-      onDragStart={handleDragStart}
-      onDragEnd={handleDragEnd}
-      onDragCancel={handleDragCancel}
-    >
-      <SortableContext items={items} strategy={rectSortingStrategy}>
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <SortableContext items={items.map((item) => item.id)} strategy={rectSortingStrategy}>
         <Grid columns={5}>
-          {items?.slice(0, 5)?.map((item, index) => (
+          {items.slice(0, 5).map((item, index) => (
             <DnDGridSortable
               key={item.id}
               item={item}
@@ -396,7 +598,7 @@ const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) 
   );
 };
 
-export function Grid({ children, columns }: PropsWithChildren & { columns: number }) {
+const Grid = memo(({ children, columns }: PropsWithChildren & { columns: number }) => {
   return (
     <div
       style={{
@@ -410,4 +612,6 @@ export function Grid({ children, columns }: PropsWithChildren & { columns: numbe
       {children}
     </div>
   );
-}
+});
+
+Grid.displayName = "Grid";
