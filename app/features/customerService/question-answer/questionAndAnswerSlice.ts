@@ -74,6 +74,8 @@ export type TDataListQuestion = {
   res: TResQuestion[];
   responseCheckTime: string | null;
   isRead: string;
+  AdminResponseTime: string | null;
+  responseTimeUserRead: string | null;
 };
 
 export type TListQuestion = {
@@ -167,6 +169,8 @@ const initialState: TQuestionAndAnswerState = {
     res: [],
     responseCheckTime: null,
     isRead: "",
+    AdminResponseTime: null,
+    responseTimeUserRead: null,
   },
   bodyDetail: [
     {
@@ -306,6 +310,8 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
     res: [],
     responseCheckTime: null,
     isRead: "",
+    AdminResponseTime: null,
+    responseTimeUserRead: null,
   };
 };
 

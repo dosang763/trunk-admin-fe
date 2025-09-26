@@ -118,7 +118,7 @@ export interface IUserStats {
   loginCount: number;
   uniqueLogins: number;
   adultVerifiedCount: number;
-  firtPurchaseCount: number;
+  firstPurchaseCount: number;
   firstPurchaseAttemptCount: number;
   firstPurchaseAmount: number;
   rePurchaseCount: number;

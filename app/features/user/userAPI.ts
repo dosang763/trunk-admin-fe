@@ -85,6 +85,7 @@ export type TUserManagement = {
   lastSignInDate: null;
   restrictedDate: null;
   totalPurchases: number;
+  purchasesCount: number;
   platform: PlatformType;
   ref: null;
   refreshToken: null;

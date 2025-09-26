@@ -1,6 +1,5 @@
-import moment from "moment";
 import React, { useEffect, useMemo } from "react";
-import { FormProvider, useForm, useWatch } from "react-hook-form";
+import { FormProvider, useForm, useWatch, Controller } from "react-hook-form";
 import { authorAsyncActions } from "../../../features/content/author/authorSlice";
 import { ComicItem } from "../../../features/content/comic/comicType";
 import { getGenres } from "../../../features/content/genre/genreSlice";
@@ -22,6 +21,8 @@ import AdultSelectField from "./field-controller/AdultSelectField";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
 import ExclusivenessField from "./field-controller/ExclusivenessField";
 import FifteenField from "./field-controller/FifteenField";
+import GenresField2 from "./field-controller/GenresField2";
+import moment from "moment";
 
 interface Props {
   comic?: ComicItem;
@@ -34,7 +35,7 @@ export interface ComicForm {
   isAdult: number;
   title: string;
   description: string;
-  genreId: number | null;
+  genreIds: number[];
   authorId: number | null;
   classificationIds: number[];
   dateIds: number[];
@@ -49,11 +50,10 @@ export interface ComicForm {
 
 const defaultValues = {
   languageId: null,
-  isAdult: 0,
+  isAdult: 1,
   title: "",
   description: "",
-  genreId: null,
-  genreId2: null, // Thêm default value cho Genres 2
+  genreIds: [],
   authorId: null,
   classificationIds: [],
   dateIds: [],
@@ -71,6 +71,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
 
   const methods = useForm<ComicForm>({
     defaultValues,
+    mode: "onChange",
   });
 
   const {
@@ -91,13 +92,13 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     () => Boolean(comic && moment(comic.expectedReleaseDate).diff(now) < 0),
     [comic, now]
   );
-
   useEffect(() => {
     if (comic) {
       setValue("languageId", comic.settingLanguage.setting.id || null);
       setValue("isAdult", !!comic.isAdult ? 1 : 0);
       setValue("isFifteen", comic.isFifteen);
-      setValue("genreId", comic?.genre?.id || null);
+      // Sửa lại: sử dụng i.genreId thay vì i.genre?.id
+      setValue("genreIds", comic?.contentGenres?.map((i) => i.genreId).filter(Boolean) || []);
       setValue("authorId", comic.author.id || null);
       setValue(
         "classificationIds",
@@ -150,14 +151,31 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     <FormGrid.Column
       key="Genres 1"
       title="Genres 1"
-      item={<GenresField control={control} name="genreId" />}
+      item={
+        <Controller
+          name="genreIds"
+          control={control}
+          rules={{
+            required: "This field is required",
+            validate: (value) => {
+              return Array.isArray(value) && value.length > 0 ? true : "This field is required";
+            },
+          }}
+          render={({ field, fieldState: { error } }) => (
+            <div>
+              <GenresField setValue={setValue} control={control} name="genreIds" field={field} />
+              {error && <p className="text-red-400 text-sm mt-1">{error.message}</p>}
+            </div>
+          )}
+        />
+      }
     />,
 
-    // <FormGrid.Column
-    //   key="Genres 2"
-    //   title="Genres 2"
-    //   item={<GenresField2 control={control} name="genreId2" />}
-    // />,
+    <FormGrid.Column
+      key="Genres 2"
+      title="Genres 2"
+      item={<GenresField2 setValue={setValue} name="genreIds" control={control} />}
+    />,
     <FormGrid.Column
       key="Authors"
       title="Authors"
@@ -255,7 +273,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   ].filter((r) => r);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({ type: "content" }));
     dispatch(authorAsyncActions.getAllAuthors());
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);

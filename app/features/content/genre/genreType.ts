@@ -46,6 +46,10 @@ export type DataSactionItem = {
 export type TGenreResponse = IResponseData<GenreInfo[]>;
 export type TGenreContentResponse = IResponseData<DataSactionItem[]>;
 
+export type GetGenresRequest = {
+  type?: string;
+};
+
 export type GenreCreateRequest = {
   name: string;
 };

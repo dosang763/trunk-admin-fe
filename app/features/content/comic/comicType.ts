@@ -95,7 +95,6 @@ export interface ComicItem {
   imageMobile: string;
   expectedReleaseDate: string;
   isAdult: boolean;
-  author: AuthorInfo;
   genre: GenreInfo;
   status: string;
   contentSettings: ContentSettings[];
@@ -106,6 +105,53 @@ export interface ComicItem {
   exclusiveness: EXCLUSIVENESS;
   mainBanner: string;
   isFifteen: boolean;
+
+  author: Author;
+  contentGenres: ContentGenre[];
+  viewCount: number;
+  likeCount: number;
+}
+
+export interface Author {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  email: string;
+  bankNumber: string;
+  memo: string;
+}
+
+export interface ContentGenre {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  contentId: number;
+  genreId: number;
+  genre: Genre;
+  order: number;
+}
+
+export interface Genre {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  name: string;
+  type: string;
+  order: number;
+}
+
+export interface ContentSetting {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  setting: Setting;
+  status: string;
+  type: string;
 }
 
 export interface ComicTableItem {
@@ -160,7 +206,7 @@ export interface ComicUploadRequest {
   isAdult: boolean;
   title: string;
   description: string;
-  genreId: number | null;
+  genreIds: number[];
   authorId: number | null;
   classificationIds: number[];
   dateIds: number[];

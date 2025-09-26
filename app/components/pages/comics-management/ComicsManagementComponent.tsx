@@ -254,8 +254,9 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Genre",
-      dataIndex: "genre.name",
+      dataIndex: "contentGenres",
       width: "150px",
+      render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre?.name).join(", ") || "-"}</>,
     },
     {
       title: "Classification",
@@ -370,7 +371,7 @@ const ComicsManagementComponent = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({ type: "content" }));
     dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 

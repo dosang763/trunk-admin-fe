@@ -7,7 +7,7 @@ const useGenre = () => {
   const genreState = useAppSelector((state) => state.genre);
 
   const fetchGenreList = useCallback(() => {
-    dispatch(genreAsyncActions.getGenres());
+    dispatch(genreAsyncActions.getGenres({}));
   }, [dispatch]);
   return { ...genreState, fetchGenreList };
 };

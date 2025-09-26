@@ -25,7 +25,7 @@ import {
 } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { WebtoonComicsService } from "../../API/WebtoonComicsService";
-import { getGenreContent, getGenres } from "../../features/content/genre/genreSlice";
+import { getGenreContent } from "../../features/content/genre/genreSlice";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
@@ -309,7 +309,6 @@ export const GenreDisplay = () => {
   }, []);
 
   useEffect(() => {
-    dispatch(getGenres());
     dispatch(getGenreContent({ limit: 5, type: "display" }));
   }, [dispatch]);
 
@@ -397,8 +396,7 @@ export const GenreDisplay = () => {
         })
       );
 
-      // Refresh data from API to get latest state
-      dispatch(getGenres());
+      dispatch(getGenreContent({ limit: 5, type: "display" }));
     } catch (err: any) {
       dispatch(
         toastMessageActions.addToastMessage({

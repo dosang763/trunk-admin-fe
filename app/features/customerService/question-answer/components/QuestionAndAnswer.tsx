@@ -1,23 +1,23 @@
+import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
+import { Button } from "@/app/components/bases/Button";
+import SelectBox from "@/app/components/bases/SelectBox";
+import Table, { IColumn } from "@/app/components/commons/Table";
+import { listLoginSNS } from "@/app/constants/social";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
+import { otherStatAsyncActions } from "../../../configuration/otherStatSlice";
+import { typeOptions } from "../helper";
 import {
   adminQuestionAndAnswerActions,
   TDataListQuestion,
   TResQuestion,
   TStatusQA,
 } from "../questionAndAnswerSlice";
-import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import Table, { IColumn } from "@/app/components/commons/Table";
-import SelectBox from "@/app/components/bases/SelectBox";
-import { listLoginSNS } from "@/app/constants/social";
-import { Button } from "@/app/components/bases/Button";
-import { otherStatAsyncActions } from "../../../configuration/otherStatSlice";
-import {priorityOrder, typeOptions } from "../helper";
-import SearchFilters from "./SearchFilters";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
-import { formatDate } from "@/app/utils/formatDate";
-import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
+import SearchFilters from "./SearchFilters";
 
 const QuestionAndAnswer = () => {
   const {
@@ -90,17 +90,14 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Response Date",
-      dataIndex: "res",
+      dataIndex: "AdminResponseTime",
       sortable: false,
       customClassTd: "text-center",
       render: (_, item) => {
         return (
-          <div
-          // className="cursor-pointer"
-          // onClick={() => handleClickQA(Number(item?.id), item?.userId || -1)}
-          >
-            {item && item.res?.length > 0
-              ? formatDate(String(item && item.res[0].createdAt), "YYYY-MM-DD HH:mm:ss")
+          <div>
+            {item?.AdminResponseTime
+              ? formatDateByTimestamp(Number(item?.AdminResponseTime) / 1000, "YYYY-MM-DD HH:mm:ss")
               : "-"}
           </div>
         );
@@ -158,11 +155,13 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Response Check Time",
-      dataIndex: "responseCheckTime",
+      dataIndex: "responseTimeUserRead",
       sortable: false,
       customClassTd: "text-center",
       render: (text) => {
-        return <>{text ? formatDate(`${text}`, "YYYY-MM-DD HH:mm:ss") : "-"}</>;
+        return (
+          <>{text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}</>
+        );
       },
     },
     {

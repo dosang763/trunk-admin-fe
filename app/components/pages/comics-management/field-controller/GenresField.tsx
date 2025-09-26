@@ -1,16 +1,25 @@
-import { Control, Controller } from "react-hook-form";
-import { ComicForm } from "../ComicUploadForm";
 import SelectBox from "@/app/components/bases/SelectBox";
 import { useAppSelector } from "@/app/hooks/common";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { Control, useWatch } from "react-hook-form";
+import { ComicForm } from "../ComicUploadForm";
+import { getGenres } from "@/app/features/content/genre/genreSlice";
 
 interface GenresFieldProps {
   name: keyof ComicForm;
-  control: Control<ComicForm>;
+  control?: Control<ComicForm>;
+  setValue: (name: keyof ComicForm, value: any) => void;
+  field?: {
+    value: any;
+    onChange: (value: any) => void;
+  };
 }
 
-const GenresField = ({ control }: GenresFieldProps) => {
+const GenresField = ({ control, setValue, field }: GenresFieldProps) => {
   const { genres } = useAppSelector((state) => state.genre);
+
+  const selectedGenreIds = field?.value || useWatch({ control, name: "genreIds" });
+  const firstGenreId = Array.isArray(selectedGenreIds) ? selectedGenreIds[0] : null;
 
   const genreOptions = useMemo(() => {
     return genres.map((genre) => ({
@@ -19,24 +28,35 @@ const GenresField = ({ control }: GenresFieldProps) => {
     }));
   }, [genres]);
 
+  const handleChange = (value: any) => {
+    const secondGenreId =
+      Array.isArray(selectedGenreIds) && selectedGenreIds.length > 1 ? selectedGenreIds[1] : null;
+    const newGenreIds = value
+      ? secondGenreId
+        ? [value, secondGenreId]
+        : [value]
+      : secondGenreId
+      ? [secondGenreId]
+      : [];
+
+    if (field?.onChange) {
+      field.onChange(newGenreIds);
+    } else {
+      setValue("genreIds", newGenreIds);
+    }
+  };
+
+  useEffect(() => {
+    getGenres({ type: "content" });
+  }, []);
+
   return (
-    <Controller
-      name="genreId"
-      control={control}
-      rules={{ required: "The field is required" }}
-      render={({ field: { value, ...rest }, fieldState: { error } }) => (
-        <>
-          <SelectBox
-            {...rest}
-            options={genreOptions}
-            customClassName="text-[14px] w-full"
-            placeholder="Genres"
-            value={value || ""}
-            defaultValue={value || ""}
-          />
-          {error && <p className="text-red-400">{error.message}</p>}
-        </>
-      )}
+    <SelectBox
+      options={genreOptions}
+      customClassName="text-[14px] w-full"
+      placeholder="Genres"
+      defaultValue={firstGenreId || ""}
+      onChange={handleChange}
     />
   );
 };
