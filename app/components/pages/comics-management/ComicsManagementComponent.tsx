@@ -256,7 +256,7 @@ const ComicsManagementComponent = () => {
       title: "Genre",
       dataIndex: "contentGenres",
       width: "150px",
-      render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre.name).join(", ") || "-"}</>,
+      render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre?.name).join(", ") || "-"}</>,
     },
     {
       title: "Classification",
