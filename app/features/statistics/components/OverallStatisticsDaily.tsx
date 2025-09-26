@@ -209,7 +209,7 @@ const OverallStatisticsDaily = () => {
       },
     },
     {
-      field: "firtPurchaseCount",
+      field: "firstPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
@@ -238,7 +238,8 @@ const OverallStatisticsDaily = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        const value = (+rowItem.firstPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
@@ -300,7 +301,7 @@ const OverallStatisticsDaily = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         return <>{formatIntBalance(value)}</>;
       },
     },
@@ -324,7 +325,7 @@ const OverallStatisticsDaily = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
@@ -358,10 +359,10 @@ const OverallStatisticsDaily = () => {
         )}%`;
       }, //Verification Rate
       (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
-      (data: IUserStats[]) => sum(data.map((i) => i.firtPurchaseCount)), //Purchase
+      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseCount)), //Purchase
       (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
       (data: IUserStats[]) => {
-        const totalPurchase = sum(data.map((i) => i.firtPurchaseCount));
+        const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
         return `${shortenString(
           ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
@@ -381,12 +382,12 @@ const OverallStatisticsDaily = () => {
         )}%`;
       }, //Purchase Rate
       (data: IUserStats[]) =>
-        sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+        sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
       (data: IUserStats[]) =>
         sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
       (data: IUserStats[]) => {
         const totalPurchase =
-          sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
+          sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
         return `${shortenString(
           ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
