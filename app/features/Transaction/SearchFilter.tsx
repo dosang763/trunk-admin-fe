@@ -1,20 +1,9 @@
-import { useCallback, useMemo } from "react";
-import moment from "moment";
-import { IPaymentHistoryFilterParams } from "./transactionSlice";
+import { Button } from "@/app/components/bases/Button";
 import { Input } from "@/app/components/bases/Input";
 import SelectBox from "@/app/components/bases/SelectBox";
 import SearchTerm from "@/app/components/commons/SearchTerm";
-import { Button } from "@/app/components/bases/Button";
 import { TDatePicker } from "@/app/components/UserActivityTrackingComponent";
-import {
-  languageOptions,
-  paymentStatusOptions,
-  paymentTypeOptions,
-  platformOptions,
-  productTypeOptions,
-  purchaseTypeOptions,
-  searchByOptions,
-} from "./helper";
+import { useAppSelector } from "@/app/hooks/common";
 import {
   PAYMENT_STATUS,
   PAYMENT_TYPE,
@@ -23,6 +12,17 @@ import {
   PURCHASE_TYPE,
   SEARCH_BY,
 } from "@/app/utils/enum";
+import moment from "moment";
+import { useCallback, useMemo } from "react";
+import {
+  paymentStatusOptions,
+  paymentTypeOptions,
+  platformOptions,
+  productTypeOptions,
+  purchaseTypeOptions,
+  searchByOptions,
+} from "./helper";
+import { IPaymentHistoryFilterParams } from "./transactionSlice";
 
 interface ISearchFilter {
   filter: IPaymentHistoryFilterParams;
@@ -42,6 +42,7 @@ const SearchFilter = ({
   onSearchQuery,
   onRemoveEmail,
 }: ISearchFilter) => {
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
       minValue: moment("0000-01-01").valueOf(),
@@ -141,10 +142,11 @@ const SearchFilter = ({
         />
         <SelectBox
           defaultValue={filter.language}
-          options={languageOptions}
-          onChange={(value) =>
-            onChangeFilters?.({ language: value as "all" | "Korean" | "English" })
-          }
+          options={[
+            { label: "All", value: "all" },
+            ...languagesSuport.map((item) => ({ label: item.name, value: item.code })),
+          ]}
+          onChange={(value) => onChangeFilters?.({ language: value.toString() })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox

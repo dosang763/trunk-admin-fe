@@ -64,8 +64,10 @@ const MenuManagementComponent = () => {
     dispatch(menuManagementAsyncActions.fetchStatusMenuById(Number(adminId)));
     dispatch(menuManagementAsyncActions.fetchAdminInfoById(Number(adminId)));
 
-    if (user?.id && Number(adminId) === user?.id)
+    if (user?.id && Number(adminId) === user?.id) {
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+      dispatch(menuManagementAsyncActions.fetLanguagesSupport());
+    }
   }, [dispatch, menuManagement, adminId, statusMenu, adminInfo, adminRole]);
 
   const handleChangeAdminRole = useCallback(

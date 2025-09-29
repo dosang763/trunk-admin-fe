@@ -11,7 +11,7 @@ export interface IPaymentHistoryFilterParams {
   productType: PRODUCT_TYPE | "all";
   platform: PLATFORM | "all";
   paymentType: PAYMENT_TYPE | "all";
-  language: "all" | "Korean" | "English";
+  language: string;
   paymentStatus: "all" | "Normal" | "Cancelled";
   page: number;
   limit: number;
