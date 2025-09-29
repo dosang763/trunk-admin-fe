@@ -1,24 +1,27 @@
-import { useAppDispatch } from "@/app/hooks/common";
-import DefaultHeader from "@/app/components/commons/DefaultHeader";
-import useSubscription, { defaultLanguageSelected } from "./useSubscription";
 import SelectBox from "@/app/components/bases/SelectBox";
-import { languageManagementAsyncActions } from "../admin/languageManagementSlice";
+import DefaultHeader from "@/app/components/commons/DefaultHeader";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { useEffect, useMemo } from "react";
 import SubscriptionTable from "./SubscriptionTable";
 import { subscriptionAsyncActions } from "./subscriptionSlice";
+import useSubscription, { defaultLanguageSelected } from "./useSubscription";
 
 const SubscriptionManagement = () => {
   const dispatch = useAppDispatch();
-  const { languageManagementList, languageSelected, setLanguageSelected } = useSubscription();
+  const { languageSelected, setLanguageSelected } = useSubscription();
+
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+
   const languageDisplay = useMemo(() => {
-    if (languageSelected === defaultLanguageSelected) return languageManagementList;
-    return languageManagementList.filter((i) => i.id === languageSelected);
-  }, [languageManagementList, languageSelected, defaultLanguageSelected]);
+    if (languageSelected === defaultLanguageSelected) return languagesSuport;
+    return languagesSuport.filter((i) => i.id === languageSelected);
+  }, [languagesSuport, languageSelected, defaultLanguageSelected]);
 
   useEffect(() => {
-    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
     dispatch(subscriptionAsyncActions.getSubscriptionList());
   }, [dispatch]);
+
+  console.log(languageDisplay);
 
   return (
     <>
@@ -27,10 +30,10 @@ const SubscriptionManagement = () => {
         <div className="flex gap-5">
           <SelectBox
             defaultValue={languageSelected}
-            options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
-              label: i.value,
-              value: i.id,
-            }))}
+            options={[
+              { label: "All", value: -1 },
+              ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ]}
             onChange={(value) => setLanguageSelected(value as number)}
             customClassName="text-[14px] !w-[200px]"
             placeholder="Language"
@@ -40,9 +43,10 @@ const SubscriptionManagement = () => {
         {languageDisplay.map((i) => {
           return (
             <SubscriptionTable
-              title={i.language}
+              title={i.name}
               currency={i.currency}
               languageId={i.id}
+              languageCode={i.code}
               key={i.id}
             />
           );

@@ -12,7 +12,6 @@ import { formatDate } from "@/app/utils/formatDate";
 import classNames from "classnames";
 import useSubscription from "./useSubscription";
 import { toastMessageActions } from "../toastMessage/toastMessageSlice";
-import { languageManagementAsyncActions } from "../admin/languageManagementSlice";
 import { validateRequiredFields } from "@/app/utils/utils";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
 
@@ -20,12 +19,18 @@ interface SubscriptionTableProps {
   title: string;
   currency: string;
   languageId: number;
+  languageCode: string;
 }
-const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTableProps) => {
+const SubscriptionTable = ({
+  title,
+  currency,
+  languageId,
+  languageCode,
+}: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
   const listData = subscriptionList.filter(
-    (item) => item.action !== "delete" && item.languageId === languageId
+    (item) => item.action !== "delete" && item.language === languageCode
   );
 
   const calcDiscountAmount = (price: number, discountRate: number): number => {
@@ -252,6 +257,7 @@ const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTablePro
         updatedAt: "",
         deletedAt: "",
         action: "add",
+        language: languageCode,
         languageId: languageId,
       })
     );
@@ -360,7 +366,6 @@ const SubscriptionTable = ({ title, currency, languageId }: SubscriptionTablePro
           type: "success",
         })
       );
-      dispatch(languageManagementAsyncActions.fetchLanguageManagement());
       dispatch(subscriptionAsyncActions.getSubscriptionList());
     } catch (err) {
       console.error("Update Language Error:", err);
