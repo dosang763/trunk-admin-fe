@@ -60,7 +60,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             defaultValue={filter.languageId}
             options={[
               { label: "All", value: -1 },
-              ...languagesSuport.map((item) => ({ label: item.name, value: item.name })),
+              ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
             ]}
             onChange={(value) => onChangeFilters?.(value, "languageId")}
             customClassName="text-[14px] w-[200px]"
