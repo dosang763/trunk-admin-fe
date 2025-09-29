@@ -256,6 +256,7 @@ export interface EpisodeInfo {
   paymentUnit: string;
 
   status: STATUS;
+  viewCount: number;
 }
 
 export interface Image {

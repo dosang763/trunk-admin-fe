@@ -190,7 +190,7 @@ const EpisodeListComponent = () => {
     },
     {
       title: "Views",
-      render: (_, item) => <>{item?.id}</>,
+      render: (_, item) => <>{item?.viewCount}</>,
     },
     // {
     //   title: "Purchases",
