@@ -1,7 +1,7 @@
-import useLanguage from "@/app/features/admin/useLanguage";
+import { getNameByCodeLanguage } from "@/app/constants/constant";
 import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
+import { useAppSelector } from "@/app/hooks/common";
 import moment from "moment";
-import { useEffect } from "react";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 
 interface BasicInformationProps {
@@ -14,23 +14,9 @@ interface BasicInformationProps {
 const BasicInformation = ({
   memberDetail,
   handleClickUserPartnerID,
-  handleClickWalletIntegrationTime,
   handleClickLoginCount,
 }: BasicInformationProps) => {
-  const { languageManagementList, getLanguage } = useLanguage();
-
-  useEffect(() => {
-    getLanguage();
-  }, []);
-
-  const getLanguageValue = (languageKey: string) => {
-    if (!languageKey || !languageManagementList?.length) return "-";
-
-    const upperKey = languageKey.toUpperCase();
-
-    const languageItem = languageManagementList.find((item) => item.key === upperKey);
-    return languageItem?.value || languageKey || "-";
-  };
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
 
   return (
     <div className="flex flex-col w-full">
@@ -56,7 +42,7 @@ const BasicInformation = ({
             Language
           </div>
           <div className="self-center text-center cursor-pointer">
-            {getLanguageValue(memberDetail?.language)}
+            {getNameByCodeLanguage(languagesSuport, memberDetail?.language.toString())}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             REF

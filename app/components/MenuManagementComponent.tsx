@@ -28,7 +28,6 @@ const MenuManagementComponent = () => {
     return statusMenu.length === menuActive.length;
   }, [statusMenu, menuActive]);
   const { adminId, role } = router.query;
-  console.log(menuActive, menuManagement, selectAll);
 
   const handleChangeChecked = useCallback(
     (menuId: number) => {

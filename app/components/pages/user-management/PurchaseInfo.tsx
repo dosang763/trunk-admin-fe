@@ -3,6 +3,7 @@ import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { TTabelName } from "./MemberDetailsComponent";
 import { formatDate } from "@/app/utils/formatDate";
+import { getNameByCodeLanguage } from "@/app/constants/constant";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -10,6 +11,7 @@ interface Props {
 
 const PurchaseInfo = ({ handleClickView }: Props) => {
   const { memberDetail } = useAppSelector((state) => state.user);
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
 
   // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
@@ -61,9 +63,15 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     },
     {
       title: "Language",
-      dataIndex: "languageId",
-      render: (text) => {
-        return <>{text}</>;
+      dataIndex: "language",
+
+      render(value) {
+        if (!value) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSuport, value.toString())}
+          </span>
+        );
       },
     },
     {
@@ -75,7 +83,8 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "providerOrderId",
+      dataIndex: "providerPaymentId",
+
       render: (text) => {
         return <>{text}</>;
       },

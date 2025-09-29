@@ -62,6 +62,7 @@ import { SEARCH_BY } from "../utils/enum";
 import { formatDate } from "../utils/formatDate";
 import AppTextWithTooltip from "./bases/AppTextWithTooltip";
 import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
+import { getNameByCodeLanguage } from "../constants/constant";
 
 const listTypeNft = [
   { label: "All", value: "all" },
@@ -217,6 +218,7 @@ interface Props {
 }
 
 const TableDetailsComponent = ({ tableName, id, email }: Props) => {
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const dispatch = useAppDispatch();
   const {
     nftHistory,
@@ -1054,6 +1056,15 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     {
       title: "Language",
       dataIndex: "language",
+
+      render(value) {
+        if (!value) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSuport, value.toString())}
+          </span>
+        );
+      },
     },
     {
       title: "Payment IP",

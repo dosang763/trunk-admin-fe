@@ -6,6 +6,8 @@ import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
 import { IPaymentData } from "./types";
 import Link from "next/link";
 import { formatDate } from "@/app/utils/formatDate";
+import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { useAppSelector } from "@/app/hooks/common";
 
 const PaymentTransactionTable = () => {
   const {
@@ -15,6 +17,7 @@ const PaymentTransactionTable = () => {
     onHandleChangePage,
     onHandleChangePerPage,
   } = useTransaction();
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const columns: IColumn<IPaymentData>[] = [
     {
       title: "No",
@@ -91,6 +94,15 @@ const PaymentTransactionTable = () => {
     {
       title: "Language",
       dataIndex: "language",
+
+      render(value) {
+        if (!value) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSuport, value.toString())}
+          </span>
+        );
+      },
     },
     {
       title: "Payment IP",

@@ -57,12 +57,12 @@ export interface Payment {
   deletedAt: string;
   amount: string;
   currency: string;
-  languageId: string;
+  language: string;
   status: string;
   method: string;
   idempotencyKey: string;
   providerCaptureId: string;
-  providerOrderId: string;
+  providerPaymentId: string;
   providerOrderStatus: string;
   ip: string;
   platform: string;
