@@ -330,15 +330,15 @@ const LanguageManagement = () => {
           type: "success",
         })
       );
-      dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+      // dispatch(languageManagementAsyncActions.fetchLanguageManagement());
     } catch (err) {
       console.error("Update Language Error:", err);
     }
   };
 
-  useEffect(() => {
-    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+  // }, [dispatch]);
 
   useEffect(() => {
     dispatch(languageManagementAsyncActions.fetchListLanguageSupport());

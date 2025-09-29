@@ -5,7 +5,6 @@ import useLanguage from "../features/admin/useLanguage";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { TRefList } from "../features/refOverall/type";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { sum } from "../utils/utils";
 import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
@@ -18,7 +17,8 @@ import SearchTerm from "./commons/SearchTerm";
 const RefOverallComponent = () => {
   const dispatch = useAppDispatch();
   const { refList, filters, currentRef } = useAppSelector((state) => state.refOverall);
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
 
   const [isSearching, setIsSearching] = useState(false);
   const router = useRouter();
@@ -510,11 +510,8 @@ const RefOverallComponent = () => {
         <SelectBox
           defaultValue={filters.languageCode}
           options={[
-            { value: "all", label: "All" },
-            ...languageManagementList.map((i) => ({
-              label: i.value,
-              value: (i as TLanguageManagementData).key || i.value,
-            })),
+            { label: "All", value: "all" },
+            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => handleChangeFilter(value.toString(), "languageCode")}
           customClassName="text-[14px] w-[200px]"

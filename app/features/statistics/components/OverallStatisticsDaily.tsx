@@ -12,9 +12,11 @@ import CustomTable, { CustomTableColumnDef } from "../../../components/commons/C
 import useLanguage from "../../admin/useLanguage";
 import { IUserStats, IUserStatsDailyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { useAppSelector } from "@/app/hooks/common";
 
 const OverallStatisticsDaily = () => {
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const { userStatList, userStatsFilter, fetchUserStatsDaily, updateUserDailyFilter } =
     useStatistics();
   const handleSearch = useCallback(
@@ -402,10 +404,10 @@ const OverallStatisticsDaily = () => {
       <div className="flex items-center">
         <SelectBox
           defaultValue={userStatsFilter.language}
-          options={[{ language: "All", key: "" }, ...languageManagementList].map((i) => ({
-            label: i.language,
-            value: i.key,
-          }))}
+          options={[
+            { label: "All", value: "" },
+            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+          ]}
           onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"
           placeholder="Language"

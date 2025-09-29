@@ -10,7 +10,6 @@ import { sum } from "lodash";
 import moment from "moment";
 import { MONTHLY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
-import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 const RefOverallMonthly = () => {
@@ -19,7 +18,8 @@ const RefOverallMonthly = () => {
     (state) => state.refOverall
   );
   const [isSearching, setIsSearching] = useState(false);
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
 
   const getDataBaseOnDate = useCallback(() => {
@@ -622,11 +622,8 @@ const RefOverallMonthly = () => {
         <SelectBox
           defaultValue={filtersMonthly.languageCode}
           options={[
-            { value: "all", label: "All" },
-            ...languageManagementList.map((i) => ({
-              label: i.value,
-              value: (i as TLanguageManagementData).key || i.value,
-            })),
+            { label: "All", value: "all" },
+            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");

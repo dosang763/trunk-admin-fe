@@ -6,18 +6,18 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 // import CustomTable from "./commons/CustomTable";
-import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
-import DatePicker from "./commons/DatePicker";
-import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
-import useLanguage from "../features/admin/useLanguage";
-import SelectBox from "./bases/SelectBox";
 import { sum } from "lodash";
 import { HOURLY } from "../constants/constant";
+import useLanguage from "../features/admin/useLanguage";
+import SelectBox from "./bases/SelectBox";
+import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
+import DatePicker from "./commons/DatePicker";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
 
   const handleSearch = useCallback(() => {
@@ -631,11 +631,8 @@ const RefOverallHourly = () => {
         <SelectBox
           defaultValue={filtersHourly.languageCode}
           options={[
-            { value: "all", label: "All" },
-            ...languageManagementList.map((i) => ({
-              label: i.value,
-              value: (i as TLanguageManagementData).key || i.value,
-            })),
+            { label: "All", value: "all" },
+            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");

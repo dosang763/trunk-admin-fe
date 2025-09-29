@@ -5,7 +5,9 @@ export const defaultLanguageSelected = -1;
 
 const useSubscription = () => {
   const subscriptionState = useAppSelector((state) => state.subscription);
-  const { languageManagementList } = useAppSelector((state) => state.languageManagement);
+  const { languagesSuport: languageManagementList } = useAppSelector(
+    (state) => state.menuManagement
+  );
 
   const [languageSelected, setLanguageSelected] = useState<number>(defaultLanguageSelected);
   return {

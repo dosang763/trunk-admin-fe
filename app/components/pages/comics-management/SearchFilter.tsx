@@ -19,7 +19,7 @@ interface ISearchFilter {
 
 const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
-  const { languageManagementList } = useAppSelector((state) => state.languageManagement);
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
 
   const genreOptions = useMemo(() => {
     return [
@@ -58,14 +58,10 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
         <div className="flex gap-2">
           <SelectBox
             defaultValue={filter.languageId}
-            options={
-              languageManagementList.length
-                ? [{ language: "All", id: -1 }, ...languageManagementList].map((i) => ({
-                    label: i.language,
-                    value: i.id,
-                  }))
-                : []
-            }
+            options={[
+              { label: "All", value: -1 },
+              ...languagesSuport.map((item) => ({ label: item.name, value: item.name })),
+            ]}
             onChange={(value) => onChangeFilters?.(value, "languageId")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"
