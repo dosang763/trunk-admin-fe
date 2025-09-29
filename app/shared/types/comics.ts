@@ -11,6 +11,16 @@ export interface IComicsDisplay {
   // New
   itemNew?: true;
   error?: string;
+  // Saction
+  title?: string;
+  description?: string;
+  imagePc?: string;
+  imageMobile?: string;
+  author?: string;
+  isAdult?: boolean;
+  viewCount?: number;
+  likeCount?: number;
+  contentGenreOrder?: number;
 }
 
 export interface Content {

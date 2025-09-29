@@ -4,6 +4,7 @@ import { UserContent } from "@/app/features/qaCustomerService/qaCustomerServiceA
 import moment from "moment";
 import { TTabelName } from "./MemberDetailsComponent";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
+import { getNameByCodeLanguage } from "@/app/constants/constant";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -11,6 +12,7 @@ interface Props {
 
 const UsageHistory = ({ handleClickView }: Props) => {
   const { memberDetail } = useAppSelector((state) => state.user);
+  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
 
   const columns: IGridColumn<UserContent>[] = [
     {
@@ -83,18 +85,14 @@ const UsageHistory = ({ handleClickView }: Props) => {
     {
       title: "Language",
       dataIndex: "language",
-      render: (_, item) => {
-        // const renderTextLanguage = (text: string) => {
-        //   switch (text) {
-        //     case "en":
-        //       return "English";
-        //     case "ko":
-        //       return "Korean";
-        //     default:
-        //       return text;
-        //   }
-        // };
-        return <>{item?.language || ""}</>;
+
+      render(value) {
+        if (!value) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSuport, value.toString())}
+          </span>
+        );
       },
     },
     {

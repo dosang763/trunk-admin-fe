@@ -1,15 +1,16 @@
+import { ROLE_ADMIN, STATUS } from "@/app/utils/enum";
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { TActionStage } from "../../classes/API";
 import menuManagementAPI, {
   IMenu,
   TAdminInfo,
+  TLanguageSupportData,
   TMenuAllowAdminAccessData,
   TMenuManagementRequest,
   TStatusMenu,
   TStatusMenuRequest,
   TUpdateRoleAdminRequest,
 } from "./menuManagementAPI";
-import { TActionStage } from "../../classes/API";
-import { ROLE_ADMIN, STATUS } from "@/app/utils/enum";
 
 export type TStatus = "inactive" | "active";
 
@@ -53,6 +54,7 @@ export type TMenuManagementState = {
   adminRole: ROLE_ADMIN;
   bMenuUpdating?: TActionStage;
   isLoadingMenu?: TActionStage;
+  languagesSuport: TLanguageSupportData[];
 };
 
 const initialState: TMenuManagementState = {
@@ -62,6 +64,7 @@ const initialState: TMenuManagementState = {
   adminInfo: null,
   adminRole: ROLE_ADMIN.ADMIN,
   isLoadingMenu: "pending",
+  languagesSuport: [],
 };
 
 const fetchMenuManagement = createAsyncThunk("get/admin-menu-management", async () => {
@@ -116,6 +119,11 @@ const fetchMenuAllowAdminAccess = createAsyncThunk(
     return res.data;
   }
 );
+
+const fetLanguagesSupport = createAsyncThunk("get/languages", async () => {
+  const res = await menuManagementAPI.fetLanguagesSupport({});
+  return res.data.data;
+});
 
 const _setStatusMenu: CaseReducer<TMenuManagementState, PayloadAction<number>> = (
   state,
@@ -255,6 +263,13 @@ const menuManagementSlice = createSlice({
       .addCase(fetchMenuAllowAdminAccess.rejected, (state) => {
         state.isLoadingMenu = "rejected";
       });
+
+    builder
+      .addCase(fetLanguagesSupport.fulfilled, (state, action) => {
+        state.languagesSuport = action.payload;
+      })
+      .addCase(fetLanguagesSupport.pending, () => {})
+      .addCase(fetLanguagesSupport.rejected, () => {});
   },
 });
 
@@ -268,6 +283,7 @@ export const menuManagementAsyncActions = {
 
   updateMenuManagement,
   fetchMenuAllowAdminAccess,
+  fetLanguagesSupport,
 };
 
 export default menuManagementSlice.reducer;

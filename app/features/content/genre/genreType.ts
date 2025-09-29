@@ -21,7 +21,30 @@ export interface GenreInfo {
   name: string;
 }
 
+export interface ContentSaction {
+  id: number;
+  title: string;
+  description: string;
+  imagePc: string;
+  imageMobile: string;
+  author: string;
+  isAdult: boolean;
+  viewCount: number;
+  likeCount: number;
+  contentGenreOrder: number;
+}
+
+export type DataSactionItem = {
+  id: number;
+  name: string;
+  type: "display" | string; // nếu bạn chỉ có "display" thì có thể để union hẹp
+  order: number;
+  contentCount: number;
+  contents: ContentSaction[];
+};
+
 export type TGenreResponse = IResponseData<GenreInfo[]>;
+export type TGenreContentResponse = IResponseData<DataSactionItem[]>;
 
 export type GetGenresRequest = {
   type?: string;
@@ -48,4 +71,11 @@ export type GenresUpdateResponse = {
 export type GenresDeleteResponse = {
   status: number;
   data: boolean;
+};
+
+export type GenreContentRequest = {
+  limit: number;
+  type: string;
+  genreIds?: number[];
+  genreId?: number;
 };

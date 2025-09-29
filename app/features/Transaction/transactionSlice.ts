@@ -7,12 +7,12 @@ import { IPaymentData, TPaymentHistoryListRequest } from "./types";
 export interface IPaymentHistoryFilterParams {
   startDate: string;
   endDate: string;
-  purchaseType: PURCHASE_TYPE | "All";
-  productType: PRODUCT_TYPE | "All";
-  platform: PLATFORM | "All";
-  paymentType: PAYMENT_TYPE | "All";
-  language: "All" | "Korean" | "English";
-  paymentStatus: "All" | "Normal" | "Cancelled";
+  purchaseType: PURCHASE_TYPE | "all";
+  productType: PRODUCT_TYPE | "all";
+  platform: PLATFORM | "all";
+  paymentType: PAYMENT_TYPE | "all";
+  language: string;
+  paymentStatus: "all" | "Normal" | "Cancelled";
   page: number;
   limit: number;
   total: number;
@@ -34,12 +34,12 @@ const initialState: TTransactionState = {
   paymentHistoryFilter: {
     startDate: "",
     endDate: "",
-    purchaseType: "All",
-    productType: "All",
-    platform: "All",
-    paymentType: "All",
-    language: "All",
-    paymentStatus: "All",
+    purchaseType: "all",
+    productType: "all",
+    platform: "all",
+    paymentType: "all",
+    language: "all",
+    paymentStatus: "all",
     search: "",
     searchBy: SEARCH_BY.ID,
     page: 1,

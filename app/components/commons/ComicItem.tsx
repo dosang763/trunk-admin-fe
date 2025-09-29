@@ -1,7 +1,6 @@
 import { DraggableAttributes } from "@dnd-kit/core";
 import { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
 import { IComicsDisplay } from "../../shared/types/comics";
-import { ComicUtils } from "../../utils/comic";
 import CloseIcon from "../icons/CloseIcon";
 
 const sizesCard = {
@@ -28,9 +27,15 @@ export interface ComicsItemProps extends IComicsDisplay {
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
   const {
-    content: { imageMobile, imagePc, title } = { imageMobile: "", imagePc: "", title: "" },
+    content: { imageMobile, imagePc, title, description } = {
+      imageMobile: "",
+      imagePc: "",
+      title: "",
+      description: "",
+    },
     itemNew,
   } = item;
+
   if (itemNew)
     return (
       <div className="relative bg-white rounded-[10px] overflow-hidden w-[228px] h-[415px] flex items-center justify-center shadow-md">
@@ -56,7 +61,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
       <img
-        src={imagePc || imageMobile}
+        src={imagePc || imageMobile || item.imagePc || item.imageMobile}
         alt={title}
         className={"w-[228px] h-[324px]"}
         {...listeners}
@@ -74,15 +79,13 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       )}
       {/* Info */}
       <div className="p-[15px] flex flex-col gap-[5px] self-stretch relative w-full" {...listeners}>
-        <p className="font-semibold leading-[21px] text-base text-black/90 h-[38px] line-clamp-1 text-ellipsis !inline-block">
-          {title}
+        <p className="font-semibold leading-[21px] text-base text-black/90 h-[22px] line-clamp-1 text-ellipsis !inline-block">
+          {title || item.title}
         </p>
         <div className="flex justify-between items-start self-stretch relative w-full bg-transparent">
-          <div className="flex gap-2.5 items-start relative bg-transparent">
-            <small
-              className={"font-medium leading-[18px] text-sm " + ComicUtils.getColorGenre(title)}
-            >
-              {title}
+          <div className="flex gap-2.5 items-start relative bg-transparent h-[34px]">
+            <small className={"font-medium leading-[18px] text-sm text-black/60"}>
+              {description || item.description}
             </small>
           </div>
           {/* {dataStatistic && (

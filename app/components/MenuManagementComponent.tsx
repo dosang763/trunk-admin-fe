@@ -28,7 +28,6 @@ const MenuManagementComponent = () => {
     return statusMenu.length === menuActive.length;
   }, [statusMenu, menuActive]);
   const { adminId, role } = router.query;
-  console.log(menuActive, menuManagement, selectAll);
 
   const handleChangeChecked = useCallback(
     (menuId: number) => {
@@ -64,8 +63,10 @@ const MenuManagementComponent = () => {
     dispatch(menuManagementAsyncActions.fetchStatusMenuById(Number(adminId)));
     dispatch(menuManagementAsyncActions.fetchAdminInfoById(Number(adminId)));
 
-    if (user?.id && Number(adminId) === user?.id)
+    if (user?.id && Number(adminId) === user?.id) {
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+      dispatch(menuManagementAsyncActions.fetLanguagesSupport());
+    }
   }, [dispatch, menuManagement, adminId, statusMenu, adminInfo, adminRole]);
 
   const handleChangeAdminRole = useCallback(

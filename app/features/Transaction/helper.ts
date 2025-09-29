@@ -8,10 +8,10 @@ import {
   SEARCH_BY,
 } from "@/app/utils/enum";
 
-export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "All" | PURCHASE_TYPE })[] = [
+export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PURCHASE_TYPE })[] = [
   {
     label: "All",
-    value: "All",
+    value: "all",
   },
   {
     label: "First Purchase",
@@ -22,10 +22,10 @@ export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "All" | PUR
     value: PURCHASE_TYPE.RE_PURCHASE,
   },
 ];
-export const productTypeOptions: (Omit<TOption, "value"> & { value: "All" | PRODUCT_TYPE })[] = [
+export const productTypeOptions: (Omit<TOption, "value"> & { value: "all" | PRODUCT_TYPE })[] = [
   {
     label: "All",
-    value: "All",
+    value: "all",
   },
   {
     label: "Subscription",
@@ -36,10 +36,10 @@ export const productTypeOptions: (Omit<TOption, "value"> & { value: "All" | PROD
     value: PRODUCT_TYPE.COIN,
   },
 ];
-export const platformOptions: (Omit<TOption, "value"> & { value: "All" | PLATFORM })[] = [
+export const platformOptions: (Omit<TOption, "value"> & { value: "all" | PLATFORM })[] = [
   {
     label: "All",
-    value: "All",
+    value: "all",
   },
   {
     label: "Mobile",
@@ -50,36 +50,35 @@ export const platformOptions: (Omit<TOption, "value"> & { value: "All" | PLATFOR
     value: PLATFORM.PC,
   },
 ];
-export const paymentTypeOptions: (Omit<TOption, "value"> & { value: "All" | PAYMENT_TYPE })[] = [
+export const paymentTypeOptions: (Omit<TOption, "value"> & { value: "all" | PAYMENT_TYPE })[] = [
   {
     label: "All",
-    value: "All",
+    value: "all",
   },
   {
     label: "Credit Card",
     value: PAYMENT_TYPE.CREDIT_CARD,
   },
 ];
-export const languageOptions: (Omit<TOption, "value"> & { value: "All" | "Korean" | "English" })[] =
+export const languageOptions: (Omit<TOption, "value"> & { value: "all" | "ko" | "en" })[] = [
+  {
+    label: "All",
+    value: "all",
+  },
+  {
+    label: "Korean",
+    value: "ko",
+  },
+  {
+    label: "English",
+    value: "en",
+  },
+];
+export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PAYMENT_STATUS })[] =
   [
     {
       label: "All",
-      value: "All",
-    },
-    {
-      label: "Korean",
-      value: "Korean",
-    },
-    {
-      label: "English",
-      value: "English",
-    },
-  ];
-export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "All" | PAYMENT_STATUS })[] =
-  [
-    {
-      label: "All",
-      value: "All",
+      value: "all",
     },
     {
       label: "Normal",
@@ -90,7 +89,7 @@ export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "All" | PA
       value: PAYMENT_STATUS.CANCELLED,
     },
   ];
-export const searchByOptions: (Omit<TOption, "value"> & { value: "All" | SEARCH_BY })[] = [
+export const searchByOptions: (Omit<TOption, "value"> & { value: "all" | SEARCH_BY })[] = [
   {
     label: "ID",
     value: SEARCH_BY.ID,

@@ -1,11 +1,11 @@
 import moment from "moment";
-import React, { BaseHTMLAttributes, useCallback, useEffect, useState } from "react";
+import React, { BaseHTMLAttributes, useCallback, useEffect, useMemo, useState } from "react";
 import comicApi from "../../features/content/comic/comicApi";
-import { ComicFilter } from "../../features/content/comic/comicSlice";
-import { ComicItem } from "../../features/content/comic/comicType";
+import { comicAsyncActions, ComicFilter } from "../../features/content/comic/comicSlice";
+import { ComicItem, TClassificationItem } from "../../features/content/comic/comicType";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
-import { useAppDispatch } from "../../hooks/common";
+import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { shortenString } from "../../utils/format";
 import { Button } from "../bases/Button";
 import { Input } from "../bases/Input";
@@ -13,7 +13,7 @@ import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
 import AppTextWithTooltip from "../bases/AppTextWithTooltip";
-
+import { dayOptions } from "../pages/comics-management/helper";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -38,6 +38,7 @@ const _filterDefault: ComicFilter = {
   author: "",
   searchBy: "title",
   isComicRelease: true,
+  genre: undefined,
 };
 
 export default function ModalSearchComics({
@@ -47,6 +48,8 @@ export default function ModalSearchComics({
   onSave,
 }: ModalSearchComicsProps): React.ReactElement {
   const dispatch = useAppDispatch();
+  const { genres } = useAppSelector((state) => state.genre);
+  const { classifications } = useAppSelector((state) => state.comic);
   const [loading, setLoading] = useState<boolean>(true);
   const [comics, setComics] = useState<ComicItem[]>([]);
   const [comicsSelected, setComicsSelected] = useState<ComicItem[]>([]);
@@ -60,12 +63,22 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
+  const genreOptions = useMemo(() => {
+    return [
+      { label: "Genre", value: 0 },
+      ...genres.map((genre) => ({
+        label: genre.name,
+        value: genre.id,
+      })),
+    ];
+  }, [genres]);
+
   const handleOnClickConfirmButton = useCallback(async () => {
     onSave?.(
       comicsSelected.map((v) => ({
         id: v.id,
         content: { id: v.id, imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
-        genre: { name: v.genre.title },
+        genre: { name: v.title },
       }))
     );
     dispatch(modalSliceActions.shiftFromQueue());
@@ -74,6 +87,14 @@ export default function ModalSearchComics({
   const handleOnClickCancelButton = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());
   }, [dispatch]);
+
+  const fetchClassification = useCallback(() => {
+    dispatch(comicAsyncActions.getClassificationList());
+  }, [dispatch]);
+
+  useEffect(() => {
+    fetchClassification();
+  }, [fetchClassification]);
 
   const columns: Array<IColumn<ComicItem>> = [
     {
@@ -203,11 +224,41 @@ export default function ModalSearchComics({
           <div className="text-sm w-1/12">Search</div>
           <div className="flex gap-2">
             <SelectBox
+              defaultValue={searchFilterDraft.genre}
+              options={genreOptions}
+              onChange={(value) => setSearchFilterDraft((f) => ({ ...f, genre: Number(value) }))}
+              customClassName="text-[14px] w-[200px]"
+              placeholder="Genre"
+            />
+
+            <SelectBox
+              defaultValue={searchFilterDraft.classification}
+              options={classifications.map((classification: TClassificationItem) => ({
+                label: classification.value,
+                value: classification.id,
+              }))}
+              onChange={(value) =>
+                setSearchFilterDraft((f) => ({ ...f, classification: value as any }))
+              }
+              customClassName="text-[14px] w-[200px]"
+              placeholder="Classification"
+            />
+
+            <SelectBox
+              defaultValue={searchFilterDraft.day}
+              options={dayOptions}
+              onChange={(value) => setSearchFilterDraft((f) => ({ ...f, day: value as any }))}
+              customClassName="text-[14px] w-[200px]"
+              placeholder="Day"
+            />
+
+            <SelectBox
               defaultValue={searchFilterDraft.searchBy}
               options={searchOptions}
               onChange={(value) => setSearchFilterDraft((f) => ({ ...f, searchBy: value as any }))}
               customClassName="text-[14px] !min-w-[200px]"
             />
+
             <Input
               className="input-sm input-border input-date text-[14px] min-w-[200px]"
               value={searchFilterDraft.search}

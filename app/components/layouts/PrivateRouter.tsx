@@ -28,6 +28,7 @@ const PrivateRouter = ({ children }: PrivateRouterProps) => {
   useEffect(() => {
     if (user?.id && token && menuAllowAdminAccess && menuAllowAdminAccess.length === 0) {
       dispatch(menuManagementAsyncActions.fetchMenuAllowAdminAccess(`${user.id}`));
+      dispatch(menuManagementAsyncActions.fetLanguagesSupport());
     }
     if (user?.id && token) {
       // dispatch(mintingPolicyConfigurationAsyncActions.fetchInformation());
