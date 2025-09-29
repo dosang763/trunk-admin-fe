@@ -7,7 +7,6 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import { Button } from "../../bases/Button";
 import FormGrid from "../../commons/FormGrid";
 import LanguageField from "./field-controller/LanguageField";
-import { languageManagementAsyncActions } from "@/app/features/admin/languageManagementSlice";
 import GenresField from "./field-controller/GenresField";
 import AuthorsField from "./field-controller/AuthorsField";
 import ClassificationField from "./field-controller/ClassificationField";
@@ -23,6 +22,7 @@ import ExclusivenessField from "./field-controller/ExclusivenessField";
 import FifteenField from "./field-controller/FifteenField";
 import GenresField2 from "./field-controller/GenresField2";
 import moment from "moment";
+import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
 
 interface Props {
   comic?: ComicItem;
@@ -275,7 +275,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   useEffect(() => {
     dispatch(getGenres({ type: "content" }));
     dispatch(authorAsyncActions.getAllAuthors());
-    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+    dispatch(menuManagementAsyncActions.fetLanguagesSupport());
   }, [dispatch]);
 
   return (

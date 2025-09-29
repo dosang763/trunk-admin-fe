@@ -21,8 +21,6 @@ const SubscriptionManagement = () => {
     dispatch(subscriptionAsyncActions.getSubscriptionList());
   }, [dispatch]);
 
-  console.log(languageDisplay);
-
   return (
     <>
       <DefaultHeader title="Admin > System Configuration > Subscription" />
