@@ -143,7 +143,7 @@ const SearchFilter = ({
           defaultValue={filter.language}
           options={languageOptions}
           onChange={(value) =>
-            onChangeFilters?.({ language: value as "All" | "Korean" | "English" })
+            onChangeFilters?.({ language: value as "all" | "Korean" | "English" })
           }
           customClassName="text-[14px] w-auto"
         />
