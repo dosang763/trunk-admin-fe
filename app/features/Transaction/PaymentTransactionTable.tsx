@@ -110,7 +110,7 @@ const PaymentTransactionTable = () => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "transactionId",
+      dataIndex: "providerOrderId",
     },
     {
       title: "Payment Status",

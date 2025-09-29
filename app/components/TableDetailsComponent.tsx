@@ -1072,7 +1072,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "transactionId",
+      dataIndex: "providerOrderId",
     },
     {
       title: "Payment Status",

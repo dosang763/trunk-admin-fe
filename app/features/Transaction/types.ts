@@ -24,7 +24,7 @@ export interface IPaymentData {
   paymentType: string;
   language: string;
   paymentIp: string;
-  transactionId: string;
+  providerOrderId: string;
   paymentStatus: string;
   userId: number;
 }

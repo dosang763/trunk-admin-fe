@@ -56,7 +56,7 @@ const useTransaction = () => {
               case SEARCH_BY.PURCHASE_IP:
                 return item.paymentIp || null;
               case SEARCH_BY.TRANSACTION_ID:
-                return item.transactionId || null;
+                return item.providerOrderId || null;
               default:
                 return null;
             }
