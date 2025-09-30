@@ -19,7 +19,7 @@ interface ISearchFilter {
 
 const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   const genreOptions = useMemo(() => {
     return [
@@ -57,12 +57,12 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
         <div className="text-sm w-1/12">Filter</div>
         <div className="flex gap-2">
           <SelectBox
-            defaultValue={filter.languageId}
+            defaultValue={filter.language}
             options={[
               { label: "All", value: -1 },
-              ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
-            onChange={(value) => onChangeFilters?.(value, "languageId")}
+            onChange={(value) => onChangeFilters?.(value, "language")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"
           />
@@ -123,7 +123,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             min={fromDatePicker.minDate}
             max={fromDatePicker.maxDate}
             onChange={(e) => onChangeFilters?.(e.target.value, "fromTime")}
-            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+          // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
           />
           <Input
             type="date"
@@ -132,7 +132,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             min={toDatePicker.minDate}
             max={toDatePicker.maxDate}
             onChange={(e) => onChangeFilters?.(e.target.value, "toTime")}
-            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+          // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
           />
         </div>
       </div>

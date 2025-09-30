@@ -20,7 +20,7 @@ const SearchFilterRanking = () => {
     fetchContentStatRankingList,
   } = useStatistics();
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { genres, fetchGenreList } = useGenre();
 
   const genreOptions = useMemo(() => {
@@ -143,7 +143,7 @@ const SearchFilterRanking = () => {
             defaultValue={filter.language}
             options={[
               { label: "All", value: -1 },
-              ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
             ]}
             onChange={(value) => updateRankingFilter?.({ language: value as number })}
             customClassName="text-[14px] w-[200px]"

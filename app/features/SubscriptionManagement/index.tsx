@@ -10,12 +10,12 @@ const SubscriptionManagement = () => {
   const dispatch = useAppDispatch();
   const { languageSelected, setLanguageSelected } = useSubscription();
 
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   const languageDisplay = useMemo(() => {
-    if (languageSelected === defaultLanguageSelected) return languagesSuport;
-    return languagesSuport.filter((i) => i.id === languageSelected);
-  }, [languagesSuport, languageSelected, defaultLanguageSelected]);
+    if (languageSelected === defaultLanguageSelected) return languagesSupport;
+    return languagesSupport.filter((i) => i.id === languageSelected);
+  }, [languagesSupport, languageSelected, defaultLanguageSelected]);
 
   useEffect(() => {
     dispatch(subscriptionAsyncActions.getSubscriptionList());
@@ -30,7 +30,7 @@ const SubscriptionManagement = () => {
             defaultValue={languageSelected}
             options={[
               { label: "All", value: -1 },
-              ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
             ]}
             onChange={(value) => setLanguageSelected(value as number)}
             customClassName="text-[14px] !w-[200px]"

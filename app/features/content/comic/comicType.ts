@@ -189,7 +189,7 @@ export type TComicResponse = IResponseData<
 >;
 
 export interface ComicParams extends TRequestPage {
-  languageId?: number;
+  language?: string;
   status?: "" | STATUS;
   genre?: number;
   classification?: number;

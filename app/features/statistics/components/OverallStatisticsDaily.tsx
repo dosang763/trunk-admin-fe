@@ -16,7 +16,7 @@ import { useAppSelector } from "@/app/hooks/common";
 
 const OverallStatisticsDaily = () => {
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { userStatList, userStatsFilter, fetchUserStatsDaily, updateUserDailyFilter } =
     useStatistics();
   const handleSearch = useCallback(
@@ -406,7 +406,7 @@ const OverallStatisticsDaily = () => {
           defaultValue={userStatsFilter.language}
           options={[
             { label: "All", value: "" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"

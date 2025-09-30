@@ -11,7 +11,7 @@ interface Props {
 
 const PurchaseInfo = ({ handleClickView }: Props) => {
   const { memberDetail } = useAppSelector((state) => state.user);
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
@@ -69,7 +69,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
         if (!value) return "";
         return (
           <span className="capitalize">
-            {getNameByCodeLanguage(languagesSuport, value.toString())}
+            {getNameByCodeLanguage(languagesSupport, value.toString())}
           </span>
         );
       },

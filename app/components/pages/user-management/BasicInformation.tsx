@@ -16,7 +16,7 @@ const BasicInformation = ({
   handleClickUserPartnerID,
   handleClickLoginCount,
 }: BasicInformationProps) => {
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   return (
     <div className="flex flex-col w-full">
@@ -42,7 +42,7 @@ const BasicInformation = ({
             Language
           </div>
           <div className="self-center text-center cursor-pointer">
-            {getNameByCodeLanguage(languagesSuport, memberDetail?.language.toString())}
+            {getNameByCodeLanguage(languagesSupport, memberDetail?.language.toString())}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             REF
@@ -76,7 +76,7 @@ const BasicInformation = ({
           </div>
           <div
             className="self-center text-center cursor-pointer"
-            // onClick={handleClickWalletIntegrationTime}
+          // onClick={handleClickWalletIntegrationTime}
           >
             {memberDetail?.recentPaymentMethod || "-"}
           </div>
@@ -88,8 +88,8 @@ const BasicInformation = ({
           <div className="self-center text-center">
             {memberDetail?.sessions[0]?.lastUpdateTimestamp
               ? moment(Number(memberDetail?.sessions[0]?.lastUpdateTimestamp)).format(
-                  "YYYY-MM-DD HH:mm:ss"
-                )
+                "YYYY-MM-DD HH:mm:ss"
+              )
               : "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">

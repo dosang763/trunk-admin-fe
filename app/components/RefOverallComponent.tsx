@@ -18,7 +18,7 @@ const RefOverallComponent = () => {
   const dispatch = useAppDispatch();
   const { refList, filters, currentRef } = useAppSelector((state) => state.refOverall);
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   const [isSearching, setIsSearching] = useState(false);
   const router = useRouter();
@@ -511,7 +511,7 @@ const RefOverallComponent = () => {
           defaultValue={filters.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => handleChangeFilter(value.toString(), "languageCode")}
           customClassName="text-[14px] w-[200px]"

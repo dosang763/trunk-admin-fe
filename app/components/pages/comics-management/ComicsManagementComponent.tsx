@@ -62,7 +62,7 @@ const ComicsManagementComponent = () => {
       classification: searchFilter.classification,
       status: searchFilter.status,
       genre: searchFilter.genre,
-      languageId: searchFilter.languageId,
+      language: searchFilter.language,
       authorPaymentFormat: searchFilter.authorPaymentFormat,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);

@@ -57,7 +57,7 @@ export type ComicFilter = {
   page: number;
   limit: number;
 
-  languageId?: number;
+  language?: string;
   status?: "" | STATUS;
   genre?: number;
   classification?: number;
@@ -100,7 +100,7 @@ const initialState: ComicState = {
   searchFilter: {
     page: 1,
     limit: 10,
-    languageId: undefined,
+    language: "",
     // landingSite: EWebtoonLandingSiteFilter.ALL,
     status: "",
     genre: undefined,

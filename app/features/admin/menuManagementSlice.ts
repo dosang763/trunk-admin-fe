@@ -54,7 +54,7 @@ export type TMenuManagementState = {
   adminRole: ROLE_ADMIN;
   bMenuUpdating?: TActionStage;
   isLoadingMenu?: TActionStage;
-  languagesSuport: TLanguageSupportData[];
+  languagesSupport: TLanguageSupportData[];
 };
 
 const initialState: TMenuManagementState = {
@@ -64,7 +64,7 @@ const initialState: TMenuManagementState = {
   adminInfo: null,
   adminRole: ROLE_ADMIN.ADMIN,
   isLoadingMenu: "pending",
-  languagesSuport: [],
+  languagesSupport: [],
 };
 
 const fetchMenuManagement = createAsyncThunk("get/admin-menu-management", async () => {
@@ -266,7 +266,7 @@ const menuManagementSlice = createSlice({
 
     builder
       .addCase(fetLanguagesSupport.fulfilled, (state, action) => {
-        state.languagesSuport = action.payload;
+        state.languagesSupport = action.payload;
       })
       .addCase(fetLanguagesSupport.pending, () => {})
       .addCase(fetLanguagesSupport.rejected, () => {});

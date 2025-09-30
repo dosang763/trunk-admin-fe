@@ -8,7 +8,7 @@ interface LanguageFieldProps {
   control: Control<ComicForm>;
 }
 const LanguageField = ({ name, control }: LanguageFieldProps) => {
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   return (
     <Controller
@@ -19,7 +19,7 @@ const LanguageField = ({ name, control }: LanguageFieldProps) => {
         <>
           <SelectBox
             {...rest}
-            options={languagesSuport.map((i) => ({ label: i.name, value: i.id }))}
+            options={languagesSupport.map((i) => ({ label: i.name, value: i.id }))}
             customClassName="text-[14px] w-full"
             placeholder="Language"
             value={value as string}

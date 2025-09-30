@@ -16,7 +16,7 @@ const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
   const { getLanguage } = useLanguage();
 
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   const [errorMsg] = useState<string>("");
 
@@ -209,7 +209,7 @@ const UsageStats = () => {
           defaultValue={usageStatsFilter.language}
           options={[
             { label: "All", value: -1 },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => updateFilter?.({ language: value as number })}
           customClassName="text-[14px] w-[200px]"
@@ -225,7 +225,7 @@ const UsageStats = () => {
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+        // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

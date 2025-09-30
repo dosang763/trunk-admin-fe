@@ -17,7 +17,7 @@ const PaymentTransactionTable = () => {
     onHandleChangePage,
     onHandleChangePerPage,
   } = useTransaction();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const columns: IColumn<IPaymentData>[] = [
     {
       title: "No",
@@ -99,7 +99,7 @@ const PaymentTransactionTable = () => {
         if (!value) return "";
         return (
           <span className="capitalize">
-            {getNameByCodeLanguage(languagesSuport, value.toString())}
+            {getNameByCodeLanguage(languagesSupport, value.toString())}
           </span>
         );
       },

@@ -19,7 +19,7 @@ const RefOverallMonthly = () => {
   );
   const [isSearching, setIsSearching] = useState(false);
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
 
   const getDataBaseOnDate = useCallback(() => {
@@ -623,7 +623,7 @@ const RefOverallMonthly = () => {
           defaultValue={filtersMonthly.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");

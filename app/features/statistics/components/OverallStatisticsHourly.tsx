@@ -23,7 +23,7 @@ const OverallStatisticsHourly = () => {
   } = useStatistics();
 
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const userStatHourlyListSort = useMemo(() => {
     if (userStatHourlyList?.length === 0) return [];
     return [...userStatHourlyList].sort((a, b) => b.hour - a.hour);
@@ -380,7 +380,7 @@ const OverallStatisticsHourly = () => {
           defaultValue={userStatsHourlyFilter.language}
           options={[
             { label: "All", value: "" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => updateUserHourlyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"

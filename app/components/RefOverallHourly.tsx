@@ -17,7 +17,7 @@ const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
   const { getLanguage } = useLanguage();
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
 
   const handleSearch = useCallback(() => {
@@ -108,11 +108,10 @@ const RefOverallHourly = () => {
           onMouseEnter={() => setIndexHovered(index)}
           onMouseLeave={() => setIndexHovered(-1)}
         >
-          {`${
-            addFloatNumber
+          {`${addFloatNumber
               ? shortenString((+text).toFixed(2).toString(), 10, true)
               : shortenString(formatIntBalance(text as string), 10, true)
-          }`}
+            }`}
         </td>
       );
     },
@@ -632,7 +631,7 @@ const RefOverallHourly = () => {
           defaultValue={filtersHourly.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");
@@ -650,7 +649,7 @@ const RefOverallHourly = () => {
           to={filtersHourly.to}
           customClass={"justify-start"}
           arrowForDate={true}
-          // noValidateToCurrent={true}
+        // noValidateToCurrent={true}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search
