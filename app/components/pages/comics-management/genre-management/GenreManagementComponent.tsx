@@ -62,7 +62,11 @@ const GenreManagementComponent = () => {
         setGenreError(`This genre is the same as the one in line ${genres.indexOf(checkName) + 1}`);
         return;
       }
-      const res = await genreApi.createGenre({ name: genreNewName });
+      const res = await genreApi.createGenre({
+        name: genreNewName,
+        lightColor,
+        darkColor,
+      });
       if (res.status === 201) {
         dispatch(
           toastMessageActions.addToastMessage({
@@ -72,6 +76,8 @@ const GenreManagementComponent = () => {
         );
         setIsCreatingNewGenre(false);
         setGenreName("");
+        setLightColor("#999999");
+        setDarkColor("#999999");
         dispatch(getGenres({}));
       }
     } catch {
@@ -82,7 +88,7 @@ const GenreManagementComponent = () => {
         })
       );
     }
-  }, [dispatch, genreName]);
+  }, [dispatch, genreName, lightColor, darkColor]);
 
   const handleUpdateGenres = useCallback(async () => {
     await dispatch(
@@ -160,7 +166,17 @@ const GenreManagementComponent = () => {
       key="Genres"
       title="Genres"
       item={
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col">
+          {/* Header for Light/Dark columns */}
+          <li className="py-0 mb-2">
+            <div className="flex items-center gap-2 text-sm text-[#171717]/70">
+              <div className="w-[220px] md:w-[320px]" />
+              <div className="w-[100px] md:w-[140px] mr-4 md:mr-6 font-semibold text-black">Light</div>
+              <div className="w-[100px] md:w-[140px] font-semibold text-black">Dark</div>
+              <div className="w-[28px]" />
+              <div className="w-[28px]" />
+            </div>
+          </li>
           <DragDropContext
             onDragEnd={function (result) {
               if (!result.destination) {
@@ -178,7 +194,7 @@ const GenreManagementComponent = () => {
                   {...provided.droppableProps}
                   ref={provided.innerRef}
                   style={{
-                    maxWidth: "50%",
+                    maxWidth: "100%",
                   }}
                 >
                   {genres.map((item, index) => (
@@ -190,7 +206,7 @@ const GenreManagementComponent = () => {
                     >
                       {(provided) => (
                         <li
-                          className="py-1"
+                          className="py-0"
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           {...provided.dragHandleProps}
@@ -199,12 +215,47 @@ const GenreManagementComponent = () => {
                             <div
                               className={cn(
                                 isCreatingNewGenre ? "cursor-text" : "cursor-grab",
-                                "flex-1"
+                                "w-[220px] md:w-[320px]"
                               )}
                             >
                               {index + 1}. {item.name}
                             </div>
-                            <div className="opacity-30">
+                            {/* Light column */}
+                            <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30 mr-4 md:mr-6">
+                              <div className="w-[32px] md:w-[32px] h-full bg-white flex items-center justify-center">
+                                <span
+                                  className="inline-block w-3.5 h-3.5 rounded-full"
+                                  style={{ backgroundColor: item.lightColor || "transparent" }}
+                                />
+                              </div>
+                              <div className="flex-1 h-full flex items-center px-2">
+                                <input
+                                  type="text"
+                                  className="w-full outline-none"
+                                  value={item.lightColor || ""}
+                                  readOnly
+                                />
+                              </div>
+                            </div>
+                            {/* Dark column */}
+                            <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30">
+                              <div className="w-[32px] md:w-[32px] h-full bg-[#171717] flex items-center justify-center">
+                                <span
+                                  className="inline-block w-3.5 h-3.5 rounded-full"
+                                  style={{ backgroundColor: item.darkColor || "transparent" }}
+                                />
+                              </div>
+                              <div className="flex-1 h-full flex items-center px-2">
+                                <input
+                                  type="text"
+                                  className="w-full outline-none"
+                                  value={item.darkColor || ""}
+                                  readOnly
+                                />
+                              </div>
+                            </div>
+                            <div className="w-[28px]" />
+                            <div className="opacity-30 w-[28px] flex justify-center">
                               <div
                                 className="w-5 cursor-pointer"
                                 onClick={() => handleOpenDeleteGenreConfirmModal(item.id)}
@@ -224,61 +275,68 @@ const GenreManagementComponent = () => {
           </DragDropContext>
 
           {isCreatingNewGenre && (
-            <li className="flex flex-col gap-3 border p-3 rounded-md">
-              {/* Input tên genre */}
-              <div className="flex items-center gap-2">
+            <li className="flex items-center gap-2 mt-4 ">
+              <div className="w-[220px] md:w-[320px] flex">
                 <Input
                   className={cn(
-                    "input-border rounded-xl px-3 w-full",
+                    "input-border rounded-xl px-3 w-[180px] md:w-[260px]",
                     genreError && "!border-red-400"
                   )}
                   value={genreName}
                   onChange={handleChangeGenreName}
                   placeholder="Enter genre name"
                 />
-                <div className="flex gap-2 opacity-30">
-                  <div className="w-5 cursor-pointer" onClick={handleCreateGenre}>
-                    <PlusIcon className="fill-[#171717] !w-auto" />
-                  </div>
-                  <div className="w-5 cursor-pointer" onClick={handleCancelCreateNewGenre}>
-                    <DeleteIcon className="fill-[#171717] !w-auto" />
-                  </div>
+              </div>
+
+              {/* Light inline - rectangle design */}
+              <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30 mr-4 md:mr-6">
+                <div className="relative w-[32px] md:w-[32px] h-full bg-white flex items-center justify-center">
+                  <span
+                    className="inline-block w-3.5 h-3.5 rounded-full"
+                    style={{ backgroundColor: lightColor || "transparent" }}
+                  />
+                  <input
+                    type="color"
+                    value={lightColor}
+                    onChange={(e) => setLightColor(e.target.value)}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                  />
+                </div>
+                <div className="flex-1 h-full flex items-center px-2">
+                  <input type="text" className="w-full outline-none" value={lightColor} readOnly />
                 </div>
               </div>
 
-              {/* Chọn màu Light */}
-              <div className="flex items-center gap-3">
-                <span className="w-20">Light:</span>
-                <input
-                  type="color"
-                  value={lightColor}
-                  onChange={(e) => setLightColor(e.target.value)}
-                  className="w-10 h-10 cursor-pointer border rounded"
-                />
-                <input
-                  type="text"
-                  className="input-border rounded-xl px-3 w-[120px]"
-                  value={lightColor}
-                  readOnly
-                />
+              {/* Dark inline - rectangle design */}
+              <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30">
+                <div className="relative w-[32px] md:w-[32px] h-full flex items-center justify-center">
+                  <span
+                    className="inline-block w-3.5 h-3.5 rounded-full"
+                    style={{ backgroundColor: darkColor || "transparent" }}
+                  />
+                  <input
+                    type="color"
+                    value={darkColor}
+                    onChange={(e) => setDarkColor(e.target.value)}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                  />
+                </div>
+                <div className="flex-1 h-full flex items-center px-2">
+                  <input type="text" className="w-full outline-none" value={darkColor} readOnly />
+                </div>
               </div>
 
-              {/* Chọn màu Dark */}
-              <div className="flex items-center gap-3">
-                <span className="w-20">Dark:</span>
-                <input
-                  type="color"
-                  value={darkColor}
-                  onChange={(e) => setDarkColor(e.target.value)}
-                  className="w-10 h-10 cursor-pointer border rounded"
-                />
-                <input
-                  type="text"
-                  className="input-border rounded-xl px-3 w-[120px]"
-                  value={darkColor}
-                  readOnly
-                />
-              </div>
+
+                <div className="w-[28px] flex justify-end opacity-30">
+                  <div className="w-5 cursor-pointer" onClick={handleCreateGenre}>
+                    <PlusIcon className="fill-[#171717] !w-auto" />
+                  </div>
+                </div>
+                <div className="w-[28px] flex justify-center opacity-30">
+                  <div className="w-5 cursor-pointer" onClick={handleCancelCreateNewGenre}>
+                    <DeleteIcon className="fill-[#171717] !w-auto" />
+                  </div>                
+                </div>
             </li>
           )}
 

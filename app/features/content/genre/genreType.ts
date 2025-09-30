@@ -19,6 +19,8 @@ export interface GenreInfo {
   deletedAt: string | null;
   isDefault?: boolean;
   name: string;
+  lightColor?: string | null;
+  darkColor?: string | null;
 }
 
 export interface ContentSaction {
@@ -52,6 +54,10 @@ export type GetGenresRequest = {
 
 export type GenreCreateRequest = {
   name: string;
+  type?: string;
+  order?: number;
+  lightColor?: string;
+  darkColor?: string;
 };
 
 export type GenresCreateResponse = {
