@@ -151,7 +151,7 @@ const _getNextEpisode: TRequest<TNextEpisode, number> = requestCreator<TNextEpis
           `${process.env.NEXT_PUBLIC_API_URL}/content-management/next-episode-number`,
           {
             params: {
-              comicId,
+              contentId: comicId,
             },
           }
         )
