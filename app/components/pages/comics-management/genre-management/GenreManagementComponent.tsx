@@ -29,8 +29,6 @@ const GenreManagementComponent = () => {
   const [isCreatingNewGenre, setIsCreatingNewGenre] = useState(false);
   const [genreName, setGenreName] = useState("");
   const [genreError, setGenreError] = useState("");
-  const [lightColor, setLightColor] = useState("#999999");
-  const [darkColor, setDarkColor] = useState("#999999");
 
   const handleCreateNewGenre = useCallback(() => {
     setIsCreatingNewGenre(true);
@@ -117,7 +115,7 @@ const GenreManagementComponent = () => {
   const handleDeleteGenre = useCallback(
     async (genreId: number) => {
       try {
-        const res = await genreApi.deleteGenres(Number(genreId));
+        const res = await genreApi.deleteGenres(genreId);
         if (res.status === 200) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -148,7 +146,7 @@ const GenreManagementComponent = () => {
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Are you sure want to delete this genre?",
-          onActionHandler: () => handleDeleteGenre(Number(genreId)),
+          onActionHandler: () => handleDeleteGenre(genreId),
         })
       );
     },
@@ -224,9 +222,8 @@ const GenreManagementComponent = () => {
           </DragDropContext>
 
           {isCreatingNewGenre && (
-            <li className="flex flex-col gap-3 border p-3 rounded-md">
-              {/* Input tên genre */}
-              <div className="flex items-center gap-2">
+            <li className="flex items-center gap-2">
+              <div className="flex-1">
                 <Input
                   className={cn(
                     "input-border rounded-xl px-3 w-full",
@@ -234,54 +231,19 @@ const GenreManagementComponent = () => {
                   )}
                   value={genreName}
                   onChange={handleChangeGenreName}
-                  placeholder="Enter genre name"
                 />
-                <div className="flex gap-2 opacity-30">
-                  <div className="w-5 cursor-pointer" onClick={handleCreateGenre}>
-                    <PlusIcon className="fill-[#171717] !w-auto" />
-                  </div>
-                  <div className="w-5 cursor-pointer" onClick={handleCancelCreateNewGenre}>
-                    <DeleteIcon className="fill-[#171717] !w-auto" />
-                  </div>
+              </div>
+
+              <div className="flex gap-2 opacity-30 flex-[2]">
+                <div className="w-5 cursor-pointer" onClick={handleCreateGenre}>
+                  <PlusIcon className="fill-[#171717] !w-auto" />
                 </div>
-              </div>
-
-              {/* Chọn màu Light */}
-              <div className="flex items-center gap-3">
-                <span className="w-20">Light:</span>
-                <input
-                  type="color"
-                  value={lightColor}
-                  onChange={(e) => setLightColor(e.target.value)}
-                  className="w-10 h-10 cursor-pointer border rounded"
-                />
-                <input
-                  type="text"
-                  className="input-border rounded-xl px-3 w-[120px]"
-                  value={lightColor}
-                  readOnly
-                />
-              </div>
-
-              {/* Chọn màu Dark */}
-              <div className="flex items-center gap-3">
-                <span className="w-20">Dark:</span>
-                <input
-                  type="color"
-                  value={darkColor}
-                  onChange={(e) => setDarkColor(e.target.value)}
-                  className="w-10 h-10 cursor-pointer border rounded"
-                />
-                <input
-                  type="text"
-                  className="input-border rounded-xl px-3 w-[120px]"
-                  value={darkColor}
-                  readOnly
-                />
+                <div className="w-5 cursor-pointer" onClick={handleCancelCreateNewGenre}>
+                  <DeleteIcon className="fill-[#171717] !w-auto" />
+                </div>
               </div>
             </li>
           )}
-
           <li>
             {isCreatingNewGenre && genreError && <p className="text-red-500">{genreError}</p>}
           </li>

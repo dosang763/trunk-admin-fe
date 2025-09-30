@@ -27,11 +27,12 @@ export interface ComicsItemProps extends IComicsDisplay {
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
   const {
-    content: { imageMobile, imagePc, title, description } = {
+    content: { imageMobile, imagePc, title, description, mainBanner } = {
       imageMobile: "",
       imagePc: "",
       title: "",
       description: "",
+      mainBanner: "",
     },
     itemNew,
   } = item;
@@ -61,7 +62,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
       <img
-        src={imagePc || imageMobile || item.imagePc || item.imageMobile}
+        src={mainBanner || imagePc || imageMobile || item.imagePc || item.imageMobile}
         alt={title}
         className={"w-[228px] h-[324px]"}
         {...listeners}
@@ -104,7 +105,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
 export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
   const {
-    content: { imagePc, imageMobile, title } = { imagePc: "", imageMobile: "", title: "" },
+    content: { imagePc, imageMobile, title, mainBanner } = {
+      mainBanner: "",
+      imagePc: "",
+      imageMobile: "",
+      title: "",
+    },
     genre: { name },
   } = item;
 
@@ -116,7 +122,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
     >
       {/* Cover */}
       <img
-        src={imagePc || imageMobile}
+        src={mainBanner || imagePc || imageMobile}
         alt={title}
         className={"w-[228px] h-[324px]"}
         {...listeners}
