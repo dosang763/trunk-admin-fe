@@ -10,11 +10,11 @@ import {
   ILanguageManagementRequest,
   IUpdateLanguageManagementReturn,
   TLanguageManagementData,
-  TItemLanguageSuportData,
+  TItemLanguageSupportData,
 } from "@/app/shared/types/adminLanguage.type";
 
 export type TLanguageListReturn = IResponseData<TLanguageManagementData[]>;
-export type TListLanguageSuportReturn = IResponseData<TItemLanguageSuportData[]>;
+export type TListLanguageSupportReturn = IResponseData<TItemLanguageSupportData[]>;
 
 const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = requestCreator<
   TLanguageListReturn,
@@ -25,12 +25,12 @@ const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = request
   });
 });
 
-const _fetchListLanguageSupport: TRequest<TListLanguageSuportReturn, unknown> = requestCreator<
-  TListLanguageSuportReturn,
+const _fetchListLanguageSupport: TRequest<TListLanguageSupportReturn, unknown> = requestCreator<
+  TListLanguageSupportReturn,
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language/list`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages`));
   });
 });
 
@@ -88,7 +88,7 @@ const fetchLanguageManagement = attachAbortController<TLanguageListReturn, unkno
   _fetchLanguageManagement
 );
 
-const fetchListLanguageSupport = attachAbortController<TListLanguageSuportReturn, unknown>(
+const fetchListLanguageSupport = attachAbortController<TListLanguageSupportReturn, unknown>(
   _fetchListLanguageSupport
 );
 

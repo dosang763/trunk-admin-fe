@@ -27,11 +27,22 @@ export type TLanguageManagementData = {
   currency: string;
 };
 
-export type TItemLanguageSuportData = {
+export type TItemLanguageSupportData = {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
   code: string;
-  label: string;
+  name: string;
   locale: string;
   currency: string;
+  currencySymbol: string;
+  currencyName: string;
+  isSubscription: boolean;
+  isCoins: boolean;
+  isDefault: boolean;
+  status: "active" | "inactive" | string;
+  order: number;
 };
 
 export type ILanguageManagementState = Pick<

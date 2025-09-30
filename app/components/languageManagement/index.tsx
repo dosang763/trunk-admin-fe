@@ -26,7 +26,7 @@ const LanguageManagement = () => {
   const languageList = languageManagementList.filter((item) => item.action !== "delete");
   const SupportedLanguageOptions = fetchListLanguageSupport.map((item) => {
     return {
-      label: item.label,
+      label: item.name,
       value: item.code,
     };
   });
@@ -99,10 +99,10 @@ const LanguageManagement = () => {
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "subscriptionStatus"
-                    )
+                    item?.id,
+                    e.currentTarget.getAttribute("data-value"),
+                    "subscriptionStatus"
+                  )
                   : null
               }
             >
@@ -114,10 +114,10 @@ const LanguageManagement = () => {
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "subscriptionStatus"
-                    )
+                    item?.id,
+                    e.currentTarget.getAttribute("data-value"),
+                    "subscriptionStatus"
+                  )
                   : null
               }
             >
@@ -139,10 +139,10 @@ const LanguageManagement = () => {
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "coinsStatus"
-                    )
+                    item?.id,
+                    e.currentTarget.getAttribute("data-value"),
+                    "coinsStatus"
+                  )
                   : null
               }
             >
@@ -154,10 +154,10 @@ const LanguageManagement = () => {
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "coinsStatus"
-                    )
+                    item?.id,
+                    e.currentTarget.getAttribute("data-value"),
+                    "coinsStatus"
+                  )
                   : null
               }
             >

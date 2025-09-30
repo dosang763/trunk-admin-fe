@@ -6,13 +6,13 @@ import {
   ILanguageAddNewData,
   ILanguageManagementRequest,
   ILanguageManagementState,
-  TItemLanguageSuportData,
+  TItemLanguageSupportData,
 } from "@/app/shared/types/adminLanguage.type";
 import dayjs from "dayjs";
 
 export type TMenuManagementState = {
   languageManagementList: ILanguageManagementState[];
-  fetchListLanguageSupport: TItemLanguageSuportData[];
+  fetchListLanguageSupport: TItemLanguageSupportData[];
   languageAddNew: ILanguageAddNewData[];
   loading: boolean;
 };

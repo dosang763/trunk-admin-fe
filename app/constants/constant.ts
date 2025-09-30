@@ -2,8 +2,7 @@ import { EAiBaseModelInpaintType } from "../API/AIChapterService3.type";
 
 import BigNumber from "bignumber.js";
 import { Currency, SupportedLanguage } from "./enumBE";
-import { TLanguageSupportData } from "../features/admin/menuManagementAPI";
-
+import { TItemLanguageSupportData } from "../shared/types/adminLanguage.type";
 export type TToken = "0" | "1";
 
 export type TDenom = {
@@ -155,7 +154,7 @@ export const CurrencyOptions = [
 ];
 
 export function getNameByCodeLanguage(
-  list: TLanguageSupportData[],
+  list: TItemLanguageSupportData[],
   code: string
 ): string | undefined {
   return list.find((item) => item.code === code)?.name;

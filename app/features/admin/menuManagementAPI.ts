@@ -44,23 +44,6 @@ export type TMenuAllowAdminAccessData = {
   parentId: number;
   children?: IChild[];
 };
-export type TLanguageSupportData = {
-  id: number;
-  createdAt: string;
-  updatedAt: string;
-  deletedAt: string | null;
-  code: string;
-  name: string;
-  locale: string;
-  currency: string;
-  currencySymbol: string;
-  currencyName: string;
-  isSubscription: boolean;
-  isCoins: boolean;
-  isDefault: boolean;
-  status: "active" | "inactive" | string;
-  order: number;
-};
 
 export interface IChild {
   id: number;
@@ -106,7 +89,6 @@ type TUpdateMenuManagementReturn = {
 };
 
 export type TMenuAllowAdminAccessReturn = IResponseData<TMenuAllowAdminAccessData[]>;
-export type TLanguageSupportReturn = IResponseData<TLanguageSupportData[]>;
 export type TMenuAdminReturn = IResponseData<TMenuAdminData[]>;
 export type TStatusMenuReturn = IResponseData<TStatusMenuData[]>;
 export type TStatusMenuRequest = {
@@ -208,15 +190,6 @@ const _fetMenuAllowAdminAccess: TRequest<TMenuAllowAdminAccessReturn, unknown> =
   });
 });
 
-const _fetLanguagesSupport: TRequest<TLanguageSupportReturn, unknown> = requestCreator<
-  TLanguageSupportReturn,
-  unknown
->(() => {
-  return new Promise((resolve) => {
-    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages`));
-  });
-});
-
 const fetchMenuManagement = attachAbortController<TMenuAdminReturn, unknown>(_fetchMenuManagement);
 
 const fetchStatusMenuById = attachAbortController<TStatusMenuReturn, number>(_fetchStatusMenuById);
@@ -236,10 +209,6 @@ const updateMenuManagement = attachAbortController<
 const fetMenuAllowAdminAccess = attachAbortController<TMenuAllowAdminAccessReturn, string>(
   _fetMenuAllowAdminAccess
 );
-const fetLanguagesSupport = attachAbortController<TLanguageSupportReturn, unknown>(
-  _fetLanguagesSupport
-);
-
 const menuManagementAPI = {
   fetchMenuManagement,
   fetchStatusMenuById,
@@ -249,7 +218,6 @@ const menuManagementAPI = {
 
   updateMenuManagement,
   fetMenuAllowAdminAccess,
-  fetLanguagesSupport,
 };
 
 export default menuManagementAPI;
