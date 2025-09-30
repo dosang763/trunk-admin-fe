@@ -117,7 +117,14 @@ const PaymentTransactionTable = () => {
       dataIndex: "paymentStatus",
       render(value) {
         if (!value) return "";
-        return <span className="capitalize">{value}</span>;
+        const renderStatus = (status: string) => {
+          if (status === "cancelled") {
+            return <span className="text-[#FF0000] capitalize">{status}</span>;
+          } else {
+            return <span className="capitalize">{status}</span>;
+          }
+        };
+        return renderStatus(value as string);
       },
     },
     {
