@@ -1,19 +1,18 @@
 import classNames from "classnames";
 import { sum } from "lodash";
 import moment from "moment";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { DAILY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
 import { TDataRefOverallReturn } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { TLanguageManagementData } from "../shared/types/adminLanguage.type";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
-import Link from "next/link";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
@@ -21,7 +20,8 @@ const RefOverallDaily = () => {
     (state) => state.refOverall
   );
   const [isSearching, setIsSearching] = useState(false);
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
 
   const handleSearch = useCallback(() => {
@@ -672,11 +672,8 @@ const RefOverallDaily = () => {
         <SelectBox
           defaultValue={filtersDaily.languageCode}
           options={[
-            { value: "all", label: "All" },
-            ...languageManagementList.map((i) => ({
-              label: i.value,
-              value: (i as TLanguageManagementData).key || i.value,
-            })),
+            { label: "All", value: "all" },
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
           ]}
           onChange={(value) => {
             handleChangeLanguage(value.toString());

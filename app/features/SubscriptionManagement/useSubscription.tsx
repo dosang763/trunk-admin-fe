@@ -8,7 +8,6 @@ export const defaultLanguageSelected = -1;
 const useSubscription = () => {
   const dispatch = useAppDispatch();
   const subscriptionState = useAppSelector((state) => state.subscription);
-  const { languageManagementList } = useAppSelector((state) => state.languageManagement);
 
   const [languageSelected, setLanguageSelected] = useState<number>(defaultLanguageSelected);
 
@@ -26,7 +25,6 @@ const useSubscription = () => {
   );
   return {
     ...subscriptionState,
-    languageManagementList,
     languageSelected,
     setLanguageSelected,
     onHandleChangeField,

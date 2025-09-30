@@ -6,15 +6,17 @@ import {
   ILanguageAddNewData,
   ILanguageManagementRequest,
   ILanguageManagementState,
-  TItemLanguageSuportData,
+  TItemLanguagesDefaultsData,
+  TItemLanguageSupportData,
 } from "@/app/shared/types/adminLanguage.type";
 import dayjs from "dayjs";
 
 export type TMenuManagementState = {
   languageManagementList: ILanguageManagementState[];
-  fetchListLanguageSupport: TItemLanguageSuportData[];
+  fetchListLanguageSupport: TItemLanguageSupportData[];
   languageAddNew: ILanguageAddNewData[];
   loading: boolean;
+  languagesDefaults: TItemLanguagesDefaultsData[];
 };
 
 const initialState: TMenuManagementState = {
@@ -22,6 +24,7 @@ const initialState: TMenuManagementState = {
   fetchListLanguageSupport: [],
   languageAddNew: [],
   loading: false,
+  languagesDefaults: [],
 };
 
 const fetchLanguageManagement = createAsyncThunk("get/language-management", async () => {
@@ -31,6 +34,10 @@ const fetchLanguageManagement = createAsyncThunk("get/language-management", asyn
 
 const fetchListLanguageSupport = createAsyncThunk("get/language-list-management", async () => {
   const res = await languageManagementAPI.fetchListLanguageSupport({});
+  return res.data.data;
+});
+const fetchListLanguagesDefaults = createAsyncThunk("get/language-defaults", async () => {
+  const res = await languageManagementAPI.fetchListLanguagesDefaults({});
   return res.data.data;
 });
 
@@ -66,14 +73,14 @@ const _createNewLanguage: CaseReducer<TMenuManagementState, PayloadAction<ILangu
   state,
   action
 ) => {
-  state.languageManagementList.push({ ...action.payload, action: "add" });
+  state.fetchListLanguageSupport.push({ ...action.payload, action: "add" });
 };
 
 const _changeFieldOfLanguage: CaseReducer<
   TMenuManagementState,
   PayloadAction<{ id: number; fieldName: keyof ILanguageAddNewData; value: unknown }>
 > = (state, action) => {
-  state.languageManagementList = state.languageManagementList.map((item) => {
+  state.fetchListLanguageSupport = state.fetchListLanguageSupport.map((item) => {
     if (item.id === action.payload.id) {
       return {
         ...item,
@@ -89,7 +96,7 @@ const _registerLanguage: CaseReducer<TMenuManagementState, PayloadAction<{ id: n
   state,
   action
 ) => {
-  state.languageManagementList = state.languageManagementList.map((item) => {
+  state.fetchListLanguageSupport = state.fetchListLanguageSupport.map((item) => {
     if (item.id === action.payload.id) {
       return {
         ...item,
@@ -105,16 +112,16 @@ const _deleteLocalLanguage: CaseReducer<TMenuManagementState, PayloadAction<{ id
   state,
   action
 ) => {
-  const indexLanguage = state.languageManagementList.findIndex(
+  const indexLanguage = state.fetchListLanguageSupport.findIndex(
     (item) => item.id === action.payload.id
   );
   if (
     indexLanguage !== -1 &&
-    state.languageManagementList[indexLanguage]?.action !== "registered"
+    state.fetchListLanguageSupport[indexLanguage]?.action !== "registered"
   ) {
-    state.languageManagementList[indexLanguage].action = "delete";
+    state.fetchListLanguageSupport[indexLanguage].action = "delete";
   } else {
-    state.languageManagementList = state.languageManagementList.filter(
+    state.fetchListLanguageSupport = state.fetchListLanguageSupport.filter(
       (item) => item.id !== action.payload.id
     );
   }
@@ -170,6 +177,15 @@ const languageManagementSlice = createSlice({
       .addCase(deleteMultiLanguageManagement.pending, (_state) => {})
       .addCase(deleteMultiLanguageManagement.fulfilled, (_state) => {})
       .addCase(deleteMultiLanguageManagement.rejected, (_state) => {});
+    builder
+      .addCase(fetchListLanguagesDefaults.fulfilled, (state, action) => {
+        state.languagesDefaults = action.payload;
+        state.loading = false;
+      })
+      .addCase(fetchListLanguagesDefaults.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchListLanguagesDefaults.rejected, (_state) => {});
   },
 });
 
@@ -181,6 +197,7 @@ export const languageManagementAsyncActions = {
   updateLanguageManagement,
   deleteLanguageManagement,
   deleteMultiLanguageManagement,
+  fetchListLanguagesDefaults,
 };
 
 export default languageManagementSlice.reducer;

@@ -11,6 +11,7 @@ import { comicsType, seriesOption } from "../helper";
 import statisticsAPI from "../statisticsAPI";
 import { IContentStatsRankingDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { useAppSelector } from "@/app/hooks/common";
 
 const SearchFilterRanking = () => {
   const {
@@ -18,7 +19,8 @@ const SearchFilterRanking = () => {
     updateRankingFilter,
     fetchContentStatRankingList,
   } = useStatistics();
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { genres, fetchGenreList } = useGenre();
 
   const genreOptions = useMemo(() => {
@@ -139,10 +141,10 @@ const SearchFilterRanking = () => {
         <div className="flex flex-row flex-wrap items-center gap-4">
           <SelectBox
             defaultValue={filter.language}
-            options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
-              label: i.value,
-              value: i.id,
-            }))}
+            options={[
+              { label: "All", value: -1 },
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            ]}
             onChange={(value) => updateRankingFilter?.({ language: value as number })}
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"

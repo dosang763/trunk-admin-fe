@@ -42,7 +42,7 @@ const SearchFilter = ({
   onSearchQuery,
   onRemoveEmail,
 }: ISearchFilter) => {
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const fromDatePicker: TDatePicker = useMemo(() => {
     return {
       minValue: moment("0000-01-01").valueOf(),
@@ -144,7 +144,7 @@ const SearchFilter = ({
           defaultValue={filter.language}
           options={[
             { label: "All", value: "all" },
-            ...languagesSuport.map((item) => ({ label: item.name, value: item.code })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => onChangeFilters?.({ language: value.toString() })}
           customClassName="text-[14px] w-auto"

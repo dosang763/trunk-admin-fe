@@ -19,7 +19,8 @@ export interface ISubscription {
   subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
-  languageId: number;
+  language?: string;
+  languageId?: number;
 }
 
 export type ISubscriptionManagementState = {
@@ -40,7 +41,8 @@ export type ISubscriptionManagementState = {
   subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
-  languageId: number;
+  language?: string;
+  languageId?: number;
 };
 
 export interface Subscription {
@@ -70,7 +72,8 @@ export type IAddSubscriptionRequest = {
   isPopular: boolean;
   discountPrice?: number;
   discountRate?: number;
-  languageId: number;
+  language?: string;
+  languageId?: number;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {

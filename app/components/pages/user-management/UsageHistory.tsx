@@ -12,7 +12,7 @@ interface Props {
 
 const UsageHistory = ({ handleClickView }: Props) => {
   const { memberDetail } = useAppSelector((state) => state.user);
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   const columns: IGridColumn<UserContent>[] = [
     {
@@ -90,7 +90,7 @@ const UsageHistory = ({ handleClickView }: Props) => {
         if (!value) return "";
         return (
           <span className="capitalize">
-            {getNameByCodeLanguage(languagesSuport, value.toString())}
+            {getNameByCodeLanguage(languagesSupport, value.toString())}
           </span>
         );
       },

@@ -10,10 +10,14 @@ import { formatDate } from "@/app/utils/formatDate";
 import { sum } from "@/app/utils/utils";
 import classNames from "classnames";
 import moment from "moment";
+import { useAppSelector } from "@/app/hooks/common";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
+
   const [errorMsg] = useState<string>("");
 
   useEffect(() => {
@@ -33,8 +37,6 @@ const UsageStats = () => {
   useEffect(() => {
     getLanguage();
   }, []);
-
-  console.log(usageStatsFilter, "usageStatsFilterusageStatsFilter");
 
   const STATS_COLUMNS: CustomTableColumnDef<IUsageStats>[] = [
     {
@@ -205,11 +207,11 @@ const UsageStats = () => {
       <div className="flex items-center">
         <SelectBox
           defaultValue={usageStatsFilter.language}
-          options={[{ value: "All", id: -1 }, ...languageManagementList].map((i) => ({
-            label: i.value,
-            value: i.id,
-          }))}
-          onChange={(value) => updateFilter?.({ language: value as number })}
+          options={[
+            { label: "All", value: "all" },
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
+          ]}
+          onChange={(value) => updateFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px]"
           placeholder="Language"
         />
@@ -223,7 +225,7 @@ const UsageStats = () => {
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+        // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

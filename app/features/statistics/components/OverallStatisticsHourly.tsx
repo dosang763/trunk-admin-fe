@@ -2,7 +2,7 @@ import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker2 from "@/app/components/commons/DatePicker2";
-import { useAppDispatch } from "@/app/hooks/common";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { formatIntBalance, shortenString } from "@/app/utils/format";
 import dayjs from "dayjs";
 import { sum } from "lodash";
@@ -22,7 +22,8 @@ const OverallStatisticsHourly = () => {
     fetchUserStatsHourly,
   } = useStatistics();
 
-  const { languageManagementList, getLanguage } = useLanguage();
+  const { getLanguage } = useLanguage();
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const userStatHourlyListSort = useMemo(() => {
     if (userStatHourlyList?.length === 0) return [];
     return [...userStatHourlyList].sort((a, b) => b.hour - a.hour);
@@ -377,10 +378,10 @@ const OverallStatisticsHourly = () => {
       <div className="flex items-center">
         <SelectBox
           defaultValue={userStatsHourlyFilter.language}
-          options={[{ language: "All", value: "" }, ...languageManagementList].map((i) => ({
-            label: i.language,
-            value: i.value,
-          }))}
+          options={[
+            { label: "All", value: "all" },
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
+          ]}
           onChange={(value) => updateUserHourlyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"
           placeholder="Language"

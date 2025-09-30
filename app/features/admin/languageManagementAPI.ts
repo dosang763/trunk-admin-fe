@@ -10,11 +10,13 @@ import {
   ILanguageManagementRequest,
   IUpdateLanguageManagementReturn,
   TLanguageManagementData,
-  TItemLanguageSuportData,
+  TItemLanguageSupportData,
+  TItemLanguagesDefaultsData,
 } from "@/app/shared/types/adminLanguage.type";
 
 export type TLanguageListReturn = IResponseData<TLanguageManagementData[]>;
-export type TListLanguageSuportReturn = IResponseData<TItemLanguageSuportData[]>;
+export type TListLanguageSupportReturn = IResponseData<TItemLanguageSupportData[]>;
+export type TListLanguagesDefaultsReturn = IResponseData<TItemLanguagesDefaultsData[]>;
 
 const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = requestCreator<
   TLanguageListReturn,
@@ -25,12 +27,21 @@ const _fetchLanguageManagement: TRequest<TLanguageListReturn, unknown> = request
   });
 });
 
-const _fetchListLanguageSupport: TRequest<TListLanguageSuportReturn, unknown> = requestCreator<
-  TListLanguageSuportReturn,
+const _fetchListLanguageSupport: TRequest<TListLanguageSupportReturn, unknown> = requestCreator<
+  TListLanguageSupportReturn,
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language/list`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages`));
+  });
+});
+
+const _fetchListLanguagesDefaults: TRequest<TListLanguagesDefaultsReturn, unknown> = requestCreator<
+  TListLanguagesDefaultsReturn,
+  unknown
+>(() => {
+  return new Promise((resolve) => {
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages/defaults`));
   });
 });
 
@@ -40,7 +51,7 @@ const _createLanguageManagement: TRequest<
 > = requestCreator<IAddLanguageManagementReturn, IAddLanguageManagementRequest>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language`, {
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages/multiple`, {
         ...options,
       })
     );
@@ -53,7 +64,7 @@ const _updateLanguageManagement: TRequest<
 > = requestCreator<IUpdateLanguageManagementReturn, ILanguageManagementRequest>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/language`, {
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages`, {
         ...options,
       })
     );
@@ -77,7 +88,7 @@ const _deleteMultiLanguageManagement: TRequest<
 > = requestCreator<IDeleteLanguageManagementReturn, IDeleteMultiLanguageRequest>((params) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/multiple-language`, {
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/languages`, {
         data: params,
       })
     );
@@ -88,8 +99,11 @@ const fetchLanguageManagement = attachAbortController<TLanguageListReturn, unkno
   _fetchLanguageManagement
 );
 
-const fetchListLanguageSupport = attachAbortController<TListLanguageSuportReturn, unknown>(
+const fetchListLanguageSupport = attachAbortController<TListLanguageSupportReturn, unknown>(
   _fetchListLanguageSupport
+);
+const fetchListLanguagesDefaults = attachAbortController<TListLanguagesDefaultsReturn, unknown>(
+  _fetchListLanguagesDefaults
 );
 
 const createLanguageManagement = attachAbortController<
@@ -114,6 +128,7 @@ const deleteMultiLanguageManagement = attachAbortController<
 const languageManagementAPI = {
   fetchLanguageManagement,
   fetchListLanguageSupport,
+  fetchListLanguagesDefaults,
   createLanguageManagement,
   updateLanguageManagement,
   deleteLanguageManagement,

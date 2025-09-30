@@ -1,7 +1,10 @@
+import comicApi from "@/app/features/content/comic/comicApi";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import { STATUS } from "@/app/utils/enum";
 import cn from "classnames";
-import React, { useCallback, useEffect, useState } from "react";
-import { Button } from "../../bases/Button";
-import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import moment from "moment";
+import { useRouter } from "next/router";
+import { useCallback, useEffect, useState } from "react";
 import {
   ComicFilter,
   EWebtoonComicsPaymentFormatFilter,
@@ -10,18 +13,14 @@ import {
   getComics,
 } from "../../../features/content/comic/comicSlice";
 import { ComicItem, ComicParams } from "../../../features/content/comic/comicType";
-import { removeEmptyElementFromObj } from "../../../utils/utils";
-import Table, { IColumn } from "../../commons/Table";
-import moment from "moment";
-import { shortenString } from "../../../utils/format";
-import { useRouter } from "next/router";
 import { getGenres } from "../../../features/content/genre/genreSlice";
 import { modalSliceActions } from "../../../features/modal/modal";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import { shortenString } from "../../../utils/format";
+import { removeEmptyElementFromObj } from "../../../utils/utils";
+import { Button } from "../../bases/Button";
+import Table, { IColumn } from "../../commons/Table";
 import SearchFilter from "./SearchFilter";
-import { languageManagementAsyncActions } from "@/app/features/admin/languageManagementSlice";
-import { STATUS } from "@/app/utils/enum";
-import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import comicApi from "@/app/features/content/comic/comicApi";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -63,7 +62,7 @@ const ComicsManagementComponent = () => {
       classification: searchFilter.classification,
       status: searchFilter.status,
       genre: searchFilter.genre,
-      languageId: searchFilter.languageId,
+      language: searchFilter.language,
       authorPaymentFormat: searchFilter.authorPaymentFormat,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
@@ -376,7 +375,7 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     dispatch(getGenres({ type: "content" }));
-    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+    // dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 
   // useEffect(() => {

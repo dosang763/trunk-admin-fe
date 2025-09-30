@@ -36,7 +36,7 @@ export type IUserStatsMonthlyFilter = {
 export interface IUsageStatsFilter {
   [DATEPICKER_FROM]: string;
   [DATEPICKER_TO]: string;
-  language: number;
+  language: string;
 }
 export interface IRankingStatsFilter {
   fromDate: string;
@@ -91,7 +91,7 @@ const initialState: TRankingStatsState = {
   usageStatsFilter: {
     [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
     [DATEPICKER_TO]: dayjs().format("YYYY-MM-DD"),
-    language: -1,
+    language: "all",
   },
   rankingStatsFilter: {
     fromDate: dayjs().startOf("month").format("YYYY-MM-DD"),

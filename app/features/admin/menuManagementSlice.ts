@@ -4,13 +4,14 @@ import { TActionStage } from "../../classes/API";
 import menuManagementAPI, {
   IMenu,
   TAdminInfo,
-  TLanguageSupportData,
   TMenuAllowAdminAccessData,
   TMenuManagementRequest,
   TStatusMenu,
   TStatusMenuRequest,
   TUpdateRoleAdminRequest,
 } from "./menuManagementAPI";
+import languageManagementAPI from "./languageManagementAPI";
+import { TItemLanguageSupportData } from "@/app/shared/types/adminLanguage.type";
 
 export type TStatus = "inactive" | "active";
 
@@ -54,7 +55,7 @@ export type TMenuManagementState = {
   adminRole: ROLE_ADMIN;
   bMenuUpdating?: TActionStage;
   isLoadingMenu?: TActionStage;
-  languagesSuport: TLanguageSupportData[];
+  languagesSupport: TItemLanguageSupportData[];
 };
 
 const initialState: TMenuManagementState = {
@@ -64,7 +65,7 @@ const initialState: TMenuManagementState = {
   adminInfo: null,
   adminRole: ROLE_ADMIN.ADMIN,
   isLoadingMenu: "pending",
-  languagesSuport: [],
+  languagesSupport: [],
 };
 
 const fetchMenuManagement = createAsyncThunk("get/admin-menu-management", async () => {
@@ -121,7 +122,7 @@ const fetchMenuAllowAdminAccess = createAsyncThunk(
 );
 
 const fetLanguagesSupport = createAsyncThunk("get/languages", async () => {
-  const res = await menuManagementAPI.fetLanguagesSupport({});
+  const res = await languageManagementAPI.fetchListLanguageSupport({});
   return res.data.data;
 });
 
@@ -266,7 +267,7 @@ const menuManagementSlice = createSlice({
 
     builder
       .addCase(fetLanguagesSupport.fulfilled, (state, action) => {
-        state.languagesSuport = action.payload;
+        state.languagesSupport = action.payload;
       })
       .addCase(fetLanguagesSupport.pending, () => {})
       .addCase(fetLanguagesSupport.rejected, () => {});

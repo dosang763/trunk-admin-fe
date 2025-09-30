@@ -218,7 +218,7 @@ interface Props {
 }
 
 const TableDetailsComponent = ({ tableName, id, email }: Props) => {
-  const { languagesSuport } = useAppSelector((state) => state.menuManagement);
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const dispatch = useAppDispatch();
   const {
     nftHistory,
@@ -269,9 +269,8 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     if (record.tx)
       return (
         <a
-          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${
-            record.tx
-          }`}
+          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${record.tx
+            }`}
           target="blank"
           className="text-[#00A0F2]"
         >
@@ -296,15 +295,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
   useEffect(() => {
     getLanguage();
   }, []);
-
-  const getLanguageValue = (languageKey: string) => {
-    if (!languageKey || !languageManagementList?.length) return "-";
-
-    const upperKey = languageKey.toUpperCase();
-
-    const languageItem = languageManagementList.find((item) => item.key === upperKey);
-    return languageItem?.value || languageKey || "-";
-  };
 
   const handleClickResponseDate = useCallback(
     (qaId: number) => {
@@ -594,9 +584,8 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       sortable: false,
       render: (text) =>
         text
-          ? `${formatIntBalance(Number(text) / 60, 2)} ${
-              Number(text) / 60 === 1 ? "minute" : "minutes"
-            }`
+          ? `${formatIntBalance(Number(text) / 60, 2)} ${Number(text) / 60 === 1 ? "minute" : "minutes"
+          }`
           : "-",
     },
     {
@@ -1061,7 +1050,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
         if (!value) return "";
         return (
           <span className="capitalize">
-            {getNameByCodeLanguage(languagesSuport, value.toString())}
+            {getNameByCodeLanguage(languagesSupport, value.toString())}
           </span>
         );
       },
@@ -1072,7 +1061,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "transactionId",
+      dataIndex: "providerOrderId",
     },
     {
       title: "Payment Status",
@@ -1700,8 +1689,7 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
                                 ${nftHistoryFilter.totalNftTypesByUser.totalEquipment} / Badges:
                                 ${nftHistoryFilter.totalNftTypesByUser.totalBadge}`}
         {tableName === "nftTransHistory" &&
-          ` | Total Transactions: ${
-            Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
+          ` | Total Transactions: ${Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
           } / Purchases: ${nftTransHistory.purchaseCount} / Sold: ${nftTransHistory.soldCount}`}
         {tableName === "saleInformation" &&
           ` | Total Transactions: ${saleInformation.total} / On

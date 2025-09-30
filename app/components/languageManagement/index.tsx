@@ -1,32 +1,32 @@
-import { useEffect } from "react";
-import { Button } from "../bases/Button";
-import DefaultHeader from "../commons/DefaultHeader";
-import Table, { IColumn } from "../commons/Table";
-import PlusIcon from "../../../public/svg/plus-icon.svg";
-import { ILanguageManagementState } from "@/app/shared/types/adminLanguage.type";
-import { STATE_ON_OFF, STATUS } from "@/app/utils/enum";
-import classNames from "classnames";
-import RadioButton from "../bases/RadioButton";
-import { formatDate } from "@/app/utils/formatDate";
-import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { modalSliceActions } from "@/app/features/modal/modal";
 import {
   languageManagementActions,
   languageManagementAsyncActions,
 } from "@/app/features/admin/languageManagementSlice";
+import { modalSliceActions } from "@/app/features/modal/modal";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import SelectBox from "../bases/SelectBox";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { ILanguageManagementState, TItemLanguageSupportData } from "@/app/shared/types/adminLanguage.type";
+import { STATUS } from "@/app/utils/enum";
+import { formatDate } from "@/app/utils/formatDate";
+import classNames from "classnames";
 import _ from "lodash";
+import { useEffect } from "react";
+import PlusIcon from "../../../public/svg/plus-icon.svg";
+import { Button } from "../bases/Button";
+import RadioButton from "../bases/RadioButton";
+import SelectBox from "../bases/SelectBox";
+import DefaultHeader from "../commons/DefaultHeader";
+import Table, { IColumn } from "../commons/Table";
 
 const LanguageManagement = () => {
   const dispatch = useAppDispatch();
-  const { languageManagementList, loading, fetchListLanguageSupport } = useAppSelector(
+  const { languagesDefaults, loading, fetchListLanguageSupport } = useAppSelector(
     (state) => state.languageManagement
   );
-  const languageList = languageManagementList.filter((item) => item.action !== "delete");
-  const SupportedLanguageOptions = fetchListLanguageSupport.map((item) => {
+  const languageList = fetchListLanguageSupport.filter((item) => item.action !== "delete");
+  const SupportedLanguageOptions = languagesDefaults.map((item) => {
     return {
-      label: item.label,
+      label: item.displayName,
       value: item.code,
     };
   });
@@ -39,7 +39,7 @@ const LanguageManagement = () => {
     "value"
   );
 
-  const columns: IColumn<ILanguageManagementState>[] = [
+  const columns: IColumn<TItemLanguageSupportData>[] = [
     {
       title: "Language",
       dataIndex: "value",
@@ -52,7 +52,7 @@ const LanguageManagement = () => {
                 onChangeValue(
                   item?.id,
                   SupportedLanguageOptions.find((opt) => opt.value === value)?.label,
-                  "language"
+                  "name"
                 );
               }
             }}
@@ -63,7 +63,7 @@ const LanguageManagement = () => {
             maxHeightDropdown="max-h-[200px]"
           />
         ) : (
-          item?.language
+          item?.name
         );
       },
     },
@@ -89,36 +89,36 @@ const LanguageManagement = () => {
     },
     {
       title: "Subscription",
-      dataIndex: "subscriptionStatus",
+      dataIndex: "isSubscription",
       render: (value, item) => {
         return (
           <div className="flex flex-row gap-3">
             <RadioButton
-              checked={value === STATE_ON_OFF.ON}
-              data-value={STATE_ON_OFF.ON}
+              checked={value === true}
+              data-value={true}
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "subscriptionStatus"
-                    )
+                    item?.id,
+                    true,
+                    "isSubscription"
+                  )
                   : null
               }
             >
               ON
             </RadioButton>
             <RadioButton
-              checked={value === STATE_ON_OFF.OFF}
-              data-value={STATE_ON_OFF.OFF}
+              checked={value === false}
+              data-value={false}
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "subscriptionStatus"
-                    )
-                  : null
+                    item?.id,
+                    false,
+                    "isSubscription"
+                  )
+                  : false
               }
             >
               OFF
@@ -129,35 +129,35 @@ const LanguageManagement = () => {
     },
     {
       title: "Coins",
-      dataIndex: "coinsStatus",
+      dataIndex: "isCoins",
       render: (value, item) => {
         return (
           <div className="flex flex-row gap-3">
             <RadioButton
-              checked={value === STATE_ON_OFF.ON}
-              data-value={STATE_ON_OFF.ON}
+              checked={value === true}
+              data-value={true}
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "coinsStatus"
-                    )
+                    item?.id,
+                    true,
+                    "isCoins"
+                  )
                   : null
               }
             >
               ON
             </RadioButton>
             <RadioButton
-              checked={value === STATE_ON_OFF.OFF}
-              data-value={STATE_ON_OFF.OFF}
+              checked={value === false}
+              data-value={false}
               onClick={(e) =>
                 item?.id
                   ? onChangeValue(
-                      item?.id,
-                      e.currentTarget.getAttribute("data-value"),
-                      "coinsStatus"
-                    )
+                    item?.id,
+                    false,
+                    "isCoins"
+                  )
                   : null
               }
             >
@@ -188,7 +188,7 @@ const LanguageManagement = () => {
             onClick={() => {
               if (item?.id) handleOpenConfirmChangeStatus(item?.id, status as STATUS);
             }}
-            disabled={item?.language === "English"}
+            disabled={item?.name === "English"}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
           </Button>
@@ -204,7 +204,7 @@ const LanguageManagement = () => {
               <Button
                 className="btn btn-md btn-primary"
                 onClick={() => item?.id && handleOnOpenModalDeleteLanguage(item?.id)}
-                disabled={item?.language === "English"}
+                disabled={item?.name === "English"}
               >
                 Delete
               </Button>
@@ -237,15 +237,23 @@ const LanguageManagement = () => {
   const handleAddLanguage = () => {
     dispatch(
       languageManagementActions.createNewLanguage({
-        id: (languageManagementList[languageManagementList.length - 1]?.id || 0) + 1,
+        id: (fetchListLanguageSupport[fetchListLanguageSupport.length - 1]?.id || 0) + 1,
         value: "",
-        language: "",
+        name: "",
         currency: "",
-        subscriptionStatus: STATE_ON_OFF.OFF,
-        coinsStatus: STATE_ON_OFF.OFF,
+        currencySymbol: "",
+        currencyName: "",
+        isDefault: false,
+        order: fetchListLanguageSupport.length + 1,
+        isSubscription: false,
+        isCoins: false,
         status: STATUS.INACTIVE,
         createdAt: "",
-        key: "",
+        updatedAt: "",
+        deletedAt: "",
+        code: "",
+        locale: "",
+        action: "add"
       })
     );
   };
@@ -288,14 +296,15 @@ const LanguageManagement = () => {
 
   const handleSubmitUpdateLanguage = async () => {
     try {
-      const listFinal = languageManagementList.filter((item) => item.action !== "add");
+      const listFinal = fetchListLanguageSupport.filter((item) => item.action !== "add");
       const listEdit = listFinal.filter((item) => item.action === "edit");
       const listDelete = listFinal.filter((item) => item.action === "delete").map((i) => i.id);
       const listRegister = listFinal
         .filter((item) => item.action === "registered")
         .map((i) => ({
           ...i,
-          language: i.language.trim(),
+          language: i.name.trim(),
+          code: i.value,
           status: STATUS.ACTIVE,
         }));
       const promises = [];
@@ -320,7 +329,6 @@ const LanguageManagement = () => {
           ).unwrap()
         );
       }
-
       if (!promises.length) return;
       await Promise.all(promises);
       dispatch(
@@ -330,14 +338,14 @@ const LanguageManagement = () => {
           type: "success",
         })
       );
-      dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+      dispatch(languageManagementAsyncActions.fetchListLanguageSupport());
     } catch (err) {
       console.error("Update Language Error:", err);
     }
   };
 
   useEffect(() => {
-    dispatch(languageManagementAsyncActions.fetchLanguageManagement());
+    dispatch(languageManagementAsyncActions.fetchListLanguagesDefaults());
   }, [dispatch]);
 
   useEffect(() => {
