@@ -41,22 +41,20 @@ export type TItemLanguageSupportData = {
   isSubscription: boolean;
   isCoins: boolean;
   isDefault: boolean;
-  status: "active" | "inactive" | string;
+  status: STATUS;
   order: number;
+  value?: string;
+  action?: "init" | "add" | "edit" | "delete" | "registered";
 };
 
-export type ILanguageManagementState = Pick<
-  TLanguageManagementData,
-  | "id"
-  | "currency"
-  | "status"
-  | "coinsStatus"
-  | "subscriptionStatus"
-  | "createdAt"
-  | "language"
-  | "key"
-> & {
-  value: string;
+export type TItemLanguagesDefaultsData = {
+  code: string;
+  locale: string;
+  displayName: string;
+};
+
+export type ILanguageManagementState = TItemLanguageSupportData & {
+  value?: string;
   action?: "init" | "add" | "edit" | "delete" | "registered";
 };
 
@@ -68,11 +66,12 @@ export type ILanguageManagementRequest = {
 
 export type ILanguageParams = {
   id: number;
-  language: string;
-  currency: string;
-  subscriptionStatus: STATE_ON_OFF;
-  coinsStatus: STATE_ON_OFF;
-  status: STATUS;
+  language?: string;
+  currency?: string;
+  isSubscription?: boolean;
+  isCoins?: boolean;
+  status?: STATUS;
+  code?: string;
 };
 
 export type IUpdateLanguageManagementReturn = IMeta;
