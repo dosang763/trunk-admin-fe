@@ -298,9 +298,9 @@ const OverallStatisticsHourly = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsHourly[]) => sum(data.map((i) => 0)), //Views
+      (data: IUserStatsHourly[]) => sum(data.map((i) => Number(i.viewCount))), //Views
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.loginCount)), //Login
-      (data: IUserStatsHourly[]) => sum(data.map((i) => 0)), //Sign-ups
+      (data: IUserStatsHourly[]) => sum(data.map((i) => Number(i.newRegistrations))), //Sign-ups
       (data: IUserStatsHourly[]) => {
         const totalRegister = sum(data.map((i) => i.newRegistrations));
         const totalViewers = 0 || 1;
