@@ -55,16 +55,18 @@ export enum PRODUCT_TYPE {
   COIN = "Coin",
 }
 export enum PLATFORM {
-  MOBILE = "Mobile",
-  PC = "PC",
+  PC = "pc",
+  MOBILE = "mobile",
 }
-export enum PAYMENT_TYPE {
-  CREDIT_CARD = "creditCard",
-  PAYPAL = "Paypal",
+export enum PaymentMethod {
+  PAYPAL = "paypal",
+  STRIPE = "stripe",
 }
+
 export enum PAYMENT_STATUS {
-  NORMAL = "Normal",
-  CANCELLED = "Cancelled",
+  NORMAL = "normal",
+  SUCCESS = "success",
+  CANCELLED = "cancelled",
 }
 export enum SEARCH_BY {
   ID = "ID",

@@ -6,11 +6,11 @@ import { TDatePicker } from "@/app/components/UserActivityTrackingComponent";
 import { useAppSelector } from "@/app/hooks/common";
 import {
   PAYMENT_STATUS,
-  PAYMENT_TYPE,
+  PaymentMethod,
   PLATFORM,
   PRODUCT_TYPE,
   PURCHASE_TYPE,
-  SEARCH_BY,
+  SEARCH_BY
 } from "@/app/utils/enum";
 import moment from "moment";
 import { useCallback, useMemo } from "react";
@@ -137,7 +137,7 @@ const SearchFilter = ({
         <SelectBox
           defaultValue={filter.paymentType}
           options={paymentTypeOptions}
-          onChange={(value) => onChangeFilters?.({ paymentType: value as PAYMENT_TYPE })}
+          onChange={(value) => onChangeFilters?.({ paymentType: value as PaymentMethod })}
           customClassName="text-[14px] w-auto"
         />
         <SelectBox

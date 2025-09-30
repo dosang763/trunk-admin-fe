@@ -1,4 +1,11 @@
-import { PAYMENT_TYPE, PLATFORM, PRODUCT_TYPE, PURCHASE_TYPE, SEARCH_BY } from "@/app/utils/enum";
+import {
+  PAYMENT_STATUS,
+  PaymentMethod,
+  PLATFORM,
+  PRODUCT_TYPE,
+  PURCHASE_TYPE,
+  SEARCH_BY,
+} from "@/app/utils/enum";
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
 import transactionAPI from "./transactionAPI";
@@ -10,9 +17,9 @@ export interface IPaymentHistoryFilterParams {
   purchaseType: PURCHASE_TYPE | "all";
   productType: PRODUCT_TYPE | "all";
   platform: PLATFORM | "all";
-  paymentType: PAYMENT_TYPE | "all";
+  paymentType: PaymentMethod | "all";
   language: string;
-  paymentStatus: "all" | "Normal" | "Cancelled";
+  paymentStatus: "all" | PAYMENT_STATUS;
   page: number;
   limit: number;
   total: number;

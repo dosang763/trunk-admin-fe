@@ -1,7 +1,7 @@
 import { TOption } from "@/app/components/bases/SelectBox";
 import {
   PAYMENT_STATUS,
-  PAYMENT_TYPE,
+  PaymentMethod,
   PLATFORM,
   PRODUCT_TYPE,
   PURCHASE_TYPE,
@@ -50,14 +50,18 @@ export const platformOptions: (Omit<TOption, "value"> & { value: "all" | PLATFOR
     value: PLATFORM.PC,
   },
 ];
-export const paymentTypeOptions: (Omit<TOption, "value"> & { value: "all" | PAYMENT_TYPE })[] = [
+export const paymentTypeOptions: (Omit<TOption, "value"> & { value: "all" | PaymentMethod })[] = [
   {
     label: "All",
     value: "all",
   },
   {
-    label: "Credit Card",
-    value: PAYMENT_TYPE.CREDIT_CARD,
+    label: "Paypal",
+    value: PaymentMethod.PAYPAL,
+  },
+  {
+    label: "Stripe",
+    value: PaymentMethod.STRIPE,
   },
 ];
 export const languageOptions: (Omit<TOption, "value"> & { value: "all" | "ko" | "en" })[] = [
@@ -81,12 +85,12 @@ export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PA
       value: "all",
     },
     {
-      label: "Normal",
-      value: PAYMENT_STATUS.NORMAL,
-    },
-    {
       label: "Cancelled",
       value: PAYMENT_STATUS.CANCELLED,
+    },
+    {
+      label: "Success",
+      value: PAYMENT_STATUS.SUCCESS,
     },
   ];
 export const searchByOptions: (Omit<TOption, "value"> & { value: "all" | SEARCH_BY })[] = [

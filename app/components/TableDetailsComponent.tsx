@@ -183,9 +183,9 @@ const ProductType = [
 ];
 
 const PlatformType = [
-  { label: "All", value: "All" },
-  { label: "PC", value: "PC" },
-  { label: "Mobile", value: "Mobile" },
+  { label: "All", value: "all" },
+  { label: "PC", value: "pc" },
+  { label: "Mobile", value: "mobile" },
 ];
 
 const PaymentType = [
