@@ -109,8 +109,8 @@ const RefOverallHourly = () => {
           onMouseLeave={() => setIndexHovered(-1)}
         >
           {`${addFloatNumber
-              ? shortenString((+text).toFixed(2).toString(), 10, true)
-              : shortenString(formatIntBalance(text as string), 10, true)
+            ? shortenString((+text).toFixed(2).toString(), 10, true)
+            : shortenString(formatIntBalance(text as string), 10, true)
             }`}
         </td>
       );
@@ -631,7 +631,7 @@ const RefOverallHourly = () => {
           defaultValue={filtersHourly.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");

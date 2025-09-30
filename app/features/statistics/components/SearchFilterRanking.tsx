@@ -143,7 +143,7 @@ const SearchFilterRanking = () => {
             defaultValue={filter.language}
             options={[
               { label: "All", value: -1 },
-              ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
             onChange={(value) => updateRankingFilter?.({ language: value as number })}
             customClassName="text-[14px] w-[200px]"

@@ -623,7 +623,7 @@ const RefOverallMonthly = () => {
           defaultValue={filtersMonthly.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => {
             handleChangeDate(value.toString(), "languageCode");
