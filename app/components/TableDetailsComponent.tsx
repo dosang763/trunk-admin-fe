@@ -296,15 +296,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     getLanguage();
   }, []);
 
-  const getLanguageValue = (languageKey: string) => {
-    if (!languageKey || !languageManagementList?.length) return "-";
-
-    const upperKey = languageKey.toUpperCase();
-
-    const languageItem = languageManagementList.find((item) => item.key === upperKey);
-    return languageItem?.value || languageKey || "-";
-  };
-
   const handleClickResponseDate = useCallback(
     (qaId: number) => {
       dispatch(
