@@ -21,6 +21,7 @@ export interface IComicsDisplay {
   viewCount?: number;
   likeCount?: number;
   contentGenreOrder?: number;
+  mainBanner?: string;
 }
 
 export interface Content {
@@ -34,6 +35,7 @@ export interface Content {
   imageMobile: string;
   expectedReleaseDate: string;
   status: string;
+  mainBanner: string;
 }
 
 export interface Genre {
