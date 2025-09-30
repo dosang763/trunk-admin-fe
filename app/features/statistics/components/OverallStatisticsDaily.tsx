@@ -336,7 +336,7 @@ const OverallStatisticsDaily = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStats[]) => sum(data.map((i) => 0)),
+      (data: IUserStats[]) => sum(data.map((i) => Number(i.viewCount))),
       (data: IUserStats[]) => sum(data.map((i) => i.activeUsers)),
       (data: IUserStats[]) => sum(data.map((i) => i.loginCount)),
       (data: IUserStats[]) => sum(data.map((i) => i.newRegistrations)),
