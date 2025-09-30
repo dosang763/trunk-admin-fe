@@ -405,8 +405,8 @@ const OverallStatisticsDaily = () => {
         <SelectBox
           defaultValue={userStatsFilter.language}
           options={[
-            { label: "All", value: "" },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            { label: "All", value: "all" },
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px] mr-4"

@@ -208,10 +208,10 @@ const UsageStats = () => {
         <SelectBox
           defaultValue={usageStatsFilter.language}
           options={[
-            { label: "All", value: -1 },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            { label: "All", value: "all" },
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
-          onChange={(value) => updateFilter?.({ language: value as number })}
+          onChange={(value) => updateFilter?.({ language: value.toString() })}
           customClassName="text-[14px] w-[200px]"
           placeholder="Language"
         />
