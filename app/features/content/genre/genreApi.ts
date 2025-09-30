@@ -49,9 +49,9 @@ const _updateGenres: TRequest<GenresUpdateResponse, GenresOrderRequest> = reques
   });
 });
 
-const _deleteGenre: TRequest<GenresDeleteResponse, string> = requestCreator<
+const _deleteGenre: TRequest<GenresDeleteResponse, number> = requestCreator<
   GenresDeleteResponse,
-  string
+  number
 >((id) => {
   return new Promise((resolve) => {
     resolve(
@@ -78,7 +78,7 @@ const _getGenreContent: TRequest<TGenreContentResponse, GenreContentRequest> = r
 const getGenres = attachAbortController<TGenreResponse, GetGenresRequest>(_getGenres);
 const createGenre = attachAbortController<GenresCreateResponse, GenreCreateRequest>(_createGenre);
 const updateGenres = attachAbortController<GenresUpdateResponse, GenresOrderRequest>(_updateGenres);
-const deleteGenres = attachAbortController<GenresDeleteResponse, string>(_deleteGenre);
+const deleteGenres = attachAbortController<GenresDeleteResponse, number>(_deleteGenre);
 const getGenreContent = attachAbortController<TGenreContentResponse, GenreContentRequest>(
   _getGenreContent
 );
