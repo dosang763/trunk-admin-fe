@@ -285,6 +285,10 @@ const ComicsManagementComponent = () => {
       render: (_, item) => <>{item?.episodes?.length || 0}</>,
     },
     {
+      title: "Likes Count",
+      render: (_, item) => <>{item?.likeCount || 0}</>,
+    },
+    {
       title: "Author Payment Format",
       dataIndex: "paymentFormat",
       width: "150px",
