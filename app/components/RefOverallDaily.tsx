@@ -673,7 +673,7 @@ const RefOverallDaily = () => {
           defaultValue={filtersDaily.languageCode}
           options={[
             { label: "All", value: "all" },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.id })),
+            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => {
             handleChangeLanguage(value.toString());

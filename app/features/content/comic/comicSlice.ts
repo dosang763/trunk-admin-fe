@@ -315,11 +315,9 @@ const comicSlice = createSlice({
         state.comicTotal = 0;
       })
       .addCase(getComicDetail.fulfilled, (state, action) => {
-        const { contentSettings } = action.payload.data;
+        const { contentSettings, settingLanguage } = action.payload.data;
         state.comic = action.payload.data;
-        state.comic.settingLanguage = contentSettings.filter(
-          (item) => item.type === ContentSettingType.LANGUAGE
-        )[0];
+        state.comic.settingLanguage = settingLanguage;
         state.comic.settingClassification = contentSettings.filter(
           (item) => item.type === ContentSettingType.CLASSIFICATION
         );
