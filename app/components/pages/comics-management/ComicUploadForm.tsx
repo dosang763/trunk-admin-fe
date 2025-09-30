@@ -31,7 +31,7 @@ interface Props {
 }
 
 export interface ComicForm {
-  languageId: number | null;
+  language: string;
   isAdult: number;
   title: string;
   description: string;
@@ -49,7 +49,7 @@ export interface ComicForm {
 }
 
 const defaultValues = {
-  languageId: null,
+  language: "",
   isAdult: 1,
   title: "",
   description: "",
@@ -94,7 +94,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   );
   useEffect(() => {
     if (comic) {
-      setValue("languageId", comic.settingLanguage.setting.id || null);
+      setValue("language", comic?.settingLanguage?.language || "");
       setValue("isAdult", !!comic.isAdult ? 1 : 0);
       setValue("isFifteen", comic.isFifteen);
       // Sửa lại: sử dụng i.genreId thay vì i.genre?.id
@@ -127,7 +127,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     <FormGrid.Column
       key="Language"
       title="Language"
-      item={<LanguageField name="languageId" control={control} />}
+      item={<LanguageField name="language" control={control} />}
     />,
     <FormGrid.Column
       key="Exclusiveness"
@@ -141,12 +141,12 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     />,
     ...(isAdult === 0
       ? [
-          <FormGrid.Column
-            key="fifteen"
-            title="15+"
-            item={<FifteenField control={control} name="isFifteen" />}
-          />,
-        ]
+        <FormGrid.Column
+          key="fifteen"
+          title="15+"
+          item={<FifteenField control={control} name="isFifteen" />}
+        />,
+      ]
       : []),
     <FormGrid.Column
       key="Genres 1"

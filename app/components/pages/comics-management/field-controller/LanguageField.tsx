@@ -19,7 +19,7 @@ const LanguageField = ({ name, control }: LanguageFieldProps) => {
         <>
           <SelectBox
             {...rest}
-            options={languagesSupport.map((i) => ({ label: i.name, value: i.id }))}
+            options={languagesSupport.map((i) => ({ label: i.name, value: i.code }))}
             customClassName="text-[14px] w-full"
             placeholder="Language"
             value={value as string}

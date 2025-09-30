@@ -70,6 +70,7 @@ export interface Setting {
   setting: SettingClass;
   status: string;
   type: string;
+  language?: string;
 }
 
 export interface SettingClass {
@@ -202,7 +203,7 @@ export interface ComicParams extends TRequestPage {
 }
 
 export interface ComicUploadRequest {
-  languageId: number | null;
+  language: string;
   isAdult: boolean;
   title: string;
   description: string;
