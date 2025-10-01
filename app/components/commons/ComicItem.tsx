@@ -47,9 +47,8 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
           }}
         >
           <CloseIcon
-            className={`fill-icon rounded-[20px] shadow-md ${
-              (genreId && genreId > 0 && "cursor-pointer") || "cursor-auto"
-            }`}
+            className={`fill-icon rounded-[20px] shadow-md ${(genreId && genreId > 0 && "cursor-pointer") || "cursor-auto"
+              }`}
             style={{
               transform: "scale(3) rotate(45deg)",
             }}
@@ -85,7 +84,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
         </p>
         <div className="flex justify-between items-start self-stretch relative w-full bg-transparent">
           <div className="flex gap-2.5 items-start relative bg-transparent h-[34px]">
-            <small className={"font-medium leading-[18px] text-sm text-black/60"}>
+            <small className={"font-medium leading-[18px] text-sm text-black/60 "}>
               {description || item.description}
             </small>
           </div>
@@ -111,8 +110,9 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       imageMobile: "",
       title: "",
     },
-    genre: { name },
+    genre,
   } = item;
+  const name = genre?.name ?? "";
 
   const size = sizesCard["l"];
   return (

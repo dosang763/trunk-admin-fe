@@ -1,3 +1,5 @@
+import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { STATUS } from "@/app/utils/enum";
@@ -31,12 +33,17 @@ export const paymentFormatOptions = [
 ];
 
 const ComicsManagementComponent = () => {
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { searchFilter, comics, comicTotal, classifications } = useAppSelector(
     (state) => state.comic
   );
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    dispatch(menuManagementAsyncActions.fetLanguagesSupport());
+  }, []);
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
@@ -186,13 +193,16 @@ const ComicsManagementComponent = () => {
   const columns: Array<IColumn<ComicItem>> = [
     {
       title: "Language",
-      dataIndex: "settingLanguage.setting.value",
+      dataIndex: "settingLanguage.language",
       width: "150px",
-      // render: (_, item) => (
-      //   <div className="line-clamp-2 text-ellipsis">
-      //     {capitalizeFirstLetter(item?.landingSite || "")}
-      //   </div>
-      // ),
+      render(_, item) {
+        if (!item?.settingLanguage?.language) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSupport, item?.settingLanguage?.language?.toString())}
+          </span>
+        );
+      },
     },
     {
       title: "Image",

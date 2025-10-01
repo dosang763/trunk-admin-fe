@@ -14,6 +14,8 @@ import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
 import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { dayOptions } from "../pages/comics-management/helper";
+import { getGenres } from "@/app/features/content/genre/genreSlice";
+import { getNameByCodeLanguage } from "@/app/constants/constant";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -34,8 +36,6 @@ const searchOptions = [
 const _filterDefault: ComicFilter = {
   page: 1,
   limit: 5,
-  title: "",
-  author: "",
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
@@ -48,6 +48,7 @@ export default function ModalSearchComics({
   onSave,
 }: ModalSearchComicsProps): React.ReactElement {
   const dispatch = useAppDispatch();
+  const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { genres } = useAppSelector((state) => state.genre);
   const { classifications } = useAppSelector((state) => state.comic);
   const [loading, setLoading] = useState<boolean>(true);
@@ -73,6 +74,12 @@ export default function ModalSearchComics({
     ];
   }, [genres]);
 
+
+  useEffect(() => {
+    dispatch(comicAsyncActions.getClassificationList());
+    dispatch(getGenres({ type: "content" }));
+  }, [dispatch]);
+
   const handleOnClickConfirmButton = useCallback(async () => {
     onSave?.(
       comicsSelected.map((v) => ({
@@ -97,6 +104,19 @@ export default function ModalSearchComics({
   }, [fetchClassification]);
 
   const columns: Array<IColumn<ComicItem>> = [
+    {
+      title: "Language",
+      dataIndex: "settingLanguage.language",
+      width: "150px",
+      render(_, item) {
+        if (!item?.settingLanguage?.language) return "";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSupport, item?.settingLanguage?.language?.toString())}
+          </span>
+        );
+      },
+    },
     {
       title: "Image",
       render: (_, item) => (
@@ -151,8 +171,9 @@ export default function ModalSearchComics({
     },
     {
       title: "Genre",
+      dataIndex: "contentGenres",
       width: "150px",
-      render: (_, item) => <>{item?.genre?.name}</>,
+      render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre?.name).join(", ") || "-"}</>,
     },
     {
       title: "Classification",
@@ -216,7 +237,7 @@ export default function ModalSearchComics({
   return (
     <Modal
       container={container}
-      className="min-w-[1500px] max-w-[1500px] min-h-[835px] max-h-[80vh]"
+      className="w-[1700px] max-w-full min-h-[835px] max-h-[80vh]"
     >
       <div className="w-modal text-[28px] leading-[40px] font-bold mb-3">Search</div>
       <div className="border-t mt-5 min-h-[670px]">
