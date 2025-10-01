@@ -65,7 +65,7 @@ export type ComicFilter = {
   searchByDate?: "" | DateFieldFilter;
   author?: string;
   title?: string;
-  day?: number;
+  day?: string;
   fromTime?: string;
   toTime?: string;
 

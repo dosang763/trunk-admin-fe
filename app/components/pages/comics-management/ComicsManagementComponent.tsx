@@ -71,6 +71,7 @@ const ComicsManagementComponent = () => {
       genre: searchFilter.genre,
       language: searchFilter.language,
       authorPaymentFormat: searchFilter.authorPaymentFormat,
+      day: searchFilter.day,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
     return removeEmtptyObject;
