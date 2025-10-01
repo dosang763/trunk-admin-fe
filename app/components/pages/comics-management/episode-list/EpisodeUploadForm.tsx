@@ -34,7 +34,7 @@ const defaultValues: EpisodeForm = {
   thumbnail: "",
   noneUserViewing: null,
   images: [],
-  isEnableEpisodeString: false,
+  enableEpisodeString: false,
   paymentType: PAYMENT_TYPE.FREE,
   paymentUnit: "krw",
   paymentAmount: null,
@@ -103,7 +103,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         })
       )
         .unwrap()
-        .finally(() => {});
+        .finally(() => { });
     }
     dispatch(comicAsyncActions.getNextEpisode(Number(comicId)));
   }, [comicId, dispatch]);
@@ -128,7 +128,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         noneUserViewing: episode.noneUserViewing,
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
-        isEnableEpisodeString: false,
+        enableEpisodeString: false,
       });
     } else if (currentNextEpisode) {
       reset({ ...defaultValues, episodeNumber: currentNextEpisode });

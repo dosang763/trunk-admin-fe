@@ -28,17 +28,17 @@ const EpisodeEditComponent = () => {
           ...transformFilter,
           contentId: Number(comicId),
           title: data.title.trim(),
-          episodeNumber: !transformFilter.isEnableEpisodeString ? Number(data.episodeNumber) : null,
+          episodeNumber: Number(data.episodeNumber) || null,
           images: naturalSort(transformFilter.images as string[]).map((item: string) => ({
             path: item,
           })),
-          episodeString: transformFilter.isEnableEpisodeString ? data.episodeString : "",
+          episodeString: data.episodeString,
+          enableEpisodeString: data.enableEpisodeString,
           noneUserViewing: data.noneUserViewing,
           paymentAmount:
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         },
       };
-
       await comicApi.updateEpisode(params);
       dispatch(
         toastMessageActions.addToastMessage({

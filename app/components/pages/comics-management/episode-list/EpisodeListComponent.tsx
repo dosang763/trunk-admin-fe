@@ -147,7 +147,7 @@ const EpisodeListComponent = () => {
       title: "Episode",
       width: "150px",
       render: (_, item) => (
-        <>{item?.episodeNumber ? Number(item?.episodeNumber) : item?.episodeString}</>
+        <>{!item?.enableEpisodeString ? Number(item?.episodeNumber) : item?.episodeString}</>
       ),
     },
     {

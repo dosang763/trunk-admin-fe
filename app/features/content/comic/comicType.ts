@@ -256,6 +256,7 @@ export interface EpisodeInfo {
   paymentType: string;
   paymentUnit: string;
 
+  enableEpisodeString: boolean;
   status: STATUS;
   viewCount: number;
 }
@@ -294,8 +295,7 @@ export interface EpisodeForm {
   thumbnail: string;
   noneUserViewing: boolean | null;
   images: string[];
-  isEnableEpisodeString: boolean;
-
+  enableEpisodeString: boolean;
   paymentType: PAYMENT_TYPE;
   paymentUnit: string;
   paymentAmount: number | null;
@@ -310,7 +310,7 @@ export interface EpisodeRequest {
   noneUserViewing: boolean;
   images: string[];
   contentId: number;
-
+  enableEpisodeString: boolean;
   paymentType: PAYMENT_TYPE;
   paymentUnit: string;
   paymentAmount: number | null;
