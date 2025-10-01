@@ -47,6 +47,14 @@ const GenreManagementComponent = () => {
     setGenreName(e.target.value);
   }, []);
 
+  const handleChangeLightColor = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setLightColor(e.target.value);
+  }, []);
+
+  const handleChangeDarkColor = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setDarkColor(e.target.value);
+  }, []);
+
   const handleCreateGenre = useCallback(async () => {
     const genreNewName = genreName.trim();
     try {
@@ -305,7 +313,12 @@ const GenreManagementComponent = () => {
                   />
                 </div>
                 <div className="flex-1 h-full flex items-center px-2">
-                  <input type="text" className="w-full outline-none" value={lightColor} readOnly />
+                  <input
+                    type="text"
+                    className="w-full outline-none"
+                    value={lightColor}
+                    onChange={handleChangeLightColor}
+                  />
                 </div>
               </div>
 
@@ -324,7 +337,12 @@ const GenreManagementComponent = () => {
                   />
                 </div>
                 <div className="flex-1 h-full flex items-center px-2">
-                  <input type="text" className="w-full outline-none" value={darkColor} readOnly />
+                  <input
+                    type="text"
+                    className="w-full outline-none"
+                    value={darkColor}
+                    onChange={handleChangeDarkColor}
+                  />
                 </div>
               </div>
 
