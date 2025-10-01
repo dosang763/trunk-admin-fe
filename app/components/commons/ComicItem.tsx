@@ -84,7 +84,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
         </p>
         <div className="flex justify-between items-start self-stretch relative w-full bg-transparent">
           <div className="flex gap-2.5 items-start relative bg-transparent h-[34px]">
-            <small className={"font-medium leading-[18px] text-sm text-black/60"}>
+            <small className={"font-medium leading-[18px] text-sm text-black/60 "}>
               {description || item.description}
             </small>
           </div>
