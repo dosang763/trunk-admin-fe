@@ -1,3 +1,4 @@
+import { TClassificationItem } from "@/app/features/content/comic/comicType";
 import { useAppSelector } from "@/app/hooks/common";
 import moment from "moment";
 import { useMemo } from "react";
@@ -6,9 +7,8 @@ import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
 import SelectBox from "../../bases/SelectBox";
 import { paymentFormatOptions } from "./ComicsManagementComponent";
-import { dateOptions, dayOptions, searchOptions, statusOptions } from "./helper";
+import { dateOptions, searchOptions, statusOptions } from "./helper";
 import { TDatePicker } from "./type";
-import { TClassificationItem } from "@/app/features/content/comic/comicType";
 
 interface ISearchFilter {
   filter: ComicFilter;
@@ -20,6 +20,9 @@ interface ISearchFilter {
 const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
+  const { settingContentDate } = useAppSelector(
+    (state) => state.accessOnOffSetting
+  );
 
   const genreOptions = useMemo(() => {
     return [
@@ -91,9 +94,9 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             placeholder="Classification"
           />
           <SelectBox
-            defaultValue={filter.day}
-            options={dayOptions}
-            onChange={(value) => onChangeFilters?.(value, "day")}
+            defaultValue={filter.dateId}
+            options={settingContentDate.map((item) => ({ label: item.value, value: item.id }))}
+            onChange={(value) => onChangeFilters?.(value, "dateId")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Day"
           />

@@ -13,7 +13,6 @@ import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
 import AppTextWithTooltip from "../bases/AppTextWithTooltip";
-import { dayOptions } from "../pages/comics-management/helper";
 import { getGenres } from "@/app/features/content/genre/genreSlice";
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 type IComicsDisplayWith = {
@@ -63,6 +62,10 @@ export default function ModalSearchComics({
     ..._filterDefault,
     ...filterDefault,
   });
+  const { settingContentDate } = useAppSelector(
+    (state) => state.accessOnOffSetting
+  );
+
 
   const genreOptions = useMemo(() => {
     return [
@@ -266,9 +269,9 @@ export default function ModalSearchComics({
             />
 
             <SelectBox
-              defaultValue={searchFilterDraft.day}
-              options={dayOptions}
-              onChange={(value) => setSearchFilterDraft((f) => ({ ...f, day: value as any }))}
+              defaultValue={searchFilterDraft.dateId}
+              options={settingContentDate.map((item) => ({ label: item.value, value: item.id }))}
+              onChange={(value) => setSearchFilterDraft((f) => ({ ...f, dateId: value as any }))}
               customClassName="text-[14px] w-[200px]"
               placeholder="Day"
             />

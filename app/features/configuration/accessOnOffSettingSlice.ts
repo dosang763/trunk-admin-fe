@@ -2,7 +2,7 @@ import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@redu
 import { otherStatAsyncActions } from "./otherStatSlice";
 import adminSettingAPI, { TSettingAccessPageReturn } from "./adminSettingAPI";
 import { SettingGroup, STATUS } from "@/app/utils/enum";
-import { TAdminSettingRequest } from "@/app/shared/types/adminSetting.type";
+import { IContentDate, TAdminSettingRequest } from "@/app/shared/types/adminSetting.type";
 import { TActionStage } from "@/app/classes/API";
 
 export type TAdminSettingAccessPage = {
@@ -18,6 +18,7 @@ export type AccessOnOffSettingState = {
   imageAccessPage: TAdminSettingAccessPage;
   fileImageLocal: File | null;
   bUpdating?: TActionStage;
+  settingContentDate: IContentDate[];
 };
 
 const initialState: AccessOnOffSettingState = {
@@ -36,6 +37,7 @@ const initialState: AccessOnOffSettingState = {
     value: "",
   },
   fileImageLocal: null,
+  settingContentDate: [],
 };
 
 const fetchAdminSettingByGroup = createAsyncThunk("fetch/admin-setting-by-group", async () => {
@@ -71,6 +73,11 @@ const updateImageAccessPage = createAsyncThunk(
 const deleteImageAccessPage = createAsyncThunk("update/delete-image-access-page", async () => {
   const res = await adminSettingAPI.deleteImageAccessPage({});
   return res;
+});
+
+const fetchAdminSettingContentDate = createAsyncThunk("fetch/setting-content-date", async () => {
+  const res = await adminSettingAPI.fetchAdminSettingContentDate({});
+  return res.data;
 });
 
 const _setAccessOnOfSetting: CaseReducer<
@@ -122,6 +129,17 @@ const AccessOnOffSettingSlice = createSlice({
         state.imageAccessPage.value = "";
         state.fileImageLocal = null;
         return;
+      })
+
+      .addCase(fetchAdminSettingContentDate.pending, (state) => {
+        return;
+      })
+      .addCase(fetchAdminSettingContentDate.fulfilled, (state, action) => {
+        state.settingContentDate = action.payload.data;
+      })
+      .addCase(fetchAdminSettingContentDate.rejected, (state) => {
+        state.settingContentDate = [];
+        return;
       });
   },
 });
@@ -133,5 +151,6 @@ export const accessOnOffSettingAsyncActions = {
   updateAdminSetting,
   updateImageAccessPage,
   deleteImageAccessPage,
+  fetchAdminSettingContentDate,
 };
 export default AccessOnOffSettingSlice.reducer;

@@ -4,6 +4,7 @@ import { requestCreator, TRequest } from "../../classes/API";
 import { TAdminSettingGroup } from "./otherStatSlice";
 import { IResponseData } from "@/app/shared/types/type";
 import {
+  IContentDate,
   IUpdateAutoReplyParams,
   TAdminSetting,
   TAdminSettingRequest,
@@ -14,6 +15,7 @@ export type TSettingAccessPageReturn = IResponseData<TAdminSetting>;
 export type TAdminUIMenuReturn = IResponseData<TAdminSetting[]>;
 export type TAdminSettingByGroupReturn = IResponseData<TAdminSetting[]>;
 export type TUploadImageAccessPageReturn = IResponseData<string>;
+export type TAdminContentDateReturn = IResponseData<IContentDate[]>;
 
 export type TUpdateOtherStatReturn = {
   status: number;
@@ -79,11 +81,26 @@ const _updateImageAccessPage: TRequest<TUploadImageAccessPageReturn, FormData> =
     );
   });
 });
+
+const _fetchAdminSettingContentDate: TRequest<TAdminContentDateReturn, unknown> = requestCreator<
+  TAdminContentDateReturn,
+  unknown
+>((params) => {
+  return new Promise((resolve) => {
+    resolve(
+      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-date`, {
+        params,
+      })
+    );
+  });
+});
+
 const _deleteImageAccessPage: TRequest<{}, {}> = requestCreator<{}, {}>(() => {
   return new Promise((resolve) => {
     resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/image-access-page`));
   });
 });
+
 const _updateAutoReply: TRequest<boolean, Partial<IUpdateAutoReplyParams>> = requestCreator<
   boolean,
   Partial<IUpdateAutoReplyParams>
@@ -111,6 +128,9 @@ const deleteImageAccessPage = attachAbortController<{}, {}>(_deleteImageAccessPa
 const updateAutoReply = attachAbortController<boolean, Partial<IUpdateAutoReplyParams>>(
   _updateAutoReply
 );
+const fetchAdminSettingContentDate = attachAbortController<TAdminContentDateReturn, unknown>(
+  _fetchAdminSettingContentDate
+);
 
 const adminSettingAPI = {
   fetchSettingByGroup,
@@ -120,6 +140,7 @@ const adminSettingAPI = {
   deleteImageAccessPage,
   fetchAdminSettingByGroup,
   updateAutoReply,
+  fetchAdminSettingContentDate,
 };
 
 export default adminSettingAPI;

@@ -1,4 +1,4 @@
-import { STATUS } from "@/app/utils/enum";
+import { SettingGroup, STATUS } from "@/app/utils/enum";
 
 export type TAdminSetting = {
   createdAt: string;
@@ -36,4 +36,15 @@ export interface IUpdateAutoReplyParams {
   admin_username: string;
   email_template: string;
   subject_prefix: string;
+}
+export interface IContentDate {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  key: string;
+  value: string;
+  group: SettingGroup;
+  order: number;
+  status: STATUS;
 }
