@@ -61,58 +61,62 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
 
   return (
     <>
-      <div className="flex gap-10 items-center">
-        <Controller
-          name="episodeNumber"
-          control={control}
-          rules={{ required: !enableEpisodeString && "The field is required" }}
-          render={({ field: { value, ...rest } }) => (
-            <Input
-              {...rest}
-              value={value || ""}
-              className={classNames(
-                "input-border input-sm w-[100px]",
-                errors.episodeNumber && "!border-red-400"
-              )}
-              // disabled={enableEpisodeString || isExpiredRelease || disabled}
-              onBlur={handleOpenConfirmEditEpisode}
-              onKeyPress={(e) => !/[0-9.]/.test(e.key) && e.preventDefault()}
-            />
-          )}
-        />
-        <div className="flex items-center gap-2">
-          <Input
-            type="checkbox"
-            onChange={handleChangeEnableEpisodeString}
-            className="w-5 h-5 cursor-pointer"
-            checked={enableEpisodeString}
-          // disabled={isExpiredRelease || disabled}
-          />
+      <div className="flex gap-10 items-start">
+        <div className="flex flex-col gap-2">
           <Controller
-            name="episodeString"
+            name="episodeNumber"
             control={control}
-            rules={{
-              required: enableEpisodeString && "The field is required",
-            }}
-            render={({ field }) => (
+            rules={{ required: !enableEpisodeString && "The field is required" }}
+            render={({ field: { value, ...rest } }) => (
               <Input
-                {...field}
+                {...rest}
+                value={value || ""}
                 className={classNames(
-                  "input-border input-sm w-full",
-                  errors.episodeString && "!border-red-400"
+                  "input-border input-sm w-[100px]",
+                  errors.episodeNumber && "!border-red-400"
                 )}
-                disabled={!enableEpisodeString}
+                // disabled={enableEpisodeString || isExpiredRelease || disabled}
+                onBlur={handleOpenConfirmEditEpisode}
+                onKeyPress={(e) => !/[0-9.]/.test(e.key) && e.preventDefault()}
               />
             )}
           />
+          {errors.episodeNumber && (
+            <p className="text-red-400">{errors.episodeNumber.message?.toString()}</p>
+          )}
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <Input
+              type="checkbox"
+              onChange={handleChangeEnableEpisodeString}
+              className="w-5 h-5 cursor-pointer"
+              checked={enableEpisodeString}
+            // disabled={isExpiredRelease || disabled}
+            />
+            <Controller
+              name="episodeString"
+              control={control}
+              rules={{
+                required: enableEpisodeString && "The field is required",
+              }}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  className={classNames(
+                    "input-border input-sm w-full",
+                    errors.episodeString && enableEpisodeString && "!border-red-400"
+                  )}
+                  disabled={!enableEpisodeString}
+                />
+              )}
+            />
+          </div>
+          {errors.episodeString && enableEpisodeString && (
+            <p className="text-red-400">{errors.episodeString.message?.toString()}</p>
+          )}
         </div>
       </div>
-      {errors.episodeNumber && (
-        <p className="text-red-400">{errors.episodeNumber.message?.toString()}</p>
-      )}
-      {errors.episodeString && (
-        <p className="text-red-400">{errors.episodeString.message?.toString()}</p>
-      )}
     </>
   );
 };
