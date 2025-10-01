@@ -12,6 +12,7 @@ import { Input } from "../../../bases/Input";
 import FormGrid from "../../../commons/FormGrid";
 import DeleteIcon from "../../../icons/DeleteIcon";
 import PlusIcon from "../../../icons/PlusIcon";
+import { AxiosError } from "axios";
 
 // a little function to help us with reordering the result
 const reorder = <T,>(list: T[], startIndex: number, endIndex: number) => {
@@ -142,12 +143,11 @@ const GenreManagementComponent = () => {
           dispatch(getGenres({}));
         }
       } catch (err: any) {
+        const messages = err instanceof AxiosError ? err.response?.data : undefined;
+        console.log(messages);
         dispatch(
           toastMessageActions.addToastMessage({
-            title:
-              err?.response?.data?.type === "webtoon-genres/can-not-delete"
-                ? "There are comics using this genre"
-                : "Something went wrong",
+            title: messages?.message || "Something went wrong",
             type: "danger",
           })
         );
