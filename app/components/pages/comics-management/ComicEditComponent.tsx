@@ -37,7 +37,7 @@ const ComicEditComponent = () => {
         console.log(messages);
         dispatch(
           toastMessageActions.addToastMessage({
-            title: "Update Comic Failed",
+            title: messages?.message || "Update Comic Failed",
             type: "danger",
           })
         );
