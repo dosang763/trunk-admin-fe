@@ -65,7 +65,7 @@ export type ComicFilter = {
   searchByDate?: "" | DateFieldFilter;
   author?: string;
   title?: string;
-  day?: string;
+  dateId?: number;
   fromTime?: string;
   toTime?: string;
 
@@ -105,7 +105,7 @@ const initialState: ComicState = {
     status: "",
     genre: undefined,
     classification: undefined,
-    day: undefined,
+    dateId: undefined,
     authorPaymentFormat: "",
     searchByDate: "",
     fromTime: "",

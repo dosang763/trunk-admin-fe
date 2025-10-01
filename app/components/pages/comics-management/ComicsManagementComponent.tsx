@@ -23,6 +23,7 @@ import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import Table, { IColumn } from "../../commons/Table";
 import SearchFilter from "./SearchFilter";
+import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -43,7 +44,9 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     dispatch(menuManagementAsyncActions.fetLanguagesSupport());
-  }, []);
+    dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
+  }, [dispatch]);
+
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
@@ -71,7 +74,7 @@ const ComicsManagementComponent = () => {
       genre: searchFilter.genre,
       language: searchFilter.language,
       authorPaymentFormat: searchFilter.authorPaymentFormat,
-      day: searchFilter.day,
+      dateId: searchFilter.dateId,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
     return removeEmtptyObject;

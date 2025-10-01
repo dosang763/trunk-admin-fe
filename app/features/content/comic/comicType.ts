@@ -200,7 +200,7 @@ export interface ComicParams extends TRequestPage {
   dateFieldEnd?: string;
   author?: string;
   title?: string;
-  day?: string;
+  dateId?: number;
 }
 
 export interface ComicUploadRequest {
