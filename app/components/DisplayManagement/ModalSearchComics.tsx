@@ -14,6 +14,7 @@ import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
 import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { dayOptions } from "../pages/comics-management/helper";
+import { getGenres } from "@/app/features/content/genre/genreSlice";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -34,8 +35,6 @@ const searchOptions = [
 const _filterDefault: ComicFilter = {
   page: 1,
   limit: 5,
-  title: "",
-  author: "",
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
@@ -72,6 +71,12 @@ export default function ModalSearchComics({
       })),
     ];
   }, [genres]);
+
+
+  useEffect(() => {
+    dispatch(comicAsyncActions.getClassificationList());
+    dispatch(getGenres({ type: "content" }));
+  }, [dispatch]);
 
   const handleOnClickConfirmButton = useCallback(async () => {
     onSave?.(
