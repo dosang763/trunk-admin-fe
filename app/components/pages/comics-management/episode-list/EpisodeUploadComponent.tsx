@@ -29,6 +29,8 @@ const EpisodeUploadComponent = () => {
             path: item,
           })),
           noneUserViewing: data.noneUserViewing,
+          enableEpisodeString: data.enableEpisodeString,
+          episodeString: data.episodeString,
           paymentAmount:
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
         };
