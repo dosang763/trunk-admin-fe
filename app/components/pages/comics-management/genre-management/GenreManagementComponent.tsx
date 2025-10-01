@@ -342,7 +342,6 @@ const GenreManagementComponent = () => {
                     className="w-full outline-none"
                     value={darkColor}
                     onChange={handleChangeDarkColor}
-                    ss
                   />
                 </div>
               </div>
