@@ -56,6 +56,7 @@ export interface Payment {
   updatedAt: string;
   deletedAt: string;
   amount: string;
+  amountKrw: string;
   currency: string;
   language: string;
   status: string;

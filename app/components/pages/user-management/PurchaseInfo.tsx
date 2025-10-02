@@ -1,23 +1,31 @@
-import { useAppSelector } from "@/app/hooks/common";
-import GridTable, { IGridColumn } from "../../commons/GridTable";
-import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
-import { TTabelName } from "./MemberDetailsComponent";
-import { formatDate } from "@/app/utils/formatDate";
 import { getNameByCodeLanguage } from "@/app/constants/constant";
+import useLanguage from "@/app/features/admin/useLanguage";
+import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
+import { useAppSelector } from "@/app/hooks/common";
+import { formatDate } from "@/app/utils/formatDate";
+import { useEffect } from "react";
+import GridTable, { IGridColumn } from "../../commons/GridTable";
+import { TTabelName } from "./MemberDetailsComponent";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
 }
 
 const PurchaseInfo = ({ handleClickView }: Props) => {
+  const { getLanguage } = useLanguage();
   const { memberDetail } = useAppSelector((state) => state.user);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
+  useEffect(() => {
+    getLanguage();
+  }, []);
+
   // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
+
   const totalPurchases = payments.length;
   const totalAmount = payments.reduce((sum, payment) => {
-    const amount = parseFloat(payment.amount) || 0;
+    const amount = parseFloat(payment.amountKrw || "0") || 0;
     return sum + amount;
   }, 0);
 
@@ -31,20 +39,12 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       },
     },
     {
-      title: "Purchase Type",
-      dataIndex: "method",
-      render(value) {
-        if (!value) return "";
-        return <span className="capitalize">{value}</span>;
-      },
-    },
-    {
       title: "Purchase Product",
       dataIndex: "platform",
 
       render(value) {
         if (!value) return "";
-        return <span className="uppercase">{value}</span>;
+        return <span className="capitalize">Subcription</span>;
       },
     },
     {
@@ -86,7 +86,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       dataIndex: "providerPaymentId",
 
       render: (text) => {
-        return <>{text}</>;
+        return <>{text ? text : "-"}</>;
       },
     },
     {
@@ -104,7 +104,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       <div className="flex flex-row items-center justify-between">
         <div className="font-bold text-[#171717]/90 w-full text-[17px]">
           Purchase Info ㅣ Total Purchases : {totalPurchases} / Total Purchase Amount :{" "}
-          {totalAmount.toLocaleString()}
+          {totalAmount.toLocaleString()} KRM
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
