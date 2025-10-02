@@ -295,23 +295,24 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.loginCount)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.newRegistrations)),
       (data: IUserStatsMonthly[]) => {
-        const total = sum(...data.map((i) => {
-          const viewCount = Number(i.viewCount) || 0;
-          const newRegistrations = Number(i.newRegistrations) || 0;
-          return (newRegistrations / (viewCount || 1)) * 100;
-        }));
-        return `${Number(total).toFixed(2)}%`;
-      }, // Sign-up Rate
+        const totalViews = sum(...data.map((i) => i.viewCount));
+        const totalRegistrations = sum(...data.map((i) => Number(i.newRegistrations)));
+        return `${shortenString(
+          ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
+      }, //Sign-up Rate
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.deletedAccounts)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.adultVerifiedCount)),
       (data: IUserStatsMonthly[]) => {
-        const total = sum(...data.map((i) => {
-          const newRegistrations = Number(+i.newRegistrations) || 0;
-          const adultVerifiedCount = Number(+i.adultVerifiedCount) || 0;
-          const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
-          return value;
-        }));
-        return `${Number(total).toFixed(2)}%`;
+        const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
+        const totalRegister = sum(...data.map((i) => i.newRegistrations));
+        return `${shortenString(
+          ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
+          10,
+          true
+        )}%`;
       }, //Verification Rate
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firtPurchaseCount)),
