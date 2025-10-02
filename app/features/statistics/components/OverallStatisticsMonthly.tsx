@@ -95,8 +95,11 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = ((+rowItem.newRegistrations / 1) * 100).toFixed(2);
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        const viewCount = Number(rowItem.viewCount) || 0;
+        const newRegistrations = Number(rowItem.newRegistrations) || 0;
+        const rate =
+          viewCount > 0 ? `${((newRegistrations / viewCount) * 100).toFixed(2)}%` : "0.00%";
+        return <div>{rate}</div>;
       },
     },
     {
@@ -137,8 +140,10 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        const newRegistrations = +rowItem.newRegistrations || 0;
+        const adultVerifiedCount = +rowItem.adultVerifiedCount || 0;
+        const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+        return <>{value > 0 ? shortenString(value.toFixed(2).toString(), 10, true) : "0.00"}%</>;
       },
     },
     {
@@ -290,24 +295,23 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.loginCount)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.newRegistrations)),
       (data: IUserStatsMonthly[]) => {
-        const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        const totalViewers = 0 || 1;
-        return `${shortenString(
-          ((+totalRegister / totalViewers) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
-      }, //Sign-up Rate
+        const total = sum(...data.map((i) => {
+          const viewCount = Number(i.viewCount) || 0;
+          const newRegistrations = Number(i.newRegistrations) || 0;
+          return (newRegistrations / (viewCount || 1)) * 100;
+        }));
+        return `${Number(total).toFixed(2)}%`;
+      }, // Sign-up Rate
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.deletedAccounts)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.adultVerifiedCount)),
       (data: IUserStatsMonthly[]) => {
-        const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
-        const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((+totalVerified / (+totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const total = sum(...data.map((i) => {
+          const newRegistrations = Number(+i.newRegistrations) || 0;
+          const adultVerifiedCount = Number(+i.adultVerifiedCount) || 0;
+          const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+          return value;
+        }));
+        return `${Number(total).toFixed(2)}%`;
       }, //Verification Rate
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firtPurchaseCount)),

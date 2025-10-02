@@ -108,8 +108,11 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = ((+rowItem.newRegistrations / 1) * 100).toFixed(2);
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        const viewCount = Number(rowItem.viewCount) || 0;
+        const newRegistrations = Number(rowItem.newRegistrations) || 0;
+        const rate =
+          viewCount > 0 ? `${((newRegistrations / viewCount) * 100).toFixed(2)}%` : "0.00%";
+        return <div>{rate}</div>;
       },
     },
     {
@@ -150,8 +153,10 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.adultVerifiedCount / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        const newRegistrations = +rowItem.newRegistrations || 0;
+        const adultVerifiedCount = +rowItem.adultVerifiedCount || 0;
+        const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+        return <>{value > 0 ? shortenString(value.toFixed(2).toString(), 10, true) : "0.00"}%</>;
       },
     },
     {
@@ -302,24 +307,23 @@ const OverallStatisticsHourly = () => {
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.loginCount)), //Login
       (data: IUserStatsHourly[]) => sum(data.map((i) => Number(i.newRegistrations))), //Sign-ups
       (data: IUserStatsHourly[]) => {
-        const totalRegister = sum(data.map((i) => i.newRegistrations));
-        const totalViewers = 0 || 1;
-        return `${shortenString(
-          ((totalRegister / totalViewers) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
-      }, //Sign-up Rate
+        const total = sum(data.map((i) => {
+          const viewCount = Number(i.viewCount) || 0;
+          const newRegistrations = Number(i.newRegistrations) || 0;
+          return (newRegistrations / viewCount) * 100
+        }));
+        return `${total.toFixed(2)}%`;
+      }, // Sign-up Rate
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.deletedAccounts)), //Account Deletions
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.adultVerifiedCount)), //Verified
       (data: IUserStatsHourly[]) => {
-        const totalVerified = sum(data.map((i) => i.adultVerifiedCount));
-        const totalRegister = sum(data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((totalVerified / (totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const total = sum(data.map((i) => {
+          const newRegistrations = +i.newRegistrations || 0;
+          const adultVerifiedCount = +i.adultVerifiedCount || 0;
+          const value = newRegistrations > 0 ? (adultVerifiedCount / newRegistrations) * 100 : 0;
+          return value;
+        }));
+        return `${total.toFixed(2)}%`;
       }, //Verification Rate
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.firtPurchaseCount)), //Purchase
