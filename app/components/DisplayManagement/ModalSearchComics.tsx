@@ -2,7 +2,7 @@ import moment from "moment";
 import React, { BaseHTMLAttributes, useCallback, useEffect, useMemo, useState } from "react";
 import comicApi from "../../features/content/comic/comicApi";
 import { comicAsyncActions, ComicFilter } from "../../features/content/comic/comicSlice";
-import { ComicItem, TClassificationItem } from "../../features/content/comic/comicType";
+import { ComicItem, ComicParams, TClassificationItem } from "../../features/content/comic/comicType";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
@@ -15,6 +15,7 @@ import Table, { IColumn } from "../commons/Table";
 import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { getGenres } from "@/app/features/content/genre/genreSlice";
 import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -28,8 +29,8 @@ export interface ModalSearchComicsProps extends BaseHTMLAttributes<HTMLDivElemen
 }
 
 const searchOptions = [
-  { label: "Author", value: "author" },
   { label: "Title", value: "title" },
+  { label: "Author", value: "author" },
 ];
 
 const _filterDefault: ComicFilter = {
@@ -65,6 +66,9 @@ export default function ModalSearchComics({
   const { settingContentDate } = useAppSelector(
     (state) => state.accessOnOffSetting
   );
+  useEffect(() => {
+    dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
+  }, [dispatch]);
 
 
   const genreOptions = useMemo(() => {
@@ -105,6 +109,18 @@ export default function ModalSearchComics({
   useEffect(() => {
     fetchClassification();
   }, [fetchClassification]);
+
+  const transformSearchFilter = useCallback(() => {
+    const transformFilter: ComicParams = {
+      ...searchFilterDraft,
+      title: searchFilterDraft.searchBy === "title" || !searchFilterDraft.searchBy ? searchFilterDraft.search : undefined,
+      author: searchFilterDraft.searchBy === "author" ? searchFilterDraft.search : undefined,
+
+    };
+    setSearchFilter((preV) => ({ ...preV, ...transformFilter }));
+  }, [searchFilter, setSearchFilter, searchFilterDraft]);
+
+
 
   const columns: Array<IColumn<ComicItem>> = [
     {
@@ -290,9 +306,7 @@ export default function ModalSearchComics({
             />
             <Button
               className="btn btn-primary btn-md"
-              onClick={() => {
-                setSearchFilter((preV) => ({ ...preV, ...searchFilterDraft }));
-              }}
+              onClick={() => transformSearchFilter()}
             >
               Search
             </Button>
