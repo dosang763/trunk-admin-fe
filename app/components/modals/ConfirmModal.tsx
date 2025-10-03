@@ -14,6 +14,9 @@ export interface IConfirmModalProps extends BaseHTMLAttributes<HTMLDivElement> {
   confirmText?: string;
   cancelText?: string;
   customClassnameContent?: string;
+  isSafeMode?: boolean;
+  cssButtonConfirm?: string;
+  cssButtonCancel?: string;
 }
 
 export default function AnnoucementModal({
@@ -25,6 +28,9 @@ export default function AnnoucementModal({
   confirmText = "Confirm",
   cancelText = "Cancel",
   customClassnameContent,
+  isSafeMode = false,
+  cssButtonConfirm,
+  cssButtonCancel,
 }: IConfirmModalProps): React.ReactElement {
   const dispatch = useAppDispatch();
 
@@ -47,18 +53,34 @@ export default function AnnoucementModal({
       <div
         className={classNames(
           "mt-5 mb-8 text-[21px] leading-[22px] text-center",
-          customClassnameContent,
+          customClassnameContent
         )}
       >
         {content}
       </div>
       <div className="grid grid-cols-2 gap-x-5">
-        <Button onClick={handleOnClickConfirmButton} className="btn btn-primary btn-lg">
-          {confirmText}
-        </Button>
-        <Button onClick={handleOnClickCancelButton} className="btn btn-mono btn-lg">
+        {isSafeMode === false && (
+          <Button
+            onClick={handleOnClickConfirmButton}
+            className={classNames("btn btn-primary btn-lg", cssButtonConfirm)}
+          >
+            {confirmText}
+          </Button>
+        )}
+        <Button
+          onClick={handleOnClickCancelButton}
+          className={classNames("btn btn-mono btn-lg", cssButtonCancel)}
+        >
           {cancelText}
         </Button>
+        {isSafeMode === true && (
+          <Button
+            onClick={handleOnClickConfirmButton}
+            className={classNames("btn btn-primary btn-lg", cssButtonConfirm)}
+          >
+            {confirmText}
+          </Button>
+        )}
       </div>
     </Modal>
   );

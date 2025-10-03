@@ -942,6 +942,22 @@ const getNFTHistory = createAsyncThunk(
   }
 );
 
+const updateSafeMode = createAsyncThunk(
+  "user/updateSafeMode",
+  (options: { userId: number; safeModeAvailable: boolean }, { rejectWithValue }) => {
+    const res = userAPI
+      .updateSafeMode(options)
+      .then((res) => res)
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  }
+);
+
 const userSlice = createSlice({
   name: "user",
   initialState,
@@ -1364,6 +1380,7 @@ export const userAsyncActions = {
   getStaminaHpHistory,
   getNFTHistory,
   getMemberList,
+  updateSafeMode,
 };
 
 export default userSlice.reducer;

@@ -214,6 +214,11 @@ export type TChangePasswordUserOptions = {
   password: string;
 };
 
+export type TUpdateSafeModeOptions = {
+  userId: number;
+  safeModeAvailable: boolean;
+};
+
 export type TDescribeStaminaHpHistory = {
   id: number;
   readingTime: number;
@@ -515,6 +520,17 @@ const _adminChangePasswordUser: TRequest<boolean, TChangePasswordUserOptions> = 
   });
 });
 
+const _updateSafeMode: TRequest<boolean, TUpdateSafeModeOptions> = requestCreator<
+  boolean,
+  TUpdateSafeModeOptions
+>((options) => {
+  return new Promise((resolve) => {
+    resolve(
+      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/user-management/update-safe-mode`, options)
+    );
+  });
+});
+
 const _getStaminaHpHistory: TRequest<TStaminaHpHistoryResponse, TStaminaHpHistoryParams> =
   requestCreator<TStaminaHpHistoryResponse, TStaminaHpHistoryParams>((options) => {
     return new Promise((resolve) => {
@@ -566,6 +582,7 @@ const getSaleInformation = attachAbortController<
 const adminChangePasswordUser = attachAbortController<boolean, TChangePasswordUserOptions>(
   _adminChangePasswordUser
 );
+const updateSafeMode = attachAbortController<boolean, TUpdateSafeModeOptions>(_updateSafeMode);
 const getNFTHistory = attachAbortController<TNFTHistoryReturn, TNFTHistoryRequest>(_getNFTHistory);
 
 const userAPI = {
@@ -581,6 +598,7 @@ const userAPI = {
   adminChangePasswordUser,
   getStaminaHpHistory,
   getNFTHistory,
+  updateSafeMode,
 };
 
 export default userAPI;

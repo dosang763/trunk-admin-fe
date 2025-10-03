@@ -13,6 +13,7 @@ import PurchaseInfo from "./PurchaseInfo";
 import UsageHistory from "./UsageHistory";
 import InquiryHistory from "./InquiryHistory";
 import MemberSanctions from "./MemberSanctions";
+import classNames from "classnames";
 
 export type TTabelName = {
   nftHistory: string;
@@ -156,6 +157,20 @@ const MemberDetails = ({ email, id }: Props) => {
       })
     );
   }, [dispatch, id]);
+  const handleClickPopupFamilySafe = useCallback(() => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/family-safe",
+        propsState: {
+          id,
+          safeModeAvailable: memberDetail.safeModeAvailable,
+        },
+        onActionHandler: () => {
+          dispatch(getBasicInfoMemberDetail({ id: id as string }));
+        },
+      })
+    );
+  }, [dispatch, id, memberDetail.safeModeAvailable]);
 
   useEffect(() => {
     if (!id) return;
@@ -204,6 +219,16 @@ const MemberDetails = ({ email, id }: Props) => {
           </div>
         )}
         <div className="absolute right-1 top-1 flex flex-row gap-5">
+          <Button
+            className={classNames("p-3 btn btn-primary btn-md", {
+              "btn-primary": !memberDetail.safeModeAvailable,
+              "btn-third": !!memberDetail.safeModeAvailable,
+            })}
+            onClick={handleClickPopupFamilySafe}
+            disabled={memberDetail && !!memberDetail.deletedAt}
+          >
+            Family safe available({memberDetail.safeModeAvailable === true ? "On" : "Off"})
+          </Button>
           <Button
             className="p-3 btn btn-primary btn-md"
             onClick={handleClickPopupChangePassword}

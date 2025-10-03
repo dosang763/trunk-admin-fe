@@ -91,6 +91,7 @@ import { ComicFilter } from "../features/content/comic/comicSlice";
 import DetailContentStatsModal, {
   IDetailContentStatsModalProps,
 } from "../components/modals/DetailContentStatsModal";
+import SafeModeModal, { ISafeModeModalProps } from "../components/modals/SafeModeModal";
 
 export const MODALS = [
   "popup/announcement",
@@ -131,6 +132,7 @@ export const MODALS = [
   "popup/preview-episode",
   "popup/search-comics",
   "popup/detail-contents-stats",
+  "popup/family-safe",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -432,6 +434,16 @@ class Modal implements IModal {
             email: string;
             password?: string;
           },
+        });
+      }
+      case "popup/family-safe": {
+        return React.createElement<ISafeModeModalProps>(SafeModeModal, {
+          container,
+          propsState: this._propsState as {
+            id: number;
+            safeModeAvailable: boolean;
+          },
+          onActionHandler: this._onActionHandler,
         });
       }
 
