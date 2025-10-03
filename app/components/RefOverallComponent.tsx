@@ -7,7 +7,6 @@ import { TRefList } from "../features/refOverall/type";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import { sum } from "../utils/utils";
-import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
@@ -88,8 +87,28 @@ const RefOverallComponent = () => {
   const handleClickOnRef = useCallback(
     (ref: TRefList) => {
       dispatch(refOverallActions.setRef(ref.ref));
+      handleChangeFilter(ref.ref, "search");
+
+      try {
+        const params: any = {};
+
+        if (filters.languageCode && filters.languageCode !== "") {
+          params.languageCode = filters.languageCode;
+        }
+        if (filters.startDate && filters.startDate !== "") {
+          params.startDate = filters.startDate;
+        }
+        if (filters.endDate && filters.endDate !== "") {
+          params.endDate = filters.endDate;
+        }
+        params.search = ref.ref.trim();
+
+        dispatch(refOverallAsyncActions.fetchRefOverall(params));
+      } catch {
+        return;
+      }
     },
-    [dispatch]
+    [dispatch, filters]
   );
 
   // const fetchSuggestList = useCallback(
@@ -498,12 +517,10 @@ const RefOverallComponent = () => {
       }, //Total Purchase Rate
     ];
   }, []);
-  return currentRef ? (
-    <AdminReferralOverallComponent />
-  ) : (
+  return (
     <div className="h-full pb-7 px-9 mt-3">
-      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center ">
-        Referral Stats
+      <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center gap-[10px]">
+        Referral Stats {currentRef && <div className="text-[22px]">[{currentRef}]</div>}
       </div>
 
       <div className="flex flex-wrap items-center border-t gap-3 pt-5">
@@ -530,7 +547,10 @@ const RefOverallComponent = () => {
           arrowForDate={true}
         />
         <SearchTerm
-          handleChangeInput={(value) => handleChangeFilter(value, "search")}
+          handleChangeInput={(value) => {
+            handleChangeFilter(value, "search");
+            dispatch(refOverallActions.setRef(""));
+          }}
           placeHolder="REF"
           defaultValue={filters.search}
           // callbackApi={fetchSuggestList}
