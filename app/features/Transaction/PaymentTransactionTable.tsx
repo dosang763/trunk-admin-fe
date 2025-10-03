@@ -1,22 +1,29 @@
 import { Button } from "@/app/components/bases/Button";
 import Table, { IColumn } from "@/app/components/commons/Table";
-// import { ISubscriptionManagementState } from "./types";
-import useTransaction from "./useTransaction";
 import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
-import { IPaymentData } from "./types";
-import Link from "next/link";
-import { formatDate } from "@/app/utils/formatDate";
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import { useAppSelector } from "@/app/hooks/common";
+import { formatDate } from "@/app/utils/formatDate";
+import Link from "next/link";
+import { IPaymentHistoryFilterParams } from "./transactionSlice";
+import { IPaymentData } from "./types";
 
-const PaymentTransactionTable = () => {
-  const {
-    loading,
-    paymentHistoryFilter: { total, page, limit, totalPage },
-    paymentHistoryList,
-    onHandleChangePage,
-    onHandleChangePerPage,
-  } = useTransaction();
+interface PaymentTransactionTableProps {
+  loading: boolean;
+  paymentHistoryList: IPaymentData[];
+  onHandleChangePage: (page: number) => void;
+  onHandleChangePerPage: (params: number, currentPage: number) => void;
+  paymentHistoryFilter: IPaymentHistoryFilterParams;
+}
+
+const PaymentTransactionTable = ({
+  loading,
+  paymentHistoryList,
+  onHandleChangePage,
+  onHandleChangePerPage,
+  paymentHistoryFilter,
+}: PaymentTransactionTableProps) => {
+  const { page, limit, total, totalPage } = paymentHistoryFilter;
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const columns: IColumn<IPaymentData>[] = [
     {

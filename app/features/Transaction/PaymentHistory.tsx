@@ -7,8 +7,18 @@ import { useEffect } from "react";
 
 const PaymentHistory = () => {
   const dispatch = useAppDispatch();
-  const { paymentHistoryFilter, updateFilter, onHandleSearch, fetchQuerySearch, onRemoveEmail } =
-    useTransaction();
+  const {
+    paymentHistoryFilter,
+    updateFilter,
+    onHandleSearch,
+    fetchQuerySearch,
+    onRemoveEmail,
+    loading,
+    paymentHistoryList,
+    onHandleChangePage,
+    onHandleChangePerPage,
+  } = useTransaction();
+
   useEffect(() => {
     onHandleSearch(paymentHistoryFilter);
   }, [dispatch]);
@@ -23,7 +33,13 @@ const PaymentHistory = () => {
           onSearchQuery={fetchQuerySearch}
           onRemoveEmail={onRemoveEmail}
         />
-        <PaymentTransactionTable />
+        <PaymentTransactionTable
+          loading={loading}
+          paymentHistoryList={paymentHistoryList}
+          onHandleChangePage={onHandleChangePage}
+          onHandleChangePerPage={onHandleChangePerPage}
+          paymentHistoryFilter={paymentHistoryFilter}
+        />
       </div>
     </>
   );

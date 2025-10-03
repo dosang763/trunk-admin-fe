@@ -10,7 +10,7 @@ import {
   PLATFORM,
   PRODUCT_TYPE,
   PURCHASE_TYPE,
-  SEARCH_BY
+  SEARCH_BY,
 } from "@/app/utils/enum";
 import moment from "moment";
 import { useCallback, useMemo } from "react";

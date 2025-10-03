@@ -28,13 +28,16 @@ const useTransaction = () => {
     },
     [dispatch, paymentHistoryFilter]
   );
-  const onHandleSearch = useCallback((data: IPaymentHistoryFilterParams) => {
-    const params = removeEmptyElementFromObj({
-      ...data,
-      searchType: paymentHistoryFilter.searchBy,
-    });
-    dispatch(transactionAsyncActions.fetchPaymentHistory(params));
-  }, []);
+  const onHandleSearch = useCallback(
+    (data: IPaymentHistoryFilterParams) => {
+      const params = removeEmptyElementFromObj({
+        ...data,
+        searchType: paymentHistoryFilter.searchBy,
+      });
+      dispatch(transactionAsyncActions.fetchPaymentHistory(params));
+    },
+    [paymentHistoryFilter, dispatch]
+  );
 
   const fetchQuerySearch = useCallback(
     async (text: string) => {
