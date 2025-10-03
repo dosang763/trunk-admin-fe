@@ -196,9 +196,15 @@ const UsageStats = () => {
       (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.adult)),
       (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.nonAdult)),
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.nonAdult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.combinedBySection.adult)),
+        sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.adult))),
       (data: IUsageStats[]) => sum(...data.map((i) => i.combinedBySection.nonAdult)),
+      (data: IUsageStats[]) => {
+        const totalAdult = sum(
+          ...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.adult))
+        );
+        const totalNonAdult = sum(...data.map((i) => i.combinedBySection.nonAdult));
+        return sum(totalAdult, totalNonAdult);
+      },
     ];
   }, []);
 
@@ -225,7 +231,7 @@ const UsageStats = () => {
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-        // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search
