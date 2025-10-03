@@ -195,16 +195,10 @@ const UsageStats = () => {
         sum(...data.map((i) => sum(i.paidEpisodeReads.adult, i.paidEpisodeReads.nonAdult))),
       (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.adult)),
       (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.nonAdult)),
-      (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.adult))),
+      (data: IUsageStats[]) => sum(...data.map((i) => sum(i.combinedBySection.adult))),
       (data: IUsageStats[]) => sum(...data.map((i) => i.combinedBySection.nonAdult)),
-      (data: IUsageStats[]) => {
-        const totalAdult = sum(
-          ...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.adult))
-        );
-        const totalNonAdult = sum(...data.map((i) => i.combinedBySection.nonAdult));
-        return sum(totalAdult, totalNonAdult);
-      },
+      (data: IUsageStats[]) =>
+        sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.nonAdult))),
     ];
   }, []);
 
