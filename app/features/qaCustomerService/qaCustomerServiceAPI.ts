@@ -67,6 +67,7 @@ export interface Payment {
   providerOrderStatus: string;
   ip: string;
   platform: string;
+  isFirstPurchase: boolean;
 }
 
 export interface Session {

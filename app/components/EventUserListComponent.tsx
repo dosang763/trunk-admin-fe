@@ -134,11 +134,11 @@ const EventUserListComponent = () => {
               onClick={() =>
                 user.email
                   ? router.push(
-                    `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
-                  )
+                      `/user-management/member-list/member-details?email=${user.email}&id=${user.id}`
+                    )
                   : router.push(
-                    `/user-management/member-list/member-details?id=${user?.social?.userId}`
-                  )
+                      `/user-management/member-list/member-details?id=${user?.social?.userId}`
+                    )
               }
             >
               {user?.social && (
@@ -280,7 +280,7 @@ const EventUserListComponent = () => {
             <SelectBox
               defaultValue={"id"}
               options={searchType}
-              onChange={() => { }}
+              onChange={() => {}}
               customClassName="text-[14px] !min-w-[160px]"
             />
             <SearchTerm

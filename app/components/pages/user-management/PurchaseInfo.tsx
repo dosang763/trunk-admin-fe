@@ -39,6 +39,13 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       },
     },
     {
+      title: "Purchase Type",
+      dataIndex: "isFirstPurchase",
+      render(value) {
+        return <span className="capitalize">{value ? "First Purchase" : "Re-Purchase"}</span>;
+      },
+    },
+    {
       title: "Purchase Product",
       dataIndex: "platform",
 
@@ -104,7 +111,7 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
       <div className="flex flex-row items-center justify-between">
         <div className="font-bold text-[#171717]/90 w-full text-[17px]">
           Purchase Info ㅣ Total Purchases : {totalPurchases} / Total Purchase Amount :{" "}
-          {totalAmount.toLocaleString()} KRM
+          {totalAmount.toLocaleString()} 원
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
