@@ -136,7 +136,7 @@ export interface IUserStatsHourly {
   loginCount: number;
   uniqueLogins: number;
   adultVerifiedCount: number;
-  firtPurchaseCount: number;
+  firstPurchaseCount: number;
   firstPurchaseAttemptCount: number;
   firstPurchaseAmount: number;
   rePurchaseCount: number;
@@ -153,7 +153,7 @@ export interface IUserStatsMonthly {
   loginCount: number;
   uniqueLogins: number;
   adultVerifiedCount: number;
-  firtPurchaseCount: number;
+  firstPurchaseCount: number;
   firstPurchaseAttemptCount: number;
   firstPurchaseAmount: number;
   rePurchaseCount: number;

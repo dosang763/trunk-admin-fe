@@ -166,7 +166,7 @@ const OverallStatisticsMonthly = () => {
       },
     },
     {
-      field: "firtPurchaseCount",
+      field: "firstPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
@@ -188,14 +188,14 @@ const OverallStatisticsMonthly = () => {
       },
     },
     {
-      field: "firstPurchaseAmount",
+      field: "firstPurchaseCount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        const value = (+rowItem.firstPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
@@ -257,7 +257,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         return <>{formatIntBalance(value)}</>;
       },
     },
@@ -281,7 +281,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
@@ -315,10 +315,10 @@ const OverallStatisticsMonthly = () => {
         )}%`;
       }, //Verification Rate
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firtPurchaseCount)),
+      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseCount)),
       (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAmount)),
       (data: IUserStatsMonthly[]) => {
-        const totalPurchase = sum(...data.map((i) => i.firtPurchaseCount));
+        const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
         return `${shortenString(
           ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),

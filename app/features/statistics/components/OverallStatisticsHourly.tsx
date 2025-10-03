@@ -179,7 +179,7 @@ const OverallStatisticsHourly = () => {
       },
     },
     {
-      field: "firtPurchaseCount",
+      field: "firstPurchaseCount",
       headerName: "Purchase",
       colSpan: 1,
       rowSpan: 1,
@@ -201,14 +201,14 @@ const OverallStatisticsHourly = () => {
       },
     },
     {
-      field: "firstPurchaseAmount",
+      field: "firstPurchaseCount",
       headerName: "Purchase Rate",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = (+rowItem.firtPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
+        const value = (+rowItem.firstPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
     },
@@ -270,7 +270,7 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const value = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const value = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         return <>{formatIntBalance(value)}</>;
       },
     },
@@ -294,7 +294,7 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        const totalPurchase = +rowItem.firtPurchaseCount + +rowItem.rePurchaseCount;
+        const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
       },
@@ -327,10 +327,10 @@ const OverallStatisticsHourly = () => {
         )}%`;
       }, //Verification Rate
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firtPurchaseCount)), //Purchase
+      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseCount)), //Purchase
       (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
       (data: IUserStatsHourly[]) => {
-        const totalPurchase = sum(data.map((i) => i.firtPurchaseCount));
+        const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
         return `${shortenString(
           ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
@@ -350,12 +350,12 @@ const OverallStatisticsHourly = () => {
         )}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) =>
-        sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+        sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
       (data: IUserStatsHourly[]) =>
         sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase =
-          sum(data.map((i) => i.firtPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
+          sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
         return `${shortenString(
           ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
