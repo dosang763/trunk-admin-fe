@@ -120,18 +120,21 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
           options={listTypeUser}
           onChange={(value) => onChangeFilters?.(value, "user")}
           customClassName="text-[14px] w-auto"
+          placeholder="User Type"
         />
         <SelectBox
           defaultValue={filter.platform}
           options={listPlatform}
           onChange={(value) => onChangeFilters?.(value, "platform")}
           customClassName="text-[14px] w-auto"
+          placeholder="Platform"
         />
         <SelectBox
           defaultValue={filter.date_type}
           options={listTypeDate}
           onChange={(value) => onChangeFilters?.(value, "date_type")}
           customClassName="text-[14px] w-auto"
+          placeholder="Access"
         />
         <Input
           type="date"

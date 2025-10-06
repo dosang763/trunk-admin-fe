@@ -139,22 +139,24 @@ const SearchFilter = ({
           options={paymentTypeOptions}
           onChange={(value) => onChangeFilters?.({ paymentType: value as PaymentMethod })}
           customClassName="text-[14px] w-auto"
+          placeholder="Payment Type"
         />
         <SelectBox
           defaultValue={filter.language}
           options={[
-            { label: "All", value: "all" },
+            // { label: "All", value: "all" },
             ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => onChangeFilters?.({ language: value.toString() })}
           customClassName="text-[14px] w-auto"
+          placeholder="Language"
         />
         <SelectBox
           defaultValue={filter.paymentStatus}
           options={paymentStatusOptions}
           onChange={(value) => onChangeFilters?.({ paymentStatus: value as PAYMENT_STATUS })}
           customClassName="text-[14px] w-auto"
-          placeholder="Payment Status"
+          placeholder="Status"
         />
         <SelectBox
           defaultValue={filter.searchBy}

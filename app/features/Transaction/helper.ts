@@ -9,10 +9,10 @@ import {
 } from "@/app/utils/enum";
 
 export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PURCHASE_TYPE })[] = [
-  {
-    label: "All",
-    value: "all",
-  },
+  // {
+  //   label: "All",
+  //   value: "all",
+  // },
   {
     label: "First Purchase",
     value: PURCHASE_TYPE.FIRST_PURCHASE,
@@ -23,10 +23,10 @@ export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PUR
   },
 ];
 export const productTypeOptions: (Omit<TOption, "value"> & { value: "all" | PRODUCT_TYPE })[] = [
-  {
-    label: "All",
-    value: "all",
-  },
+  // {
+  //   label: "All",
+  //   value: "all",
+  // },
   {
     label: "Subscription",
     value: PRODUCT_TYPE.SUBSCRIPTION,
@@ -37,10 +37,10 @@ export const productTypeOptions: (Omit<TOption, "value"> & { value: "all" | PROD
   },
 ];
 export const platformOptions: (Omit<TOption, "value"> & { value: "all" | PLATFORM })[] = [
-  {
-    label: "All",
-    value: "all",
-  },
+  // {
+  //   label: "All",
+  //   value: "all",
+  // },
   {
     label: "Mobile",
     value: PLATFORM.MOBILE,
@@ -51,10 +51,10 @@ export const platformOptions: (Omit<TOption, "value"> & { value: "all" | PLATFOR
   },
 ];
 export const paymentTypeOptions: (Omit<TOption, "value"> & { value: "all" | PaymentMethod })[] = [
-  {
-    label: "All",
-    value: "all",
-  },
+  // {
+  //   label: "All",
+  //   value: "all",
+  // },
   {
     label: "Paypal",
     value: PaymentMethod.PAYPAL,
@@ -80,10 +80,10 @@ export const languageOptions: (Omit<TOption, "value"> & { value: "all" | "ko" | 
 ];
 export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PAYMENT_STATUS })[] =
   [
-    {
-      label: "All",
-      value: "all",
-    },
+    // {
+    //   label: "All",
+    //   value: "all",
+    // },
     {
       label: "Cancelled",
       value: PAYMENT_STATUS.CANCELLED,

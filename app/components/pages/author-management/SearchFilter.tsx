@@ -48,12 +48,14 @@ const SearchFilter = ({ filter: searchFilter, onChangeFilters, onSearch }: Searc
             options={paymentStatusOptions}
             onChange={(value) => onChangeFilters?.("paymentStatus", value)}
             customClassName="text-[14px] !min-w-[220px]"
+            placeholder="Status"
           />
           <SelectBox
             defaultValue={searchFilter.paymentFormat}
             options={paymentFormatOptions}
             onChange={(value) => onChangeFilters?.("paymentFormat", value)}
             customClassName="text-[14px] !min-w-[220px]"
+            placeholder="Payment Format"
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 export type TUserType = "all" | "general" | "deleted" | "restricted";
 export const listTypeUser: { label: string; value: TUserType }[] = [
-  { label: "All", value: "all" },
+  // { label: "User Type", value: "all" },
   { label: "General", value: "general" },
   { label: "Deleted", value: "deleted" },
   { label: "Restricted ", value: "restricted" },
@@ -8,7 +8,7 @@ export const listTypeUser: { label: string; value: TUserType }[] = [
 
 export type PlatformType = "all" | "mobile" | "pc";
 export const listPlatform: { label: string; value: PlatformType }[] = [
-  { label: "All", value: "all" },
+  // { label: "All", value: "all" },
   { label: "Mobile", value: "mobile" },
   { label: "PC", value: "pc" },
 ];
@@ -21,7 +21,7 @@ export type DateLoginType =
   | "deletedAt"
   | "restrictedDate";
 export const listTypeDate: { label: string; value: DateLoginType }[] = [
-  { label: "All", value: "all" },
+  // { label: "All", value: "all" },
   { label: "Sign-up Date", value: "createdAt" },
   { label: "Verified Date", value: "verifiedAt" },
   { label: "Recent Sign-in Date", value: "lastSignInDate" },
