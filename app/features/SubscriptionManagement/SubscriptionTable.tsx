@@ -94,13 +94,8 @@ const SubscriptionTable = ({
         ) : (
           <div className="text-center">
             {`${value}%`}
-            <br />(
-            {formatSmartNumber(
-              calcDiscountAmount(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
-                2
-              )
-            )}
-            )
+            <br />
+            ({formatSmartNumber(Number(item?.price))})
           </div>
         );
       },
@@ -124,7 +119,7 @@ const SubscriptionTable = ({
       },
     },
     {
-      title: `Price(${currency.toUpperCase()})`,
+      title: `Price (${currency.toUpperCase()})`,
       dataIndex: "price",
       render: (value, item) => {
         return item?.action === "add" ? (
@@ -147,7 +142,7 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          formatSmartNumber(value as string)
+          item?.price && formatSmartNumber(Number(item?.price) - (Number(item?.price) * Number(item?.discountRate)) / 100)
         );
       },
     },
