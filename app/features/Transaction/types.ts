@@ -9,6 +9,7 @@ export interface IPaymentHistory {
   limit: number;
   totalPages: number;
   totalAmount: number;
+  totalAmountKrw: number;
 }
 
 export interface IPaymentData {

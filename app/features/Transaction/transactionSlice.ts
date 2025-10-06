@@ -32,12 +32,17 @@ export interface IPaymentHistoryFilterParams {
 export type TTransactionState = {
   paymentHistoryList: IPaymentData[];
   paymentHistoryFilter: IPaymentHistoryFilterParams;
+
+  total: number;
+  totalAmountKrw: number;
   loading: boolean;
   totalAmount?: number;
 };
 
 const initialState: TTransactionState = {
   paymentHistoryList: [],
+  total: 0,
+  totalAmountKrw: 0,
   paymentHistoryFilter: {
     startDate: "",
     endDate: "",
@@ -94,6 +99,8 @@ const transactionSlice = createSlice({
         state.paymentHistoryFilter.total = action.payload.total;
         state.totalAmount = action.payload.totalAmount;
         state.paymentHistoryList = action.payload.payments;
+        state.total = action.payload.total;
+        state.totalAmountKrw = action.payload.totalAmountKrw;
       })
       .addCase(fetchPaymentHistory.pending, () => {})
       .addCase(fetchPaymentHistory.rejected, () => {});

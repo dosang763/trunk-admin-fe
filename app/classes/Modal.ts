@@ -153,6 +153,10 @@ export type TModalData = {
   // For: Display management
   idsSelected?: number[];
   filterDefault?: Partial<ComicFilter>;
+  cssButtonConfirm?: string;
+  cssButtonCancel?: string;
+  disableButtonConfirm?: boolean;
+  disableButtonCancel?: boolean;
 };
 
 interface IModalInitializeObject extends TModalData {
@@ -176,11 +180,15 @@ class Modal implements IModal {
   protected _confirmText?: string;
   protected _cancelText?: string;
   protected _customClassnameContent?: string;
+  protected _cssButtonConfirm?: string;
+  protected _cssButtonCancel?: string;
   protected _userId?: number;
   protected _qaId?: number;
   // For: Display management
   protected _idsSelected?: number[];
   protected _filterDefault?: Partial<ComicFilter>;
+  protected _disableButtonConfirm?: boolean;
+  protected _disableButtonCancel?: boolean;
 
   static *generateFromQueue(
     queue: Array<TModalData>,
@@ -203,11 +211,14 @@ class Modal implements IModal {
     this._confirmText = initializeObject.confirmText;
     this._cancelText = initializeObject.cancelText;
     this._customClassnameContent = initializeObject.customClassnameContent;
+    this._cssButtonConfirm = initializeObject.cssButtonConfirm;
+    this._cssButtonCancel = initializeObject.cssButtonCancel;
     this._userId = initializeObject.userId;
     this._qaId = initializeObject.qaId;
     // For: Display management
     this._idsSelected = initializeObject.idsSelected;
-    this._filterDefault = initializeObject.filterDefault;
+    this._disableButtonConfirm = initializeObject.disableButtonConfirm;
+    this._disableButtonCancel = initializeObject.disableButtonCancel;
   }
 
   public renderElement(container: HTMLElement): JSX.Element | null {
@@ -266,6 +277,10 @@ class Modal implements IModal {
           confirmText: this._confirmText,
           cancelText: this._cancelText,
           customClassnameContent: this._customClassnameContent,
+          cssButtonConfirm: this._cssButtonConfirm,
+          cssButtonCancel: this._cssButtonCancel,
+          disableButtonConfirm: this._disableButtonConfirm,
+          disableButtonCancel: this._disableButtonCancel,
         });
       }
 

@@ -2,6 +2,7 @@ import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { IActiveSanction } from "../user/userAPI";
+import { STATUS } from "@/app/utils/enum";
 
 export interface IResponseQA {
   id: number;
@@ -50,6 +51,10 @@ export interface LatestSession {
   lastUpdateTimestamp: string;
   createdAt: string;
 }
+export interface ISubscription {
+  id: number;
+  status: STATUS;
+}
 
 export interface Payment {
   id: number;
@@ -69,6 +74,7 @@ export interface Payment {
   ip: string;
   platform: string;
   isFirstPurchase: boolean;
+  subscription: ISubscription;
 }
 
 export interface Session {

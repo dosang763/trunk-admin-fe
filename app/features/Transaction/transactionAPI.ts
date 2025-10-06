@@ -14,13 +14,40 @@ const _fetchPaymentHistory: TRequest<TPaymentHistoryListReturn, TPaymentHistoryL
     });
   });
 
+const _paymentRefund: TRequest<TPaymentHistoryListReturn, unknown> = requestCreator<
+  TPaymentHistoryListReturn,
+  unknown
+>((id) => {
+  return new Promise((resolve) => {
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/payments/refund/${id}`));
+  });
+});
+
+const _cancelSubscriptions: TRequest<TPaymentHistoryListReturn, unknown> = requestCreator<
+  TPaymentHistoryListReturn,
+  unknown
+>((id) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/subscriptions/cancel/${id}`)
+    );
+  });
+});
+
 const fetchPaymentHistory = attachAbortController<
   TPaymentHistoryListReturn,
   TPaymentHistoryListRequest
 >(_fetchPaymentHistory);
 
+const paymentRefund = attachAbortController<TPaymentHistoryListReturn, unknown>(_paymentRefund);
+const cancelSubscriptions = attachAbortController<TPaymentHistoryListReturn, unknown>(
+  _cancelSubscriptions
+);
+
 const transactionAPI = {
   fetchPaymentHistory,
+  paymentRefund,
+  cancelSubscriptions,
 };
 
 export default transactionAPI;

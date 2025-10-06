@@ -14,6 +14,11 @@ import UsageHistory from "./UsageHistory";
 import InquiryHistory from "./InquiryHistory";
 import MemberSanctions from "./MemberSanctions";
 import classNames from "classnames";
+import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
+import { PAYMENT_STATUS, STATUS } from "@/app/utils/enum";
+import transactionAPI from "@/app/features/Transaction/transactionAPI";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import AppLoading from "../../AppLoading";
 
 export type TTabelName = {
   nftHistory: string;
@@ -61,6 +66,7 @@ const MemberDetails = ({ email, id }: Props) => {
   } = useAppSelector((state) => state.user);
 
   const [loading, setLoading] = useState<boolean>(false);
+  const [loadingAction, setLoadingAction] = useState<boolean>(false);
 
   const handleClickResponseDate = useCallback(
     (qaId: number) => {
@@ -157,6 +163,7 @@ const MemberDetails = ({ email, id }: Props) => {
       })
     );
   }, [dispatch, id]);
+
   const handleClickPopupFamilySafe = useCallback(() => {
     dispatch(
       modalSliceActions.addToQueue({
@@ -171,6 +178,117 @@ const MemberDetails = ({ email, id }: Props) => {
       })
     );
   }, [dispatch, id, memberDetail.safeModeAvailable]);
+
+  const onPaymentRefund = useCallback(async (idRefund: number) => {
+    try {
+      const data = await transactionAPI.paymentRefund(idRefund);
+      if (!id || !data) return;
+      setLoadingAction(true);
+      setTimeout(async () => {
+        await Promise.all([dispatch(getBasicInfoMemberDetail({ id }))]).finally(() => {
+          setLoadingAction(false);
+        });
+      }, 15000);
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Refund successfully",
+          type: "success",
+        })
+      );
+    } catch (error) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Refund failed",
+          type: "danger",
+        })
+      );
+    }
+  }, [dispatch]);
+
+  const onCancelSubscription = useCallback(async (idCancel: number) => {
+    try {
+      const data = await transactionAPI.cancelSubscriptions(idCancel);
+      if (!id || !data) return;
+      setLoadingAction(true);
+      setTimeout(async () => {
+        await Promise.all([dispatch(getBasicInfoMemberDetail({ id }))]).finally(() => {
+          setLoadingAction(false);
+        });
+      }, 15000);
+
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Cancel successfully",
+          type: "success",
+        })
+      );
+    } catch (error) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Cancel failed",
+          type: "danger",
+        })
+      );
+    }
+  }, [id]);
+
+
+  const handleOpenConfirmCancelOrRefundSubscription = useCallback(
+    (data: Payment) => {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: "Do you want to cancel your subscription or request a refund?",
+          onActionHandler: () => {
+            handleOpenConfirmCancelSubscription(data)
+          },
+          onCancelHandler: () => {
+            handleOpenConfirmRefundSubscription(data)
+          },
+          confirmText: "Cancel",
+          cancelText: "Refund",
+          customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
+          cssButtonConfirm: "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
+          cssButtonCancel: "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
+          disableButtonConfirm: data?.subscription?.status !== STATUS.ACTIVE,
+          disableButtonCancel: data?.status !== PAYMENT_STATUS.SUCCESS,
+        })
+      );
+    },
+    [dispatch]
+  );
+
+  const handleOpenConfirmCancelSubscription = useCallback(
+    (data: Payment) => {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: "Are you sure you want to cancel your subscription?",
+          onActionHandler: () => onCancelSubscription(data.subscription.id),
+          confirmText: "Confirm",
+          cancelText: "Cancel",
+          customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
+        })
+      );
+    },
+    [dispatch]
+  );
+
+  const handleOpenConfirmRefundSubscription = useCallback(
+    (data: Payment) => {
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/confirm",
+          content: "Are you sure you want to request a refund?",
+          onActionHandler: () => onPaymentRefund(data.id),
+          confirmText: "Confirm",
+          cancelText: "Cancel",
+          customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
+        })
+      );
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
     if (!id) return;
@@ -190,6 +308,7 @@ const MemberDetails = ({ email, id }: Props) => {
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_1fr] h-full pb-7 px-9 mt-3">
+      <AppLoading open={loadingAction} className="backdrop-brightness-50" />
       <div className="flex text-[28px] leading-10 font-bold text-[#171717]/90 h-[80px] items-center border-b">
         Admin {">"} User Management {">"} Member list {">"} Member Details
       </div>
@@ -207,7 +326,7 @@ const MemberDetails = ({ email, id }: Props) => {
               handleClickWalletIntegrationTime={handleClickWalletIntegrationTime}
               handleClickLoginCount={handleClickLoginCount}
             />
-            <PurchaseInfo handleClickView={handleClickView} />
+            <PurchaseInfo handleClickView={handleClickView} handleOpenConfirmCancelOrRefundSubscription={handleOpenConfirmCancelOrRefundSubscription} />
             <UsageHistory handleClickView={handleClickView} />
             <InquiryHistory
               id={id}

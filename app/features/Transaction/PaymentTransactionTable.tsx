@@ -11,6 +11,8 @@ import { IPaymentData } from "./types";
 interface PaymentTransactionTableProps {
   loading: boolean;
   paymentHistoryList: IPaymentData[];
+  total: number;
+  totalAmountKrw: number;
   onHandleChangePage: (page: number) => void;
   onHandleChangePerPage: (params: number, currentPage: number) => void;
   paymentHistoryFilter: IPaymentHistoryFilterParams;
@@ -19,11 +21,13 @@ interface PaymentTransactionTableProps {
 const PaymentTransactionTable = ({
   loading,
   paymentHistoryList,
+  total,
+  totalAmountKrw,
   onHandleChangePage,
   onHandleChangePerPage,
   paymentHistoryFilter,
 }: PaymentTransactionTableProps) => {
-  const { page, limit, total, totalPage } = paymentHistoryFilter;
+  const { page, limit, total: totalFilter, totalPage } = paymentHistoryFilter;
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const columns: IColumn<IPaymentData>[] = [
     {
@@ -158,7 +162,7 @@ const PaymentTransactionTable = ({
   return (
     <div className="">
       <div>
-        Total : {paymentHistoryList?.length || 0} / {total}원
+        Total : {total} / {totalAmountKrw}원
       </div>
       <Table
         columns={columns}
@@ -173,7 +177,7 @@ const PaymentTransactionTable = ({
         filter={{
           page,
           size: limit,
-          total,
+          total: totalFilter,
           totalPage,
         }}
         handleChangePage={onHandleChangePage}

@@ -6,12 +6,15 @@ import { formatDate } from "@/app/utils/formatDate";
 import { useEffect } from "react";
 import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { TTabelName } from "./MemberDetailsComponent";
+import classNames from "classnames";
+import { PAYMENT_STATUS } from "@/app/utils/enum";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
+  handleOpenConfirmCancelOrRefundSubscription: (data: Payment) => void
 }
 
-const PurchaseInfo = ({ handleClickView }: Props) => {
+const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscription }: Props) => {
   const { getLanguage } = useLanguage();
   const { memberDetail } = useAppSelector((state) => state.user);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -64,8 +67,8 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     {
       title: "Payment Type",
       dataIndex: "method",
-      render: (text) => {
-        return <span className="capitalize">{text}</span>;
+      render: (text, item) => {
+        return <span className="capitalize">{item?.method}</span>;
       },
     },
     {
@@ -99,9 +102,24 @@ const PurchaseInfo = ({ handleClickView }: Props) => {
     {
       title: "Payment Status",
       dataIndex: "status",
-      render(value) {
+      render(value, item) {
         if (!value) return "";
-        return <span className="capitalize">{value}</span>;
+        return (
+          <span
+            className={classNames("capitalize", {
+              "cursor-pointer": item?.status === PAYMENT_STATUS.SUCCESS
+            })}
+            onClick={() => {
+              if (item?.status === PAYMENT_STATUS.SUCCESS) {
+                handleOpenConfirmCancelOrRefundSubscription(item);
+              } else {
+                return;
+              }
+            }}
+          >
+            {item?.status}
+          </span>
+        );
       },
     },
   ];

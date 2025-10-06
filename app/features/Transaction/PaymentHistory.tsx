@@ -18,6 +18,8 @@ const PaymentHistory = () => {
     onRemoveEmail,
     loading,
     paymentHistoryList,
+    total,
+    totalAmountKrw,
     onHandleChangePage,
     onHandleChangePerPage,
   } = useTransaction();
@@ -44,6 +46,8 @@ const PaymentHistory = () => {
         <PaymentTransactionTable
           loading={loading}
           paymentHistoryList={paymentHistoryList}
+          total={total}
+          totalAmountKrw={totalAmountKrw}
           onHandleChangePage={onHandleChangePage}
           onHandleChangePerPage={onHandleChangePerPage}
           paymentHistoryFilter={paymentHistoryFilter}

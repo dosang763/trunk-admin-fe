@@ -484,8 +484,8 @@ const SceneFrameAll = memo(
         <div
           className="w-full mb-[20px]"
           style={{ gridTemplateColumns: `${SceneConstant.originalWidth}px 1fr` }}
-          // {...props}
-          // ref={ref}
+        // {...props}
+        // ref={ref}
         >
           <div className="flex flex-col gap-1 w-full">
             {/* {item.warning && <p className="font-bold text-[#FF0000]">{item.warning}</p>} */}
@@ -633,10 +633,10 @@ const SceneFrameAll = memo(
                       imageSizeType === EAIFrameImageSizeType.DEFAULT
                         ? 720
                         : roundToNearestEightAndValidate(
-                            parseInt(tempImageHeight, 10),
-                            Infinity,
-                            200
-                          );
+                          parseInt(tempImageHeight, 10),
+                          Infinity,
+                          200
+                        );
                     const widthToUse =
                       imageSizeType === EAIFrameImageSizeType.DEFAULT
                         ? 688
