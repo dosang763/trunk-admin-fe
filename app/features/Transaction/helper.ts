@@ -92,6 +92,10 @@ export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PA
       label: "Success",
       value: PAYMENT_STATUS.SUCCESS,
     },
+    {
+      label: "Refunded",
+      value: PAYMENT_STATUS.REFUNDED,
+    },
   ];
 export const searchByOptions: (Omit<TOption, "value"> & { value: "all" | SEARCH_BY })[] = [
   {

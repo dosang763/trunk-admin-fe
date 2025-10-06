@@ -67,6 +67,7 @@ export enum PAYMENT_STATUS {
   NORMAL = "normal",
   SUCCESS = "success",
   CANCELLED = "cancelled",
+  REFUNDED = "refunded",
 }
 export enum SEARCH_BY {
   ID = "ID",
