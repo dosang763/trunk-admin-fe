@@ -410,7 +410,7 @@ const OverallStatisticsDaily = () => {
         <SelectBox
           defaultValue={userStatsFilter.language}
           options={[
-            { label: "All", value: "all" },
+            { label: "All", value: "" },
             ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => updateUserDailyFilter?.({ language: value.toString() })}
