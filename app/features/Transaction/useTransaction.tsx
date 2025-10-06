@@ -1,14 +1,14 @@
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { useCallback, useEffect } from "react";
+import { SEARCH_BY } from "@/app/utils/enum";
+import { removeEmptyElementFromObj } from "@/app/utils/utils";
+import { useRouter } from "next/router";
+import { useCallback } from "react";
+import transactionAPI from "./transactionAPI";
 import {
   IPaymentHistoryFilterParams,
   transactionActions,
   transactionAsyncActions,
 } from "./transactionSlice";
-import { SEARCH_BY } from "@/app/utils/enum";
-import { removeEmptyElementFromObj } from "@/app/utils/utils";
-import transactionAPI from "./transactionAPI";
-import { useRouter } from "next/router";
 
 const useTransaction = () => {
   const router = useRouter();
@@ -87,12 +87,6 @@ const useTransaction = () => {
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
 
-  useEffect(() => {
-    if (email) {
-      updateFilter({ search: email as string });
-      onHandleSearch({ ...paymentHistoryFilter, search: email as string });
-    }
-  }, [email]);
 
   const onRemoveEmail = useCallback(() => {
     updateFilter({ search: "" });
