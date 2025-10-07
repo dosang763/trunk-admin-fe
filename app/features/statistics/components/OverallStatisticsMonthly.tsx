@@ -5,7 +5,7 @@ import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { formatIntBalance, shortenString } from "@/app/utils/format";
+import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -303,11 +303,8 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) => {
         const totalViews = sum(...data.map((i) => i.viewCount));
         const totalRegistrations = sum(...data.map((i) => Number(i.newRegistrations)));
-        return `${shortenString(
-          ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalRegistrations) / (Number(totalViews) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Sign-up Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.deletedAccounts))),
       (data: IUserStatsMonthly[]) =>
@@ -315,11 +312,8 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) => {
         const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalVerified) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Verification Rate
       (data: IUserStatsMonthly[]) =>
         formatIntBalance(sum(...data.map((i) => i.firstPurchaseAttemptCount))),
@@ -330,33 +324,24 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((+totalPurchase / (+totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
     ];
   }, []);

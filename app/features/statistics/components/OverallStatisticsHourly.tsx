@@ -3,7 +3,7 @@ import SelectBox from "@/app/components/bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker2 from "@/app/components/commons/DatePicker2";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { formatIntBalance, shortenString } from "@/app/utils/format";
+import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
 import dayjs from "dayjs";
 import { sum } from "lodash";
 import { useRouter } from "next/router";
@@ -310,22 +310,16 @@ const OverallStatisticsHourly = () => {
       (data: IUserStatsHourly[]) => {
         const totalViews = sum(data.map((i) => Number(i.viewCount)));
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
-        return `${shortenString(
-          ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalRegistrations) / (Number(totalViews) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Sign-up Rate
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.deletedAccounts))), //Account Deletions
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.adultVerifiedCount))), //Verified
       (data: IUserStatsHourly[]) => {
         const totalVerified = sum(data.map((i) => Number(i.adultVerifiedCount)));
         const totalRegister = sum(data.map((i) => Number(i.newRegistrations)));
-        return `${shortenString(
-          ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalVerified) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Verification Rate
       (data: IUserStatsHourly[]) =>
         formatIntBalance(sum(data.map((i) => i.firstPurchaseAttemptCount))), //Purchase Attempt
@@ -334,22 +328,16 @@ const OverallStatisticsHourly = () => {
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseCount))), //Purchase
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount))), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) =>
         formatIntBalance(
@@ -363,11 +351,8 @@ const OverallStatisticsHourly = () => {
         const totalPurchase =
           sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((totalPurchase / (totalRegister || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
     ];
   }, []);

@@ -11,7 +11,7 @@ import { PAYMENT_STATUS } from "@/app/utils/enum";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
-  handleOpenConfirmCancelOrRefundSubscription: (data: Payment) => void
+  handleOpenConfirmCancelOrRefundSubscription: (data: Payment) => void;
 }
 
 const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscription }: Props) => {
@@ -107,7 +107,7 @@ const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscrip
         return (
           <span
             className={classNames("capitalize", {
-              "cursor-pointer": item?.status === PAYMENT_STATUS.SUCCESS
+              "cursor-pointer": item?.status === PAYMENT_STATUS.SUCCESS,
             })}
             onClick={() => {
               if (item?.status === PAYMENT_STATUS.SUCCESS) {
