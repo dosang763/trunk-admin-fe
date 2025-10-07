@@ -341,10 +341,10 @@ const OverallStatisticsDaily = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStats[]) => sum(data.map((i) => Number(i.viewCount))),
-      (data: IUserStats[]) => sum(data.map((i) => i.activeUsers)),
-      (data: IUserStats[]) => sum(data.map((i) => i.loginCount)),
-      (data: IUserStats[]) => sum(data.map((i) => i.newRegistrations)),
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => Number(i.viewCount)))),
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.activeUsers))),
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.loginCount))),
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.newRegistrations))),
       (data: IUserStats[]) => {
         const totalViews = sum(data.map((i) => Number(i.viewCount)));
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
@@ -354,8 +354,8 @@ const OverallStatisticsDaily = () => {
           true
         )}%`;
       }, //Sign-up Rate
-      (data: IUserStats[]) => sum(data.map((i) => i.deletedAccounts)), //Account Deletions
-      (data: IUserStats[]) => sum(data.map((i) => i.adultVerifiedCount)), //Verified
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.deletedAccounts))), //Account Deletions
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.adultVerifiedCount))), //Verified
       (data: IUserStats[]) => {
         const totalVerified = sum(data.map((i) => Number(i.adultVerifiedCount)));
         const totalRegister = sum(data.map((i) => Number(i.newRegistrations)));
@@ -365,9 +365,9 @@ const OverallStatisticsDaily = () => {
           true
         )}%`;
       }, //Verification Rate
-      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
-      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseCount)), //Purchase
-      (data: IUserStats[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAttemptCount))), //Purchase Attempt
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseCount))), //Purchase
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAmount))), //Amount
       (data: IUserStats[]) => {
         const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -377,8 +377,8 @@ const OverallStatisticsDaily = () => {
           true
         )}%`;
       }, //Purchase Rate
-      (data: IUserStats[]) => sum(data.map((i) => i.rePurchaseCount)), //Purchase
-      (data: IUserStats[]) => sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseCount))), //Purchase
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount))), //Amount
       (data: IUserStats[]) => {
         const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -389,9 +389,13 @@ const OverallStatisticsDaily = () => {
         )}%`;
       }, //Purchase Rate
       (data: IUserStats[]) =>
-        sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+        formatIntBalance(
+          sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount))
+        ), //Purchase
       (data: IUserStats[]) =>
-        sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
+        formatIntBalance(
+          sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount))
+        ), //Amount
       (data: IUserStats[]) => {
         const totalPurchase =
           sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));

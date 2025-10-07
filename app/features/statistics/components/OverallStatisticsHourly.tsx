@@ -303,9 +303,10 @@ const OverallStatisticsHourly = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsHourly[]) => sum(data.map((i) => Number(i.viewCount))), //Views
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.loginCount)), //Login
-      (data: IUserStatsHourly[]) => sum(data.map((i) => Number(i.newRegistrations))), //Sign-ups
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => Number(i.viewCount)))), //Views
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.loginCount))), //Login
+      (data: IUserStatsHourly[]) =>
+        formatIntBalance(sum(data.map((i) => Number(i.newRegistrations)))), //Sign-ups
       (data: IUserStatsHourly[]) => {
         const totalViews = sum(data.map((i) => Number(i.viewCount)));
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
@@ -315,8 +316,8 @@ const OverallStatisticsHourly = () => {
           true
         )}%`;
       }, //Sign-up Rate
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.deletedAccounts)), //Account Deletions
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.adultVerifiedCount)), //Verified
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.deletedAccounts))), //Account Deletions
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.adultVerifiedCount))), //Verified
       (data: IUserStatsHourly[]) => {
         const totalVerified = sum(data.map((i) => Number(i.adultVerifiedCount)));
         const totalRegister = sum(data.map((i) => Number(i.newRegistrations)));
@@ -326,9 +327,10 @@ const OverallStatisticsHourly = () => {
           true
         )}%`;
       }, //Verification Rate
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAttemptCount)), //Purchase Attempt
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseCount)), //Purchase
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.firstPurchaseAmount)), //Amount
+      (data: IUserStatsHourly[]) =>
+        formatIntBalance(sum(data.map((i) => i.firstPurchaseAttemptCount))), //Purchase Attempt
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseCount))), //Purchase
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAmount))), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -338,8 +340,8 @@ const OverallStatisticsHourly = () => {
           true
         )}%`;
       }, //Purchase Rate
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.rePurchaseCount)), //Purchase
-      (data: IUserStatsHourly[]) => sum(data.map((i) => i.rePurchaseAmount)), //Amount
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseCount))), //Purchase
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount))), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -350,9 +352,13 @@ const OverallStatisticsHourly = () => {
         )}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) =>
-        sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount)), //Purchase
+        formatIntBalance(
+          sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount))
+        ), //Purchase
       (data: IUserStatsHourly[]) =>
-        sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)), //Amount
+        formatIntBalance(
+          sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount))
+        ), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase =
           sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount));
@@ -384,7 +390,7 @@ const OverallStatisticsHourly = () => {
         <SelectBox
           defaultValue={userStatsHourlyFilter.language}
           options={[
-            { label: "All", value: "all" },
+            { label: "All", value: "" },
             ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => updateUserHourlyFilter?.({ language: value.toString() })}

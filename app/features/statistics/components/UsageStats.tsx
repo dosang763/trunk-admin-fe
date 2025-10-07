@@ -11,6 +11,7 @@ import { sum } from "@/app/utils/utils";
 import classNames from "classnames";
 import moment from "moment";
 import { useAppSelector } from "@/app/hooks/common";
+import { formatIntBalance } from "@/app/utils/format";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
@@ -188,17 +189,27 @@ const UsageStats = () => {
     return [
       () => <div>Total</div>,
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.freeEpisodeViews.adult, i.freeEpisodeViews.nonAdult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodeViews.adult)),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.freeEpisodeViews.nonAdult)),
+        formatIntBalance(
+          sum(...data.map((i) => sum(i.freeEpisodeViews.adult, i.freeEpisodeViews.nonAdult)))
+        ),
+      (data: IUsageStats[]) => formatIntBalance(sum(...data.map((i) => i.freeEpisodeViews.adult))),
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.paidEpisodeReads.adult, i.paidEpisodeReads.nonAdult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.adult)),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.paidEpisodeReads.nonAdult)),
-      (data: IUsageStats[]) => sum(...data.map((i) => sum(i.combinedBySection.adult))),
-      (data: IUsageStats[]) => sum(...data.map((i) => i.combinedBySection.nonAdult)),
+        formatIntBalance(sum(...data.map((i) => i.freeEpisodeViews.nonAdult))),
       (data: IUsageStats[]) =>
-        sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.nonAdult))),
+        formatIntBalance(
+          sum(...data.map((i) => sum(i.paidEpisodeReads.adult, i.paidEpisodeReads.nonAdult)))
+        ),
+      (data: IUsageStats[]) => formatIntBalance(sum(...data.map((i) => i.paidEpisodeReads.adult))),
+      (data: IUsageStats[]) =>
+        formatIntBalance(sum(...data.map((i) => i.paidEpisodeReads.nonAdult))),
+      (data: IUsageStats[]) =>
+        formatIntBalance(sum(...data.map((i) => sum(i.combinedBySection.adult)))),
+      (data: IUsageStats[]) =>
+        formatIntBalance(sum(...data.map((i) => i.combinedBySection.nonAdult))),
+      (data: IUsageStats[]) =>
+        formatIntBalance(
+          sum(...data.map((i) => sum(i.combinedBySection.adult, i.combinedBySection.nonAdult)))
+        ),
     ];
   }, []);
 

@@ -59,6 +59,9 @@ const OverallStatisticsMonthly = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "loginCount",
@@ -67,6 +70,9 @@ const OverallStatisticsMonthly = () => {
       rowSpan: 2,
       lineRow: 1,
       bodyAlign: "right",
+      format(value) {
+        return <>{formatIntBalance(value)}</>;
+      },
     },
     {
       field: "",
@@ -290,10 +296,10 @@ const OverallStatisticsMonthly = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => sum(i.viewCount))),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.activeUsers)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.loginCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.newRegistrations)),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => sum(i.viewCount)))),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.loginCount))),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.newRegistrations))),
       (data: IUserStatsMonthly[]) => {
         const totalViews = sum(...data.map((i) => i.viewCount));
         const totalRegistrations = sum(...data.map((i) => Number(i.newRegistrations)));
@@ -303,8 +309,9 @@ const OverallStatisticsMonthly = () => {
           true
         )}%`;
       }, //Sign-up Rate
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.deletedAccounts)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.adultVerifiedCount)),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.deletedAccounts))),
+      (data: IUserStatsMonthly[]) =>
+        formatIntBalance(sum(...data.map((i) => i.adultVerifiedCount))),
       (data: IUserStatsMonthly[]) => {
         const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -314,9 +321,12 @@ const OverallStatisticsMonthly = () => {
           true
         )}%`;
       }, //Verification Rate
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.firstPurchaseAmount)),
+      (data: IUserStatsMonthly[]) =>
+        formatIntBalance(sum(...data.map((i) => i.firstPurchaseAttemptCount))),
+      (data: IUserStatsMonthly[]) =>
+        formatIntBalance(sum(...data.map((i) => i.firstPurchaseCount))),
+      (data: IUserStatsMonthly[]) =>
+        formatIntBalance(sum(...data.map((i) => i.firstPurchaseAmount))),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -326,8 +336,8 @@ const OverallStatisticsMonthly = () => {
           true
         )}%`;
       }, //Purchase Rate
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseAmount)),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -337,8 +347,8 @@ const OverallStatisticsMonthly = () => {
           true
         )}%`;
       }, //Purchase Rate
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseCount)),
-      (data: IUserStatsMonthly[]) => sum(...data.map((i) => i.rePurchaseAmount)),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));

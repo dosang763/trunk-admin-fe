@@ -453,10 +453,10 @@ const RefOverallComponent = () => {
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
-      (data: TRefList[]) => sum(...data.map((i) => i.viewCount)),
-      (data: TRefList[]) => sum(...data.map((i) => i.activeUsers)),
-      (data: TRefList[]) => sum(...data.map((i) => i.loginCount)),
-      (data: TRefList[]) => sum(...data.map((i) => i.newRegistrations)),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.viewCount))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.loginCount))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.newRegistrations))),
       (data: TRefList[]) => {
         const totalViews = sum(...data.map((i) => i.viewCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
@@ -466,8 +466,8 @@ const RefOverallComponent = () => {
           true
         )}%`;
       }, //Sign-up Rate
-      (data: TRefList[]) => sum(...data.map((i) => i.deletedAccounts)),
-      (data: TRefList[]) => sum(...data.map((i) => i.adultVerifiedCount)),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.deletedAccounts))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.adultVerifiedCount))),
       (data: TRefList[]) => {
         const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -477,9 +477,9 @@ const RefOverallComponent = () => {
           true
         )}%`;
       }, //Verification Rate
-      (data: TRefList[]) => sum(...data.map((i) => i.firstPurchaseAttemptCount)),
-      (data: TRefList[]) => sum(...data.map((i) => i.firstPurchaseCount)),
-      (data: TRefList[]) => sum(...data.map((i) => i.firstPurchaseAmount)),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.firstPurchaseAttemptCount))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.firstPurchaseCount))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.firstPurchaseAmount))),
       (data: TRefList[]) => {
         const totalFirstPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
@@ -491,8 +491,8 @@ const RefOverallComponent = () => {
           true
         )}%`;
       }, //First Purchase Rate
-      (data: TRefList[]) => sum(...data.map((i) => i.rePurchaseCount)),
-      (data: TRefList[]) => sum(...data.map((i) => i.rePurchaseAmount)),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: TRefList[]) => {
         const totalRePurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
@@ -504,8 +504,8 @@ const RefOverallComponent = () => {
           true
         )}%`;
       }, //Re-Purchase Rate
-      (data: TRefList[]) => sum(...data.map((i) => i.totalPurchase)),
-      (data: TRefList[]) => sum(...data.map((i) => i.totalPurchaseAmount)),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchase))),
+      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchaseAmount))),
       (data: TRefList[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount + i.rePurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
