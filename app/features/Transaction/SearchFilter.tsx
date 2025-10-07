@@ -87,8 +87,8 @@ const SearchFilter = ({
   );
 
   return (
-    <div className="flex flex-row flex-wrap items-center justify-between px-[15px] gap-5">
-      <div className="flex flex-row flex-wrap items-center gap-4">
+    <div className="flex flex-row flex-wrap items-end justify-between px-[15px] gap-5">
+      <div className="flex flex-row flex-wrap items-end gap-4">
         <Input
           type="date"
           className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
@@ -113,51 +113,69 @@ const SearchFilter = ({
           }}
           required={true}
         />
-        <SelectBox
-          defaultValue={filter.purchaseType}
-          options={purchaseTypeOptions}
-          onChange={(value) => onChangeFilters?.({ purchaseType: value as PURCHASE_TYPE })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Purchase Type"
-        />
-        <SelectBox
-          defaultValue={filter.productType}
-          options={productTypeOptions}
-          onChange={(value) => onChangeFilters?.({ productType: value as PRODUCT_TYPE })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Product Type"
-        />
-        <SelectBox
-          defaultValue={filter.platform}
-          options={platformOptions}
-          onChange={(value) => onChangeFilters?.({ platform: value as PLATFORM })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Platform"
-        />
-        <SelectBox
-          defaultValue={filter.paymentType}
-          options={paymentTypeOptions}
-          onChange={(value) => onChangeFilters?.({ paymentType: value as PaymentMethod })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Payment Type"
-        />
-        <SelectBox
-          defaultValue={filter.language}
-          options={[
-            // { label: "All", value: "all" },
-            ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
-          ]}
-          onChange={(value) => onChangeFilters?.({ language: value.toString() })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Language"
-        />
-        <SelectBox
-          defaultValue={filter.paymentStatus}
-          options={paymentStatusOptions}
-          onChange={(value) => onChangeFilters?.({ paymentStatus: value as PAYMENT_STATUS })}
-          customClassName="text-[14px] w-auto"
-          placeholder="Status"
-        />
+        <div className="flex flex-col gap-1">
+          <div>Purchase Type</div>
+          <SelectBox
+            defaultValue={filter.purchaseType}
+            options={purchaseTypeOptions}
+            onChange={(value) => onChangeFilters?.({ purchaseType: value as PURCHASE_TYPE })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Purchase Type"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Product Type</div>
+          <SelectBox
+            defaultValue={filter.productType}
+            options={productTypeOptions}
+            onChange={(value) => onChangeFilters?.({ productType: value as PRODUCT_TYPE })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Product Type"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Platform</div>
+          <SelectBox
+            defaultValue={filter.platform}
+            options={platformOptions}
+            onChange={(value) => onChangeFilters?.({ platform: value as PLATFORM })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Platform"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Payment Type</div>
+          <SelectBox
+            defaultValue={filter.paymentType}
+            options={paymentTypeOptions}
+            onChange={(value) => onChangeFilters?.({ paymentType: value as PaymentMethod })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Payment Type"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Language</div>
+          <SelectBox
+            defaultValue={filter.language}
+            options={[
+              { label: "All", value: "all" },
+              ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
+            ]}
+            onChange={(value) => onChangeFilters?.({ language: value.toString() })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Language"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Status</div>
+          <SelectBox
+            defaultValue={filter.paymentStatus}
+            options={paymentStatusOptions}
+            onChange={(value) => onChangeFilters?.({ paymentStatus: value as PAYMENT_STATUS })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Status"
+          />
+        </div>
         <SelectBox
           defaultValue={filter.searchBy}
           options={searchByOptions}
@@ -165,21 +183,23 @@ const SearchFilter = ({
           customClassName="text-[14px] w-auto"
         />
       </div>
-      <div className="flex flex-row flex-wrap items-center gap-4">
-        <SearchTerm
-          handleChangeInput={(value) => {
-            if (!value && onRemoveEmail) {
-              onRemoveEmail();
-            } else {
-              onChangeFilters?.({ search: value });
-            }
-          }}
-          filters={filter}
-          callbackApi={onSearchQuery}
-          placeHolder={filter.searchBy.toUpperCase()}
-          defaultValue={filter.search}
-          handleEnterSearch={onSearch}
-        />
+      <div className="flex flex-row flex-wrap items-end gap-4">
+        <div>
+          <SearchTerm
+            handleChangeInput={(value) => {
+              if (!value && onRemoveEmail) {
+                onRemoveEmail();
+              } else {
+                onChangeFilters?.({ search: value });
+              }
+            }}
+            filters={filter}
+            callbackApi={onSearchQuery}
+            placeHolder={filter.searchBy.toUpperCase()}
+            defaultValue={filter.search}
+            handleEnterSearch={onSearch}
+          />
+        </div>
         <Button className="btn btn-search btn-md w-[90px]" onClick={onSearch}>
           Search
         </Button>
