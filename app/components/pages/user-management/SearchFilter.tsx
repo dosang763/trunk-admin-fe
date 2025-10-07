@@ -113,29 +113,38 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
   );
 
   return (
-    <div className="flex flex-row flex-wrap items-center justify-between px-[15px] gap-5">
-      <div className="flex flex-row flex-wrap items-center gap-4">
-        <SelectBox
-          defaultValue={filter.user}
-          options={listTypeUser}
-          onChange={(value) => onChangeFilters?.(value, "user")}
-          customClassName="text-[14px] w-auto"
-          placeholder="User Type"
-        />
-        <SelectBox
-          defaultValue={filter.platform}
-          options={listPlatform}
-          onChange={(value) => onChangeFilters?.(value, "platform")}
-          customClassName="text-[14px] w-auto"
-          placeholder="Platform"
-        />
-        <SelectBox
-          defaultValue={filter.date_type}
-          options={listTypeDate}
-          onChange={(value) => onChangeFilters?.(value, "date_type")}
-          customClassName="text-[14px] w-auto"
-          placeholder="Access"
-        />
+    <div className="flex flex-row flex-wrap items-end justify-between px-[15px] gap-5">
+      <div className="flex flex-row flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-1">
+          <div>User Type</div>
+          <SelectBox
+            defaultValue={filter.user}
+            options={listTypeUser}
+            onChange={(value) => onChangeFilters?.(value, "user")}
+            customClassName="text-[14px] w-auto"
+            placeholder="User Type"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Platform</div>
+          <SelectBox
+            defaultValue={filter.platform}
+            options={listPlatform}
+            onChange={(value) => onChangeFilters?.(value, "platform")}
+            customClassName="text-[14px] w-auto"
+            placeholder="Platform"
+          />
+        </div>
+        <div className="flex flex-col gap-1">
+          <div>Access</div>
+          <SelectBox
+            defaultValue={filter.date_type}
+            options={listTypeDate}
+            onChange={(value) => onChangeFilters?.(value, "date_type")}
+            customClassName="text-[14px] w-auto"
+            placeholder="Access"
+          />
+        </div>
         <Input
           type="date"
           className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
