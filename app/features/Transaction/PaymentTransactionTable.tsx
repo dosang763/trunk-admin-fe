@@ -7,6 +7,7 @@ import { formatDate } from "@/app/utils/formatDate";
 import Link from "next/link";
 import { IPaymentHistoryFilterParams } from "./transactionSlice";
 import { IPaymentData } from "./types";
+import { formatIntBalance } from "@/app/utils/format";
 
 interface PaymentTransactionTableProps {
   loading: boolean;
@@ -162,7 +163,7 @@ const PaymentTransactionTable = ({
   return (
     <div className="">
       <div>
-        Total : {total} / {totalAmountKrw}원
+        Total : {formatIntBalance(total)} / {formatIntBalance(totalAmountKrw)}원
       </div>
       <Table
         columns={columns}

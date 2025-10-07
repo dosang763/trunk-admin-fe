@@ -5,7 +5,7 @@ import useLanguage from "../features/admin/useLanguage";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { TRefList } from "../features/refOverall/type";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
-import { formatIntBalance, shortenString } from "../utils/format";
+import { formatIntBalance, formatPercentage, shortenString } from "../utils/format";
 import { sum } from "../utils/utils";
 import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
@@ -358,7 +358,7 @@ const RefOverallComponent = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = (+rowItem.firstPurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        return <>{formatPercentage(value)}%</>;
       },
     },
     {
@@ -400,7 +400,7 @@ const RefOverallComponent = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = (+rowItem.rePurchaseCount / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        return <>{formatPercentage(value)}%</>;
       },
     },
     {
@@ -445,7 +445,7 @@ const RefOverallComponent = () => {
       render(rowItem) {
         const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
-        return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+        return <>{formatPercentage(value)}%</>;
       },
     },
   ];
@@ -460,22 +460,16 @@ const RefOverallComponent = () => {
       (data: TRefList[]) => {
         const totalViews = sum(...data.map((i) => i.viewCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalRegistrations) / (Number(totalViews) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Sign-up Rate
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.deletedAccounts))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.adultVerifiedCount))),
       (data: TRefList[]) => {
         const totalVerified = sum(...data.map((i) => i.adultVerifiedCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalVerified) / (Number(totalRegister) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Verification Rate
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.firstPurchaseAttemptCount))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.firstPurchaseCount))),
@@ -483,37 +477,24 @@ const RefOverallComponent = () => {
       (data: TRefList[]) => {
         const totalFirstPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalFirstPurchase) / (Number(totalRegistrations) || 1)) * 100)
-            .toFixed(2)
-            .toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalFirstPurchase) / (Number(totalRegistrations) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //First Purchase Rate
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
       (data: TRefList[]) => {
         const totalRePurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalRePurchase) / (Number(totalRegistrations) || 1)) * 100)
-            .toFixed(2)
-            .toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalRePurchase) / (Number(totalRegistrations) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Re-Purchase Rate
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchase))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchaseAmount))),
       (data: TRefList[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount + i.rePurchaseCount));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
-        return `${shortenString(
-          ((Number(totalPurchase) / (Number(totalRegistrations) || 1)) * 100).toFixed(2).toString(),
-          10,
-          true
-        )}%`;
+        const rate = (Number(totalPurchase) / (Number(totalRegistrations) || 1)) * 100;
+        return `${formatPercentage(rate)}%`;
       }, //Total Purchase Rate
     ];
   }, []);

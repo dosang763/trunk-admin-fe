@@ -5,8 +5,8 @@ import CloseIcon from "../icons/CloseIcon";
 
 const sizesCard = {
   l: {
-    h: "555px",
-    w: "390px",
+    h: "318px",
+    w: "636px",
   },
   m: {
     h: "195px",
@@ -47,8 +47,9 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
           }}
         >
           <CloseIcon
-            className={`fill-icon rounded-[20px] shadow-md ${(genreId && genreId > 0 && "cursor-pointer") || "cursor-auto"
-              }`}
+            className={`fill-icon rounded-[20px] shadow-md ${
+              (genreId && genreId > 0 && "cursor-pointer") || "cursor-auto"
+            }`}
             style={{
               transform: "scale(3) rotate(45deg)",
             }}
@@ -63,7 +64,7 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       <img
         src={mainBanner || imagePc || imageMobile || item.imagePc || item.imageMobile}
         alt={title}
-        className={"w-[228px] h-[324px]"}
+        className={"w-[636px] h-[318px]"}
         {...listeners}
       />
       {/* Icon close */}
@@ -124,14 +125,14 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       <img
         src={mainBanner || imagePc || imageMobile}
         alt={title}
-        className={"w-[228px] h-[324px]"}
+        className={"w-[636px] h-[318px]"}
         {...listeners}
       />
       {/* Overlay */}
-      <div
+      {/* <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}
         {...listeners}
-      ></div>
+      ></div> */}
       {/* Icon close */}
       <div
         className="absolute self-end h-icon-sm w-icon-sm  top-[17px] right-[9px] cursor-pointer"
@@ -142,7 +143,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
         <CloseIcon className="fill-icon" />
       </div>
       {/* Title */}
-      <div className="absolute bottom-0 flex justify-center w-full">
+      {/* <div className="absolute bottom-0 flex justify-center w-full">
         <div className="pt-0 pb-[30px] flex flex-col gap-2.5 justify-end items-start self-stretch w-[330px] bg-transparent">
           <div className="flex flex-col gap-[7px] justify-end items-start self-stretch relative w-full bg-transparent">
             <h1 className="pl-3 font-semibold leading-[23px] text-[21px] text-white line-clamp-2 text-ellipsis">
@@ -160,7 +161,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

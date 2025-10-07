@@ -153,7 +153,7 @@ const BoxOrder = ({ items, swapItem, onRemove }: BoxOrderProps) => {
       onDragCancel={handleDragCancel}
     >
       <SortableContext items={items} strategy={rectSortingStrategy}>
-        <Grid columns={6}>
+        <Grid columns={3}>
           {items.map((item, index) => (
             <DnDGridSortableBanner key={item.id} item={item} index={index} onRemove={onRemove} />
           ))}
@@ -168,7 +168,7 @@ export function Grid({ children, columns }: PropsWithChildren & { columns: numbe
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${columns}, 228px)`,
+        gridTemplateColumns: `repeat(${columns}, 636px)`,
         gridGap: 15,
         justifyContent: "center",
         padding: 10,

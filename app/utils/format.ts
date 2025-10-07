@@ -126,3 +126,10 @@ export const roundToNearestEightAndValidate = (num: number, max: number, min: nu
   const rounded = Math.round(num / 8) * 8;
   return Math.min(max, Math.max(min, rounded));
 };
+
+export const formatPercentage = (value: number, decimalPlaces: number = 2): string => {
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: decimalPlaces,
+    maximumFractionDigits: decimalPlaces,
+  }).format(value);
+};
