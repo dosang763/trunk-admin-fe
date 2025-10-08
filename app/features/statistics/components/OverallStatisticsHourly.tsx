@@ -263,6 +263,22 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
     },
     {
+      field: "",
+      headerName: "Cancelled",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
+      field: "",
+      headerName: "Refund",
+      colSpan: 2,
+      rowSpan: 1,
+      lineRow: 1,
+      bodyAlign: "right",
+    },
+    {
       field: "date",
       headerName: "Purchase",
       colSpan: 1,
@@ -297,6 +313,54 @@ const OverallStatisticsHourly = () => {
         const totalPurchase = +rowItem.firstPurchaseCount + +rowItem.rePurchaseCount;
         const value = (totalPurchase / (+rowItem.newRegistrations || 1)) * 100;
         return <>{shortenString((+value).toFixed(2).toString(), 10, true)}%</>;
+      },
+    },
+    {
+      field: "date",
+      headerName: "Count",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = rowItem.cancelledCount;
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "date",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = rowItem.cancelledAmount;
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "date",
+      headerName: "Count",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = rowItem.refundCount;
+        return <>{formatIntBalance(value)}</>;
+      },
+    },
+    {
+      field: "date",
+      headerName: "Amount",
+      colSpan: 1,
+      rowSpan: 1,
+      lineRow: 2,
+      bodyAlign: "right",
+      render(rowItem) {
+        const value = rowItem.refundAmount;
+        return <>{formatIntBalance(value)}</>;
       },
     },
   ];
@@ -354,6 +418,10 @@ const OverallStatisticsHourly = () => {
         const rate = (Number(totalPurchase) / (Number(totalRegister) || 1)) * 100;
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.cancelledCount))), //Cancelled Count
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.cancelledAmount))), //Cancelled Amount
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.refundCount))), //Refund Count
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.refundAmount))), //Refund Amount
     ];
   }, []);
   useEffect(() => {

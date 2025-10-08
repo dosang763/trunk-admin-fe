@@ -125,6 +125,10 @@ export interface IUserStats {
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
   viewCount: number;
+  cancelledAmount: number;
+  cancelledCount: number;
+  refundAmount: number;
+  refundCount: number;
 }
 export interface IUserStatsHourly {
   date: string;
@@ -143,6 +147,10 @@ export interface IUserStatsHourly {
   rePurchaseAttemptCount: number;
   rePurchaseAmount: number;
   viewCount: number;
+  cancelledAmount: number;
+  cancelledCount: number;
+  refundAmount: number;
+  refundCount: number;
 }
 export interface IUserStatsMonthly {
   month: string;
@@ -161,6 +169,10 @@ export interface IUserStatsMonthly {
   rePurchaseAmount: number;
   avgDailyActiveUsers: number;
   viewCount: number;
+  cancelledAmount: number;
+  cancelledCount: number;
+  refundAmount: number;
+  refundCount: number;
 }
 
 export interface IContentStatsRankingData {
