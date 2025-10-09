@@ -3,6 +3,7 @@ import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceA
 import { useAppSelector } from "@/app/hooks/common";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
+import { PaymentMethodDisplayName, PayPalPayMethodDisplayName } from "@/app/utils/enum";
 
 interface BasicInformationProps {
   memberDetail: IResponseQA;
@@ -75,10 +76,11 @@ const BasicInformation = ({
             Recent Payment Type
           </div>
           <div
-            className="self-center text-center cursor-pointer"
-          // onClick={handleClickWalletIntegrationTime}
+            className="self-center text-center"
+            // onClick={handleClickWalletIntegrationTime}
           >
-            {memberDetail?.recentPaymentMethod || "-"}
+            {PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]}(
+            {PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})
           </div>
         </div>
         <div className="grid grid-cols-8 border-t">
@@ -88,8 +90,8 @@ const BasicInformation = ({
           <div className="self-center text-center">
             {memberDetail?.sessions[0]?.lastUpdateTimestamp
               ? moment(Number(memberDetail?.sessions[0]?.lastUpdateTimestamp)).format(
-                "YYYY-MM-DD HH:mm:ss"
-              )
+                  "YYYY-MM-DD HH:mm:ss"
+                )
               : "-"}
           </div>
           <div className="border-x self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">

@@ -62,6 +62,10 @@ export enum PaymentMethod {
   PAYPAL = "paypal",
   STRIPE = "stripe",
 }
+export const PaymentMethodDisplayName = {
+  [PaymentMethod.PAYPAL]: "PayPal",
+  [PaymentMethod.STRIPE]: "Stripe",
+} as const;
 
 export enum PAYMENT_STATUS {
   NORMAL = "normal",
@@ -94,3 +98,16 @@ export enum EXCLUSIVENESS {
   EXCLUSIVE = "exclusive",
   non_exclusive = "non_exclusive",
 }
+export enum PayMethod {
+  PAYPAL_ACCOUNT = "paypal_account",
+  CREDIT_CARD = "credit_card",
+  DEBIT_CARD = "debit_card",
+  UNKNOWN = "unknown",
+}
+
+export const PayPalPayMethodDisplayName = {
+  [PayMethod.PAYPAL_ACCOUNT]: "PayPal Account",
+  [PayMethod.CREDIT_CARD]: "Credit Card",
+  [PayMethod.DEBIT_CARD]: "Debit Card",
+  [PayMethod.UNKNOWN]: "Unknown",
+} as const;

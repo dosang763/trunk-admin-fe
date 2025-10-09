@@ -269,8 +269,9 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     if (record.tx)
       return (
         <a
-          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${record.tx
-            }`}
+          href={`${SUPPORTED_NETWORKS[record.chain_id || 5]?.blockExplorerUrls?.[0]}/tx/${
+            record.tx
+          }`}
           target="blank"
           className="text-[#00A0F2]"
         >
@@ -584,8 +585,9 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       sortable: false,
       render: (text) =>
         text
-          ? `${formatIntBalance(Number(text) / 60, 2)} ${Number(text) / 60 === 1 ? "minute" : "minutes"
-          }`
+          ? `${formatIntBalance(Number(text) / 60, 2)} ${
+              Number(text) / 60 === 1 ? "minute" : "minutes"
+            }`
           : "-",
     },
     {
@@ -1689,7 +1691,8 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
                                 ${nftHistoryFilter.totalNftTypesByUser.totalEquipment} / Badges:
                                 ${nftHistoryFilter.totalNftTypesByUser.totalBadge}`}
         {tableName === "nftTransHistory" &&
-          ` | Total Transactions: ${Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
+          ` | Total Transactions: ${
+            Number(nftTransHistory.purchaseCount) + Number(nftTransHistory.soldCount)
           } / Purchases: ${nftTransHistory.purchaseCount} / Sold: ${nftTransHistory.soldCount}`}
         {tableName === "saleInformation" &&
           ` | Total Transactions: ${saleInformation.total} / On

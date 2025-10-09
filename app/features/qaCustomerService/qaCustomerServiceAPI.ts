@@ -2,8 +2,12 @@ import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { IActiveSanction } from "../user/userAPI";
-import { STATUS } from "@/app/utils/enum";
+import { PaymentMethod, PayMethod, STATUS } from "@/app/utils/enum";
 
+export interface IRecentPayment {
+  method: PaymentMethod;
+  payMethod: PayMethod;
+}
 export interface IResponseQA {
   id: number;
   createdAt: string;
@@ -42,6 +46,7 @@ export interface IResponseQA {
   admin?: { username: string };
   responseCompletedTime?: string;
   safeModeAvailable?: boolean;
+  recentPayment: IRecentPayment;
 }
 
 export interface LatestSession {
