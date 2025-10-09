@@ -8,6 +8,7 @@ import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSli
 import { useAppDispatch } from "@/app/hooks/common";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
+import moment from "moment";
 
 const ComicsCreateComponent = () => {
   const router = useRouter();
@@ -19,6 +20,7 @@ const ComicsCreateComponent = () => {
         ...data,
         title: data.title.trim(),
         description: data.description.trim(),
+        expectedReleaseDate: moment(data.expectedReleaseDate).utc().format(),
       });
       const res = await comicApi.createComic({
         ...params,

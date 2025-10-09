@@ -6,6 +6,7 @@ import ComicUploadForm, { ComicForm } from "./ComicUploadForm";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { AxiosError } from "axios";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import moment from "moment";
 
 const ComicEditComponent = () => {
   const router = useRouter();
@@ -20,6 +21,7 @@ const ComicEditComponent = () => {
           id: Number(comicId),
           body: {
             ...data,
+            expectedReleaseDate: moment(data.expectedReleaseDate).utc().format(),
             isAdult: !!data.isAdult,
             isFifteen: !!data.isFifteen,
             exclusiveness: data.exclusiveness,
