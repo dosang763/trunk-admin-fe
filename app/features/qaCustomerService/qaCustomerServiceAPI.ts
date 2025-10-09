@@ -46,7 +46,7 @@ export interface IResponseQA {
   admin?: { username: string };
   responseCompletedTime?: string;
   safeModeAvailable?: boolean;
-  recentPayment: IRecentPayment;
+  recentPayment: IRecentPayment | null;
 }
 
 export interface LatestSession {

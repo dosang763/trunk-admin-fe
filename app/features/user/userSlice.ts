@@ -455,6 +455,7 @@ const initialState: UserState = {
     lastActiveTime: "",
     sessionCount: 0,
     recentPaymentMethod: "",
+    recentPayment: null,
   },
   nftHistory: [],
   nftHistoryFilter: {

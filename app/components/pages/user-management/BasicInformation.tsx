@@ -79,8 +79,13 @@ const BasicInformation = ({
             className="self-center text-center"
             // onClick={handleClickWalletIntegrationTime}
           >
-            {PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]}(
-            {PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})
+            {memberDetail?.recentPayment?.payMethod
+              ? PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]
+              : "-"}
+            (
+            {memberDetail?.recentPayment?.method &&
+              PaymentMethodDisplayName[memberDetail?.recentPayment?.method]}
+            )
           </div>
         </div>
         <div className="grid grid-cols-8 border-t">
