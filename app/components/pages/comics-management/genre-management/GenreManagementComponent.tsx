@@ -32,6 +32,8 @@ const GenreManagementComponent = () => {
   const [genreError, setGenreError] = useState("");
   const [lightColor, setLightColor] = useState("#999999");
   const [darkColor, setDarkColor] = useState("#999999");
+  const [lightColorError, setLightColorError] = useState("");
+  const [darkColorError, setDarkColorError] = useState("");
 
   const handleCreateNewGenre = useCallback(() => {
     setIsCreatingNewGenre(true);
@@ -41,6 +43,10 @@ const GenreManagementComponent = () => {
     setIsCreatingNewGenre(false);
     setGenreName("");
     setGenreError("");
+    setLightColor("#999999");
+    setDarkColor("#999999");
+    setLightColorError("");
+    setDarkColorError("");
   }, []);
 
   const handleChangeGenreName = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,20 +55,39 @@ const GenreManagementComponent = () => {
   }, []);
 
   const handleChangeLightColor = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setLightColorError("");
     setLightColor(e.target.value);
   }, []);
 
   const handleChangeDarkColor = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setDarkColorError("");
     setDarkColor(e.target.value);
   }, []);
 
   const handleCreateGenre = useCallback(async () => {
     const genreNewName = genreName.trim();
+    let hasError = false;
+
     try {
       if (!genreNewName) {
         setGenreError("The field is required");
+        hasError = true;
+      }
+
+      if (!lightColor || lightColor.trim() === "") {
+        setLightColorError("The field is required");
+        hasError = true;
+      }
+
+      if (!darkColor || darkColor.trim() === "") {
+        setDarkColorError("The field is required");
+        hasError = true;
+      }
+
+      if (hasError) {
         return;
       }
+
       const checkName = genres.find(
         (genre: any) => genre.name.toLowerCase() === genreNewName.toLowerCase()
       );
@@ -85,8 +110,11 @@ const GenreManagementComponent = () => {
         );
         setIsCreatingNewGenre(false);
         setGenreName("");
+        setGenreError("");
         setLightColor("#999999");
         setDarkColor("#999999");
+        setLightColorError("");
+        setDarkColorError("");
         dispatch(getGenres({}));
       }
     } catch {
@@ -299,7 +327,12 @@ const GenreManagementComponent = () => {
               </div>
 
               {/* Light inline - rectangle design */}
-              <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30 mr-4 md:mr-6">
+              <div
+                className={cn(
+                  "flex items-center w-[100px] md:w-[140px] h-[32px] border mr-4 md:mr-6",
+                  lightColorError ? "border-red-400" : "border-[#171717]/30"
+                )}
+              >
                 <div className="relative w-[32px] md:w-[32px] h-full bg-white flex items-center justify-center">
                   <span
                     className="inline-block w-3.5 h-3.5 rounded-full"
@@ -308,7 +341,10 @@ const GenreManagementComponent = () => {
                   <input
                     type="color"
                     value={lightColor}
-                    onChange={(e) => setLightColor(e.target.value)}
+                    onChange={(e) => {
+                      setLightColorError("");
+                      setLightColor(e.target.value);
+                    }}
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
                 </div>
@@ -323,7 +359,12 @@ const GenreManagementComponent = () => {
               </div>
 
               {/* Dark inline - rectangle design */}
-              <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30">
+              <div
+                className={cn(
+                  "flex items-center w-[100px] md:w-[140px] h-[32px] border",
+                  darkColorError ? "border-red-400" : "border-[#171717]/30"
+                )}
+              >
                 <div className="relative w-[32px] md:w-[32px] h-full flex items-center justify-center">
                   <span
                     className="inline-block w-3.5 h-3.5 rounded-full"
@@ -332,7 +373,10 @@ const GenreManagementComponent = () => {
                   <input
                     type="color"
                     value={darkColor}
-                    onChange={(e) => setDarkColor(e.target.value)}
+                    onChange={(e) => {
+                      setDarkColorError("");
+                      setDarkColor(e.target.value);
+                    }}
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
                 </div>
@@ -359,7 +403,15 @@ const GenreManagementComponent = () => {
             </li>
           )}
           <li>
-            {isCreatingNewGenre && genreError && <p className="text-red-500">{genreError}</p>}
+            {isCreatingNewGenre && (
+              <div className="flex gap-2">
+                <p className="text-red-500 w-[220px] md:w-[320px] flex">{genreError}</p>
+                <p className="text-red-500 w-[100px] md:w-[140px]  mr-4 md:mr-6">
+                  {lightColorError}
+                </p>
+                <p className="text-red-500 w-[100px] md:w-[140px] ">{darkColorError}</p>
+              </div>
+            )}
           </li>
         </ul>
       }
