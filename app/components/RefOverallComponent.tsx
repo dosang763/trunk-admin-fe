@@ -491,7 +491,7 @@ const RefOverallComponent = () => {
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchase))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.totalPurchaseAmount))),
       (data: TRefList[]) => {
-        const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount + i.rePurchaseCount));
+        const totalPurchase = sum(...data.map((i) => i.totalPurchase));
         const totalRegistrations = sum(...data.map((i) => i.newRegistrations));
         const rate = (Number(totalPurchase) / (Number(totalRegistrations) || 1)) * 100;
         return `${formatPercentage(rate)}%`;
