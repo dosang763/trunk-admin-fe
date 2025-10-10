@@ -110,7 +110,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       );
       setValue("title", comic.title);
       setValue("description", comic.description);
-      setValue("expectedReleaseDate", comic.expectedReleaseDate);
+      setValue("expectedReleaseDate", moment(comic.expectedReleaseDate).format("YYYY-MM-DD HH:mm"));
       setValue("imagePc", comic.imagePc);
       setValue("imageMobile", comic.imageMobile);
       setValue("mainBanner", comic.mainBanner);
@@ -141,12 +141,12 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     />,
     ...(isAdult === 0
       ? [
-        <FormGrid.Column
-          key="fifteen"
-          title="15+"
-          item={<FifteenField control={control} name="isFifteen" />}
-        />,
-      ]
+          <FormGrid.Column
+            key="fifteen"
+            title="15+"
+            item={<FifteenField control={control} name="isFifteen" />}
+          />,
+        ]
       : []),
     <FormGrid.Column
       key="Genres 1"

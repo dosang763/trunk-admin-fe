@@ -28,7 +28,7 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
     () => Boolean(expectedReleaseDate && moment(expectedReleaseDate).diff(now) < 0),
     [expectedReleaseDate]
   );
-
+  console.log("expectedReleaseDate", expectedReleaseDate);
   return (
     <Controller
       name={name}
