@@ -1,9 +1,8 @@
-import axios from "axios";
+import { IResponseData } from "@/app/shared/types/type";
 import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
-import { IRefOverallDataResponse } from "./type";
-import { IRefOverallDataRequest } from "./type";
-import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../configuration/AxiosSetup";
+import { IRefOverallDataRequest, IRefOverallDataResponse } from "./type";
 
 export type TDataRefOverallReturn = {
   ref: string;
@@ -68,7 +67,7 @@ const _fetchRefOverall: TRequest<IRefOverallDataResponse, IRefOverallDataRequest
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/referral-stats`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/referral-stats`, {
         params: {
           ...options,
         },
@@ -81,11 +80,14 @@ const _fetchRefOverallDetail: TRequest<IRefOverallReturnDataResponse, TRefOveral
   requestCreator<IRefOverallReturnDataResponse, TRefOverallDetailRequest>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/referral-stats`, {
-          params: {
-            ...options,
-          },
-        })
+        axiosInstance.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/admin/user-analytics/referral-stats`,
+          {
+            params: {
+              ...options,
+            },
+          }
+        )
       );
     });
   });
