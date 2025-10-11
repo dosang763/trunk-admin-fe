@@ -3,9 +3,8 @@ import { useRouter } from "next/router";
 import { useCallback, useMemo } from "react";
 import { routeActions, TRoute, TRouteSideBar } from "../../features/route/routeSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
-import SideBarSection from "../commons/SideBarSection";
-import UserIcon from "../icons/UserIcon";
 import { checkAllowAccess } from "../../utils/validate";
+import UserIcon from "../icons/UserIcon";
 
 interface Props {
   handleClickTab: () => void;
