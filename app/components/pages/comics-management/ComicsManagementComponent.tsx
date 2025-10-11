@@ -1,5 +1,6 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
+import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { STATUS } from "@/app/utils/enum";
@@ -23,7 +24,6 @@ import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import Table, { IColumn } from "../../commons/Table";
 import SearchFilter from "./SearchFilter";
-import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -77,8 +77,9 @@ const ComicsManagementComponent = () => {
       dateId: searchFilter.dateId,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
-    return removeEmtptyObject;
+    return { ...removeEmtptyObject, isAdult: Number(searchFilter.isAdult) === 0 ? true : Number(searchFilter.isAdult) === 1 ? false : undefined, };
   }, [searchFilter]);
+
   const handleSearch = useCallback(() => {
     const transformFilter = transformSearchFilter();
     dispatch(comicAsyncActions.getComics({ ...transformFilter, page: 1 }));
@@ -156,9 +157,14 @@ const ComicsManagementComponent = () => {
       });
   }, [transformSearchFilter, router.query.author]);
   const handleChangeComicStatus = useCallback(
-    async (id: number, status: STATUS) => {
+    async (id: number, status: STATUS, item: ComicItem) => {
       try {
-        const res = await comicApi.updateEpisode({ id, body: { status } });
+        const body: any = {
+          ...item,
+          status,
+        };
+
+        const res = await comicApi.updateComic({ id, body });
         if (res.status === 200) {
           dispatch(
             toastMessageActions.addToastMessage({
@@ -180,12 +186,12 @@ const ComicsManagementComponent = () => {
     [dispatch, fetchList]
   );
   const handleOpenConfirmChangeStatusComicModal = useCallback(
-    (id: number, status: STATUS) => {
+    (id: number, status: STATUS, item: ComicItem) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Would you like to change the Status?",
-          onActionHandler: () => handleChangeComicStatus(id, status),
+          onActionHandler: () => handleChangeComicStatus(id, status, item),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
@@ -204,6 +210,19 @@ const ComicsManagementComponent = () => {
         return (
           <span className="capitalize">
             {getNameByCodeLanguage(languagesSupport, item?.settingLanguage?.language?.toString())}
+          </span>
+        );
+      },
+    },
+    {
+      title: "Adult / Non-adult",
+      dataIndex: "isAdult",
+      width: "150px",
+      render(_, item) {
+        if (!item) return "";
+        return (
+          <span className="capitalize">
+            {item.isAdult ? "Adult" : "Non-adult"}
           </span>
         );
       },
@@ -343,7 +362,8 @@ const ComicsManagementComponent = () => {
           onClick={() =>
             handleOpenConfirmChangeStatusComicModal(
               item?.id as number,
-              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE
+              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
+              item as any
             )
           }
         >

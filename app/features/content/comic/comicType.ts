@@ -97,7 +97,7 @@ export interface ComicItem {
   expectedReleaseDate: string;
   isAdult: boolean;
   genre: GenreInfo;
-  status: string;
+  status: STATUS;
   contentSettings: ContentSettings[];
   episodes: any[];
   settingLanguage: Setting;
@@ -201,6 +201,7 @@ export interface ComicParams extends TRequestPage {
   author?: string;
   title?: string;
   dateId?: number;
+  isAdult?: boolean;
 }
 
 export interface ComicUploadRequest {
@@ -219,6 +220,7 @@ export interface ComicUploadRequest {
   mainBanner: string;
   isFifteen: boolean;
   exclusiveness: EXCLUSIVENESS;
+  status: STATUS;
 }
 
 export interface ComicUploadStatusRequest {

@@ -25,7 +25,7 @@ const ComicEditComponent = () => {
             isAdult: !!data.isAdult,
             isFifteen: !!data.isFifteen,
             exclusiveness: data.exclusiveness,
-          },
+          } as any,
         });
         dispatch(
           toastMessageActions.addToastMessage({
