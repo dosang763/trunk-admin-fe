@@ -14,6 +14,11 @@ export enum STATUS {
   INACTIVE = "inactive",
 }
 
+export enum ADULT_STATUS {
+  TRUE = 2,
+  FALSE = 3,
+}
+
 export enum TYPE_NOTIFICATION {
   SYSTEM = "system",
   USER = "user",

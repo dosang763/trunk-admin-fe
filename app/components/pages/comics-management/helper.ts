@@ -6,7 +6,7 @@ import {
   EWebtoonComicsClassification,
   EWebtoonComicsDay,
 } from "@/app/features/content/comic/comicType";
-import { STATUS } from "@/app/utils/enum";
+import { ADULT_STATUS, STATUS } from "@/app/utils/enum";
 import { capitalizeFirstLetter } from "@/app/utils/utils";
 
 export const statusOptions = [
@@ -19,6 +19,12 @@ export const statusOptions = [
     label: "Hidden",
     value: STATUS.INACTIVE,
   },
+];
+
+export const adultOptions = [
+  { label: "All", value: 1 },
+  { label: "Adult", value: ADULT_STATUS.TRUE },
+  { label: "Non-adult", value: ADULT_STATUS.FALSE },
 ];
 
 export const classificationOptions = [

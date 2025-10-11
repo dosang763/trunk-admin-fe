@@ -7,7 +7,7 @@ import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
 import SelectBox from "../../bases/SelectBox";
 import { paymentFormatOptions } from "./ComicsManagementComponent";
-import { dateOptions, searchOptions, statusOptions } from "./helper";
+import { adultOptions, dateOptions, searchOptions, statusOptions } from "./helper";
 import { TDatePicker } from "./type";
 
 interface ISearchFilter {
@@ -69,17 +69,13 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"
           />
-          {/* <SelectBox
+          <SelectBox
             defaultValue={filter.isAdult || ""}
-            options={[
-              { label: "All", value: -1 },
-              { label: "Adult", value: 0 },
-              { label: "Non-adult", value: 1 },
-            ]}
+            options={adultOptions}
             onChange={(value) => onChangeFilters?.(value, "isAdult")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Adult / Non-adult"
-          /> */}
+          />
           <SelectBox
             defaultValue={filter.status}
             options={statusOptions}

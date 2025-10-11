@@ -3,7 +3,7 @@ import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementS
 import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 import comicApi from "@/app/features/content/comic/comicApi";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import { STATUS } from "@/app/utils/enum";
+import { ADULT_STATUS, STATUS } from "@/app/utils/enum";
 import cn from "classnames";
 import moment from "moment";
 import { useRouter } from "next/router";
@@ -77,13 +77,14 @@ const ComicsManagementComponent = () => {
       dateId: searchFilter.dateId,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
-    return { ...removeEmtptyObject, isAdult: Number(searchFilter.isAdult) === 0 ? true : Number(searchFilter.isAdult) === 1 ? false : undefined, };
+    return { ...removeEmtptyObject, isAdult: searchFilter.isAdult === ADULT_STATUS.TRUE ? true : searchFilter.isAdult === ADULT_STATUS.FALSE ? false : undefined };
   }, [searchFilter]);
 
   const handleSearch = useCallback(() => {
     const transformFilter = transformSearchFilter();
     dispatch(comicAsyncActions.getComics({ ...transformFilter, page: 1 }));
   }, [dispatch, searchFilter.status, transformSearchFilter]);
+
   const handleChangePage = useCallback(
     (page: number) => {
       dispatch(
@@ -103,6 +104,7 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
+
   const handleChangeSize = useCallback(
     (size: number) => {
       dispatch(
@@ -131,6 +133,7 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
+
   const fetchList = useCallback(() => {
     setIsLoading(true);
     const transformFilter = transformSearchFilter();
