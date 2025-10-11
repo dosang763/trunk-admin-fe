@@ -1,4 +1,6 @@
-import axios, { AxiosRequestConfig } from "axios";
+import axiosInstance from "@/app/features/configuration/AxiosSetup";
+import { IData } from "@/app/shared/types/type";
+import { AxiosRequestConfig } from "axios";
 import {
   IReqGenCollection,
   IReqPrepareCharacter,
@@ -14,8 +16,6 @@ import {
   IResPrepareCharacterAllItem,
   IResSyntheticDataAllItem,
 } from "../types/ListPrepareCharacterTypes";
-import axiosInstance from "@/app/features/configuration/AxiosSetup";
-import { IData } from "@/app/shared/types/type";
 
 export const AiCharacterService = {
   getListCharacterCreated: (params: IReqPrepareCharacter, config?: AxiosRequestConfig) => {
@@ -29,7 +29,7 @@ export const AiCharacterService = {
   },
 
   getCharacterCreatedId: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDetailPrepareCharacter>(
+    return axiosInstance.get<IResDetailPrepareCharacter>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
       {
         ...config,
@@ -37,7 +37,7 @@ export const AiCharacterService = {
     );
   },
   addPrepareCharacter: (data: IResPrepareCharacter, config?: AxiosRequestConfig) => {
-    return axios.post<{ id: number }>(
+    return axiosInstance.post<{ id: number }>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character",
       data,
       config
@@ -52,7 +52,7 @@ export const AiCharacterService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
       data,
       config
@@ -60,7 +60,7 @@ export const AiCharacterService = {
   },
   // #region gen character
   genCollectionImages: (id: number, data: IReqGenCollection, config?: AxiosRequestConfig) => {
-    return axios.post<IData<{ aiWebtoonPrepareCharacterGeneratedId: number }>>(
+    return axiosInstance.post<IData<{ aiWebtoonPrepareCharacterGeneratedId: number }>>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character/generate-collection-images/${id}`,
       data,
@@ -69,7 +69,7 @@ export const AiCharacterService = {
   },
 
   getPrepareCharacterGenerated: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IData<IResDataPrepareCharacter>>(
+    return axiosInstance.get<IData<IResDataPrepareCharacter>>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
       {
         ...config,
@@ -79,7 +79,7 @@ export const AiCharacterService = {
 
   // #region generated character
   getListGeneratedPrepareCharacter: (prepareCharacterId: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResListGeneratedPrepare>(
+    return axiosInstance.get<IResListGeneratedPrepare>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-generated/list-by-prepare-character/${prepareCharacterId}`,
       {
@@ -92,14 +92,14 @@ export const AiCharacterService = {
     data: IReqSaveGeneratedPrepareCharacter,
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character-generated/${id}`,
       data,
       config
     );
   },
   saveDeleteGeneratedPrepareCharacter: (body: { ids: number[] }, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character-generated-image/bulk",
       { data: body, ...config }
     );
@@ -107,7 +107,7 @@ export const AiCharacterService = {
 
   // #region cut character
   genCutImages: (id: number, collectionImage: string, config?: AxiosRequestConfig) => {
-    return axios.post<{ message: string }>(
+    return axiosInstance.post<{ message: string }>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-generated/generate-cut-images/${id}`,
       {
@@ -121,7 +121,7 @@ export const AiCharacterService = {
     prams: { collectionImage: string; prompt: string },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<{ message: string }>(
+    return axiosInstance.post<{ message: string }>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-generated/generate-edit-images/${id}`,
       prams,
@@ -129,7 +129,7 @@ export const AiCharacterService = {
     );
   },
   saveCutImages: (id: number, cutImages: string[], config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-generated/save-cut-images/${id}`,
       {
@@ -141,7 +141,7 @@ export const AiCharacterService = {
 
   // #region list refine
   getListRefinePrepareCharacter: (prepareCharacterId: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResListRefinedPrepareCharacter>(
+    return axiosInstance.get<IResListRefinedPrepareCharacter>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-prepare-character-refine/list-by-prepare-character/${prepareCharacterId}`,
       {
@@ -152,7 +152,7 @@ export const AiCharacterService = {
 
   // #region delete character
   deleteCharacter: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-prepare-character/${id}`,
       config
     );
@@ -161,7 +161,7 @@ export const AiCharacterService = {
   // #region get list prepare character
 
   getPrepareCharacterAll: (config?: AxiosRequestConfig) => {
-    return axios.get<IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem>>(
+    return axiosInstance.get<IResponseListPrepareCharacterAll<IResPrepareCharacterAllItem>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-prepare-character/all",
       {
         ...config,
@@ -170,7 +170,7 @@ export const AiCharacterService = {
   },
 
   getSyntheticDataAll: (config?: AxiosRequestConfig) => {
-    return axios.get<IResponseListSyntheticDataAll<IResSyntheticDataAllItem>>(
+    return axiosInstance.get<IResponseListSyntheticDataAll<IResSyntheticDataAllItem>>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-synthetic-data/all",
       {
         ...config,

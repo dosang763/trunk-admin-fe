@@ -1,4 +1,5 @@
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig } from "axios";
+import axiosInstance from "../features/configuration/AxiosSetup";
 import {
   CharactersGeneral,
   IReqChapter,
@@ -13,14 +14,14 @@ import { IReqStatus, IReqStoryList } from "./StoryService.type";
 
 export const AIChapterRootService = {
   genChapter: (data: IReqChapter, config?: AxiosRequestConfig) => {
-    return axios.post<IReqChapter>(
+    return axiosInstance.post<IReqChapter>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-chapter-root",
       data,
       config
     );
   },
   getStoryboardById: (params?: IReqStoryList, config?: AxiosRequestConfig) => {
-    return axios.get<IResponseStoryChapter>(
+    return axiosInstance.get<IResponseStoryChapter>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-chapter-root",
       {
         ...config,
@@ -29,14 +30,14 @@ export const AIChapterRootService = {
     );
   },
   choiceStoryboard: (data: IReqStatus, config?: AxiosRequestConfig) => {
-    return axios.put<IResListChapter>(
+    return axiosInstance.put<IResListChapter>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-chapter-root/choice/${data.id}`,
       data,
       config
     );
   },
   getDetailStoryboard: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResListChapter>(
+    return axiosInstance.get<IResListChapter>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter-root/${id}`,
       {
         ...config,
@@ -51,14 +52,14 @@ export const AIChapterRootService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-chapter-root/${id}`,
       data,
       config
     );
   },
   getChapter: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDetailChapter[]>(
+    return axiosInstance.get<IResDetailChapter[]>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter?aiWebtoonChapterRootId=${id}`,
       {
         ...config,
@@ -66,7 +67,7 @@ export const AIChapterRootService = {
     );
   },
   updateSummary: (data: { data: IReqUpdateSummary[] }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-chapter/update-summary",
       data,
       config
@@ -78,7 +79,7 @@ export const AIChapterRootService = {
     aiWebtoonChapterId?: number,
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-chapter-root/generate-scene-frame",
       { aiWebtoonChapterRootId, aiWebtoonChapterId },
       config
@@ -86,7 +87,7 @@ export const AIChapterRootService = {
   },
 
   getSceneFrame: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResSceneFrame>(
+    return axiosInstance.get<IResSceneFrame>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/${id}`,
       {
         ...config,
@@ -95,7 +96,7 @@ export const AIChapterRootService = {
   },
 
   updateSceneFrame: (id: number, data: { data: SceneFrame[] }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/update-scene-frame-by-chapter/${id}`,
       data,
       config
@@ -109,7 +110,7 @@ export const AIChapterRootService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-chapter-root/choose-character/${id}`,
       data,
       config

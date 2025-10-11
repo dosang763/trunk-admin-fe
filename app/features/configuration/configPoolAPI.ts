@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 import { TConfigPool, TSwapPoolLogs } from "./configPoolSlice";
 
 type TConfigPoolReturn = {
@@ -40,18 +40,18 @@ export type TUpdateSwapPoolLogsOption = {
 const _fetchConfigPool: TRequest<TConfigPoolReturn> = requestCreator<TConfigPoolReturn, unknown>(
   () => {
     return new Promise((resolve) => {
-      resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/config-pool`));
+      resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/config-pool`));
     });
-  },
+  }
 );
 
 const _updateConfigPool: TRequest<TUpdateConfigPoolReturn, TUpdateConfigPoolOption> =
   requestCreator<TUpdateConfigPoolReturn, TUpdateConfigPoolOption>(
     (options: TUpdateConfigPoolOption) => {
       return new Promise((resolve) => {
-        resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/config-pool`, options));
+        resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/config-pool`, options));
       });
-    },
+    }
   );
 
 const _fetchSwapPoolLog: TRequest<TSwapPoolLogsReturn> = requestCreator<
@@ -59,7 +59,7 @@ const _fetchSwapPoolLog: TRequest<TSwapPoolLogsReturn> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/swap-pool-logs`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/swap-pool-logs`));
   });
 });
 
@@ -68,19 +68,22 @@ const _updateInitPool: TRequest<TUpdateSwapPoolLogsReturn, TUpdateSwapPoolLogsOp
     (options: TUpdateSwapPoolLogsOption) => {
       return new Promise((resolve) => {
         resolve(
-          axios.put(`${process.env.NEXT_PUBLIC_API_URL}/swap-pool-logs/update-init-pool`, options),
+          axiosInstance.put(
+            `${process.env.NEXT_PUBLIC_API_URL}/swap-pool-logs/update-init-pool`,
+            options
+          )
         );
       });
-    },
+    }
   );
 
 const fetchConfigPool = attachAbortController<TConfigPoolReturn>(_fetchConfigPool);
 const updateConfigPool = attachAbortController<TUpdateConfigPoolReturn, TUpdateConfigPoolOption>(
-  _updateConfigPool,
+  _updateConfigPool
 );
 const fetchSwapPoolLog = attachAbortController(_fetchSwapPoolLog);
 const updateInitPool = attachAbortController<TUpdateSwapPoolLogsReturn, TUpdateSwapPoolLogsOption>(
-  _updateInitPool,
+  _updateInitPool
 );
 
 const configPoolAPI = { fetchConfigPool, updateConfigPool, fetchSwapPoolLog, updateInitPool };

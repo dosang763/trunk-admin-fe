@@ -5,10 +5,11 @@ import {
 } from "@/app/components/pages/user-management/helper";
 import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
 import { STATUS } from "@/app/utils/enum";
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY, SLOT, TNftStatus, TOKEN_TYPE } from "../../classes/Character";
+import axiosInstance from "../configuration/AxiosSetup";
 import { TBenefitType, TCollection } from "../distributeNft/distributeNftAPI";
 import { IResponseQA } from "../qaCustomerService/qaCustomerServiceAPI";
 import { SearchByType } from "./type";
@@ -401,7 +402,7 @@ const _getTopPlayers: TRequest<TPlayerResponse, TParams> = requestCreator<TPlaye
     return new Promise<TPlayerResponse>((resolve) => {
       const { from, to, sortBy, direction, page, size } = params;
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/top-player`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/top-player`, {
           params: {
             from,
             to,
@@ -423,7 +424,7 @@ const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
   return new Promise((resolve) => {
     const { from, to } = params;
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/get-statistic`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/get-statistic`, {
         params: {
           from,
           to,
@@ -439,7 +440,7 @@ const _getUserList: TRequest<TPlayerResponse, Partial<TUserListOption>> = reques
 >((params) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management`, {
         params,
       })
     );
@@ -448,14 +449,16 @@ const _getUserList: TRequest<TPlayerResponse, Partial<TUserListOption>> = reques
 
 const _deleteUser: TRequest<unknown, TPathID> = requestCreator<unknown, TPathID>((options) => {
   return new Promise((resolve) => {
-    resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/user/${options.id}`));
+    resolve(axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/user/${options.id}`));
   });
 });
 
 const _getUserPermission: TRequest<AxiosResponse, TPathID> = requestCreator<AxiosResponse, TPathID>(
   (options) => {
     return new Promise((resolve) => {
-      resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`));
+      resolve(
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`)
+      );
     });
   }
 );
@@ -466,7 +469,7 @@ const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCr
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`, {
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`, {
         ...options.params,
       })
     );
@@ -478,7 +481,9 @@ const _getBasicInfoMemberDetail: TRequest<TBasicInfoMemberDetailResponse, TPathI
   TPathID
 >(({ id }) => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${id}`));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${id}`)
+    );
   });
 });
 
@@ -488,9 +493,12 @@ const _getNFTTransactionHistory: TRequest<
 > = requestCreator<TNftOrSaleTransHistoryResponse, TParamsNftOrSaleTransHistory>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-completed-by-user`, {
-        params: { ...options },
-      })
+      axiosInstance.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-completed-by-user`,
+        {
+          params: { ...options },
+        }
+      )
     );
   });
 });
@@ -499,9 +507,12 @@ const _getSaleInformation: TRequest<TNftOrSaleTransHistoryResponse, TParamsNftOr
   requestCreator<TNftOrSaleTransHistoryResponse, TParamsNftOrSaleTransHistory>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-pending-by-user`, {
-          params: { ...options },
-        })
+        axiosInstance.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-pending-by-user`,
+          {
+            params: { ...options },
+          }
+        )
       );
     });
   });
@@ -512,7 +523,7 @@ const _adminChangePasswordUser: TRequest<boolean, TChangePasswordUserOptions> = 
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.post(
+      axiosInstance.post(
         `${process.env.NEXT_PUBLIC_API_URL}/user-management/change-password-by-admin`,
         options
       )
@@ -526,7 +537,10 @@ const _updateSafeMode: TRequest<boolean, TUpdateSafeModeOptions> = requestCreato
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/user-management/update-safe-mode`, options)
+      axiosInstance.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/user-management/update-safe-mode`,
+        options
+      )
     );
   });
 });
@@ -535,9 +549,12 @@ const _getStaminaHpHistory: TRequest<TStaminaHpHistoryResponse, TStaminaHpHistor
   requestCreator<TStaminaHpHistoryResponse, TStaminaHpHistoryParams>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/stamina-or-hp-history-by-user`, {
-          params: { ...options },
-        })
+        axiosInstance.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/activities/stamina-or-hp-history-by-user`,
+          {
+            params: { ...options },
+          }
+        )
       );
     });
   });
@@ -547,7 +564,7 @@ const _getNFTHistory: TRequest<TNFTHistoryReturn, TNFTHistoryRequest> = requestC
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/nft`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/nft`, {
         params: {
           ...options,
         },

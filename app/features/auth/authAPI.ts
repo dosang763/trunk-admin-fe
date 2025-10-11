@@ -1,10 +1,9 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 // import { useAppDispatch } from "../../hooks/common";
 // import { toastMessageActions } from "../toastMessage/toastMessageSlice";
-import { TUser } from "./authSlice";
 import axiosInstance from "../configuration/AxiosSetup";
+import { TUser } from "./authSlice";
 
 export type TLoginReturn = {
   data: {
@@ -60,7 +59,7 @@ const _login: TRequest<TLoginReturn, TLoginOption> = requestCreator<TLoginReturn
 
 const _fetchProfile: TRequest<TProfileReturn> = requestCreator<TProfileReturn, unknown>(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/profile`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/profile`));
   });
 });
 
@@ -69,7 +68,7 @@ const _forgotPassword: TRequest<TForgotPasswordReturn, string> = requestCreator<
   string
 >((email: string) => {
   return new Promise((resolve, reject) => {
-    axios
+    axiosInstance
       .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/forgot-password`, { email })
       .then((response) => {
         resolve(response);
@@ -108,7 +107,9 @@ const _setPassword: TRequest<unknown, TSetPasswordOption> = requestCreator<
   TSetPasswordOption
 >((options: TSetPasswordOption) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/reset-password`, options));
+    resolve(
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/reset-password`, options)
+    );
   });
 });
 
@@ -116,7 +117,7 @@ const _fetchResetPasswordToken: TRequest<unknown, string> = requestCreator<unkno
   (token: string) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
           params: { token },
         })
       );
@@ -128,7 +129,7 @@ const _fetchSetPasswordToken: TRequest<unknown, string> = requestCreator<unknown
   (token: string) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/auth/check-token`, {
           params: { token },
         })
       );
@@ -139,7 +140,7 @@ const _fetchSetPasswordToken: TRequest<unknown, string> = requestCreator<unknown
 const _refreshToken: TRequest<TLoginReturn, string> = requestCreator<TLoginReturn, string>(
   (refreshToken: string) => {
     return new Promise((resolve, reject) => {
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/auth/refresh-token`, {
           refreshToken,
         })

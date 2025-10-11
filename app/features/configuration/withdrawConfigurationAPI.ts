@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 import { TWithdrawConfig } from "./withdrawConfigurationSlice";
 
 type TWithdrawConfigItem = {
@@ -22,20 +22,20 @@ const _fetchWithdrawConfig: TRequest<TWithdrawConfigReturn> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`));
   });
 });
 
 const _updateWithdrawConfig: TRequest<TUpdateWithdrawConfigReturn, TWithdrawConfig> =
   requestCreator<TUpdateWithdrawConfigReturn, TWithdrawConfig>((options) => {
     return new Promise((resolve) => {
-      resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`, options));
+      resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`, options));
     });
   });
 
 const fetchWithdrawConfig = attachAbortController<TWithdrawConfigReturn>(_fetchWithdrawConfig);
 const updateWithdrawConfig = attachAbortController<TUpdateWithdrawConfigReturn, TWithdrawConfig>(
-  _updateWithdrawConfig,
+  _updateWithdrawConfig
 );
 
 const withdrawConfigurationAPI = { fetchWithdrawConfig, updateWithdrawConfig };

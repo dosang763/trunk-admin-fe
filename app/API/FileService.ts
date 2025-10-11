@@ -1,6 +1,7 @@
-import axios, { AxiosResponse } from "axios";
-import { IData } from "../shared/types/type";
+import { AxiosResponse } from "axios";
 import { AiWebtoonContentImageServerType } from "../constants/enumBE";
+import axiosInstance from "../features/configuration/AxiosSetup";
+import { IData } from "../shared/types/type";
 
 export type UploadFolder =
   | "badge"
@@ -89,7 +90,7 @@ export const FileService = {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append("image", options.file);
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/upload-image`, formData)
         .then((data) => {
           resolve(data);
@@ -103,7 +104,7 @@ export const FileService = {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       Array.from(options.files).forEach((file) => formData.append("images", file));
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/file/multiple-image/${options.folder}`, formData)
         .then((data) => {
           resolve(data);
@@ -118,7 +119,7 @@ export const FileService = {
       const formData = new FormData();
       Array.from(options.files).forEach((file) => formData.append("files", file));
 
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/file/multiple-file/${options.folder}`, formData)
         .then((data) => {
           resolve(data);
@@ -136,7 +137,7 @@ export const FileService = {
         reject(new Error("Keys cannot contain whitespace"));
         return;
       }
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/file/generate-upload-signature`, options)
         .then((data) => {
           resolve(data);
@@ -147,7 +148,7 @@ export const FileService = {
     });
   },
   combineImages: (options: TCombineImagesOptions): Promise<TReturnCombineFile> => {
-    return axios.post(
+    return axiosInstance.post(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/combine-images`,
       options
     );
@@ -157,7 +158,7 @@ export const FileService = {
     return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append("image", options.file);
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/setting-image`, formData)
         .then((data) => {
           resolve(data);
@@ -175,7 +176,7 @@ export const FileService = {
       formData.append("server", option.server || AiWebtoonContentImageServerType.BACKEND);
       formData.append("description", option.description ?? "");
 
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/content-image`, formData)
         .then((data) => {
           resolve(data);
@@ -191,7 +192,7 @@ export const FileService = {
       const formData = new FormData();
       Array.from(options.archive).forEach((file) => formData.append("archive", file));
 
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/bulk-upload`, formData)
         .then((data) => {
           resolve(data);

@@ -2,7 +2,8 @@ import {
   AiWebtoonSyntheticDataType,
   EAiWebtoonPrepareCharacterGeneratedImageType,
 } from "@/app/constants/enumBE";
-import axios, { AxiosRequestConfig } from "axios";
+import axiosInstance from "@/app/features/configuration/AxiosSetup";
+import { AxiosRequestConfig } from "axios";
 import {
   IDataResultImage,
   IReqSyntheticData,
@@ -16,19 +17,19 @@ import {
 
 export const SyntheticDataPageService = {
   getStories: (params: IReqSyntheticData, config?: AxiosRequestConfig) => {
-    return axios.get<IResponseListSyntheticData<IResListListSyntheticData>>(
+    return axiosInstance.get<IResponseListSyntheticData<IResListListSyntheticData>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data`,
       { params, ...config }
     );
   },
   getDetailStoryById: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResDetailStoryById>(
+    return axiosInstance.get<IResDetailStoryById>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/${id}`,
       { ...config }
     );
   },
   createStory: (name: string, config?: AxiosRequestConfig) => {
-    return axios.post<resCreateStory>(
+    return axiosInstance.post<resCreateStory>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data`,
       { name, ...config }
     );
@@ -42,14 +43,14 @@ export const SyntheticDataPageService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<unknown>(
+    return axiosInstance.put<unknown>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/add-images/${id}`,
       { ...body, ...config }
     );
   },
 
   deleteStory: (syntheticDataImageId: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/image/${syntheticDataImageId}`,
       { ...config }
     );
@@ -64,7 +65,7 @@ export const SyntheticDataPageService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/generate-images/${id}`,
       { ...data, ...config }
     );
@@ -79,7 +80,7 @@ export const SyntheticDataPageService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.get<IResResultImage<IDataResultImage>>(
+    return axiosInstance.get<IResResultImage<IDataResultImage>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/result-images`,
       { params: data, ...config }
     );
@@ -93,14 +94,14 @@ export const SyntheticDataPageService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.get<IResResultImage<IDataResultImage>>(
+    return axiosInstance.get<IResResultImage<IDataResultImage>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-prepare-character-generated-image`,
       { params: data, ...config }
     );
   },
 
   selectResultActiveImage: (resultImageId: number) => {
-    return axios.put<unknown>(
+    return axiosInstance.put<unknown>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-synthetic-data/select-result-active-image/${resultImageId}`
     );
   },

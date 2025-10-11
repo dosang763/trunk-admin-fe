@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { TClaimData } from "./claimSlice";
 
 export const REQUEST_STATUS = {
@@ -42,7 +42,7 @@ const _getClaimRequestList: TRequest<TClaimDataReturn, TRequestOption> = request
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw`, {
         params: {
           ...options,
         },
@@ -55,7 +55,7 @@ const _getClaimRequestWebtoonAuthorList: TRequest<TClaimDataReturn, TRequestOpti
   requestCreator<TClaimDataReturn, TRequestOptionWebtoonAuthor>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(
+        axiosInstance.get(
           `${process.env.NEXT_PUBLIC_API_URL}/withdraw/webtoon-author/${options.webtoonAuthorId}`,
           {
             params: {
@@ -73,7 +73,7 @@ const _updateConfigClaim: TRequest<unknown, TConfigClaimOption> = requestCreator
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`, {
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/config`, {
         data: options,
       })
     );
@@ -86,7 +86,7 @@ const _approveRequest: TRequest<TRegisterReturn, TActionOption> = requestCreator
 >((options) => {
   return new Promise((resolve) => {
     const { id } = options;
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/approve/${id}`));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/approve/${id}`));
   });
 });
 
@@ -96,7 +96,7 @@ const _rejectRequest: TRequest<TRegisterReturn, TActionOption> = requestCreator<
 >((options) => {
   return new Promise((resolve) => {
     const { id } = options;
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/reject/${id}`));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/reject/${id}`));
   });
 });
 
@@ -105,7 +105,9 @@ const _suggestListRequest: TRequest<{ data: string[] }, TSuggestOption> = reques
   TSuggestOption
 >((options) => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/suggest`, { params: options }));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/suggest`, { params: options })
+    );
   });
 });
 
@@ -117,7 +119,7 @@ const _countClaimRequest: TRequest<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/count`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/withdraw/count`));
   });
 });
 

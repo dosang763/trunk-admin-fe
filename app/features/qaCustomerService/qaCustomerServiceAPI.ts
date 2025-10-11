@@ -1,8 +1,8 @@
-import axios from "axios";
+import { PaymentMethod, PayMethod, STATUS } from "@/app/utils/enum";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { IActiveSanction } from "../user/userAPI";
-import { PaymentMethod, PayMethod, STATUS } from "@/app/utils/enum";
 
 export interface IRecentPayment {
   method: PaymentMethod;
@@ -282,9 +282,12 @@ const _getQAByUserId: TRequest<TQaByUserIdReturn, TQaByUserIdRequest> = requestC
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${options.id}`, {
-        params: { ...options },
-      })
+      axiosInstance.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${options.id}`,
+        {
+          params: { ...options },
+        }
+      )
     );
   });
 });
@@ -295,7 +298,7 @@ const _getSupportTicketsByUserId: TRequest<
 > = requestCreator<TSupportTicketsByUserIdReturn, TSupportTicketsByUserIdRequest>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(
+      axiosInstance.get(
         `${process.env.NEXT_PUBLIC_API_URL}/admin/support/tickets/by-user/${options.userId}`,
         {
           params: { page: options.page, limit: options.limit },

@@ -1,14 +1,15 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TBadgeListData, TBadgeListRawData, TDeleteBadge } from "../../classes/BadgeList";
+import axiosInstance from "./AxiosSetup";
 
 export type TReturnBadgeListAPI = AxiosResponse<TBadgeListRawData[]>;
 
 const _fetchBadgeList: TRequest<TReturnBadgeListAPI> = requestCreator<TReturnBadgeListAPI, unknown>(
   () => {
     return new Promise((resolve, reject) => {
-      axios
+      axiosInstance
         .get(`${process.env.NEXT_PUBLIC_API_URL}/badges`)
         .then((data) => {
           resolve(data);
@@ -17,14 +18,14 @@ const _fetchBadgeList: TRequest<TReturnBadgeListAPI> = requestCreator<TReturnBad
           reject(err);
         });
     });
-  },
+  }
 );
 const _updateBadgeList: TRequest<TReturnBadgeListAPI, TBadgeListData[]> = requestCreator<
   TReturnBadgeListAPI,
   TBadgeListData[]
 >((options) => {
   return new Promise((resolve, reject) => {
-    axios
+    axiosInstance
       .post(`${process.env.NEXT_PUBLIC_API_URL}/badges`, {
         badges: options,
       })
@@ -42,7 +43,7 @@ const _deleteBadgeList: TRequest<TReturnBadgeListAPI, TDeleteBadge> = requestCre
   TDeleteBadge
 >((id) => {
   return new Promise((resolve, reject) => {
-    axios
+    axiosInstance
       .delete(`${process.env.NEXT_PUBLIC_API_URL}/badges/${Number(id)}`)
       .then((data) => {
         resolve(data);
@@ -56,7 +57,7 @@ const _deleteBadgeList: TRequest<TReturnBadgeListAPI, TDeleteBadge> = requestCre
 const fetchBadgeList = attachAbortController<TReturnBadgeListAPI>(_fetchBadgeList);
 
 const updateBadgeList = attachAbortController<TReturnBadgeListAPI, TBadgeListData[]>(
-  _updateBadgeList,
+  _updateBadgeList
 );
 
 const deleteBadgeList = attachAbortController<TReturnBadgeListAPI, TDeleteBadge>(_deleteBadgeList);

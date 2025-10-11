@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { TUserActivityTrackingData, TUserWalletActivity } from "./userTrackingSlice";
 
 export const REQUEST_STATUS = {
@@ -69,7 +69,7 @@ const _getUserActivityTracking: TRequest<TUserActivityTrackingReturn, TRequestOp
   requestCreator<TUserActivityTrackingReturn, TRequestOption>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/activities`, {
           params: {
             ...options,
           },
@@ -84,7 +84,7 @@ const _getUserActivityTrackingSuggest: TRequest<
 > = requestCreator<TUserActivityTrackingSuggestReturn, TSuggestOption>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/suggest`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/suggest`, {
         params: {
           ...options,
         },
@@ -99,7 +99,9 @@ const _getUserActivityTrackingTotalAmount: TRequest<
 > = requestCreator<TUserActivityTrackingTotalAmountReturn, number>((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/activities/total-amount-by-user/${options}`)
+      axiosInstance.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/activities/total-amount-by-user/${options}`
+      )
     );
   });
 });

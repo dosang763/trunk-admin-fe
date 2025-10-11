@@ -1,6 +1,6 @@
-import axios from "axios";
 import { TRequest, requestCreator } from "../../../classes/API";
 import { attachAbortController } from "../../../classes/AbortSignal";
+import axiosInstance from "../../configuration/AxiosSetup";
 import {
   GenreContentRequest,
   GenreCreateRequest,
@@ -8,11 +8,10 @@ import {
   GenresDeleteResponse,
   GenresOrderRequest,
   GenresUpdateResponse,
-  TGenreContentResponse,
   GetGenresRequest,
+  TGenreContentResponse,
   TGenreResponse,
 } from "./genreType";
-import axiosInstance from "../../configuration/AxiosSetup";
 
 const _getGenres: TRequest<TGenreResponse, GetGenresRequest> = requestCreator<
   TGenreResponse,
@@ -45,7 +44,7 @@ const _updateGenres: TRequest<GenresUpdateResponse, GenresOrderRequest> = reques
 >((params) => {
   const { ids } = params;
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-genres`, { ids }));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/webtoon-genres`, { ids }));
   });
 });
 

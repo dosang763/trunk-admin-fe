@@ -1,6 +1,6 @@
-import axios from "axios";
 import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
+import axiosInstance from "./AxiosSetup";
 import { TLinktreeConfig } from "./linktreeManagingCategoriesSlice";
 
 export type TStatusLinktree = "active" | "inactive";
@@ -26,14 +26,16 @@ const _fetchLinktreeConfig: TRequest<TLinktreeConfigReturn> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/link-tree`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/link-tree`));
   });
 });
 
 const _updateLinktreeConfig: TRequest<TUpdateLinktreeConfigReturn, TUpdateLinktreeConfigOptions[]> =
   requestCreator<TUpdateLinktreeConfigReturn, TUpdateLinktreeConfigOptions[]>((options) => {
     return new Promise((resolve) => {
-      resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/link-tree`, { data: options }));
+      resolve(
+        axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/link-tree`, { data: options })
+      );
     });
   });
 

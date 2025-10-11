@@ -1,7 +1,7 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { ACTIVITY_SUBTYPE } from "../activityTracking/userTrackingSlice";
+import axiosInstance from "../configuration/AxiosSetup";
 import { ISocial } from "../user/userSlice";
 
 interface IUserActivityTransBurn {
@@ -56,7 +56,7 @@ const _getTransBurn: TRequest<TTransBurnReturn, TTransBurnRequest> = requestCrea
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/burning-histories`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/burning-histories`, {
         params: { ...options },
       })
     );

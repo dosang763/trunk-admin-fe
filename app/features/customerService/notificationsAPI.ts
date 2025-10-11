@@ -1,14 +1,13 @@
-import axios from "axios";
+import { IResponseData } from "@/app/shared/types/type";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { TUserListOption } from "../user/userAPI";
 import {
   INotificationDetail,
   TNotifications,
   TUserIndividual,
 } from "./notifications/notificationsSlice";
-import { IResponseData } from "@/app/shared/types/type";
-import axiosInstance from "../configuration/AxiosSetup";
 
 export type TNotificationsReturn = {
   data: TNotifications;
@@ -75,7 +74,7 @@ const _fetchNotifications: TRequest<TNotificationsReturn, TNotificationsParams> 
 >((params: TNotificationsParams) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/announce`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/announce`, {
         params,
       })
     );
@@ -99,7 +98,10 @@ const _updateNotificationDetailUser: TRequest<boolean, TNotificationsOptionsDeta
     }
     return new Promise((resolve) => {
       resolve(
-        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`, cloneBody)
+        axiosInstance.put(
+          `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`,
+          cloneBody
+        )
       );
     });
   });
@@ -113,7 +115,10 @@ const _updateNotificationDetail: TRequest<boolean, TNotificationsOptionsDetail> 
   }
   return new Promise((resolve) => {
     resolve(
-      axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`, cloneBody)
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/notifications/${body.id}`,
+        cloneBody
+      )
     );
   });
 });
@@ -122,7 +127,7 @@ const _addNotification: TRequest<boolean, TNotificationsBody | TNotificationIndi
   requestCreator<boolean, TNotificationsBody | TNotificationIndividualBody>(
     (body: TNotificationsBody | TNotificationIndividualBody) => {
       return new Promise((resolve) => {
-        resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/announce`, body));
+        resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/announce`, body));
       });
     }
   );
@@ -132,7 +137,7 @@ const _deleteNotification: TRequest<boolean, TDeleteNotificationBody> = requestC
   TDeleteNotificationBody
 >((options: TDeleteNotificationBody) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/announce/delete`, options));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/announce/delete`, options));
   });
 });
 
@@ -140,7 +145,7 @@ const _fetchUserListId: TRequest<TUserListIdNotificationIndividual, TUserListOpt
   requestCreator<TUserListIdNotificationIndividual, TUserListOption>((params: TUserListOption) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/users-ids`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/users-ids`, {
           params,
         })
       );
@@ -153,7 +158,7 @@ const _deleteUserIdNotification: TRequest<unknown, TBodyDeleteUserIdIndividual> 
 >((data) => {
   return new Promise((resolve) => {
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/notifications`, {
         data,
       })
     );

@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 import { TSchedule, TSwapConfig } from "./swapSlice";
 
 export type TUpdateSwapConfigReturn = {
@@ -53,7 +53,7 @@ const _fetchScheduleUpdate: TRequest<TScheduleUpdateReturn> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/one`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/one`));
   });
 });
 
@@ -62,7 +62,7 @@ const _fetchScheduleUpdateLogs: TRequest<TScheduleUpdateLogReturn, TParamsSchedu
     const { page, limit, from, to } = options;
     return new Promise((resolve) => {
       resolve(
-        axios.get(
+        axiosInstance.get(
           `${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/logs?page=${page}&limit=${limit}&fromTime=${from}&toTime=${to}`
         )
       );
@@ -74,7 +74,9 @@ const _addScheduleUpdate: TRequest<TUpdateSwapConfigReturn, TUpdateScheduleBody>
   TUpdateScheduleBody
 >((options: TUpdateScheduleBody) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate`, options));
+    resolve(
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate`, options)
+    );
   });
 });
 
@@ -82,7 +84,9 @@ const _deleteScheduleUpdate: TRequest<TUpdateSwapConfigReturn, TDeleteScheduleBo
   requestCreator<TUpdateSwapConfigReturn, TDeleteScheduleBody>((options: TDeleteScheduleBody) => {
     return new Promise((resolve) => {
       resolve(
-        axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/${options.id}`)
+        axiosInstance.delete(
+          `${process.env.NEXT_PUBLIC_API_URL}/schedule-update-swap-rate/${options.id}`
+        )
       );
     });
   });

@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 
 type TRegistrationReward = {
   rarity: number;
@@ -26,7 +26,7 @@ const _fetchRegistrationReward: TRequest<TRegistrationRewardReturn> = requestCre
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/registration-reward-config/get`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/registration-reward-config/get`));
   });
 });
 
@@ -37,10 +37,13 @@ const _updateRegistrationReward: TRequest<
   (options: TUpdateRegistrationRewardBody) => {
     return new Promise((resolve) => {
       resolve(
-        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/registration-reward-config/set`, options),
+        axiosInstance.put(
+          `${process.env.NEXT_PUBLIC_API_URL}/registration-reward-config/set`,
+          options
+        )
       );
     });
-  },
+  }
 );
 
 const fetchRegistrationReward =

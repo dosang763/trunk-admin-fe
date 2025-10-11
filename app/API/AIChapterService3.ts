@@ -1,5 +1,6 @@
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig } from "axios";
 import { EAiFrameImageSizeType } from "../constants/enumBE";
+import axiosInstance from "../features/configuration/AxiosSetup";
 import {
   AddSceneRequest,
   EAiCutChapter3Type,
@@ -19,7 +20,7 @@ import {
 export const AIChapterService3 = {
   /* api Gen 3 */
   getById3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IAIWebtoonChapterById<IResGetByIDChapter3>>(
+    return axiosInstance.get<IAIWebtoonChapterById<IResGetByIDChapter3>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/${id}`,
       {
         ...config,
@@ -28,21 +29,21 @@ export const AIChapterService3 = {
   },
 
   addScene3: async (chapterId: number, data: AddSceneRequest) => {
-    return await axios.post<boolean>(
+    return await axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/${chapterId}`,
       data
     );
   },
 
   updateScene3: (id: number, body: IReqUpdateDetailScene, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/${id}`,
       body,
       { ...config }
     );
   },
   deleteScene3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/${id}`,
       { ...config }
     );
@@ -53,14 +54,14 @@ export const AIChapterService3 = {
     body: { type: EAiCutChapter3Type; order: number },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<{ cutId: number }>(
+    return axiosInstance.post<{ cutId: number }>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/${sceneId}`,
       body,
       { ...config }
     );
   },
   deleteCut3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/${id}`,
       { ...config }
     );
@@ -71,7 +72,7 @@ export const AIChapterService3 = {
     body: { images: IReqUploadImageBackground[] },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/add-images/${id}`,
       body,
       config
@@ -79,27 +80,27 @@ export const AIChapterService3 = {
   },
 
   generateImageBackground: (id: number, config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/generate-images/${id}`,
       config
     );
   },
 
   deleteImageBackground: (id: number, body: { index: number }, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-scene-chapter/remove-image/${id}`,
       { data: body, ...config }
     );
   },
   saveOneCut: (body: IReqUpdateCut3, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/normal-cuts`,
       body,
       config
     );
   },
   generateCut: (id: number, body: { cutId?: number }, config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/generate-images/${id}`,
       body,
       config
@@ -107,7 +108,7 @@ export const AIChapterService3 = {
   },
 
   selectImageCut: (id: number, body: { imageIndex: number }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/select-image-by-index/${id}`,
       body,
       config
@@ -115,7 +116,7 @@ export const AIChapterService3 = {
   },
 
   deleteImageCut: (id: number, body: { imageIndex: number }, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-image-by-index/${id}`,
       { data: body, ...config }
     );
@@ -125,7 +126,7 @@ export const AIChapterService3 = {
     body: { imageIndices: number[] },
     config?: AxiosRequestConfig
   ) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-multiple-images-by-index/${id}`,
       { data: body, ...config }
     );
@@ -135,7 +136,7 @@ export const AIChapterService3 = {
     body: { image: string; imageHeight: number; imageWidth: number },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/add-image-cut-normal/${id}`,
       body,
       config
@@ -143,7 +144,7 @@ export const AIChapterService3 = {
   },
 
   editImageCut: (id: number, body: IReqEditImage, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/edit-image/${id}`,
       body,
       config
@@ -151,7 +152,7 @@ export const AIChapterService3 = {
   },
 
   selectBackgroundInpaint: (id: number, body: { bgImage: string }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/select-bg-image-inpaint/${id}`,
       body,
       config
@@ -159,13 +160,13 @@ export const AIChapterService3 = {
   },
 
   deleteImageSelectInpaint: (id: number, config?: AxiosRequestConfig) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-bg-image-inpaint/${id}`,
       { ...config }
     );
   },
   inpaintImage3: (id: number, body: InpaintRequest3, config?: AxiosRequestConfig) => {
-    return axios.post<{ image: string }>(
+    return axiosInstance.post<{ image: string }>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/inpaint-image/${id}`,
       body,
       {
@@ -174,7 +175,7 @@ export const AIChapterService3 = {
     );
   },
   selectInpaintImage3: (id: number, body: { bgImage: string }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/select-bg-image-inpaint/${id}`,
       body,
       config
@@ -182,7 +183,7 @@ export const AIChapterService3 = {
   },
 
   updatePreviewCut3: (id: number, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/update-preview-cut/${id}`,
       config
     );
@@ -192,7 +193,7 @@ export const AIChapterService3 = {
     body: { chapterId: number; cutId: number | null },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/stop-generate-images`,
       body,
       {
@@ -201,14 +202,14 @@ export const AIChapterService3 = {
     );
   },
   stopInpaintImages: (id: number, config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/stop-inpaint-image/${id}`,
       config
     );
   },
 
   inpaintSketchImage3: (id: number, body: InpaintRequest3, config?: AxiosRequestConfig) => {
-    return axios.post<{ uuid: string }>(
+    return axiosInstance.post<{ uuid: string }>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/sketch-inpaint-image/${id}`,
       body,
       {
@@ -217,13 +218,13 @@ export const AIChapterService3 = {
     );
   },
   getSketchImageByUuid: (uuid: string, config?: AxiosRequestConfig) => {
-    return axios.get<IResGetSketchImageByUuid>(
+    return axiosInstance.get<IResGetSketchImageByUuid>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/get-sketch-inpaint-image/${uuid}`,
       { ...config }
     );
   },
   stopInpaintSketchImage: (uuid: string, config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/stop-sketch-inpaint-image/${uuid}`,
       config
     );
@@ -233,7 +234,7 @@ export const AIChapterService3 = {
     body: { images: ISaveSketchImageRequest[]; imageSizeType: EAiFrameImageSizeType },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/add-sketch-image/${id}`,
       body,
       config
@@ -241,7 +242,7 @@ export const AIChapterService3 = {
   },
 
   sketchImage: (image: string, config?: AxiosRequestConfig) => {
-    return axios.post<IResGenerateSketchImage>(
+    return axiosInstance.post<IResGenerateSketchImage>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/generate-sketch-image`,
       { image },
       config
@@ -253,7 +254,7 @@ export const AIChapterService3 = {
     body: { imageIndex: number; imageSizeType: EAiFrameImageSizeType },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/select-sketch-image-by-index/${id}`,
       body,
       config
@@ -265,7 +266,7 @@ export const AIChapterService3 = {
     body: { imageIndex: number; imageSizeType: EAiFrameImageSizeType },
     config?: AxiosRequestConfig
   ) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-sketch-image/${id}`,
       { data: body, ...config }
     );
@@ -276,7 +277,7 @@ export const AIChapterService3 = {
     body: { imageSizeType: EAiFrameImageSize3Type },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/unselect-sketch-image-by-index/${id}`,
       body,
       config
@@ -285,7 +286,7 @@ export const AIChapterService3 = {
 
   // inpaint normal
   inpaintNormal: (id: number, body: InpaintRequest3, config?: AxiosRequestConfig) => {
-    return axios.post<{ image: string }>(
+    return axiosInstance.post<{ image: string }>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/inpaint-image-by-cut-normal/${id}`,
       body,
       config
@@ -294,7 +295,7 @@ export const AIChapterService3 = {
   /* old */
 
   updateBgColor: (id: number, body: { bgColor: string }, config?: AxiosRequestConfig) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/update-bg-color/${id}`,
       { ...body, ...config }
     );
@@ -305,7 +306,7 @@ export const AIChapterService3 = {
     body: { frameId?: string; orderByPreview: number }[],
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/update-order-by-preview-scene-frame/${id}`,
       { data: body, ...config }
     );
@@ -316,7 +317,7 @@ export const AIChapterService3 = {
     body: { cutId: number; orderByPreview: number }[],
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/update-order-by-preview-cuts/${id}`,
       { data: body, ...config }
     );
@@ -326,7 +327,7 @@ export const AIChapterService3 = {
     aiWebtoonOrderGenerateCutChapter3Id: number,
     config?: AxiosRequestConfig
   ) => {
-    return axios.delete<boolean>(
+    return axiosInstance.delete<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/delete-order-generate-image/${aiWebtoonOrderGenerateCutChapter3Id}`,
       { ...config }
     );
@@ -336,7 +337,7 @@ export const AIChapterService3 = {
     body: { description: string; typePrompt: string },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/generate-prompt-by-description/${id}`,
       body,
       config
@@ -354,7 +355,7 @@ export const AIChapterService3 = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<any>(
+    return axiosInstance.post<any>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-chapter/merge-preview-images`,
       body,
       config

@@ -1,10 +1,9 @@
-import axios from "axios";
-import { TRequest, requestCreator } from "../../classes/API";
-import { TSectionsPage, TStatus } from "./menuManagementSlice";
-import { attachAbortController } from "../../classes/AbortSignal";
 import { IMeta, IResponseData } from "@/app/shared/types/type";
-import axiosInstance from "../configuration/AxiosSetup";
 import { ROLE_ADMIN, STATUS } from "@/app/utils/enum";
+import { attachAbortController } from "../../classes/AbortSignal";
+import { TRequest, requestCreator } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
+import { TSectionsPage, TStatus } from "./menuManagementSlice";
 
 type TMenuManagementData = {
   id: number;
@@ -174,7 +173,7 @@ const _updateMenuManagement: TRequest<TUpdateMenuManagementReturn, TMenuManageme
   requestCreator<TUpdateMenuManagementReturn, TMenuManagementRequest>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/action-menu-active-by-admin`, {
+        axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/action-menu-active-by-admin`, {
           ...options,
         })
       );

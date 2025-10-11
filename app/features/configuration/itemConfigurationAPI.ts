@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import {
@@ -6,6 +6,7 @@ import {
   TItemConfigurationData,
   TItemConfigurationRawData,
 } from "../../classes/ItemConfiguration";
+import axiosInstance from "./AxiosSetup";
 
 export type TReturnItemConfigurationAPI = AxiosResponse<TItemConfigurationRawData[]>;
 
@@ -14,7 +15,7 @@ const _fetchItemConfiguration: TRequest<TReturnItemConfigurationAPI, string> = r
   string
 >((type) => {
   return new Promise((resolve, reject) => {
-    axios
+    axiosInstance
       .get(`${process.env.NEXT_PUBLIC_API_URL}/item-configuration/detail?itemType=${type}`)
       .then((data) => {
         resolve(data);
@@ -27,7 +28,7 @@ const _fetchItemConfiguration: TRequest<TReturnItemConfigurationAPI, string> = r
 const _updateItemConfiguration: TRequest<TReturnItemConfigurationAPI, TItemConfigurationData[]> =
   requestCreator<TReturnItemConfigurationAPI, TItemConfigurationData[]>((options) => {
     return new Promise((resolve, reject) => {
-      axios
+      axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/item-configuration`, {
           itemConfigurations: options,
         })
@@ -43,7 +44,7 @@ const _updateItemConfiguration: TRequest<TReturnItemConfigurationAPI, TItemConfi
 const _deleteItemConfiguration: TRequest<TReturnItemConfigurationAPI, TDeleteItemConfiguration> =
   requestCreator<TReturnItemConfigurationAPI, TDeleteItemConfiguration>((options) => {
     return new Promise((resolve, reject) => {
-      axios
+      axiosInstance
         .delete(`${process.env.NEXT_PUBLIC_API_URL}/item-configuration/delete`, {
           data: options,
         })
@@ -57,7 +58,7 @@ const _deleteItemConfiguration: TRequest<TReturnItemConfigurationAPI, TDeleteIte
   });
 
 const fetchItemConfiguration = attachAbortController<TReturnItemConfigurationAPI, string>(
-  _fetchItemConfiguration,
+  _fetchItemConfiguration
 );
 
 const updateItemConfiguration = attachAbortController<

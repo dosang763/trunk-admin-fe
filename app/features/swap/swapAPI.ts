@@ -1,7 +1,7 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TUser } from "../auth/authSlice";
+import axiosInstance from "../configuration/AxiosSetup";
 import { TSwapCoin } from "./swapSlice";
 
 export type TSwapHistoryData = {
@@ -47,7 +47,7 @@ const _fetchSwapRequestLists: TRequest<TSwapHistoryReturn, TSwapRequestOptions> 
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/swap-history`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/swap-history`, {
         params: { ...options },
       })
     );

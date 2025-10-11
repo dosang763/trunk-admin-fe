@@ -1,7 +1,7 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TToken } from "../../constants/constant";
+import axiosInstance from "./AxiosSetup";
 import { TStaminaEffect, TXVariable } from "./earningSlice";
 
 export type TEarningReturn = {
@@ -38,7 +38,7 @@ export type TDeleteEarningStaminaEffectOption = {
 
 const _fetchEarning: TRequest<TEarningReturn> = requestCreator<TEarningReturn, unknown>(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/system-config/earning`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/system-config/earning`));
   });
 });
 
@@ -47,7 +47,7 @@ const _updateEarning: TRequest<TEarningReturn, TUpdateEarningConfigurationOption
   TUpdateEarningConfigurationOption
 >((options) => {
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/system-config/earning`, options));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/system-config/earning`, options));
   });
 });
 
@@ -60,15 +60,17 @@ const _deleteEarningStaminaEffect: TRequest<
     return new Promise((resolve) => {
       // HAVE TO: delete
       resolve(
-        axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/system-config/earning/${options.id}`),
+        axiosInstance.delete(
+          `${process.env.NEXT_PUBLIC_API_URL}/system-config/earning/${options.id}`
+        )
       );
     });
-  },
+  }
 );
 
 const fetchEarning = attachAbortController<TEarningReturn>(_fetchEarning);
 const updateEarning = attachAbortController<TEarningReturn, TUpdateEarningConfigurationOption>(
-  _updateEarning,
+  _updateEarning
 );
 const deleteEarningStaminaEffect = attachAbortController<
   TDeleteEarningStaminaEffectReturn,

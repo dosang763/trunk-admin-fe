@@ -1,7 +1,7 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY, SLOT } from "../../classes/Character";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TCollection = "characters" | "equipment" | "badge";
 export type TDifferentiation = "payment" | "deduct";
@@ -71,9 +71,9 @@ const _getNftByUser: TRequest<TDistributeNftReturn, TListNftByUserRequest> = req
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/nft/nft-by-user/${options.userId}`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/nft/nft-by-user/${options.userId}`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
@@ -83,12 +83,12 @@ const _distributeNft: TRequest<boolean, TDistributeNftOptions> = requestCreator<
   TDistributeNftOptions
 >((body) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/nft/mint`, body));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/nft/mint`, body));
   });
 });
 
 const getNftByUser = attachAbortController<TDistributeNftReturn, TListNftByUserRequest>(
-  _getNftByUser,
+  _getNftByUser
 );
 const distributeNft = attachAbortController<boolean, TDistributeNftOptions>(_distributeNft);
 

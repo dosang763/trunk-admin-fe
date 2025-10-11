@@ -1,6 +1,7 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 import { IBoxConfiguration } from "./boxConfigurationSlice";
 
 export type TBoxConfigurationReturn = {
@@ -22,7 +23,7 @@ const _getBoxConfigurations: TRequest<TBoxConfigurationReturn> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration/detail`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration/detail`));
   });
 });
 
@@ -31,9 +32,9 @@ const _updateBoxConfigurations: TRequest<TReturnBoxConfigurationAPI, TBoxConfigu
     return new Promise((resolve) => {
       const { boxConfigurations } = params;
       resolve(
-        axios.post(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration`, {
+        axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration`, {
           boxConfigurations,
-        }),
+        })
       );
     });
   });
@@ -45,11 +46,11 @@ const _deleteBoxConfigurations: TRequest<unknown, TBoxConfigurationsDelete> = re
   return new Promise((resolve) => {
     const { idBox } = params;
     resolve(
-      axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration/delete`, {
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/box-configuration/delete`, {
         data: {
           idBox,
         },
-      }),
+      })
     );
   });
 });
@@ -60,7 +61,7 @@ const updateBoxConfigurations = attachAbortController<
   TBoxConfigurationParams
 >(_updateBoxConfigurations);
 const deleteBoxConfigurations = attachAbortController<unknown, TBoxConfigurationsDelete>(
-  _deleteBoxConfigurations,
+  _deleteBoxConfigurations
 );
 
 const boxConfigurationAPI = {

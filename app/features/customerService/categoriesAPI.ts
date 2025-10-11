@@ -1,7 +1,7 @@
-import axios from "axios";
+import { IResponseData, TRequestPage } from "@/app/shared/types/type";
 import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
-import { IResponseData, TRequestPage } from "@/app/shared/types/type";
+import axiosInstance from "../configuration/AxiosSetup";
 import { ICategoriesData } from "./categories.type";
 
 // export type ICategoriesData = {
@@ -33,7 +33,9 @@ const _getListCategories: TRequest<TCategoriesReturn, TCategoriesParams> = reque
   TCategoriesParams
 >((params) => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/support/categories`, { params }));
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/support/categories`, { params })
+    );
   });
 });
 
@@ -43,7 +45,7 @@ const _addCategories: TRequest<unknown, TAddNewCategories> = requestCreator<
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories`, {
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories`, {
         ...options,
       })
     );
@@ -57,7 +59,7 @@ const _updateCategories: TRequest<boolean, TUpdateStatusCategories> = requestCre
   const body = { status };
   return new Promise((resolve) => {
     resolve(
-      axios.put(
+      axiosInstance.put(
         `${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories/update-status/${id}`,
         body
       )
@@ -71,7 +73,7 @@ const _deleteCategories: TRequest<unknown, TDeleteItemListCategories> = requestC
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories/delete`, {
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/customer-service-categories/delete`, {
         ...options,
       })
     );

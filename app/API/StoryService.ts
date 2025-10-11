@@ -1,24 +1,28 @@
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig } from "axios";
+import axiosInstance from "../features/configuration/AxiosSetup";
 import {
   IReqStatus,
   IReqStoryList,
   IResGen,
-  IResStoryDetail,
   IResponseStoryList,
-  IResStoryItem,
   IResStoryByUuid,
+  IResStoryDetail,
+  IResStoryItem,
   IResTranslate,
 } from "./StoryService.type";
 
 export const StoryService = {
   getList: (params?: IReqStoryList, config?: AxiosRequestConfig) => {
-    return axios.get<IResponseStoryList>(process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story", {
-      params: params,
-      ...config,
-    });
+    return axiosInstance.get<IResponseStoryList>(
+      process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story",
+      {
+        params: params,
+        ...config,
+      }
+    );
   },
   changeStatus: (data: IReqStatus, config?: AxiosRequestConfig) => {
-    return axios.put<IResponseStoryList>(
+    return axiosInstance.put<IResponseStoryList>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/change-status/${data.id}`,
       data,
       config
@@ -26,9 +30,12 @@ export const StoryService = {
   },
 
   getStoryDetail: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResStoryDetail>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`, {
-      ...config,
-    });
+    return axiosInstance.get<IResStoryDetail>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/${id}`,
+      {
+        ...config,
+      }
+    );
   },
 
   postStory: (
@@ -44,12 +51,16 @@ export const StoryService = {
     }
 
     a.append("body", JSON.stringify(body));
-    return axios.post<IResGen>(`${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/generate`, a, {
-      ...config,
-    });
+    return axiosInstance.post<IResGen>(
+      `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/generate`,
+      a,
+      {
+        ...config,
+      }
+    );
   },
   getStoryByUuid: (uuid: string, config?: AxiosRequestConfig) => {
-    return axios.get<IResStoryByUuid>(
+    return axiosInstance.get<IResStoryByUuid>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story/full-story-by-uuid/${uuid}`,
       {
         ...config,
@@ -57,7 +68,7 @@ export const StoryService = {
     );
   },
   saveStory: (data: IResStoryItem, config?: AxiosRequestConfig) => {
-    return axios.post<IResStoryItem>(
+    return axiosInstance.post<IResStoryItem>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story-item",
       data,
       config
@@ -69,7 +80,7 @@ export const StoryService = {
     content: string,
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<IResTranslate>(
+    return axiosInstance.post<IResTranslate>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-service/translate",
       {
         fromLang: fromLang,
@@ -81,7 +92,7 @@ export const StoryService = {
   },
 
   updateStory: (id: number, data: IResStoryItem, config?: AxiosRequestConfig) => {
-    return axios.put<IResStoryItem>(
+    return axiosInstance.put<IResStoryItem>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story-item/${id}`,
       data,
       config
@@ -94,7 +105,7 @@ export const StoryService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.post<{ id: number }>(
+    return axiosInstance.post<{ id: number }>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story",
       data,
       config
@@ -107,7 +118,7 @@ export const StoryService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.put<boolean>(
+    return axiosInstance.put<boolean>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story/${id}`,
       data,
       config
@@ -115,7 +126,7 @@ export const StoryService = {
   },
 
   getStoryById: (params?: IReqStoryList, config?: AxiosRequestConfig) => {
-    return axios.get<IResponseStoryList>(
+    return axiosInstance.get<IResponseStoryList>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-story-item",
       {
         ...config,
@@ -125,14 +136,14 @@ export const StoryService = {
   },
 
   choiceStory: (data: IReqStatus, config?: AxiosRequestConfig) => {
-    return axios.put<IResponseStoryList>(
+    return axiosInstance.put<IResponseStoryList>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-story-item/choice/${data.id}`,
       data,
       config
     );
   },
   getSubStoryById: (id: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResStoryDetail>(
+    return axiosInstance.get<IResStoryDetail>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-story-item/${id}`,
       {
         ...config,

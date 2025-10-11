@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TEventData = {
   id?: number;
@@ -71,7 +71,7 @@ const _getEventList: TRequest<TEventListResponse, TEventListRequest> = requestCr
   delete payload.totalPage;
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/event`, {
         params: { ...payload },
       })
     );
@@ -80,13 +80,13 @@ const _getEventList: TRequest<TEventListResponse, TEventListRequest> = requestCr
 
 const _getEventById: TRequest<{}, { id: any }> = requestCreator<{}, { id: any }>(({ id }) => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event/${id}`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/event/${id}`));
   });
 });
 
 const _createEvent: TRequest<{}, TEventData> = requestCreator<{}, TEventData>((options) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/event`, options));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/event`, options));
   });
 });
 
@@ -94,13 +94,15 @@ const _updateEvent: TRequest<{}, TEventData> = requestCreator<{}, TEventData>((o
   const optionWithoutId = { ...options };
   delete optionWithoutId.id;
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/event/${options.id}`, optionWithoutId));
+    resolve(
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/event/${options.id}`, optionWithoutId)
+    );
   });
 });
 
 const _deleteEvent: TRequest<{}, { id: any }> = requestCreator<{}, { id: any }>(({ id }) => {
   return new Promise((resolve) => {
-    resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/event/${id}`));
+    resolve(axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/event/${id}`));
   });
 });
 
@@ -115,7 +117,7 @@ const _getEventUserList: TRequest<{}, TEventUserListRequest> = requestCreator<
 
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event/user-list/${options.id}`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/event/user-list/${options.id}`, {
         params: { ...payload },
       })
     );
@@ -133,7 +135,7 @@ const _getEventDetailList: TRequest<{}, TEventDetailListRequest> = requestCreato
 
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/event/describe-list/${options.id}`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/event/describe-list/${options.id}`, {
         params: { ...payload },
       })
     );

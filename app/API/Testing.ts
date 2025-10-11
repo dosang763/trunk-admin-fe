@@ -1,4 +1,6 @@
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig } from "axios";
+import axiosInstance from "../features/configuration/AxiosSetup";
+import { Character, IResCharacterList } from "./CharacterService.type";
 import {
   EAiWebtoonCharacterType,
   IReqSaveTesting,
@@ -6,25 +8,24 @@ import {
   IResSamplePrompt,
   IResTested,
 } from "./Testing.type";
-import { Character, IResCharacterList } from "./CharacterService.type";
 
 export const TestingService = {
   saveTesting: (data: IReqSaveTesting, config?: AxiosRequestConfig) => {
-    return axios.post<boolean>(
+    return axiosInstance.post<boolean>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/save-testing",
       data,
       config
     );
   },
   genTesting: (data: IReqTesting, config?: AxiosRequestConfig) => {
-    return axios.post<{ uuid: string }>(
+    return axiosInstance.post<{ uuid: string }>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/testing",
       data,
       config
     );
   },
   receiveTesting: (data: { uuid: string }, config?: AxiosRequestConfig) => {
-    return axios.get<string[] | null>(
+    return axiosInstance.get<string[] | null>(
       process.env.NEXT_PUBLIC_API_URL + `/ai-webtoon-character/images-testing-by-uuid/${data.uuid}`,
       {
         ...config,
@@ -39,7 +40,7 @@ export const TestingService = {
     },
     config?: AxiosRequestConfig
   ) => {
-    return axios.get<{ data: IResTested[] }>(
+    return axiosInstance.get<{ data: IResTested[] }>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/character-tested",
       {
         params: data,
@@ -49,7 +50,7 @@ export const TestingService = {
   },
 
   getSamplePromptsByCharacter: (id: number, countResult: number, config?: AxiosRequestConfig) => {
-    return axios.get<IResSamplePrompt[]>(
+    return axiosInstance.get<IResSamplePrompt[]>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-character/get-sample-prompts-by-character/${id}?countResult=${countResult}`,
       {
         ...config,
@@ -58,7 +59,7 @@ export const TestingService = {
   },
 
   allCharacterTrained: (config?: AxiosRequestConfig) => {
-    return axios.get<Character[]>(
+    return axiosInstance.get<Character[]>(
       process.env.NEXT_PUBLIC_API_URL + "/ai-webtoon-character/all-have-been-trained",
       {
         ...config,
@@ -67,7 +68,7 @@ export const TestingService = {
   },
 
   allCharacterTrainedByType: (type: EAiWebtoonCharacterType, config?: AxiosRequestConfig) => {
-    return axios.get<IResCharacterList>(
+    return axiosInstance.get<IResCharacterList>(
       process.env.NEXT_PUBLIC_API_URL +
         `/ai-webtoon-character/all-have-been-trained-by-type?type=${type}`,
       {

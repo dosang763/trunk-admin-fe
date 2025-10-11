@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TPrivacyPolicyData = {
   id: number;
@@ -61,9 +61,9 @@ const _getListPrivacyPolicy: TRequest<TPrivacyPolicyReturn, TPrivacyPolicyReques
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/resource`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/resource`, {
         params: { ...options },
-      }),
+      })
     );
   });
 });
@@ -72,9 +72,9 @@ const _deleteItemListPrivacyPolicy: TRequest<unknown, TDeleteItemListPrivacyPoli
   requestCreator<unknown, TDeleteItemListPrivacyPolicy>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.post(`${process.env.NEXT_PUBLIC_API_URL}/resource/delete`, {
+        axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/resource/delete`, {
           ...options,
-        }),
+        })
       );
     });
   });
@@ -84,7 +84,7 @@ const _addPrivacyPolicy: TRequest<boolean, TPrivacyPolicyRegistrationBody> = req
   TPrivacyPolicyRegistrationBody
 >((body) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/resource`, body));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/resource`, body));
   });
 });
 
@@ -102,34 +102,34 @@ const _updatePrivacyPolicy: TRequest<boolean, TPrivacyPolicyRegistrationByIdBody
   }: TPrivacyPolicyRegistrationByIdBody) => {
     const body = { name, title, uniqueIdentifierName, content, status };
     return new Promise((resolve) => {
-      resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/resource/${id}`, body));
+      resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/resource/${id}`, body));
     });
-  },
+  }
 );
 
 const _getPrivacyPolicyById: TRequest<TPrivacyPolicyByIdReturn, TPrivacyPolicyRequestById> =
   requestCreator<TPrivacyPolicyByIdReturn, TPrivacyPolicyRequestById>(
     ({ id }: TPrivacyPolicyRequestById) => {
       return new Promise((resolve) => {
-        resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/resource/${id}`));
+        resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/resource/${id}`));
       });
-    },
+    }
   );
 
 const getListPrivacyPolicy = attachAbortController<TPrivacyPolicyReturn, TPrivacyPolicyRequest>(
-  _getListPrivacyPolicy,
+  _getListPrivacyPolicy
 );
 
 const deleteItemListPrivacyPolicy = attachAbortController<unknown, TDeleteItemListPrivacyPolicy>(
-  _deleteItemListPrivacyPolicy,
+  _deleteItemListPrivacyPolicy
 );
 
 const addPrivacyPolicy = attachAbortController<boolean, TPrivacyPolicyRegistrationBody>(
-  _addPrivacyPolicy,
+  _addPrivacyPolicy
 );
 
 const updatePrivacyPolicy = attachAbortController<boolean, TPrivacyPolicyRegistrationByIdBody>(
-  _updatePrivacyPolicy,
+  _updatePrivacyPolicy
 );
 
 const getPrivacyPolicyById = attachAbortController<

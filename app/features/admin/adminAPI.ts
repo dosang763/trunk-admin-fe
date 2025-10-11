@@ -1,9 +1,8 @@
-import axios from "axios";
+import { TAdmin, TAdminListReturn } from "@/app/shared/types/adminManagement.type";
+import { IResponseData } from "@/app/shared/types/type";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
-import { TAdmin, TAdminListReturn } from "@/app/shared/types/adminManagement.type";
 import axiosInstance from "../configuration/AxiosSetup";
-import { IResponseData } from "@/app/shared/types/type";
 
 export const REQUEST_STATUS = {
   CREATE_SUCCESS: 201,
@@ -72,7 +71,9 @@ const _register: TRequest<TRegisterReturn, TRegisterOption> = requestCreator<
   TRegisterOption
 >((options) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/create-admin`, options));
+    resolve(
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/auth/create-admin`, options)
+    );
   });
 });
 
@@ -91,7 +92,7 @@ const _getAdminList: TRequest<TAdminListReturn, TAdminListOption> = requestCreat
   return new Promise((resolve) => {
     const { keyword, page, limit } = options;
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/admin`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/admin`, {
         params: {
           search: keyword,
           page,
@@ -107,7 +108,7 @@ const _getResponseApiSetting: TRequest<TResponseApiSettingReturn> = requestCreat
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-response-api-setting`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-response-api-setting`));
   });
 });
 
@@ -116,7 +117,10 @@ const _updateResponseApiSetting: TRequest<TResponseApiSettingReturn, TResponseAp
     (options: TResponseApiSettingParams) => {
       return new Promise((resolve) => {
         resolve(
-          axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/set-response-api-setting`, options)
+          axiosInstance.put(
+            `${process.env.NEXT_PUBLIC_API_URL}/admin/set-response-api-setting`,
+            options
+          )
         );
       });
     }
@@ -127,7 +131,7 @@ const _adminRequest: TRequest<TAdminRequestReturn, TAdminRequestOptions> = reque
   TAdminRequestOptions
 >((options: TAdminRequestOptions) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/add-request`, options));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/add-request`, options));
   });
 });
 

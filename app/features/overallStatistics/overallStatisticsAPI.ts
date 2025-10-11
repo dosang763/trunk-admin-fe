@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 
 export type TParamsSchedule = {
   page: number;
@@ -70,7 +70,7 @@ const _fetchOverallStatistics: TRequest<TOverallStatisticsReturn, OverallStatist
     ({ startDate, endDate, type }: OverallStatisticsBody) => {
       return new Promise((resolve) => {
         resolve(
-          axios.get(
+          axiosInstance.get(
             `${process.env.NEXT_PUBLIC_API_URL}/admin/get-stats?startDate=${startDate}&endDate=${endDate}&type=${type}`
           )
         );

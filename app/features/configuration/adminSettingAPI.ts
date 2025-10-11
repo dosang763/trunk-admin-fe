@@ -1,15 +1,14 @@
-import axios from "axios";
-import { attachAbortController } from "../../classes/AbortSignal";
-import { requestCreator, TRequest } from "../../classes/API";
-import { TAdminSettingGroup } from "./otherStatSlice";
-import { IResponseData } from "@/app/shared/types/type";
 import {
   IContentDate,
   IUpdateAutoReplyParams,
   TAdminSetting,
   TAdminSettingRequest,
 } from "@/app/shared/types/adminSetting.type";
+import { IResponseData } from "@/app/shared/types/type";
+import { attachAbortController } from "../../classes/AbortSignal";
+import { requestCreator, TRequest } from "../../classes/API";
 import axiosInstance from "./AxiosSetup";
+import { TAdminSettingGroup } from "./otherStatSlice";
 
 export type TSettingAccessPageReturn = IResponseData<TAdminSetting>;
 export type TAdminUIMenuReturn = IResponseData<TAdminSetting[]>;
@@ -27,7 +26,7 @@ const _fetchSettingByGroup: TRequest<TSettingAccessPageReturn, TAdminSettingGrou
 >((params) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
         params,
       })
     );
@@ -40,7 +39,7 @@ const _fetchAdminUIMenu: TRequest<TAdminUIMenuReturn, TAdminSettingGroup> = requ
 >((params) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
         params,
       })
     );
@@ -51,7 +50,7 @@ const _fetchAdminSettingByGroup: TRequest<TAdminSettingByGroupReturn, TAdminSett
   requestCreator<TAdminSettingByGroupReturn, TAdminSettingGroup>((params) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/group`, {
           params,
         })
       );
@@ -63,7 +62,7 @@ const _updateAdminSetting: TRequest<{}, TAdminSettingRequest> = requestCreator<
   TAdminSettingRequest
 >((params) => {
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting`, params));
+    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting`, params));
   });
 });
 
@@ -73,7 +72,7 @@ const _updateImageAccessPage: TRequest<TUploadImageAccessPageReturn, FormData> =
 >((data) => {
   return new Promise((resolve) => {
     resolve(
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/upload-image`, data, {
+      axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/upload-image`, data, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -88,7 +87,7 @@ const _fetchAdminSettingContentDate: TRequest<TAdminContentDateReturn, unknown> 
 >((params) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-date`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-date`, {
         params,
       })
     );
@@ -97,7 +96,9 @@ const _fetchAdminSettingContentDate: TRequest<TAdminContentDateReturn, unknown> 
 
 const _deleteImageAccessPage: TRequest<{}, {}> = requestCreator<{}, {}>(() => {
   return new Promise((resolve) => {
-    resolve(axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/image-access-page`));
+    resolve(
+      axiosInstance.delete(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/image-access-page`)
+    );
   });
 });
 

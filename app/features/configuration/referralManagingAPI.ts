@@ -1,9 +1,9 @@
-import axios from "axios";
 import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
-import { TMisstionReferral } from "./referralManagingSlice";
 import { TToken } from "../../constants/constant";
+import axiosInstance from "./AxiosSetup";
 import { TStatusLinktree } from "./linktreeManagingCategoriesAPI";
+import { TMisstionReferral } from "./referralManagingSlice";
 
 type TUpdateRewardPaymentsConfigReturn = {
   status: number;
@@ -36,7 +36,7 @@ const _fetchRewardPaymentsConfig: TRequest<TRewardPaymentsConfigReturn, unknown>
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/reward-payments-by-mission`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/reward-payments-by-mission`));
   });
 });
 
@@ -47,16 +47,16 @@ const _updateRewardPaymentsConfig: TRequest<
   (options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.put(`${process.env.NEXT_PUBLIC_API_URL}/reward-payments-by-mission`, {
+        axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/reward-payments-by-mission`, {
           data: options,
-        }),
+        })
       );
     });
-  },
+  }
 );
 
 const fetchRewardPaymentsConfig = attachAbortController<TRewardPaymentsConfigReturn, unknown>(
-  _fetchRewardPaymentsConfig,
+  _fetchRewardPaymentsConfig
 );
 
 const updateRewardPaymentsConfig = attachAbortController<

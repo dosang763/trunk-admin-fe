@@ -1,7 +1,7 @@
 import { IResponseData } from "@/app/shared/types/type";
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { ILoginHistoryData } from "./loginHistory.type";
 
 export type TLoginHistoryReturn = IResponseData<ILoginHistoryData>;
@@ -79,7 +79,7 @@ const _getLoginHistoryByUserId: TRequest<TLoginHistoryReturn, THistoryRequest> =
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/sessions`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/sessions`, {
         params: { ...options },
       })
     );
@@ -92,7 +92,7 @@ const _getWalletHistoryByUserId: TRequest<TWalletHistoryReturn, THistoryRequest>
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-wallet-history`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/get-wallet-history`, {
         params: { ...options },
       })
     );
@@ -105,7 +105,7 @@ const _getUserPartnerHistory: TRequest<TUserPartnerHistoryReturn, THistoryReques
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user/user-toomics-histories`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/user-toomics-histories`, {
         params: { ...options },
       })
     );

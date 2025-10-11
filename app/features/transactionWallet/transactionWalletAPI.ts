@@ -1,6 +1,6 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "../configuration/AxiosSetup";
 import { ITransactionWallet } from "./transactionWalletSlice";
 
 export type TTransactionWalletReturn = {
@@ -28,7 +28,7 @@ const _getTransactionWalletList: TRequest<TTransactionWalletReturn, TTransaction
   requestCreator<TTransactionWalletReturn, TTransactionWalletRequest>((options) => {
     return new Promise((resolve) => {
       resolve(
-        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/wallet-histories`, {
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/wallet-histories`, {
           params: { ...options },
         })
       );

@@ -1,4 +1,7 @@
-import axios from "axios";
+import { requestCreator, TRequest } from "@/app/classes/API";
+import { attachAbortController } from "@/app/classes/AbortSignal";
+import { IResponseData } from "@/app/shared/types/type";
+import axiosInstance from "../../configuration/AxiosSetup";
 import {
   TDataListQuestion,
   TListQuestion,
@@ -6,10 +9,6 @@ import {
   TStatusQA,
   TStatusQAFilter,
 } from "./questionAndAnswerSlice";
-import { requestCreator, TRequest } from "@/app/classes/API";
-import { attachAbortController } from "@/app/classes/AbortSignal";
-import { IResponseData } from "@/app/shared/types/type";
-import axiosInstance from "../../configuration/AxiosSetup";
 
 export type TQuestionAndAnswerReturn = IResponseData<TListQuestion>;
 
@@ -100,7 +99,7 @@ const _fetchStatisticsAnalyse: TRequest<TQuestionAndAnswerStatisticsReturn> = re
   unknown
 >(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/qa/analyse/statistics`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/qa/analyse/statistics`));
   });
 });
 
@@ -115,7 +114,9 @@ const _updateQuestionAndAnswerDetails: TRequest<
       files,
     };
     return new Promise((resolve) => {
-      resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/update-answer/${id}`, body));
+      resolve(
+        axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/qa/update-answer/${id}`, body)
+      );
     });
   }
 );

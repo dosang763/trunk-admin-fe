@@ -1,7 +1,7 @@
-import axios from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { RARITY } from "../../classes/Character";
+import axiosInstance from "../configuration/AxiosSetup";
 import { IFromOrToUser } from "../user/userAPI";
 
 interface ICharacterOfNft {
@@ -60,7 +60,7 @@ const _getTransDetail: TRequest<TTransDetailReturn, TTransDetailRequest> = reque
 >((options) => {
   return new Promise((resolve) => {
     resolve(
-      axios.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history`, {
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/trading-history`, {
         params: { ...options },
       })
     );

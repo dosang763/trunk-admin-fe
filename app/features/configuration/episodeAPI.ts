@@ -1,13 +1,14 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
+import axiosInstance from "./AxiosSetup";
 import { EpisodeConfiguration } from "./episodeSlice";
 
 export type TEpisodeReturn = AxiosResponse<EpisodeConfiguration>;
 
 const _fetchEpisode: TRequest<TEpisodeReturn> = requestCreator<TEpisodeReturn, unknown>(() => {
   return new Promise((resolve) => {
-    resolve(axios.get(`${process.env.NEXT_PUBLIC_API_URL}/system-config/episodes`));
+    resolve(axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/system-config/episodes`));
   });
 });
 
@@ -16,7 +17,9 @@ const _updateEpisode: TRequest<TEpisodeReturn, EpisodeConfiguration> = requestCr
   EpisodeConfiguration
 >((options) => {
   return new Promise((resolve) => {
-    resolve(axios.put(`${process.env.NEXT_PUBLIC_API_URL}/system-config/episodes`, options));
+    resolve(
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/system-config/episodes`, options)
+    );
   });
 });
 

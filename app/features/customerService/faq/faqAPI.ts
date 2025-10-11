@@ -1,6 +1,5 @@
 import { IResponseData, TRequestPage } from "@/app/shared/types/type";
 import { STATUS } from "@/app/utils/enum";
-import axios from "axios";
 import { attachAbortController } from "../../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../../classes/API";
 import axiosInstance from "../../configuration/AxiosSetup";
@@ -65,7 +64,7 @@ const _createNewPost: TRequest<TNewPostReturn, TFaqOptionDetailParams> = request
   TFaqOptionDetailParams
 >((params: TFaqOptionDetailParams) => {
   return new Promise((resolve) => {
-    resolve(axios.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/faq`, params));
+    resolve(axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/admin/faq`, params));
   });
 });
 

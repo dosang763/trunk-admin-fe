@@ -1,7 +1,8 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import { TMintingPolicyData, TMintingPolicyRawData } from "../../classes/MintingPolicy";
+import axiosInstance from "./AxiosSetup";
 
 export type TUpdateCharacterLevelAPI = TMintingPolicyData;
 
@@ -11,7 +12,7 @@ const _fetchMintingPolicy: TRequest<TReturnMintingPolicyAPI> = requestCreator<
   unknown
 >(() => {
   return new Promise((resolve, reject) => {
-    axios
+    axiosInstance
       .get(`${process.env.NEXT_PUBLIC_API_URL}/minting-cost/detail`)
       .then((data) => {
         if (data.status !== 200) {
@@ -28,7 +29,7 @@ const _fetchMintingPolicy: TRequest<TReturnMintingPolicyAPI> = requestCreator<
 const _updateMintingPolicy: TRequest<TReturnMintingPolicyAPI, TUpdateCharacterLevelAPI> =
   requestCreator<TReturnMintingPolicyAPI, TUpdateCharacterLevelAPI>((options) => {
     return new Promise((resolve, reject) => {
-      axios
+      axiosInstance
         .put(`${process.env.NEXT_PUBLIC_API_URL}/minting-cost/update`, {
           ...options,
         })
