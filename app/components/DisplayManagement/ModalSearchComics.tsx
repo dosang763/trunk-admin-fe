@@ -1,21 +1,21 @@
+import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
+import { getGenres } from "@/app/features/content/genre/genreSlice";
 import moment from "moment";
 import React, { BaseHTMLAttributes, useCallback, useEffect, useMemo, useState } from "react";
 import comicApi from "../../features/content/comic/comicApi";
 import { comicAsyncActions, ComicFilter } from "../../features/content/comic/comicSlice";
-import { ComicItem, ComicParams, TClassificationItem } from "../../features/content/comic/comicType";
+import { ComicItem, TClassificationItem } from "../../features/content/comic/comicType";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { shortenString } from "../../utils/format";
+import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { Button } from "../bases/Button";
 import { Input } from "../bases/Input";
 import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
-import AppTextWithTooltip from "../bases/AppTextWithTooltip";
-import { getGenres } from "@/app/features/content/genre/genreSlice";
-import { getNameByCodeLanguage } from "@/app/constants/constant";
-import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -111,7 +111,7 @@ export default function ModalSearchComics({
   }, [fetchClassification]);
 
   const transformSearchFilter = useCallback(() => {
-    const transformFilter: ComicParams = {
+    const transformFilter: any = {
       ...searchFilterDraft,
       title: searchFilterDraft.searchBy === "title" || !searchFilterDraft.searchBy ? searchFilterDraft.search : undefined,
       author: searchFilterDraft.searchBy === "author" ? searchFilterDraft.search : undefined,
@@ -229,7 +229,7 @@ export default function ModalSearchComics({
     setLoading(true);
 
     const res = comicApi
-      .getComics(searchFilter)
+      .getComics(searchFilter as any)
       .then((response) => {
         setComics(response.data.data.contents);
         setComicTotal(response.data.data.total);
