@@ -37,7 +37,9 @@ axiosInstance.interceptors.request.use(
 
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     config.headers["Timezone"] = timezone;
-
+    if (config.data instanceof FormData) {
+      delete config.headers["Content-Type"];
+    }
     return config;
   },
   (error) => Promise.reject(error)
