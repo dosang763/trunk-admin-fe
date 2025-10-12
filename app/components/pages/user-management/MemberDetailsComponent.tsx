@@ -180,15 +180,14 @@ const MemberDetails = ({ email, id }: Props) => {
   }, [dispatch, id, memberDetail.safeModeAvailable]);
 
   const onPaymentRefund = useCallback(async (idRefund: number) => {
+    setLoadingAction(true);
     try {
       const data = await transactionAPI.paymentRefund(idRefund);
       if (!id || !data) return;
-      setLoadingAction(true);
       setTimeout(async () => {
-        await Promise.all([dispatch(getBasicInfoMemberDetail({ id }))]).finally(() => {
-          setLoadingAction(false);
-        });
-      }, 15000);
+        dispatch(getBasicInfoMemberDetail({ id }));
+        setLoadingAction(false);
+      }, 30000);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Refund successfully",
@@ -196,6 +195,7 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     } catch (error) {
+      setLoadingAction(false);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Refund failed",
@@ -203,18 +203,17 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     }
-  }, [dispatch]);
+  }, [dispatch, id]);
 
   const onCancelSubscription = useCallback(async (idCancel: number) => {
+    setLoadingAction(true);
     try {
       const data = await transactionAPI.cancelSubscriptions(idCancel);
       if (!id || !data) return;
-      setLoadingAction(true);
       setTimeout(async () => {
-        await Promise.all([dispatch(getBasicInfoMemberDetail({ id }))]).finally(() => {
-          setLoadingAction(false);
-        });
-      }, 15000);
+        dispatch(getBasicInfoMemberDetail({ id }));
+        setLoadingAction(false);
+      }, 30000);
 
       dispatch(
         toastMessageActions.addToastMessage({
@@ -223,6 +222,7 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     } catch (error) {
+      setLoadingAction(false);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Cancel failed",
@@ -230,7 +230,7 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     }
-  }, [id]);
+  }, [id, dispatch]);
 
 
   const handleOpenConfirmCancelOrRefundSubscription = useCallback(
@@ -240,10 +240,10 @@ const MemberDetails = ({ email, id }: Props) => {
           type: "popup/confirm",
           content: "Do you want to cancel your subscription or request a refund?",
           onActionHandler: () => {
-            handleOpenConfirmCancelSubscription(data)
+            handleOpenConfirmCancelSubscription(data);
           },
           onCancelHandler: () => {
-            handleOpenConfirmRefundSubscription(data)
+            handleOpenConfirmRefundSubscription(data);
           },
           confirmText: "Cancel",
           cancelText: "Refund",
@@ -326,7 +326,7 @@ const MemberDetails = ({ email, id }: Props) => {
               handleClickWalletIntegrationTime={handleClickWalletIntegrationTime}
               handleClickLoginCount={handleClickLoginCount}
             />
-            <PurchaseInfo handleClickView={handleClickView} handleOpenConfirmCancelOrRefundSubscription={handleOpenConfirmCancelOrRefundSubscription} />
+            <PurchaseInfo memberDetail={memberDetail} handleClickView={handleClickView} handleOpenConfirmCancelOrRefundSubscription={handleOpenConfirmCancelOrRefundSubscription} />
             <UsageHistory handleClickView={handleClickView} />
             <InquiryHistory
               id={id}

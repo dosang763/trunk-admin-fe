@@ -1,6 +1,6 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import useLanguage from "@/app/features/admin/useLanguage";
-import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
+import { IResponseQA, Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { useAppSelector } from "@/app/hooks/common";
 import { formatDate } from "@/app/utils/formatDate";
 import { useEffect } from "react";
@@ -12,16 +12,17 @@ import { PAYMENT_STATUS } from "@/app/utils/enum";
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
   handleOpenConfirmCancelOrRefundSubscription: (data: Payment) => void;
+  memberDetail: IResponseQA;
 }
 
-const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscription }: Props) => {
+const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscription, memberDetail }: Props) => {
   const { getLanguage } = useLanguage();
-  const { memberDetail } = useAppSelector((state) => state.user);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   useEffect(() => {
     getLanguage();
   }, []);
+
 
   // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
