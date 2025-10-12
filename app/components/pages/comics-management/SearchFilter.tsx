@@ -62,7 +62,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
           <SelectBox
             defaultValue={filter.language}
             options={[
-              { label: "All", value: -1 },
+              { label: "All", value: 0 },
               ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
             onChange={(value) => onChangeFilters?.(value, "language")}
