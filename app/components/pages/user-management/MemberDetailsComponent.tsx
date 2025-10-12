@@ -19,6 +19,7 @@ import { PAYMENT_STATUS, STATUS } from "@/app/utils/enum";
 import transactionAPI from "@/app/features/Transaction/transactionAPI";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import AppLoading from "../../AppLoading";
+import { IResponsePayment, useListenCancelRefundPayment } from "./useListenCancelRefundPayment";
 
 export type TTabelName = {
   nftHistory: string;
@@ -184,10 +185,6 @@ const MemberDetails = ({ email, id }: Props) => {
     try {
       const data = await transactionAPI.paymentRefund(idRefund);
       if (!id || !data) return;
-      setTimeout(async () => {
-        dispatch(getBasicInfoMemberDetail({ id }));
-        setLoadingAction(false);
-      }, 30000);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Refund successfully",
@@ -195,7 +192,6 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     } catch (error) {
-      setLoadingAction(false);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Refund failed",
@@ -205,16 +201,18 @@ const MemberDetails = ({ email, id }: Props) => {
     }
   }, [dispatch, id]);
 
+  useListenCancelRefundPayment((data: IResponsePayment) => {
+    if (Number(data.userId) === Number(id) && id) {
+      dispatch(getBasicInfoMemberDetail({ id }));
+      setLoadingAction(false);
+    }
+  });
+
   const onCancelSubscription = useCallback(async (idCancel: number) => {
     setLoadingAction(true);
     try {
       const data = await transactionAPI.cancelSubscriptions(idCancel);
       if (!id || !data) return;
-      setTimeout(async () => {
-        dispatch(getBasicInfoMemberDetail({ id }));
-        setLoadingAction(false);
-      }, 30000);
-
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Cancel successfully",
@@ -222,7 +220,6 @@ const MemberDetails = ({ email, id }: Props) => {
         })
       );
     } catch (error) {
-      setLoadingAction(false);
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Cancel failed",
