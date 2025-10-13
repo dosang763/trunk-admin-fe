@@ -512,7 +512,7 @@ const RefOverallComponent = () => {
             ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => handleChangeFilter(value.toString(), "languageCode")}
-          customClassName="text-[14px] w-[200px]"
+          customClassName="text-[14px] min-w-[200px] w-auto"
           placeholder="Language"
         />
         <DatePicker

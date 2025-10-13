@@ -33,8 +33,9 @@ const SubscriptionTable = ({
     (item) => item.action !== "delete" && item.language === languageCode
   );
 
-  const calcDiscountAmount = (price: number, discountRate: number): number => {
-    return (price * discountRate) / 100;
+  const calcOriginalPrice = (discountedPrice: number, discountRate: number): number => {
+    if (discountRate === 0) return discountedPrice;
+    return discountedPrice / (1 - discountRate / 100);
   };
 
   const columns: IColumn<ISubscriptionManagementState>[] = [
@@ -94,8 +95,13 @@ const SubscriptionTable = ({
         ) : (
           <div className="text-center">
             {`${value}%`}
-            <br />
-            ({formatSmartNumber(Number(item?.price))})
+            <br />(
+            {formatSmartNumber(
+              calcOriginalPrice(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
+                2
+              )
+            )}
+            )
           </div>
         );
       },
@@ -119,7 +125,7 @@ const SubscriptionTable = ({
       },
     },
     {
-      title: `Price (${currency.toUpperCase()})`,
+      title: `Price(${currency.toUpperCase()})`,
       dataIndex: "price",
       render: (value, item) => {
         return item?.action === "add" ? (
@@ -142,7 +148,7 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          item?.price && formatSmartNumber(Number(item?.price) - (Number(item?.price) * Number(item?.discountRate)) / 100)
+          formatSmartNumber(value as string)
         );
       },
     },

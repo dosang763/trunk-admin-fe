@@ -141,7 +141,7 @@ const SearchFilter = ({ filter, onChangeFilters, onSearch }: ISearchFilter) => {
             defaultValue={filter.date_type}
             options={listTypeDate}
             onChange={(value) => onChangeFilters?.(value, "date_type")}
-            customClassName="text-[14px] w-auto"
+            customClassName="text-[14px] min-w-[170px] "
             placeholder="Access"
           />
         </div>
