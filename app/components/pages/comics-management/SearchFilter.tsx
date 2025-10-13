@@ -20,9 +20,7 @@ interface ISearchFilter {
 const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: ISearchFilter) => {
   const { genres } = useAppSelector((state) => state.genre);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-  const { settingContentDate } = useAppSelector(
-    (state) => state.accessOnOffSetting
-  );
+  const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
 
   const genreOptions = useMemo(() => {
     return [
@@ -66,7 +64,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
               ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
             onChange={(value) => onChangeFilters?.(value, "language")}
-            customClassName="text-[14px] w-[200px]"
+            customClassName="text-[14px] min-w-[190px] w-auto"
             placeholder="Language"
           />
           <SelectBox
@@ -133,7 +131,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             min={fromDatePicker.minDate}
             max={fromDatePicker.maxDate}
             onChange={(e) => onChangeFilters?.(e.target.value, "fromTime")}
-          // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
           />
           <Input
             type="date"
@@ -142,7 +140,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             min={toDatePicker.minDate}
             max={toDatePicker.maxDate}
             onChange={(e) => onChangeFilters?.(e.target.value, "toTime")}
-          // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
+            // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
           />
         </div>
       </div>

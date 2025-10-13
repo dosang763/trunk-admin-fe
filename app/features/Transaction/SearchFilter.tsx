@@ -162,7 +162,7 @@ const SearchFilter = ({
               ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
             onChange={(value) => onChangeFilters?.({ language: value.toString() })}
-            customClassName="text-[14px] w-auto"
+            customClassName="text-[14px] min-w-[190px] w-auto"
             placeholder="Language"
           />
         </div>
