@@ -63,13 +63,10 @@ export default function ModalSearchComics({
     ..._filterDefault,
     ...filterDefault,
   });
-  const { settingContentDate } = useAppSelector(
-    (state) => state.accessOnOffSetting
-  );
+  const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
   }, [dispatch]);
-
 
   const genreOptions = useMemo(() => {
     return [
@@ -81,20 +78,24 @@ export default function ModalSearchComics({
     ];
   }, [genres]);
 
-
   useEffect(() => {
     dispatch(comicAsyncActions.getClassificationList());
     dispatch(getGenres({ type: "content" }));
   }, [dispatch]);
 
   const handleOnClickConfirmButton = useCallback(async () => {
-    onSave?.(
-      comicsSelected.map((v) => ({
+    const mappedData = comicsSelected.map((v) => ({
+      id: v.id,
+      content: {
         id: v.id,
-        content: { id: v.id, imagePc: v.imagePc, imageMobile: v.imageMobile, title: v.title },
-        genre: { name: v.title },
-      }))
-    );
+        imagePc: v.imagePc,
+        imageMobile: v.imageMobile,
+        title: v.title,
+        mainBanner: v.mainBanner,
+      },
+      genre: { name: v.title },
+    }));
+    onSave?.(mappedData);
     dispatch(modalSliceActions.shiftFromQueue());
   }, [comicsSelected, dispatch, onSave]);
 
@@ -113,14 +114,14 @@ export default function ModalSearchComics({
   const transformSearchFilter = useCallback(() => {
     const transformFilter: any = {
       ...searchFilterDraft,
-      title: searchFilterDraft.searchBy === "title" || !searchFilterDraft.searchBy ? searchFilterDraft.search : undefined,
+      title:
+        searchFilterDraft.searchBy === "title" || !searchFilterDraft.searchBy
+          ? searchFilterDraft.search
+          : undefined,
       author: searchFilterDraft.searchBy === "author" ? searchFilterDraft.search : undefined,
-
     };
     setSearchFilter((preV) => ({ ...preV, ...transformFilter }));
   }, [searchFilter, setSearchFilter, searchFilterDraft]);
-
-
 
   const columns: Array<IColumn<ComicItem>> = [
     {
@@ -254,10 +255,7 @@ export default function ModalSearchComics({
   }, [searchComics, searchFilter]);
 
   return (
-    <Modal
-      container={container}
-      className="w-[1700px] max-w-full min-h-[835px] max-h-[80vh]"
-    >
+    <Modal container={container} className="w-[1700px] max-w-full min-h-[835px] max-h-[80vh]">
       <div className="w-modal text-[28px] leading-[40px] font-bold mb-3">Search</div>
       <div className="border-t mt-5 min-h-[670px]">
         <div className="flex items-center gap-4 mt-4">
@@ -304,10 +302,7 @@ export default function ModalSearchComics({
               value={searchFilterDraft.search}
               onChange={(e) => setSearchFilterDraft((f) => ({ ...f, search: e.target.value }))}
             />
-            <Button
-              className="btn btn-primary btn-md"
-              onClick={() => transformSearchFilter()}
-            >
+            <Button className="btn btn-primary btn-md" onClick={() => transformSearchFilter()}>
               Search
             </Button>
           </div>

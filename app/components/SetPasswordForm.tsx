@@ -19,11 +19,12 @@ import HalfArrowLeftIcon from "./icons/HalfArrowLeftIcon";
 import LoadingIcon from "./icons/LoadingIcon";
 
 const PASSWORD_REGEX = /^(?=.*?[A-Z])(?=.*?[0-9])(?=.*?[#!@$%^&*()]).{8,}$/;
+const PASSWORD_REGEX1 = /^.{6,}$/;
 
 const matchPassword = (value: string, field: string, state: TObject) => state[field] === value;
 
 const securityPassword = (password: string) => {
-  return password.match(PASSWORD_REGEX) === null;
+  return password.match(PASSWORD_REGEX1) === null;
 };
 
 const rules: TRule[] = [
@@ -334,11 +335,11 @@ const SetPasswordForm = (props: Props) => {
             In order to protect your personal data, your password needs to follow the below rules:
           </p>
           <ul className="ml-5 pl-1">
-            <li className="list-disc">8 characters minimum length.</li>
-            <li className="list-disc">
+            <li className="list-disc">6 characters minimum length.</li>
+            {/* <li className="list-disc">
               Your password must include at least 1 upper case, 1 number and 1 special character (!,
               @, #, $, %, ^, &, *, (, )).
-            </li>
+            </li> */}
           </ul>
         </div>
       </div>
@@ -391,11 +392,7 @@ const SetPasswordForm = (props: Props) => {
     return (
       <React.Fragment>
         <div className="max-w-[240px] w-[225px] h-[62px] mb-10 relative">
-          <Image
-            src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/toothree-logo.png`}
-            layout="fill"
-            alt="logo"
-          />
+          <Image src={"/images/logo-login.svg"} layout="fill" alt="logo" />
         </div>
         <form ref={rfForm} className={classNames("w-[550px] max-w-[100%]")}>
           <Panel>

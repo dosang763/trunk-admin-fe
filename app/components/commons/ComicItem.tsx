@@ -122,12 +122,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       {...attributes}
     >
       {/* Cover */}
-      <img
-        src={mainBanner || imagePc || imageMobile}
-        alt={title}
-        className={"w-[636px] h-[318px]"}
-        {...listeners}
-      />
+      <img src={mainBanner} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
       {/* Overlay */}
       {/* <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}
