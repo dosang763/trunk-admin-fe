@@ -10,6 +10,7 @@ import {
 import comicApi from "./comicApi";
 import { TError } from "../../../classes/API";
 import { STATUS } from "@/app/utils/enum";
+import { dateOptions } from "@/app/components/pages/comics-management/helper";
 
 export enum EWebtoonComicsClassificationFilter {
   ALL = "all",
@@ -108,10 +109,10 @@ const initialState: ComicState = {
     classification: undefined,
     dateId: undefined,
     authorPaymentFormat: "",
-    searchByDate: "",
+    searchByDate: DateFieldFilter.CREATED_AT,
     fromTime: "",
     toTime: "",
-    searchBy: "author",
+    searchBy: "title",
     search: "",
     isSearchAbsolute: false,
   },
