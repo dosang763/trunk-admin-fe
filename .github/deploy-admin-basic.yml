@@ -1,0 +1,68 @@
+name: Deploy trunk-admin-fe (prod, sequential)
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Git branch to deploy
+        default: production
+        required: true
+      repo_dir:
+        description: Absolute path to trunk-admin-fe on each server
+        default: /home/trunk/trunk-admin-fe
+        required: true
+      compose_file:
+        description: Compose file path (relative to repo_dir)
+        default: docker-compose-prod.yaml
+        required: true
+  push:
+    branches: [ production ]
+
+concurrency:
+  group: trunk-admin-fe-prod
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  deploy_admin:
+    name: Deploy on trunk-admin-fe2
+    runs-on: [trunk-admin-fe2]
+    timeout-minutes: 30
+    env:
+      BRANCH: ${{ inputs.branch || 'production' }}
+      REPO_DIR: ${{ inputs.repo_dir || '/home/trunk/trunk-admin-fe' }}
+    steps:
+      - name: Notify deployment started
+        if: always()
+        run: |
+          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "text": "🚀 **Admin Deployment Started**\n📦 Project: trunk-admin-fe\n🖥️ Server: trunk-admin-fe2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)"
+          }'
+      - name: Pull latest code && Deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$REPO_DIR"
+          git fetch origin "$BRANCH"
+          git checkout "$BRANCH"
+          git reset --hard "origin/$BRANCH"
+          docker compose -f docker-compose-prod.yaml up --build -d
+      
+      - name: Notify deployment result
+        if: always()
+        run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            STATUS="✅ SUCCESS"
+            EMOJI="🎉"
+          else
+            STATUS="❌ FAILED"
+            EMOJI="💥"
+          fi
+          curl -X POST "${{ secrets.GOOGLE_CHAT_WEBHOOK }}" \
+          -H "Content-Type: application/json" \
+          -d "{
+            \"text\": \"$EMOJI **Admin Deployment $STATUS**\n🖥️ Server: trunk-admin-fe2\n🌿 Branch: ${{ env.BRANCH }}\n⏰ Time: $(date)\"
+          }"
