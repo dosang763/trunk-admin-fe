@@ -31,12 +31,15 @@ const GenresField = ({ control, setValue, field }: GenresFieldProps) => {
   const handleChange = (value: any) => {
     const secondGenreId =
       Array.isArray(selectedGenreIds) && selectedGenreIds.length > 1 ? selectedGenreIds[1] : null;
+
+    const finalSecondGenreId = secondGenreId === value ? null : secondGenreId;
+
     const newGenreIds = value
-      ? secondGenreId
-        ? [value, secondGenreId]
+      ? finalSecondGenreId
+        ? [value, finalSecondGenreId]
         : [value]
-      : secondGenreId
-      ? [secondGenreId]
+      : finalSecondGenreId
+      ? [finalSecondGenreId]
       : [];
 
     if (field?.onChange) {
