@@ -1,15 +1,15 @@
+import { useRouter } from "next/router";
 import { useCallback, useLayoutEffect } from "react";
+import SystemHeader from "../../../components/commons/PageHeader";
 import { DAILY, HOURLY, MONTHLY } from "../../../constants/constant";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import {
   adminOverallStatisticsActions,
   TTypeAdminStatisticsHeader,
 } from "../../overallStatistics/overallStatisticSlice";
-import { useAppDispatch, useAppSelector } from "../../../hooks/common";
-import SystemHeader from "../../../components/commons/PageHeader";
 import OverallStatisticsDaily from "./OverallStatisticsDaily";
 import OverallStatisticsHourly from "./OverallStatisticsHourly";
 import OverallStatisticsMonthly from "./OverallStatisticsMonthly";
-import { useRouter } from "next/router";
 
 const tabOptions = [
   {
@@ -45,6 +45,13 @@ const AdminOverStatisticsComponent = () => {
   );
 
   useLayoutEffect(() => {
+    if (!router.query.tab) {
+      dispatch(
+        adminOverallStatisticsActions.changeHeaderTab({
+          tab: DAILY as TTypeAdminStatisticsHeader,
+        })
+      );
+    }
     if (typeof router.query.tab === "string") {
       dispatch(
         adminOverallStatisticsActions.changeHeaderTab({
@@ -53,6 +60,7 @@ const AdminOverStatisticsComponent = () => {
       );
     }
   }, [router.query.tab]);
+
   return (
     <div className="h-full pb-7">
       <SystemHeader

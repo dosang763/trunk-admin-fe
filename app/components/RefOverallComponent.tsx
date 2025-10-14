@@ -177,7 +177,9 @@ const RefOverallComponent = () => {
 
   useEffect(() => {
     getLanguage();
+    dispatch(refOverallActions.setRef(""));
   }, []);
+
   const RE_OVERALL_COLUMNS: CustomTableColumnDef<TRefList>[] = [
     {
       field: "ref",
