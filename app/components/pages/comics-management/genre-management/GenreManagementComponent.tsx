@@ -35,6 +35,17 @@ const GenreManagementComponent = () => {
   const [lightColorError, setLightColorError] = useState("");
   const [darkColorError, setDarkColorError] = useState("");
 
+  // States for editing existing genres
+  const [editingGenreId, setEditingGenreId] = useState<number | null>(null);
+  const [editGenreName, setEditGenreName] = useState("");
+  const [editLightColor, setEditLightColor] = useState("");
+  const [editDarkColor, setEditDarkColor] = useState("");
+  const [editErrors, setEditErrors] = useState({
+    name: "",
+    lightColor: "",
+    darkColor: "",
+  });
+
   const handleCreateNewGenre = useCallback(() => {
     setIsCreatingNewGenre(true);
   }, []);
@@ -172,7 +183,6 @@ const GenreManagementComponent = () => {
         }
       } catch (err: any) {
         const messages = err instanceof AxiosError ? err.response?.data : undefined;
-        console.log(messages);
         dispatch(
           toastMessageActions.addToastMessage({
             title: messages?.message || "Something went wrong",
@@ -196,6 +206,109 @@ const GenreManagementComponent = () => {
     },
     [dispatch, handleDeleteGenre]
   );
+
+  // Edit genre functions
+  const handleEditGenre = useCallback((genre: any) => {
+    setEditingGenreId(genre.id);
+    setEditGenreName(genre.name);
+    setEditLightColor(genre.lightColor);
+    setEditDarkColor(genre.darkColor);
+    setEditErrors({ name: "", lightColor: "", darkColor: "" });
+  }, []);
+
+  const handleCancelEditGenre = useCallback(() => {
+    setEditingGenreId(null);
+    setEditGenreName("");
+    setEditLightColor("");
+    setEditDarkColor("");
+    setEditErrors({ name: "", lightColor: "", darkColor: "" });
+  }, []);
+
+  const handleSaveEditGenre = useCallback(async () => {
+    if (!editingGenreId) return;
+
+    const genreNewName = editGenreName.trim();
+    let hasError = false;
+    const newErrors = { name: "", lightColor: "", darkColor: "" };
+
+    try {
+      if (!genreNewName) {
+        newErrors.name = "The field is required";
+        hasError = true;
+      }
+
+      if (!editLightColor || editLightColor.trim() === "") {
+        newErrors.lightColor = "The field is required";
+        hasError = true;
+      }
+
+      if (!editDarkColor || editDarkColor.trim() === "") {
+        newErrors.darkColor = "The field is required";
+        hasError = true;
+      }
+
+      if (hasError) {
+        setEditErrors(newErrors);
+        return;
+      }
+      const res = await genreApi.updateGenre({
+        id: editingGenreId,
+        name: genreNewName,
+        type: "content",
+        order: genres.findIndex((genre) => genre.id === editingGenreId),
+        lightColor: editLightColor,
+        darkColor: editDarkColor,
+      });
+
+      if (res.status === 200) {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Update Genre Successfully!",
+            type: "success",
+          })
+        );
+
+        handleCancelEditGenre();
+        dispatch(getGenres({}));
+      }
+    } catch (err: any) {
+      const messages = err instanceof AxiosError ? err.response?.data : undefined;
+      if (messages?.message === "Genre name already exists") {
+        setEditErrors((prev) => ({ ...prev, name: "Genre name already exists" }));
+        return;
+      } else {
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Something went wrong",
+            type: "danger",
+          })
+        );
+      }
+    }
+  }, [
+    dispatch,
+    editingGenreId,
+    editGenreName,
+    editLightColor,
+    editDarkColor,
+    genres,
+    handleCancelEditGenre,
+  ]);
+
+  const handleEditGenreNameChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setEditErrors((prev) => ({ ...prev, name: "" }));
+    setEditGenreName(e.target.value);
+  }, []);
+
+  const handleEditLightColorChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setEditErrors((prev) => ({ ...prev, lightColor: "" }));
+    setEditLightColor(e.target.value);
+  }, []);
+
+  const handleEditDarkColorChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setEditErrors((prev) => ({ ...prev, darkColor: "" }));
+    setEditDarkColor(e.target.value);
+  }, []);
 
   const rows = [
     <FormGrid.Column
@@ -250,56 +363,160 @@ const GenreManagementComponent = () => {
                           {...provided.dragHandleProps}
                         >
                           <div className="flex items-center gap-2">
+                            {/* Genre name column */}
                             <div
                               className={cn(
                                 isCreatingNewGenre ? "cursor-text" : "cursor-grab",
                                 "w-[220px] md:w-[320px]"
                               )}
                             >
-                              {index + 1}. {item.name}
+                              {editingGenreId === item.id ? (
+                                <Input
+                                  className={cn(
+                                    "input-border rounded-xl px-3 w-full",
+                                    editErrors.name && "!border-red-400"
+                                  )}
+                                  value={editGenreName}
+                                  onChange={handleEditGenreNameChange}
+                                  placeholder="Enter genre name"
+                                />
+                              ) : (
+                                `${index + 1}. ${item.name}`
+                              )}
                             </div>
+
                             {/* Light column */}
-                            <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30 mr-4 md:mr-6">
-                              <div className="w-[32px] md:w-[32px] h-full bg-white flex items-center justify-center">
+                            <div
+                              className={cn(
+                                "flex items-center w-[100px] md:w-[140px] h-[32px] border mr-4 md:mr-6",
+                                editingGenreId === item.id && editErrors.lightColor
+                                  ? "border-red-400"
+                                  : "border-[#171717]/30"
+                              )}
+                            >
+                              <div className="relative w-[32px] md:w-[32px] h-full bg-white flex items-center justify-center">
                                 <span
                                   className="inline-block w-3.5 h-3.5 rounded-full"
-                                  style={{ backgroundColor: item.lightColor || "transparent" }}
+                                  style={{
+                                    backgroundColor:
+                                      editingGenreId === item.id
+                                        ? editLightColor
+                                        : item.lightColor || "transparent",
+                                  }}
                                 />
+                                {editingGenreId === item.id && (
+                                  <input
+                                    type="color"
+                                    value={editLightColor}
+                                    onChange={(e) => {
+                                      setEditErrors((prev) => ({ ...prev, lightColor: "" }));
+                                      setEditLightColor(e.target.value);
+                                    }}
+                                    className="absolute inset-0 opacity-0 cursor-pointer"
+                                  />
+                                )}
                               </div>
                               <div className="flex-1 h-full flex items-center px-2">
                                 <input
                                   type="text"
                                   className="w-full outline-none"
-                                  value={item.lightColor || ""}
-                                  readOnly
+                                  value={
+                                    editingGenreId === item.id
+                                      ? editLightColor
+                                      : item.lightColor || ""
+                                  }
+                                  readOnly={editingGenreId !== item.id}
+                                  onChange={
+                                    editingGenreId === item.id
+                                      ? handleEditLightColorChange
+                                      : undefined
+                                  }
                                 />
                               </div>
                             </div>
+
                             {/* Dark column */}
-                            <div className="flex items-center w-[100px] md:w-[140px] h-[32px] border border-[#171717]/30">
-                              <div className="w-[32px] md:w-[32px] h-full bg-[#171717] flex items-center justify-center">
+                            <div
+                              className={cn(
+                                "flex items-center w-[100px] md:w-[140px] h-[32px] border",
+                                editingGenreId === item.id && editErrors.darkColor
+                                  ? "border-red-400"
+                                  : "border-[#171717]/30"
+                              )}
+                            >
+                              <div className="relative w-[32px] md:w-[32px] h-full bg-[#171717] flex items-center justify-center">
                                 <span
                                   className="inline-block w-3.5 h-3.5 rounded-full"
-                                  style={{ backgroundColor: item.darkColor || "transparent" }}
+                                  style={{
+                                    backgroundColor:
+                                      editingGenreId === item.id
+                                        ? editDarkColor
+                                        : item.darkColor || "transparent",
+                                  }}
                                 />
+                                {editingGenreId === item.id && (
+                                  <input
+                                    type="color"
+                                    value={editDarkColor}
+                                    onChange={(e) => {
+                                      setEditErrors((prev) => ({ ...prev, darkColor: "" }));
+                                      setEditDarkColor(e.target.value);
+                                    }}
+                                    className="absolute inset-0 opacity-0 cursor-pointer"
+                                  />
+                                )}
                               </div>
                               <div className="flex-1 h-full flex items-center px-2">
                                 <input
                                   type="text"
                                   className="w-full outline-none"
-                                  value={item.darkColor || ""}
-                                  readOnly
+                                  value={
+                                    editingGenreId === item.id
+                                      ? editDarkColor
+                                      : item.darkColor || ""
+                                  }
+                                  readOnly={editingGenreId !== item.id}
+                                  onChange={
+                                    editingGenreId === item.id
+                                      ? handleEditDarkColorChange
+                                      : undefined
+                                  }
                                 />
                               </div>
                             </div>
-                            <div className="w-[28px]" />
+
+                            {/* Delete/Cancel button */}
                             <div className="opacity-30 w-[28px] flex justify-center">
                               <div
                                 className="w-5 cursor-pointer"
-                                onClick={() => handleOpenDeleteGenreConfirmModal(item.id)}
+                                onClick={
+                                  editingGenreId === item.id
+                                    ? handleCancelEditGenre
+                                    : () => handleOpenDeleteGenreConfirmModal(item.id)
+                                }
                               >
                                 <DeleteIcon className="fill-[#171717] !w-auto" />
                               </div>
+                            </div>
+
+                            {/* Edit/Update/Cancel buttons */}
+                            <div className="w-[28px] flex justify-center">
+                              {editingGenreId === item.id ? (
+                                <div
+                                  className="w-5 cursor-pointer opacity-30"
+                                  onClick={handleSaveEditGenre}
+                                >
+                                  <PlusIcon className="fill-[#171717] !w-auto" />
+                                </div>
+                              ) : (
+                                <Button
+                                  className="btn btn-sm btn-third text-[12px] px-[7px] py-[2px] h-[25px] w-[50px]"
+                                  onClick={() => handleEditGenre(item)}
+                                  title="Edit"
+                                >
+                                  Edit
+                                </Button>
+                              )}
                             </div>
                           </div>
                         </li>
@@ -410,6 +627,19 @@ const GenreManagementComponent = () => {
                   {lightColorError}
                 </p>
                 <p className="text-red-500 w-[100px] md:w-[140px] ">{darkColorError}</p>
+                <div className="w-[28px]" />
+                <div className="w-[28px]" />
+              </div>
+            )}
+            {editingGenreId && (
+              <div className="flex gap-2">
+                <p className="text-red-500 w-[220px] md:w-[320px] flex">{editErrors.name}</p>
+                <p className="text-red-500 w-[100px] md:w-[140px] mr-4 md:mr-6">
+                  {editErrors.lightColor}
+                </p>
+                <p className="text-red-500 w-[100px] md:w-[140px]">{editErrors.darkColor}</p>
+                <div className="w-[28px]" />
+                <div className="w-[28px]" />
               </div>
             )}
           </li>

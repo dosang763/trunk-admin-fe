@@ -33,9 +33,9 @@ const SubscriptionTable = ({
     (item) => item.action !== "delete" && item.language === languageCode
   );
 
-  const calcOriginalPrice = (discountedPrice: number, discountRate: number): number => {
-    if (discountRate === 0) return discountedPrice;
-    return discountedPrice / (1 - discountRate / 100);
+  const calcOriginalPrice = (price: number, discountRate: number): number => {
+    if (discountRate === 0) return price;
+    return price / (1 - discountRate / 100);
   };
 
   const columns: IColumn<ISubscriptionManagementState>[] = [

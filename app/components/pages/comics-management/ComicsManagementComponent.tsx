@@ -47,7 +47,6 @@ const ComicsManagementComponent = () => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
   }, [dispatch]);
 
-
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
       dispatch(
@@ -77,7 +76,15 @@ const ComicsManagementComponent = () => {
       dateId: searchFilter.dateId,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
-    return { ...removeEmtptyObject, isAdult: searchFilter.isAdult === ADULT_STATUS.TRUE ? true : searchFilter.isAdult === ADULT_STATUS.FALSE ? false : undefined };
+    return {
+      ...removeEmtptyObject,
+      isAdult:
+        searchFilter.isAdult === ADULT_STATUS.TRUE
+          ? true
+          : searchFilter.isAdult === ADULT_STATUS.FALSE
+          ? false
+          : undefined,
+    };
   }, [searchFilter]);
 
   const handleSearch = useCallback(() => {
@@ -223,11 +230,7 @@ const ComicsManagementComponent = () => {
       width: "150px",
       render(_, item) {
         if (!item) return "";
-        return (
-          <span className="capitalize">
-            {item.isAdult ? "Adult" : "Non-adult"}
-          </span>
-        );
+        return <span className="capitalize">{item.isAdult ? "Adult" : "Non-adult"}</span>;
       },
     },
     {
@@ -313,12 +316,12 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Views",
-      render: (_, item) => <>{item?.episodes?.length || 0}</>,
+      render: (_, item) => <>{item?.viewCount || 0}</>,
     },
-    {
-      title: "Purchases",
-      render: (_, item) => <>{item?.episodes?.length || 0}</>,
-    },
+    // {
+    //   title: "Purchases",
+    //   render: (_, item) => <>{item?.episodes?.length || 0}</>,
+    // },
     {
       title: "Likes Count",
       render: (_, item) => <>{item?.likeCount || 0}</>,

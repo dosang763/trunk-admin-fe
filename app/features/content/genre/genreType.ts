@@ -79,6 +79,20 @@ export type GenresDeleteResponse = {
   data: boolean;
 };
 
+export type GenreUpdateRequest = {
+  id: number;
+  name: string;
+  type: string;
+  order: number;
+  lightColor: string;
+  darkColor: string;
+};
+
+export type GenreUpdateResponse = {
+  status: number;
+  data: boolean;
+};
+
 export type GenreContentRequest = {
   limit: number;
   type: string;
