@@ -1,3 +1,4 @@
+import { DISPLAY_TYPE } from "@/app/utils/enum";
 import {
   closestCenter,
   DndContext,
@@ -18,6 +19,7 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import classNames from "classnames";
 import {
   MouseEventHandler,
   PropsWithChildren,
@@ -34,21 +36,17 @@ import { toastMessageActions } from "../../features/toastMessage/toastMessageSli
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
 import { IComicsDisplay } from "../../shared/types/comics";
 import { Button } from "../bases/Button";
-import SelectBox from "../bases/SelectBox";
 import ButtonAddNew from "../commons/ButtonAddNew";
 import { ComicsItemProps } from "../commons/ComicItem";
 import ConfigurationSection from "../commons/ConfigurationSection";
-import TooltipWrapper from "../TooltipWrapper";
+import DropDownIcon from "../icons/DropDownIcon";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
-import { DISPLAY_TYPE } from "@/app/utils/enum";
-import DropDownIcon from "../icons/DropDownIcon";
-import classNames from "classnames";
 
+import { DataSactionItem } from "@/app/features/content/genre/genreType";
 import { CSS } from "@dnd-kit/utilities";
-import { Input } from "../bases/Input";
-import { ContentSaction, DataSactionItem } from "@/app/features/content/genre/genreType";
 import _ from "lodash";
+import { Input } from "../bases/Input";
 
 const scrollToError = () => {
   setTimeout(() => {
@@ -78,7 +76,7 @@ export const GenreDisplay = () => {
   const { genres, sections, isLoading } = useAppSelector((state) => state.genre);
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres({ type: "display" }));
   }, [dispatch]);
 
   useEffect(() => {
