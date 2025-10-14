@@ -19,7 +19,14 @@ const nextConfig = {
       "dev-api.smiletoon.com",
       "ai-image.smiletoon.com",
       "thumbs.dreamstime.com",
-      "64.62.132.61:8080",
+      "64.62.132.61",
+    ],
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "64.62.132.61",
+        port: "8080",
+      },
     ],
   },
   // webpack(config, { dev, isServer }) {
