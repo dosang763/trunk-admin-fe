@@ -19,6 +19,7 @@ const nextConfig = {
       "dev-api.smiletoon.com",
       "ai-image.smiletoon.com",
       "thumbs.dreamstime.com",
+      "64.62.132.61:8080",
     ],
   },
   // webpack(config, { dev, isServer }) {
