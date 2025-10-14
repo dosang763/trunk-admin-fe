@@ -8,6 +8,8 @@ import {
   GenresDeleteResponse,
   GenresOrderRequest,
   GenresUpdateResponse,
+  GenreUpdateRequest,
+  GenreUpdateResponse,
   GetGenresRequest,
   TGenreContentResponse,
   TGenreResponse,
@@ -61,6 +63,21 @@ const _deleteGenre: TRequest<GenresDeleteResponse, number> = requestCreator<
   });
 });
 
+const _updateGenre: TRequest<GenreUpdateResponse, GenreUpdateRequest> = requestCreator<
+  GenreUpdateResponse,
+  GenreUpdateRequest
+>((params) => {
+  const { id, ...data } = params;
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/content-management/update-genre/${id}`,
+        data
+      )
+    );
+  });
+});
+
 const _getGenreContent: TRequest<TGenreContentResponse, GenreContentRequest> = requestCreator<
   TGenreContentResponse,
   GenreContentRequest
@@ -77,6 +94,7 @@ const _getGenreContent: TRequest<TGenreContentResponse, GenreContentRequest> = r
 const getGenres = attachAbortController<TGenreResponse, GetGenresRequest>(_getGenres);
 const createGenre = attachAbortController<GenresCreateResponse, GenreCreateRequest>(_createGenre);
 const updateGenres = attachAbortController<GenresUpdateResponse, GenresOrderRequest>(_updateGenres);
+const updateGenre = attachAbortController<GenreUpdateResponse, GenreUpdateRequest>(_updateGenre);
 const deleteGenres = attachAbortController<GenresDeleteResponse, number>(_deleteGenre);
 const getGenreContent = attachAbortController<TGenreContentResponse, GenreContentRequest>(
   _getGenreContent
@@ -86,6 +104,7 @@ const genreApi = {
   getGenres,
   createGenre,
   updateGenres,
+  updateGenre,
   deleteGenres,
   getGenreContent,
 };
