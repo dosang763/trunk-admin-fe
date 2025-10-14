@@ -35,7 +35,7 @@ const searchOptions = [
 
 const _filterDefault: ComicFilter = {
   page: 1,
-  limit: 5,
+  limit: 20,
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
@@ -334,7 +334,7 @@ export default function ModalSearchComics({
             );
           }}
           // Footer
-          hideSizeOptions
+          // hideSizeOptions
           // Loading
           loading={loading}
         />
