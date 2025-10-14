@@ -213,7 +213,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       key="Image(PC)"
       title={
         <div className="flex flex-col">
-          <span>Image(PC)</span>
+          <span>Cover Image</span>
           <span>(840 x 1200)</span>
         </div>
       }
@@ -233,7 +233,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       key="Image(Mobile)"
       title={
         <div className="flex flex-col">
-          <span>Image(Mobile)</span>
+          <span>Cover Image</span>
           <span>(840 x 760)</span>
         </div>
       }
