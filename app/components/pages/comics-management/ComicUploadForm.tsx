@@ -49,7 +49,7 @@ export interface ComicForm {
 }
 
 const defaultValues = {
-  language: "",
+  language: "en",
   isAdult: 1,
   title: "",
   description: "",
@@ -141,12 +141,12 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     />,
     ...(isAdult === 0
       ? [
-          <FormGrid.Column
-            key="fifteen"
-            title="15+"
-            item={<FifteenField control={control} name="isFifteen" />}
-          />,
-        ]
+        <FormGrid.Column
+          key="fifteen"
+          title="15+"
+          item={<FifteenField control={control} name="isFifteen" />}
+        />,
+      ]
       : []),
     <FormGrid.Column
       key="Genres 1"
