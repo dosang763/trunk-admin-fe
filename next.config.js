@@ -20,6 +20,7 @@ const nextConfig = {
       "ai-image.smiletoon.com",
       "thumbs.dreamstime.com",
       "64.62.132.61",
+      "admin-image.smiletoon.com",
     ],
     remotePatterns: [
       {
