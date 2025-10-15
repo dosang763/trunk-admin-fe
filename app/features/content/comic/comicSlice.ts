@@ -1,4 +1,7 @@
+import { STATUS } from "@/app/utils/enum";
 import { CaseReducer, PayloadAction, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { TError } from "../../../classes/API";
+import comicApi from "./comicApi";
 import {
   ComicItem,
   ComicParams,
@@ -7,10 +10,6 @@ import {
   EpisodeParams,
   TClassificationItem,
 } from "./comicType";
-import comicApi from "./comicApi";
-import { TError } from "../../../classes/API";
-import { STATUS } from "@/app/utils/enum";
-import { dateOptions } from "@/app/components/pages/comics-management/helper";
 
 export enum EWebtoonComicsClassificationFilter {
   ALL = "all",
@@ -98,7 +97,7 @@ type ComicState = {
   classifications: TClassificationItem[];
 };
 
-const initialState: ComicState = {
+export const initialStateComic: ComicState = {
   searchFilter: {
     page: 1,
     limit: 10,
@@ -134,16 +133,16 @@ const initialState: ComicState = {
 };
 
 const _resetState: CaseReducer<ComicState> = (state) => {
-  state.searchFilter = initialState.searchFilter;
-  state.comics = initialState.comics;
-  state.comic = initialState.comic;
-  state.comicTotal = initialState.comicTotal;
-  state.episodeFilter = initialState.episodeFilter;
-  state.episodes = initialState.episodes;
-  state.firstEpisodeId = initialState.firstEpisodeId;
-  state.episode = initialState.episode;
-  state.episodeTotal = initialState.episodeTotal;
-  state.nextEpisode = initialState.nextEpisode;
+  state.searchFilter = initialStateComic.searchFilter;
+  state.comics = initialStateComic.comics;
+  state.comic = initialStateComic.comic;
+  state.comicTotal = initialStateComic.comicTotal;
+  state.episodeFilter = initialStateComic.episodeFilter;
+  state.episodes = initialStateComic.episodes;
+  state.firstEpisodeId = initialStateComic.firstEpisodeId;
+  state.episode = initialStateComic.episode;
+  state.episodeTotal = initialStateComic.episodeTotal;
+  state.nextEpisode = initialStateComic.nextEpisode;
 };
 
 const _setSearchFilter: CaseReducer<ComicState, PayloadAction<ComicFilter>> = (state, action) => {
@@ -294,7 +293,7 @@ export const getClassificationList = createAsyncThunk(
 
 const comicSlice = createSlice({
   name: "comic",
-  initialState,
+  initialState: initialStateComic,
   reducers: {
     setSearchFilter: _setSearchFilter,
     setIsUploadingImagePC: _setIsUploadingImagePC,
