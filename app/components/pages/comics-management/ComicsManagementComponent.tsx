@@ -316,7 +316,7 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Views",
-      render: (_, item) => <>{item?.viewCount || 0}</>,
+      render: (_, item) => <>{item?.totalViewEpisode || 0}</>,
     },
     // {
     //   title: "Purchases",

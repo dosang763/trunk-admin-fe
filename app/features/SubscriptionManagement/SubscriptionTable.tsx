@@ -1,19 +1,19 @@
 import PlusIcon from "../../../public/svg/plus-icon.svg";
 
 import { Button } from "@/app/components/bases/Button";
-import Table, { IColumn } from "@/app/components/commons/Table";
-import { ISubscriptionManagementState } from "./types";
 import { Input } from "@/app/components/bases/Input";
+import Table, { IColumn } from "@/app/components/commons/Table";
 import { useAppDispatch } from "@/app/hooks/common";
-import { subscriptionActions, subscriptionAsyncActions } from "./subscriptionSlice";
-import { modalSliceActions } from "../modal/modal";
 import { STATUS } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
-import classNames from "classnames";
-import useSubscription from "./useSubscription";
-import { toastMessageActions } from "../toastMessage/toastMessageSlice";
-import { validateRequiredFields } from "@/app/utils/utils";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
+import { validateRequiredFields } from "@/app/utils/utils";
+import classNames from "classnames";
+import { modalSliceActions } from "../modal/modal";
+import { toastMessageActions } from "../toastMessage/toastMessageSlice";
+import { subscriptionActions, subscriptionAsyncActions } from "./subscriptionSlice";
+import { ISubscriptionManagementState } from "./types";
+import useSubscription from "./useSubscription";
 
 interface SubscriptionTableProps {
   title: string;
@@ -368,7 +368,14 @@ const SubscriptionTable = ({
         })
       );
       dispatch(subscriptionAsyncActions.getSubscriptionList());
-    } catch (err) {
+    } catch (err: any) {
+      const errorData = err.message;
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: errorData,
+          type: "danger",
+        })
+      );
       console.error("Update Language Error:", err);
     }
   };
