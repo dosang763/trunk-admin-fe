@@ -4,6 +4,7 @@ import { Input } from "@/app/components/bases/Input";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { convertImageUrl } from "@/app/utils/image";
 import { naturalSort } from "@/app/utils/utils";
 import { AxiosError } from "axios";
 import classNames from "classnames";
@@ -150,7 +151,7 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
                   <div key={`${image}${index}`} className="relative">
                     <ImageNext
                       className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
-                      src={image}
+                      src={convertImageUrl(image)}
                       onClick={() => {
                         if (deleteList && deleteList.length > 0 && deleteList.includes(image)) {
                           setDeleteList?.(deleteList.filter((item) => item !== image));
