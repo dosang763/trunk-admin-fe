@@ -1,10 +1,11 @@
-import { EUserLoginWithSocial, TIconSocial } from "../features/user/userSlice";
+import { TIconSocial } from "../features/user/userSlice";
 import AppleLoginIcon from "../components/icons/AppleLoginIcon";
 import FacebookLoginIcon from "../components/icons/FacebookLoginIcon";
 import GoogleIcon from "../components/icons/GoogleIcon";
 import LineIcon from "../components/icons/LineIcon";
 import TwitterLoginIcon from "../components/icons/TwitterLoginIcon";
 import YahooIcon from "../components/icons/YahooIcon";
+import { EUserLoginWithSocial } from "../utils/enum";
 
 export const listLoginSNS: TIconSocial[] = [
   {

@@ -4,7 +4,7 @@ import {
   TUserType,
 } from "@/app/components/pages/user-management/helper";
 import { IDataWithPage, IResponseData } from "@/app/shared/types/type";
-import { STATUS } from "@/app/utils/enum";
+import { EUserLoginWithSocial, STATUS } from "@/app/utils/enum";
 import { AxiosResponse } from "axios";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
@@ -92,7 +92,7 @@ export type TUserManagement = {
   refreshToken: null;
   refreshTokenExpiresAt: null;
   sanctions: [];
-  loginType: string;
+  loginType: EUserLoginWithSocial;
 
   gender: string;
   agreeUseInfomation: boolean;

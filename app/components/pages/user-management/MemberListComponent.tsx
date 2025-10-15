@@ -1,3 +1,7 @@
+import {
+  adminNotificationsActions,
+  adminNotificationsAsyncActions,
+} from "@/app/features/customerService/notifications/notificationsSlice";
 import useUser from "@/app/features/user/useUser";
 import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
 import { useRouter } from "next/router";
@@ -9,11 +13,7 @@ import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
 import SearchFilter from "./SearchFilter";
-import {
-  adminNotificationsActions,
-  adminNotificationsAsyncActions,
-} from "@/app/features/customerService/notifications/notificationsSlice";
-import Image from "next/image";
+import { listLoginSNS } from "@/app/constants/social";
 
 const MemberList = () => {
   const router = useRouter();
@@ -209,19 +209,10 @@ const MemberList = () => {
       render(rowItem) {
         return (
           <div className="flex flex-row items-center gap-[5px]">
-            {rowItem.loginType === "google" ? (
-              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
-                <Image src="/svg/icon-gg.svg" alt="icon-gg" width={16} height={15} />
-              </div>
-            ) : rowItem.loginType === "facebook" ? (
-              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
-                <Image src="/svg/icon-fb.svg" alt="icon-fb" width={16} height={15} />
-              </div>
-            ) : (
-              <></>
-            )}
+            <div className={listLoginSNS.find((ele) => ele.type === rowItem.loginType)?.class}>
+              {listLoginSNS.find((ele) => ele.type === rowItem.loginType)?.icon}
+            </div>
             <div>{rowItem.email}</div>
-            {/* <AppTextWithTooltip className="w-full overflow-hidden" text={rowItem.email}>{rowItem.email}</AppTextWithTooltip> */}
           </div>
         );
       },
