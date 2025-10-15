@@ -116,3 +116,13 @@ export const PayPalPayMethodDisplayName = {
   [PayMethod.DEBIT_CARD]: "Debit Card",
   [PayMethod.UNKNOWN]: "Unknown",
 } as const;
+
+export enum EUserLoginWithSocial {
+  GOOGLE = "google",
+  FACEBOOK = "facebook",
+  TWITTER = "twitter",
+  LINE = "line",
+  YAHOO = "yahoo",
+  APPLE = "apple",
+  NORMAL = "normal",
+}

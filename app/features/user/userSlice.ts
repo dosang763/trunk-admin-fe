@@ -43,6 +43,7 @@ import userAPI, {
   TUserManagement,
   TUserSortBy,
 } from "./userAPI";
+import { EUserLoginWithSocial } from "@/app/utils/enum";
 
 export interface IWalletResponse {
   id: number | string;
@@ -111,15 +112,6 @@ export interface ISocial {
   type: EUserLoginWithSocial;
   createdAt: string;
   updatedAt: string;
-}
-
-export enum EUserLoginWithSocial {
-  GOOGLE = "google",
-  FACEBOOK = "facebook",
-  TWITTER = "twitter",
-  LINE = "line",
-  YAHOO = "yahoo",
-  APPLE = "apple",
 }
 
 export type TIconSocial = {
