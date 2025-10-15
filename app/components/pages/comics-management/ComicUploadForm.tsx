@@ -97,8 +97,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       setValue("language", comic?.settingLanguage?.language || "");
       setValue("isAdult", !!comic.isAdult ? 1 : 0);
       setValue("isFifteen", comic.isFifteen);
-      // Sửa lại: sử dụng i.genreId thay vì i.genre?.id
-      setValue("genreIds", comic?.contentGenres?.map((i) => i.genreId).filter(Boolean) || []);
+      setValue("genreIds", comic?.contentGenres?.map((i) => i.genre?.id).filter(Boolean) || []);
       setValue("authorId", comic.author.id || null);
       setValue(
         "classificationIds",
@@ -213,7 +212,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       key="Image(PC)"
       title={
         <div className="flex flex-col">
-          <span>Image(PC)</span>
+          <span>Cover Image</span>
           <span>(840 x 1200)</span>
         </div>
       }
@@ -233,7 +232,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
       key="Image(Mobile)"
       title={
         <div className="flex flex-col">
-          <span>Image(Mobile)</span>
+          <span>Cover Image</span>
           <span>(840 x 760)</span>
         </div>
       }

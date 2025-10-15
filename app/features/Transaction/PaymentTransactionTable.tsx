@@ -30,6 +30,7 @@ const PaymentTransactionTable = ({
 }: PaymentTransactionTableProps) => {
   const { page, limit, total: totalFilter, totalPage } = paymentHistoryFilter;
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
+
   const columns: IColumn<IPaymentData>[] = [
     {
       title: "No",

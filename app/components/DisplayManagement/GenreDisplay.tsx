@@ -202,8 +202,8 @@ export const GenreDisplay = () => {
         return "Section name is required";
       }
 
-      if (name.length > 50) {
-        return "Section name must be less than 50 characters";
+      if (name.length > 100) {
+        return "Section name must be less than 100 characters";
       }
 
       const isDuplicate = sections.some(
