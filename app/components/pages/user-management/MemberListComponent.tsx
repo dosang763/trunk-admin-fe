@@ -112,6 +112,7 @@ const MemberList = () => {
           dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
           dateFieldFilterStart: memberListFilter.fromDate,
           dateFieldFilterEnd: memberListFilter.toDate,
+          inputFieldFilter: memberListFilter.searchBy,
         });
         const res = await userAPI.getUserList({ ...params });
         if (!res) return;
