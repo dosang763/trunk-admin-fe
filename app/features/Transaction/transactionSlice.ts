@@ -39,7 +39,7 @@ export type TTransactionState = {
   totalAmount?: number;
 };
 
-const initialState: TTransactionState = {
+export const initialStateTransaction: TTransactionState = {
   paymentHistoryList: [],
   total: 0,
   totalAmountKrw: 0,
@@ -87,9 +87,9 @@ const _setPaymentHistoryFilter: CaseReducer<
 
 const transactionSlice = createSlice({
   name: "transactionSlice",
-  initialState,
+  initialState: initialStateTransaction,
   reducers: {
-    resetState: () => initialState,
+    resetState: () => initialStateTransaction,
     setPaymentHistoryFilter: _setPaymentHistoryFilter,
   },
   extraReducers: (builder) => {
