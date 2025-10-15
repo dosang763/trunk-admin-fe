@@ -1,11 +1,10 @@
 import { AuthorFilter } from "@/app/features/content/author/authorSlice";
-import SelectBox from "../../bases/SelectBox";
-import { paymentStatusOptions, searchOptions } from "./helper";
-import { paymentFormatOptions } from "../comics-management/ComicsManagementComponent";
-import { useMemo } from "react";
 import moment from "moment";
-import { Input } from "../../bases/Input";
+import { useMemo } from "react";
 import { Button } from "../../bases/Button";
+import { Input } from "../../bases/Input";
+import SelectBox from "../../bases/SelectBox";
+import { searchOptions } from "./helper";
 
 type TDatePicker = {
   minValue: number;
@@ -40,25 +39,6 @@ const SearchFilter = ({ filter: searchFilter, onChangeFilters, onSearch }: Searc
 
   return (
     <div className="flex w-[40%] flex-col justify-between">
-      <div className="flex items-center gap-4">
-        <div className="text-sm w-[100px] shrink-0">Filter</div>
-        <div className="flex gap-2">
-          <SelectBox
-            defaultValue={searchFilter.paymentStatus}
-            options={paymentStatusOptions}
-            onChange={(value) => onChangeFilters?.("paymentStatus", value)}
-            customClassName="text-[14px] !min-w-[220px]"
-            placeholder="Status"
-          />
-          <SelectBox
-            defaultValue={searchFilter.paymentFormat}
-            options={paymentFormatOptions}
-            onChange={(value) => onChangeFilters?.("paymentFormat", value)}
-            customClassName="text-[14px] !min-w-[220px]"
-            placeholder="Payment Format"
-          />
-        </div>
-      </div>
       <div className="flex items-center gap-4 mt-4">
         <div className="text-sm w-[100px] shrink-0">Registered Date</div>
         <div className="flex gap-2">

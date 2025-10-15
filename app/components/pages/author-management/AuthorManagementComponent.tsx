@@ -1,18 +1,18 @@
-import React, { useCallback, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import { formatSmartNumber } from "@/app/utils/FormatNumber";
 import moment from "moment";
+import { useRouter } from "next/router";
+import { useCallback, useEffect } from "react";
 import {
   AuthorFilter,
   SearchBy,
   authorActions,
   getAuthors,
 } from "../../../features/content/author/authorSlice";
+import { AuthorInfo, AuthorParams } from "../../../features/content/author/authorType";
+import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
-import { AuthorInfo, AuthorParams } from "../../../features/content/author/authorType";
 import Table, { IColumn } from "../../commons/Table";
-import { formatIntBalance } from "../../../utils/format";
-import { useRouter } from "next/router";
 import SearchFilter from "./SearchFilter";
 
 const AuthorManagementComponent = () => {
@@ -133,63 +133,32 @@ const AuthorManagementComponent = () => {
     {
       title: "Published Contents",
       width: "50px",
-      render: (_, item) => (
-        <div
-          className="cursor-pointer"
-          onClick={() =>
-            router.push(
-              {
-                pathname: "/contents/comics-management",
-                query: {
-                  author: item?.name,
-                },
-              },
-              "/contents/comics-management"
-            )
-          }
-        >
-          {item?.id || 0}
-        </div>
-      ),
+      render: (_, item) => <>{formatSmartNumber(item?.publishedContentCount || 0)}</>,
     },
     {
       title: "Views",
       width: "50px",
-      render: (_, item) => <>{item?.id || 0}</>,
+      render: (_, item) => <>{formatSmartNumber(item?.totalEpisodeViews || 0)}</>,
     },
     {
       title: "Purchases",
       width: "50px",
-      render: (_, item) => <>{item?.id || 0}</>,
+      render: (_, item) => <>{formatSmartNumber(item?.totalViewPurchases || 0)}</>,
     },
     {
       title: "Revenue",
       width: "150px",
-      render: (_, item) => <>{formatIntBalance(item?.id || 0)} KRW</>,
-    },
-    {
-      title: "Author Payment Type",
-      width: "120px",
-      render: (_, item) => {
-        return "-";
-      },
-    },
-    {
-      title: "Author Payment Format",
-      width: "120px",
-      render: (_, item) => {
-        return "-";
-      },
+      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
     },
     {
       title: "Author Earnings",
       width: "150px",
-      render: (_, item) => <>{formatIntBalance(0)} KRW</>,
+      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
     },
     {
       title: "Payment Completed Amount",
       width: "150px",
-      render: (_, item) => <>{formatIntBalance(0)} KRW</>,
+      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
     },
     {
       title: "Edit",

@@ -14,6 +14,7 @@ import {
   comicActions,
   comicAsyncActions,
   getComics,
+  initialStateComic,
 } from "../../../features/content/comic/comicSlice";
 import { ComicItem, ComicParams } from "../../../features/content/comic/comicType";
 import { getGenres } from "../../../features/content/genre/genreSlice";
@@ -82,8 +83,8 @@ const ComicsManagementComponent = () => {
         searchFilter.isAdult === ADULT_STATUS.TRUE
           ? true
           : searchFilter.isAdult === ADULT_STATUS.FALSE
-          ? false
-          : undefined,
+            ? false
+            : undefined,
     };
   }, [searchFilter]);
 
@@ -415,19 +416,17 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     dispatch(getGenres({ type: "content" }));
-    // dispatch(languageManagementAsyncActions.fetchLanguageManagement());
   }, [dispatch]);
 
-  // useEffect(() => {
-  //     return () => {
-  //         dispatch(comicActions.resetState());
-  //     };
-  // }, []);
+  useEffect(() => {
+    dispatch(comicActions.setSearchFilter(initialStateComic.searchFilter));
+  }, []);
 
   useEffect(() => {
     fetchList();
     fetchClassification();
   }, [fetchList, fetchClassification]);
+
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
