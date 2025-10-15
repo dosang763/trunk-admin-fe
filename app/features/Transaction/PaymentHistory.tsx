@@ -5,6 +5,7 @@ import useTransaction from "./useTransaction";
 import PaymentTransactionTable from "./PaymentTransactionTable";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
+import { initialStateTransaction, transactionActions } from "./transactionSlice";
 
 const PaymentHistory = () => {
   const router = useRouter();
@@ -25,11 +26,16 @@ const PaymentHistory = () => {
   } = useTransaction();
 
   useEffect(() => {
+    dispatch(
+      transactionActions.setPaymentHistoryFilter({
+        ...initialStateTransaction.paymentHistoryFilter,
+      })
+    );
     if (email) {
       updateFilter({ search: email as string });
-      onHandleSearch({ ...paymentHistoryFilter, search: email as string });
+      onHandleSearch({ ...initialStateTransaction.paymentHistoryFilter, search: email as string });
     } else {
-      onHandleSearch(paymentHistoryFilter);
+      onHandleSearch(initialStateTransaction.paymentHistoryFilter);
     };
   }, [dispatch, email]);
   return (

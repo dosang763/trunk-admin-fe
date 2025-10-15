@@ -1,19 +1,19 @@
+import {
+  adminNotificationsActions,
+  adminNotificationsAsyncActions,
+} from "@/app/features/customerService/notifications/notificationsSlice";
 import useUser from "@/app/features/user/useUser";
 import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import userAPI, { TUserManagement } from "../../../features/user/userAPI";
-import { IMemberListFilterParams, IPlayer, userActions } from "../../../features/user/userSlice";
+import { IMemberListFilterParams, initialStateUsers, IPlayer, userActions } from "../../../features/user/userSlice";
 import { useAppDispatch } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import CustomTable, { CustomTableColumnDef } from "../../commons/CustomTable";
 import SearchFilter from "./SearchFilter";
-import {
-  adminNotificationsActions,
-  adminNotificationsAsyncActions,
-} from "@/app/features/customerService/notifications/notificationsSlice";
-import Image from "next/image";
+import { listLoginSNS } from "@/app/constants/social";
 
 const MemberList = () => {
   const router = useRouter();
@@ -26,6 +26,8 @@ const MemberList = () => {
   const [totalDeleted, setTotalDeleted] = useState<number>(0);
   const [totalRestricted, setTotalRestricted] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
+
+  const defaultFilter = initialStateUsers.memberListFilter;
 
   const handleChangePage = useCallback(
     (page: number) => {
@@ -103,16 +105,16 @@ const MemberList = () => {
       try {
         setLoading(true);
         const params = removeEmptyElementFromObj({
-          search: memberListFilter.search,
-          page: memberListFilter.page,
-          limit: memberListFilter.size,
+          search: defaultFilter.search,
+          page: defaultFilter.page,
+          limit: defaultFilter.size,
 
-          userType: memberListFilter.user === "all" ? "" : memberListFilter.user,
-          platform: memberListFilter.platform === "all" ? "" : memberListFilter.platform,
-          dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
-          dateFieldFilterStart: memberListFilter.fromDate,
-          dateFieldFilterEnd: memberListFilter.toDate,
-          inputFieldFilter: memberListFilter.searchBy,
+          userType: defaultFilter.user === "all" ? "" : defaultFilter.user,
+          platform: defaultFilter.platform === "all" ? "" : defaultFilter.platform,
+          dateFieldFilter: defaultFilter.date_type === "all" ? "" : defaultFilter.date_type,
+          dateFieldFilterStart: defaultFilter.fromDate,
+          dateFieldFilterEnd: defaultFilter.toDate,
+          inputFieldFilter: defaultFilter.searchBy,
         });
         const res = await userAPI.getUserList({ ...params });
         if (!res) return;
@@ -133,7 +135,7 @@ const MemberList = () => {
         setTotalRestricted(restrictedCount || 0);
         dispatch(
           userActions.setMemberListFilter({
-            ...memberListFilter,
+            ...defaultFilter,
             page: currentPage,
             size: limit,
             total,
@@ -150,10 +152,7 @@ const MemberList = () => {
       }
     })();
   }, [
-    memberListFilter.page,
-    memberListFilter.size,
-    memberListFilter.sortBy,
-    memberListFilter.direction,
+    defaultFilter
   ]);
 
   const TOTAL_TRANSACTION_COLUMNS: CustomTableColumnDef<TUserManagement>[] = [
@@ -176,8 +175,8 @@ const MemberList = () => {
         return rowItem.userType === "general"
           ? "General"
           : rowItem.userType === "deleted"
-          ? "Deleted"
-          : "Restricted";
+            ? "Deleted"
+            : "Restricted";
       },
     },
     {
@@ -210,19 +209,10 @@ const MemberList = () => {
       render(rowItem) {
         return (
           <div className="flex flex-row items-center gap-[5px]">
-            {rowItem.loginType === "google" ? (
-              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
-                <Image src="/svg/icon-gg.svg" alt="icon-gg" width={16} height={15} />
-              </div>
-            ) : rowItem.loginType === "facebook" ? (
-              <div className="mt-[6px] min-w-[16px] min-h-[15px]">
-                <Image src="/svg/icon-fb.svg" alt="icon-fb" width={16} height={15} />
-              </div>
-            ) : (
-              <></>
-            )}
+            <div className={listLoginSNS.find((ele) => ele.type === rowItem.loginType)?.class}>
+              {listLoginSNS.find((ele) => ele.type === rowItem.loginType)?.icon}
+            </div>
             <div>{rowItem.email}</div>
-            {/* <AppTextWithTooltip className="w-full overflow-hidden" text={rowItem.email}>{rowItem.email}</AppTextWithTooltip> */}
           </div>
         );
       },

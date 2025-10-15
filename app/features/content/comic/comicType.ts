@@ -111,6 +111,7 @@ export interface ComicItem {
   contentGenres: ContentGenre[];
   viewCount: number;
   likeCount: number;
+  totalViewEpisode: number;
 }
 
 export interface Author {

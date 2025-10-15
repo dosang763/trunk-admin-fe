@@ -43,6 +43,7 @@ import userAPI, {
   TUserManagement,
   TUserSortBy,
 } from "./userAPI";
+import { EUserLoginWithSocial } from "@/app/utils/enum";
 
 export interface IWalletResponse {
   id: number | string;
@@ -111,15 +112,6 @@ export interface ISocial {
   type: EUserLoginWithSocial;
   createdAt: string;
   updatedAt: string;
-}
-
-export enum EUserLoginWithSocial {
-  GOOGLE = "google",
-  FACEBOOK = "facebook",
-  TWITTER = "twitter",
-  LINE = "line",
-  YAHOO = "yahoo",
-  APPLE = "apple",
 }
 
 export type TIconSocial = {
@@ -380,7 +372,7 @@ type UserState = {
   memberList: IUser[];
 };
 
-const initialState: UserState = {
+export const initialStateUsers: UserState = {
   topPlayers: [],
   totalPlayer: 0,
   userStatistic: {},
@@ -677,7 +669,7 @@ const _setNftHistoryFilter: CaseReducer<UserState, PayloadAction<INftHistoryFilt
   state.nftHistoryFilter = action.payload;
 };
 const _resetNftHistoryFilter: CaseReducer<UserState> = (state) => {
-  state.nftHistoryFilter = initialState.nftHistoryFilter;
+  state.nftHistoryFilter = initialStateUsers.nftHistoryFilter;
 };
 const _setNftTransFilter: CaseReducer<UserState, PayloadAction<INftTransHisDetailFilter>> = (
   state,
@@ -763,7 +755,7 @@ const _handleChangeSize: CaseReducer<UserState, PayloadAction<number>> = (state,
   state.userFilter.page = 1;
 };
 const _resetMemberListFilter: CaseReducer<UserState> = (state) => {
-  state.memberListFilter = initialState.memberListFilter;
+  state.memberListFilter = initialStateUsers.memberListFilter;
 };
 export const getTopPlayers = createAsyncThunk(
   "user/getTopPlayers",
@@ -961,9 +953,9 @@ const updateSafeMode = createAsyncThunk(
 
 const userSlice = createSlice({
   name: "user",
-  initialState,
+  initialState: initialStateUsers,
   reducers: {
-    resetState: () => initialState,
+    resetState: () => initialStateUsers,
     setUserFilter: _setUserFilter,
     setStatisticFilter: _setStatisticFilter,
     setMemberListFilter: _setMemberListFilter,
@@ -1006,7 +998,7 @@ const userSlice = createSlice({
         state.memberSanctionsInfo = action.payload.data.sanctions;
       })
       .addCase(getBasicInfoMemberDetail.rejected, (state) => {
-        state.memberDetail = initialState.memberDetail;
+        state.memberDetail = initialStateUsers.memberDetail;
       });
     builder
       .addCase(getNFTTransactionHistory.fulfilled, (state, action) => {
@@ -1070,7 +1062,7 @@ const userSlice = createSlice({
         state.nftTransHistory = { ...action.payload, data: nftHistory };
       })
       .addCase(getNFTTransactionHistory.rejected, (state) => {
-        state.nftTransHistory = initialState.nftTransHistory;
+        state.nftTransHistory = initialStateUsers.nftTransHistory;
       });
     builder
       .addCase(getSaleInformation.fulfilled, (state, action) => {
@@ -1140,7 +1132,7 @@ const userSlice = createSlice({
         state.saleInformation = { ...action.payload, data: saleInfor };
       })
       .addCase(getSaleInformation.rejected, (state) => {
-        state.saleInformation = initialState.saleInformation;
+        state.saleInformation = initialStateUsers.saleInformation;
       });
     builder.addCase(
       userActivityAsyncActions.fetchUserActivityTrackingList.fulfilled,
@@ -1231,7 +1223,7 @@ const userSlice = createSlice({
         state.tokenSwap = { ...action.payload, data: tokenSwapList };
       })
       .addCase(swapRequestAsyncActions.fetchSwapRequestList.rejected, (state) => {
-        state.tokenSwap = initialState.tokenSwap;
+        state.tokenSwap = initialStateUsers.tokenSwap;
       });
     builder
       .addCase(getWalletTransactionHistory.fulfilled, (state, action) => {
@@ -1241,7 +1233,7 @@ const userSlice = createSlice({
         };
       })
       .addCase(getWalletTransactionHistory.rejected, (state) => {
-        state.walletTransactionHistory = initialState.walletTransactionHistory;
+        state.walletTransactionHistory = initialStateUsers.walletTransactionHistory;
       });
     builder
       .addCase(getQAByUserId.fulfilled, (state, action) => {
@@ -1268,7 +1260,7 @@ const userSlice = createSlice({
         };
       })
       .addCase(getQAByUserId.rejected, (state) => {
-        state.inquiryHistory = initialState.inquiryHistory;
+        state.inquiryHistory = initialStateUsers.inquiryHistory;
       });
     builder.addCase(getListResponseQA.fulfilled, (state, action) => {
       state.listResponseQA = {

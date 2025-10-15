@@ -89,6 +89,9 @@ export interface AuthorInfo {
   email: string;
   bankNumber: string;
   memo: string;
+  publishedContentCount: number;
+  totalEpisodeViews: number;
+  totalViewPurchases: number;
 }
 
 export enum EWebtoonAuthorsEditLogsCategory {
