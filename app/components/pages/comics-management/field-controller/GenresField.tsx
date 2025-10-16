@@ -60,6 +60,7 @@ const GenresField = ({ control, setValue, field }: GenresFieldProps) => {
       placeholder="Genres"
       defaultValue={firstGenreId || ""}
       onChange={handleChange}
+      maxHeightDropdown="max-h-[250px]"
     />
   );
 };
