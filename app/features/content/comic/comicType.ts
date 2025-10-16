@@ -112,6 +112,7 @@ export interface ComicItem {
   viewCount: number;
   likeCount: number;
   totalViewEpisode: number;
+  episodeCount: number;
 }
 
 export interface Author {

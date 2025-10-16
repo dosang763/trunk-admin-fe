@@ -83,8 +83,8 @@ const ComicsManagementComponent = () => {
         searchFilter.isAdult === ADULT_STATUS.TRUE
           ? true
           : searchFilter.isAdult === ADULT_STATUS.FALSE
-            ? false
-            : undefined,
+          ? false
+          : undefined,
     };
   }, [searchFilter]);
 
@@ -313,7 +313,7 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Episode",
-      render: (_, item) => <>{item?.episodes?.length || 0}</>,
+      render: (_, item) => <>{item?.episodeCount || 0}</>,
     },
     {
       title: "Views",
@@ -426,7 +426,6 @@ const ComicsManagementComponent = () => {
     fetchList();
     fetchClassification();
   }, [fetchList, fetchClassification]);
-
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">
