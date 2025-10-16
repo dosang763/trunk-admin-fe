@@ -26,6 +26,7 @@ const AuthorsField = ({ control }: AuthorsFieldProps) => {
             placeholder="Authors"
             value={value || ""}
             defaultValue={value || ""}
+            maxHeightDropdown="max-h-[250px]"
           />
           {error && <p className="text-red-400">{error.message}</p>}
         </>
