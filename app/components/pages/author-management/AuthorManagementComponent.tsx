@@ -79,20 +79,21 @@ const AuthorManagementComponent = () => {
 
   const handleChangePage = useCallback(
     (page: number) => {
-      dispatch(
-        authorActions.setSearchFilter({
-          ...searchFilter,
-          isSearchAbsolute: false,
-          page,
-        })
-      );
       const transformFilter = transformSearchFilter();
       dispatch(
         getAuthors({
           ...transformFilter,
           page,
         })
-      );
+      ).then(() => {
+        dispatch(
+          authorActions.setSearchFilter({
+            ...searchFilter,
+            isSearchAbsolute: false,
+            page,
+          })
+        );
+      });
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
