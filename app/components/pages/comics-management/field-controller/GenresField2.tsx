@@ -43,7 +43,7 @@ const GenresField2 = ({ control, setValue }: GenresField2Props) => {
 
   return (
     <SelectBox
-      options={genreOptions}
+      options={[{ label: "Genres", value: "" }, ...genreOptions]}
       customClassName="text-[14px] w-full"
       placeholder="Genres"
       defaultValue={secondGenreId || ""}
