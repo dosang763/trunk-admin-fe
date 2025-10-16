@@ -24,6 +24,7 @@ const LanguageField = ({ name, control }: LanguageFieldProps) => {
             placeholder="Language"
             value={value as string}
             defaultValue={value as string}
+            maxHeightDropdown="max-h-[250px]"
           />
           {error && <p className="text-red-400">{error.message}</p>}
         </>
