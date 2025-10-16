@@ -52,6 +52,7 @@ const GenresField2 = ({ control, setValue }: GenresField2Props) => {
         const newGenreIds = value ? [...firstGenre, value] : firstGenre;
         setValue("genreIds", newGenreIds);
       }}
+      maxHeightDropdown="max-h-[250px]"
     />
   );
 };
