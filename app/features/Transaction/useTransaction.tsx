@@ -2,9 +2,10 @@ import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { SEARCH_BY } from "@/app/utils/enum";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import { useRouter } from "next/router";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import transactionAPI from "./transactionAPI";
 import {
+  initialStateTransaction,
   IPaymentHistoryFilterParams,
   transactionActions,
   transactionAsyncActions,
@@ -17,6 +18,15 @@ const useTransaction = () => {
   const transactionState = useAppSelector((state) => state.transaction);
   const { paymentHistoryFilter } = transactionState;
 
+  useEffect(() => {
+    dispatch(
+      transactionActions.setPaymentHistoryFilter({
+        ...initialStateTransaction.paymentHistoryFilter,
+        limit: paymentHistoryFilter.limit,
+      })
+    );
+  }, []);
+
   const updateFilter = useCallback(
     (fieldData: Partial<IPaymentHistoryFilterParams>) => {
       dispatch(
@@ -28,6 +38,7 @@ const useTransaction = () => {
     },
     [dispatch, paymentHistoryFilter]
   );
+
   const onHandleSearch = useCallback(
     (data: IPaymentHistoryFilterParams) => {
       const params = removeEmptyElementFromObj({
@@ -72,6 +83,7 @@ const useTransaction = () => {
     },
     [paymentHistoryFilter]
   );
+
   const onHandleChangePage = useCallback(
     (page: number) => {
       updateFilter({ page });
@@ -79,6 +91,7 @@ const useTransaction = () => {
     },
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
+
   const onHandleChangePerPage = useCallback(
     (limit: number) => {
       updateFilter({ limit, page: 1 });
@@ -86,7 +99,6 @@ const useTransaction = () => {
     },
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
-
 
   const onRemoveEmail = useCallback(() => {
     updateFilter({ search: "" });
@@ -101,6 +113,15 @@ const useTransaction = () => {
       });
     }
   }, [router, paymentHistoryFilter, updateFilter, onHandleSearch, email]);
+
+  useEffect(() => {
+    if (email) {
+      updateFilter({ search: email as string });
+      onHandleSearch({ ...paymentHistoryFilter, search: email as string });
+    } else {
+      onHandleSearch(paymentHistoryFilter);
+    }
+  }, [dispatch, email, paymentHistoryFilter]);
 
   return {
     ...transactionState,
