@@ -7,7 +7,12 @@ import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
 import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import userAPI, { TUserManagement } from "../../../features/user/userAPI";
-import { IMemberListFilterParams, initialStateUsers, IPlayer, userActions } from "../../../features/user/userSlice";
+import {
+  IMemberListFilterParams,
+  initialStateUsers,
+  IPlayer,
+  userActions,
+} from "../../../features/user/userSlice";
 import { useAppDispatch } from "../../../hooks/common";
 import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
@@ -105,16 +110,16 @@ const MemberList = () => {
       try {
         setLoading(true);
         const params = removeEmptyElementFromObj({
-          search: defaultFilter.search,
-          page: defaultFilter.page,
-          limit: defaultFilter.size,
+          search: memberListFilter.search,
+          page: memberListFilter.page,
+          limit: memberListFilter.size,
 
-          userType: defaultFilter.user === "all" ? "" : defaultFilter.user,
-          platform: defaultFilter.platform === "all" ? "" : defaultFilter.platform,
-          dateFieldFilter: defaultFilter.date_type === "all" ? "" : defaultFilter.date_type,
-          dateFieldFilterStart: defaultFilter.fromDate,
-          dateFieldFilterEnd: defaultFilter.toDate,
-          inputFieldFilter: defaultFilter.searchBy,
+          userType: memberListFilter.user === "all" ? "" : memberListFilter.user,
+          platform: memberListFilter.platform === "all" ? "" : memberListFilter.platform,
+          dateFieldFilter: memberListFilter.date_type === "all" ? "" : memberListFilter.date_type,
+          dateFieldFilterStart: memberListFilter.fromDate,
+          dateFieldFilterEnd: memberListFilter.toDate,
+          inputFieldFilter: memberListFilter.searchBy,
         });
         const res = await userAPI.getUserList({ ...params });
         if (!res) return;
@@ -135,7 +140,7 @@ const MemberList = () => {
         setTotalRestricted(restrictedCount || 0);
         dispatch(
           userActions.setMemberListFilter({
-            ...defaultFilter,
+            ...memberListFilter,
             page: currentPage,
             size: limit,
             total,
@@ -151,9 +156,7 @@ const MemberList = () => {
         setLoading(false);
       }
     })();
-  }, [
-    defaultFilter
-  ]);
+  }, [memberListFilter.page, memberListFilter.size, dispatch]);
 
   const TOTAL_TRANSACTION_COLUMNS: CustomTableColumnDef<TUserManagement>[] = [
     {
@@ -175,8 +178,8 @@ const MemberList = () => {
         return rowItem.userType === "general"
           ? "General"
           : rowItem.userType === "deleted"
-            ? "Deleted"
-            : "Restricted";
+          ? "Deleted"
+          : "Restricted";
       },
     },
     {
