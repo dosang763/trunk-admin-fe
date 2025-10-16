@@ -8,6 +8,7 @@ import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { TTabelName } from "./MemberDetailsComponent";
 import classNames from "classnames";
 import { PAYMENT_STATUS } from "@/app/utils/enum";
+import { formatIntBalance } from "@/app/utils/format";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -15,14 +16,17 @@ interface Props {
   memberDetail: IResponseQA;
 }
 
-const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscription, memberDetail }: Props) => {
+const PurchaseInfo = ({
+  handleClickView,
+  handleOpenConfirmCancelOrRefundSubscription,
+  memberDetail,
+}: Props) => {
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
   useEffect(() => {
     getLanguage();
   }, []);
-
 
   // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
@@ -129,8 +133,8 @@ const PurchaseInfo = ({ handleClickView, handleOpenConfirmCancelOrRefundSubscrip
     <div className="flex flex-col w-full">
       <div className="flex flex-row items-center justify-between">
         <div className="font-bold text-[#171717]/90 w-full text-[17px]">
-          Purchase Info ㅣ Total Purchases : {totalPurchases} / Total Purchase Amount :{" "}
-          {totalAmount.toLocaleString()} 원
+          Purchase Info ㅣ Total Purchases : {memberDetail.totalPaymentPurchase} / Total Purchase
+          Amount : {formatIntBalance(memberDetail.totalAmountKrwPurchase)} 원
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"
