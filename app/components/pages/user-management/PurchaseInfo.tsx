@@ -2,13 +2,13 @@ import { getNameByCodeLanguage } from "@/app/constants/constant";
 import useLanguage from "@/app/features/admin/useLanguage";
 import { IResponseQA, Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { useAppSelector } from "@/app/hooks/common";
+import { PAYMENT_STATUS } from "@/app/utils/enum";
+import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
+import classNames from "classnames";
 import { useEffect } from "react";
 import GridTable, { IGridColumn } from "../../commons/GridTable";
 import { TTabelName } from "./MemberDetailsComponent";
-import classNames from "classnames";
-import { PAYMENT_STATUS } from "@/app/utils/enum";
-import { formatIntBalance } from "@/app/utils/format";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -134,7 +134,7 @@ const PurchaseInfo = ({
       <div className="flex flex-row items-center justify-between">
         <div className="font-bold text-[#171717]/90 w-full text-[17px]">
           Purchase Info ㅣ Total Purchases : {memberDetail.totalPaymentPurchase} / Total Purchase
-          Amount : {formatIntBalance(memberDetail.totalAmountKrwPurchase)} 원
+          Amount : {formatIntBalance(memberDetail.totalAmountKrwPurchase, 0)} 원
         </div>
         <div
           className="shrink-0 hover:underline hover:cursor-pointer hover:font-semibold"

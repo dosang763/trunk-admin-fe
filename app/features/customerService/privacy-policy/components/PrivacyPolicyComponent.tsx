@@ -276,8 +276,8 @@ const PrivacyPolicyComponent = () => {
           handleChecked={handleChecked}
           showPagination
           loading={loading}
-          handleChangeItemPerPage={handleChangeItemPerPage}
           handleChangePage={handleChangePage}
+          handleChangeItemPerPage={handleChangeItemPerPage}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button

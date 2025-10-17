@@ -164,7 +164,7 @@ const PaymentTransactionTable = ({
   return (
     <div className="">
       <div>
-        Total : {formatIntBalance(total)} / {formatIntBalance(totalAmountKrw)}원
+        Total : {formatIntBalance(total)} / {formatIntBalance(totalAmountKrw, 0)}원
       </div>
       <Table
         columns={columns}

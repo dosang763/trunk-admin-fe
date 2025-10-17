@@ -268,13 +268,9 @@ const NotificationsUserTable = () => {
         columns={columnsUser}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={(value) => {
-          handleChangePage(value);
-        }}
+        handleChangePage={handleChangePage}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={(value) => {
-          handleChangeItemPerPage(value);
-        }}
+        handleChangeItemPerPage={handleChangeItemPerPage}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

@@ -122,11 +122,18 @@ const AuthorManagementComponent = () => {
         authorActions.setSearchFilter({
           ...searchFilter,
           isSearchAbsolute: false,
+          page: 1,
           limit: size,
         })
       );
       const transformFilter = transformSearchFilter();
-      dispatch(getAuthors({ ...transformFilter, limit: size }));
+      dispatch(
+        getAuthors({
+          ...transformFilter,
+          limit: size,
+          page: 1,
+        })
+      );
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
