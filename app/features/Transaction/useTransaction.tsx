@@ -119,9 +119,10 @@ const useTransaction = () => {
       updateFilter({ search: email as string });
       onHandleSearch({ ...paymentHistoryFilter, search: email as string });
     } else {
-      onHandleSearch(paymentHistoryFilter);
+      onHandleSearch({ ...paymentHistoryFilter, search: "" });
+      updateFilter({ search: "" });
     }
-  }, [dispatch, email, paymentHistoryFilter]);
+  }, [dispatch, email]);
 
   return {
     ...transactionState,
