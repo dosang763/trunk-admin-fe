@@ -1,16 +1,9 @@
-import { useAppDispatch } from "@/app/hooks/common";
 import DefaultHeader from "@/app/components/commons/DefaultHeader";
+import PaymentTransactionTable from "./PaymentTransactionTable";
 import SearchFilter from "./SearchFilter";
 import useTransaction from "./useTransaction";
-import PaymentTransactionTable from "./PaymentTransactionTable";
-import { useEffect } from "react";
-import { useRouter } from "next/router";
-import { initialStateTransaction, transactionActions } from "./transactionSlice";
 
 const PaymentHistory = () => {
-  const router = useRouter();
-  const dispatch = useAppDispatch();
-  const { email } = router.query;
   const {
     paymentHistoryFilter,
     updateFilter,
@@ -25,19 +18,6 @@ const PaymentHistory = () => {
     onHandleChangePerPage,
   } = useTransaction();
 
-  useEffect(() => {
-    dispatch(
-      transactionActions.setPaymentHistoryFilter({
-        ...initialStateTransaction.paymentHistoryFilter,
-      })
-    );
-    if (email) {
-      updateFilter({ search: email as string });
-      onHandleSearch({ ...initialStateTransaction.paymentHistoryFilter, search: email as string });
-    } else {
-      onHandleSearch(initialStateTransaction.paymentHistoryFilter);
-    };
-  }, [dispatch, email]);
   return (
     <>
       <DefaultHeader title="Admin > Transaction > Payment History" />

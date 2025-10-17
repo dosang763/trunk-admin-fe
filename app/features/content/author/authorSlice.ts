@@ -35,7 +35,7 @@ type AuthorState = {
   authorTotal: number;
 };
 
-const initialState: AuthorState = {
+export const initialStateAuthor: AuthorState = {
   searchFilter: {
     page: 1,
     limit: 10,
@@ -62,11 +62,11 @@ const _clearAuthor: CaseReducer<AuthorState> = (state) => {
 };
 
 const _resetState: CaseReducer<AuthorState> = (state) => {
-  state.searchFilter = initialState.searchFilter;
-  state.authors = initialState.authors;
-  state.author = initialState.author;
-  state.authorTotal = initialState.authorTotal;
-  state.authorEditLogs = initialState.authorEditLogs;
+  state.searchFilter = initialStateAuthor.searchFilter;
+  state.authors = initialStateAuthor.authors;
+  state.author = initialStateAuthor.author;
+  state.authorTotal = initialStateAuthor.authorTotal;
+  state.authorEditLogs = initialStateAuthor.authorEditLogs;
 };
 
 export const getAllAuthors = createAsyncThunk("content/getAllAuthors", (_, { rejectWithValue }) => {
@@ -148,7 +148,7 @@ export const createAuthor = createAsyncThunk(
 
 const authorSlice = createSlice({
   name: "author",
-  initialState,
+  initialState: initialStateAuthor,
   reducers: {
     setSearchFilter: _setSearchFilter,
     clearAuthor: _clearAuthor,

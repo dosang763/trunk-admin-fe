@@ -419,7 +419,12 @@ const ComicsManagementComponent = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(comicActions.setSearchFilter(initialStateComic.searchFilter));
+    dispatch(
+      comicActions.setSearchFilter({
+        ...initialStateComic.searchFilter,
+        limit: searchFilter.limit,
+      })
+    );
   }, []);
 
   useEffect(() => {
