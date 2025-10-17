@@ -3,7 +3,6 @@ import DatePicker2 from "@/app/components/commons/DatePicker2";
 import { HOURLY } from "@/app/constants/constant";
 import { useAppSelector } from "@/app/hooks/common";
 import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
-import { formattedNumberWithDecimal } from "@/app/utils/FormatNumber";
 import classNames from "classnames";
 import { sum } from "lodash";
 import moment from "moment";
@@ -235,7 +234,7 @@ const OverallStatisticsDaily = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -278,7 +277,7 @@ const OverallStatisticsDaily = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -338,7 +337,7 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -375,7 +374,7 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.cancelledAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -399,7 +398,7 @@ const OverallStatisticsDaily = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
   ];
@@ -426,8 +425,7 @@ const OverallStatisticsDaily = () => {
       }, //Verification Rate
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAttemptCount))), //Purchase Attempt
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseCount))), //Purchase
-      (data: IUserStats[]) =>
-        formattedNumberWithDecimal(sum(data.map((i) => i.firstPurchaseAmount)), 0), //Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAmount)), 0), //Amount
       (data: IUserStats[]) => {
         const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -435,8 +433,7 @@ const OverallStatisticsDaily = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseCount))), //Purchase
-      (data: IUserStats[]) =>
-        formattedNumberWithDecimal(sum(data.map((i) => i.rePurchaseAmount)), 0), //Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount)), 0), //Amount
       (data: IUserStats[]) => {
         const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -448,7 +445,7 @@ const OverallStatisticsDaily = () => {
           sum(data.map((i) => i.firstPurchaseCount)) + sum(data.map((i) => i.rePurchaseCount))
         ), //Purchase
       (data: IUserStats[]) =>
-        formattedNumberWithDecimal(
+        formatIntBalance(
           sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)),
           0
         ), //Amount
@@ -460,10 +457,9 @@ const OverallStatisticsDaily = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.cancelledCount))), //Cancelled Count
-      (data: IUserStats[]) =>
-        formattedNumberWithDecimal(sum(data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.refundCount))), //Refund Count
-      (data: IUserStats[]) => formattedNumberWithDecimal(sum(data.map((i) => i.refundAmount)), 0), //Refund Amount
+      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.refundAmount)), 0), //Refund Amount
     ];
   }, []);
   return (

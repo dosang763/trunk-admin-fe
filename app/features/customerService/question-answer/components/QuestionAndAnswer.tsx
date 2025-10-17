@@ -329,6 +329,14 @@ const QuestionAndAnswer = () => {
     };
   }, [dispatch]);
 
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("questionAnswerPageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: parseInt(savedPageSize), page: 1 });
+      fetchQuestionAndAnswer({ limit: parseInt(savedPageSize), page: 1 });
+    }
+  }, []);
+
   return (
     <div className="h-full pb-7">
       <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3 overflow-auto">

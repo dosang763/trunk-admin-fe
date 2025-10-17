@@ -1,12 +1,11 @@
 import { Button } from "@/app/components/bases/Button";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
 import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
-import { formattedNumberWithDecimal } from "@/app/utils/FormatNumber";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -191,7 +190,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -233,7 +232,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -293,7 +292,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -330,7 +329,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.cancelledAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -342,7 +341,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundCount;
-        return <>{formattedNumberWithDecimal(value)}</>;
+        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -354,7 +353,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundAmount;
-        return <>{formattedNumberWithDecimal(value, 0)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
   ];
@@ -385,7 +384,7 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) =>
         formatIntBalance(sum(...data.map((i) => i.firstPurchaseCount))),
       (data: IUserStatsMonthly[]) =>
-        formattedNumberWithDecimal(sum(...data.map((i) => i.firstPurchaseAmount)), 0),
+        formatIntBalance(sum(...data.map((i) => i.firstPurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -394,7 +393,7 @@ const OverallStatisticsMonthly = () => {
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
       (data: IUserStatsMonthly[]) =>
-        formattedNumberWithDecimal(sum(...data.map((i) => i.rePurchaseAmount)), 0),
+        formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -403,7 +402,7 @@ const OverallStatisticsMonthly = () => {
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
       (data: IUserStatsMonthly[]) =>
-        formattedNumberWithDecimal(sum(...data.map((i) => i.rePurchaseAmount)), 0),
+        formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -412,10 +411,9 @@ const OverallStatisticsMonthly = () => {
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.cancelledCount))), //Cancelled Count
       (data: IUserStatsMonthly[]) =>
-        formattedNumberWithDecimal(sum(...data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
+        formatIntBalance(sum(...data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.refundCount))), //Refund Count
-      (data: IUserStatsMonthly[]) =>
-        formattedNumberWithDecimal(sum(...data.map((i) => i.refundAmount)), 0), //Refund Amount
+      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.refundAmount)), 0), //Refund Amount
     ];
   }, []);
 

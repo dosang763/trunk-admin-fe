@@ -122,6 +122,7 @@ const AuthorManagementComponent = () => {
         authorActions.setSearchFilter({
           ...searchFilter,
           isSearchAbsolute: false,
+          page: 1,
           limit: size,
         })
       );
