@@ -240,27 +240,6 @@ const CookieSettingsComponent = () => {
     [fetchLegalList]
   );
 
-  const handleChangeItemPerPage = useCallback(
-    (size: number, page: number) => {
-      localStorage.setItem("cookieSettingsPageSize", size.toString());
-      fetchLegalList({
-        limit: size,
-        page: page,
-        type: LEGAL_TYPE.COOKIE_SETTINGS,
-      });
-    },
-    [fetchLegalList]
-  );
-  const handleChangePage = useCallback(
-    (page: number) => {
-      fetchLegalList({
-        page: page,
-        type: LEGAL_TYPE.COOKIE_SETTINGS,
-      });
-    },
-    [fetchLegalList]
-  );
-
   useEffect(() => {
     const savedPageSize = localStorage.getItem("cookieSettingsPageSize");
     if (savedPageSize) {
