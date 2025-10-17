@@ -10,7 +10,7 @@ import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
 import useDeleteAccount from "../useDeleteAccount";
 
-const DELETE_ACCOUNT_PAGE_SIZE_KEY = "delete_account_page_size";
+const DELETE_ACCOUNT_PAGE_SIZE_KEY = "delete_account_size";
 
 const DeleteAccountsComponent = () => {
   const router = useRouter();
