@@ -14,6 +14,7 @@ import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import Table, { IColumn } from "../../commons/Table";
 import SearchFilter from "./SearchFilter";
+import { initialStateAuthor } from "@/app/features/content/author/authorSlice";
 
 const AuthorManagementComponent = () => {
   const router = useRouter();
@@ -58,7 +59,14 @@ const AuthorManagementComponent = () => {
   }, []);
 
   useEffect(() => {
+    // Load size từ localStorage
+    const savedSize = localStorage.getItem("authorListPageSize");
+    const limit = savedSize ? parseInt(savedSize) : searchFilter.limit;
+
     const transformFilter = transformSearchFilter();
+
+    // Update limit từ localStorage
+    transformFilter.limit = limit;
 
     if (router.query.author) {
       dispatch(
@@ -67,12 +75,21 @@ const AuthorManagementComponent = () => {
           searchBy: SearchBy.AUTHOR,
           search: router.query.author as string,
           isSearchAbsolute: true,
+          limit,
         })
       );
 
       transformFilter.searchBy = SearchBy.AUTHOR;
       transformFilter.search = router.query.author as string;
       transformFilter.isSearchAbsolute = true;
+    } else {
+      // Set limit vào searchFilter ngay cả khi không có router.query.author
+      dispatch(
+        authorActions.setSearchFilter({
+          ...searchFilter,
+          limit,
+        })
+      );
     }
     dispatch(getAuthors(transformFilter));
   }, [router.query.author]);
@@ -192,6 +209,15 @@ const AuthorManagementComponent = () => {
     },
     [router]
   );
+
+  useEffect(() => {
+    dispatch(
+      authorActions.setSearchFilter({
+        ...initialStateAuthor.searchFilter,
+        limit: searchFilter.limit,
+      })
+    );
+  }, []);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">

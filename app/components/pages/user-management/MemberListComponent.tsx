@@ -31,6 +31,7 @@ const MemberList = () => {
   const [totalDeleted, setTotalDeleted] = useState<number>(0);
   const [totalRestricted, setTotalRestricted] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(false);
+  const [isFirstMount, setIsFirstMount] = useState<boolean>(true);
 
   const defaultFilter = initialStateUsers.memberListFilter;
 
@@ -43,6 +44,7 @@ const MemberList = () => {
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
+      localStorage.setItem("memberListPageSize", size.toString());
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, size, page }));
     },
     [dispatch, memberListFilter]
@@ -105,7 +107,71 @@ const MemberList = () => {
     );
   };
 
+  // Reset to default filter on mount and fetch data
   useEffect(() => {
+    (async () => {
+      try {
+        setLoading(true);
+        // Reset filter to default on component mount, but keep the size (limit) from localStorage
+        const savedSize = localStorage.getItem("memberListPageSize");
+        const size = savedSize ? parseInt(savedSize) : defaultFilter.size;
+        const resetFilter = { ...defaultFilter, size };
+        dispatch(userActions.setMemberListFilter(resetFilter));
+
+        const params = removeEmptyElementFromObj({
+          search: resetFilter.search,
+          page: resetFilter.page,
+          limit: resetFilter.size,
+
+          userType: resetFilter.user === "all" ? "" : resetFilter.user,
+          platform: resetFilter.platform === "all" ? "" : resetFilter.platform,
+          dateFieldFilter: resetFilter.date_type === "all" ? "" : resetFilter.date_type,
+          dateFieldFilterStart: resetFilter.fromDate,
+          dateFieldFilterEnd: resetFilter.toDate,
+          inputFieldFilter: resetFilter.searchBy,
+        });
+        const res = await userAPI.getUserList({ ...params });
+        if (!res) return;
+        const {
+          total,
+          totalPages,
+          currentPage,
+          limit,
+          data,
+          deletedCount,
+          restrictedCount,
+          generalCount,
+        } = res.data.data;
+        setUsers(data);
+        setTotal(total || 0);
+        setTotalGeneral(generalCount || 0);
+        setTotalDeleted(deletedCount || 0);
+        setTotalRestricted(restrictedCount || 0);
+        dispatch(
+          userActions.setMemberListFilter({
+            ...resetFilter,
+            page: currentPage,
+            size: limit,
+            total,
+            totalPage: totalPages,
+            deletedCount,
+            restrictedCount,
+            generalCount,
+          })
+        );
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+        setIsFirstMount(false); // Mark that first mount is complete
+      }
+    })();
+  }, []);
+
+  // Handle pagination changes (skip on first mount)
+  useEffect(() => {
+    if (isFirstMount) return; // Skip on first mount
+
     (async () => {
       try {
         setLoading(true);
@@ -156,7 +222,7 @@ const MemberList = () => {
         setLoading(false);
       }
     })();
-  }, [memberListFilter.page, memberListFilter.size, dispatch]);
+  }, [memberListFilter.size, memberListFilter.page, isFirstMount, dispatch]);
 
   const TOTAL_TRANSACTION_COLUMNS: CustomTableColumnDef<TUserManagement>[] = [
     {
