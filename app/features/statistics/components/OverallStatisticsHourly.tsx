@@ -197,7 +197,7 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -239,7 +239,7 @@ const OverallStatisticsHourly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -299,7 +299,7 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -336,7 +336,7 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.cancelledAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -360,7 +360,7 @@ const OverallStatisticsHourly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
   ];
@@ -388,7 +388,8 @@ const OverallStatisticsHourly = () => {
       (data: IUserStatsHourly[]) =>
         formatIntBalance(sum(data.map((i) => i.firstPurchaseAttemptCount))), //Purchase Attempt
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseCount))), //Purchase
-      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.firstPurchaseAmount))), //Amount
+      (data: IUserStatsHourly[]) =>
+        formatIntBalance(sum(data.map((i) => i.firstPurchaseAmount)), 0), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -396,7 +397,7 @@ const OverallStatisticsHourly = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseCount))), //Purchase
-      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount))), //Amount
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.rePurchaseAmount)), 0), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase = sum(data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(data.map((i) => i.newRegistrations));
@@ -409,7 +410,8 @@ const OverallStatisticsHourly = () => {
         ), //Purchase
       (data: IUserStatsHourly[]) =>
         formatIntBalance(
-          sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount))
+          sum(data.map((i) => i.firstPurchaseAmount)) + sum(data.map((i) => i.rePurchaseAmount)),
+          0
         ), //Amount
       (data: IUserStatsHourly[]) => {
         const totalPurchase =
@@ -419,9 +421,9 @@ const OverallStatisticsHourly = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.cancelledCount))), //Cancelled Count
-      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.cancelledAmount))), //Cancelled Amount
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
       (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.refundCount))), //Refund Count
-      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.refundAmount))), //Refund Amount
+      (data: IUserStatsHourly[]) => formatIntBalance(sum(data.map((i) => i.refundAmount)), 0), //Refund Amount
     ];
   }, []);
   useEffect(() => {
