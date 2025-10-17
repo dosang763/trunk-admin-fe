@@ -293,6 +293,7 @@ const QuestionAndAnswer = () => {
 
   const handleChangeSize = useCallback(
     (value: number | string) => {
+      localStorage.setItem("questionAnswerPageSize", value.toString());
       updateFilter({ limit: value as number, page: 1 });
       dispatch(adminQuestionAndAnswerActions.setCurrentSize(+value));
       fetchQuestionAndAnswer({ limit: value as number, page: 1 });
@@ -319,6 +320,14 @@ const QuestionAndAnswer = () => {
       dispatch(otherStatAsyncActions.fetchOtherStat());
     };
   }, [dispatch]);
+
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("questionAnswerPageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: parseInt(savedPageSize), page: 1 });
+      fetchQuestionAndAnswer({ limit: parseInt(savedPageSize), page: 1 });
+    }
+  }, []);
 
   return (
     <div className="h-full pb-7">

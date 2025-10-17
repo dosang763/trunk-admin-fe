@@ -16,7 +16,8 @@ import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
 const CookieSettingsComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { legalList, loading, fetchLegalList, deleteMultiLegal, updateStatusLegal } = useLegal();
+  const { legalList, loading, fetchLegalList, deleteMultiLegal, updateStatusLegal, legalFilter } =
+    useLegal();
   const { username } = useProfileUser();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
@@ -219,7 +220,36 @@ const CookieSettingsComponent = () => {
     [legalList]
   );
 
+  const handleChangeItemPerPage = useCallback(
+    (size: number, page: number) => {
+      localStorage.setItem("cookieSettingsPageSize", size.toString());
+      fetchLegalList({
+        limit: size,
+        page: page,
+        type: LEGAL_TYPE.COOKIE_SETTINGS,
+      });
+    },
+    [fetchLegalList]
+  );
+  const handleChangePage = useCallback(
+    (page: number) => {
+      fetchLegalList({
+        page: page,
+        type: LEGAL_TYPE.COOKIE_SETTINGS,
+      });
+    },
+    [fetchLegalList]
+  );
+
   useEffect(() => {
+    const savedPageSize = localStorage.getItem("cookieSettingsPageSize");
+    if (savedPageSize) {
+      fetchLegalList({
+        limit: Number(savedPageSize),
+        page: 1,
+        type: LEGAL_TYPE.COOKIE_SETTINGS,
+      });
+    }
     fetchLegalList({
       type: LEGAL_TYPE.COOKIE_SETTINGS,
     });
@@ -248,6 +278,8 @@ const CookieSettingsComponent = () => {
           handleChecked={handleChecked}
           showPagination
           loading={loading}
+          handleChangeItemPerPage={handleChangeItemPerPage}
+          handleChangePage={handleChangePage}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button

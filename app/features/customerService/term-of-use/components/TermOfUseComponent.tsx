@@ -103,6 +103,7 @@ const TermOfUseComponent = () => {
   );
   const handleChangeItemPerPage = useCallback(
     (limit: number) => {
+      localStorage.setItem("termOfUsePageSize", limit.toString());
       updateFilter({ limit, page: 1 });
       fetchLegalList({
         limit,
@@ -238,6 +239,15 @@ const TermOfUseComponent = () => {
     [legalList]
   );
   useEffect(() => {
+    const savedPageSize = localStorage.getItem("termOfUsePageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: Number(savedPageSize) });
+      fetchLegalList({
+        limit: Number(savedPageSize),
+        page: 1,
+        type: LEGAL_TYPE.TERM_OF_USE,
+      });
+    }
     fetchLegalList({
       type: LEGAL_TYPE.TERM_OF_USE,
     });
