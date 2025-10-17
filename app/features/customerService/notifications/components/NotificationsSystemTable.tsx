@@ -201,15 +201,51 @@ const NotificationsSystemTable = () => {
   //   }
   // }, [router.query, dispatch]);
 
+  const handleChangeItemPerPage = useCallback(
+    (value: number) => {
+      localStorage.setItem("notificationsSystemPageSize", value.toString());
+      updateFilters({ limit: value, page: 1 });
+      fetchNotifications({
+        limit: value,
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.SYSTEM,
+      });
+    },
+    [updateFilters, fetchNotifications]
+  );
+
+  const handleChangePage = useCallback(
+    (value: number) => {
+      updateFilters({ page: value });
+      fetchNotifications({
+        page: value,
+        notificationType: TYPE_NOTIFICATION.SYSTEM,
+      });
+    },
+    [updateFilters, fetchNotifications]
+  );
+
+  useEffect(() => {
+    const savedSize = localStorage.getItem("notificationsSystemPageSize");
+    if (savedSize) {
+      updateFilters({ limit: Number(savedSize) });
+      fetchNotifications({
+        limit: Number(savedSize),
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.SYSTEM,
+      });
+    }
+  }, []);
+
   return (
     <div className="col-span-1 border-t">
       <Table
         columns={columnsSystem}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={(value) => updateFilters({ page: value })}
+        handleChangePage={handleChangePage}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={(value) => updateFilters({ limit: value })}
+        handleChangeItemPerPage={handleChangeItemPerPage}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

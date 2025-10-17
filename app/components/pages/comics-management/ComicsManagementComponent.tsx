@@ -115,6 +115,7 @@ const ComicsManagementComponent = () => {
 
   const handleChangeSize = useCallback(
     (size: number) => {
+      localStorage.setItem("comicsManagementPageSize", size.toString());
       dispatch(
         comicActions.setSearchFilter({
           ...searchFilter,
@@ -123,21 +124,7 @@ const ComicsManagementComponent = () => {
         })
       );
       const transformFilter = transformSearchFilter();
-      if (searchFilter.status === undefined) {
-        dispatch(
-          getComics({
-            ...transformFilter,
-            limit: size,
-          })
-        );
-      } else {
-        dispatch(
-          getComics({
-            ...transformFilter,
-            limit: size,
-          })
-        );
-      }
+      dispatch(getComics({ ...transformFilter, limit: size }));
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
@@ -419,10 +406,15 @@ const ComicsManagementComponent = () => {
   }, [dispatch]);
 
   useEffect(() => {
+    const savedPageSize = localStorage.getItem("comicsManagementPageSize");
+    const limit = savedPageSize
+      ? parseInt(savedPageSize, 10)
+      : initialStateComic.searchFilter.limit;
+
     dispatch(
       comicActions.setSearchFilter({
         ...initialStateComic.searchFilter,
-        limit: searchFilter.limit,
+        limit: limit,
       })
     );
   }, []);

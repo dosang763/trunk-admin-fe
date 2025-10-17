@@ -219,7 +219,37 @@ const PrivacyPolicyComponent = () => {
     [legalList]
   );
 
+  const handleChangeItemPerPage = useCallback(
+    (size: number, page: number) => {
+      localStorage.setItem("privacyPolicyPageSize", size.toString());
+      fetchLegalList({
+        limit: size,
+        page: page,
+        type: LEGAL_TYPE.PRIVACY_POLICY,
+      });
+    },
+    [fetchLegalList]
+  );
+
+  const handleChangePage = useCallback(
+    (page: number) => {
+      fetchLegalList({
+        page: page,
+        type: LEGAL_TYPE.PRIVACY_POLICY,
+      });
+    },
+    [fetchLegalList]
+  );
+
   useEffect(() => {
+    const savedPageSize = localStorage.getItem("privacyPolicyPageSize");
+    if (savedPageSize) {
+      fetchLegalList({
+        limit: Number(savedPageSize),
+        page: 1,
+        type: LEGAL_TYPE.PRIVACY_POLICY,
+      });
+    }
     fetchLegalList({
       type: LEGAL_TYPE.PRIVACY_POLICY,
     });
@@ -248,6 +278,8 @@ const PrivacyPolicyComponent = () => {
           handleChecked={handleChecked}
           showPagination
           loading={loading}
+          handleChangePage={handleChangePage}
+          handleChangeItemPerPage={handleChangeItemPerPage}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button

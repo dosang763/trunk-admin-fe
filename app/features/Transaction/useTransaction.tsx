@@ -94,11 +94,20 @@ const useTransaction = () => {
 
   const onHandleChangePerPage = useCallback(
     (limit: number) => {
+      localStorage.setItem("paymentHistoryPageSize", limit.toString());
       updateFilter({ limit, page: 1 });
       onHandleSearch({ ...paymentHistoryFilter, limit, page: 1 });
     },
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
+
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("paymentHistoryPageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: Number(savedPageSize) });
+      onHandleSearch({ ...paymentHistoryFilter, limit: Number(savedPageSize) });
+    }
+  }, []);
 
   const onRemoveEmail = useCallback(() => {
     updateFilter({ search: "" });
