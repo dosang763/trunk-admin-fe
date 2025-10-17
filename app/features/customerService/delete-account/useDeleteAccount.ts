@@ -14,7 +14,7 @@ const useDeleteAccount = () => {
       fetchUserList({
         dateFieldFilter: "deletedAt",
         userType: "deleted",
-        inputFieldFilter: "email",
+        inputFieldFilter: "id",
         ...params,
       });
     },

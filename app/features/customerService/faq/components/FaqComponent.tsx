@@ -160,10 +160,28 @@ const FAQComponent = () => {
     fetchFaqList()
       .unwrap()
       .finally(() => setIsLoading(false));
+  }, [filters]);
+
+  useEffect(() => {
     return () => {
-      dispatch(faqActions.resetState());
+      // dispatch(faqActions.resetState());
     };
   }, [dispatch]);
+
+  const handleChangeItemPerPage = useCallback(
+    (size: number, page: number) => {
+      localStorage.setItem("faqPageSize", size.toString());
+      dispatch(faqActions.setFilter({ ...filters, page, limit: size }));
+    },
+    [dispatch, filters]
+  );
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("faqPageSize");
+    if (savedPageSize) {
+      updateFilters({ limit: Number(savedPageSize) });
+      fetchFaqList();
+    }
+  }, []);
 
   return (
     <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3 overflow-auto">
@@ -182,7 +200,7 @@ const FAQComponent = () => {
           displayIndexNumber={false}
           handleChangePage={(page) => updateFilters({ page })}
           filter={{ ...filters, size: filters.limit }}
-          handleChangeItemPerPage={(limit) => updateFilters({ limit: limit })}
+          handleChangeItemPerPage={handleChangeItemPerPage}
           isDisplayHeaderCenter
           handleChecked={handleChecked}
           listBtnCheckbox={["New post", "Delete"]}

@@ -293,12 +293,21 @@ const QuestionAndAnswer = () => {
 
   const handleChangeSize = useCallback(
     (value: number | string) => {
+      localStorage.setItem("questionAnswerPageSize", value.toString());
       updateFilter({ limit: value as number, page: 1 });
       dispatch(adminQuestionAndAnswerActions.setCurrentSize(+value));
       fetchQuestionAndAnswer({ limit: value as number, page: 1 });
     },
     [dispatch, updateFilter, fetchQuestionAndAnswer]
   );
+
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("questionAnswerPageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: parseInt(savedPageSize), page: 1 });
+      fetchQuestionAndAnswer({ limit: parseInt(savedPageSize), page: 1 });
+    }
+  }, []);
 
   const handleClearData = useCallback(() => {
     dispatch(

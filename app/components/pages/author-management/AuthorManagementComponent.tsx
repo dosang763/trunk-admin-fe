@@ -117,6 +117,7 @@ const AuthorManagementComponent = () => {
 
   const handleChangeSize = useCallback(
     (size: number) => {
+      localStorage.setItem("authorListPageSize", size.toString());
       dispatch(
         authorActions.setSearchFilter({
           ...searchFilter,
@@ -125,12 +126,7 @@ const AuthorManagementComponent = () => {
         })
       );
       const transformFilter = transformSearchFilter();
-      dispatch(
-        getAuthors({
-          ...transformFilter,
-          limit: size,
-        })
-      );
+      dispatch(getAuthors({ ...transformFilter, limit: size }));
     },
     [dispatch, searchFilter, transformSearchFilter]
   );
@@ -218,6 +214,18 @@ const AuthorManagementComponent = () => {
       })
     );
   }, []);
+
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("authorListPageSize");
+    if (savedPageSize) {
+      dispatch(
+        authorActions.setSearchFilter({
+          ...searchFilter,
+          limit: parseInt(savedPageSize),
+        })
+      );
+    }
+  }, [authors]);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_180px_1fr] h-full pb-7 px-9 mt-3 overflow-auto">

@@ -10,6 +10,8 @@ import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
 import useDeleteAccount from "../useDeleteAccount";
 
+const DELETE_ACCOUNT_PAGE_SIZE_KEY = "delete_account_page_size";
+
 const DeleteAccountsComponent = () => {
   const router = useRouter();
   const {
@@ -95,21 +97,22 @@ const DeleteAccountsComponent = () => {
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
+      localStorage.setItem(DELETE_ACCOUNT_PAGE_SIZE_KEY, size.toString());
       updateMemberListFilter({ size, page });
       fetchUserListByDeleteAccount({ limit: size, page });
     },
-    [fetchUserListByDeleteAccount, updateMemberListFilter]
+    [fetchUserListByDeleteAccount, updateMemberListFilter, DELETE_ACCOUNT_PAGE_SIZE_KEY]
   );
 
   useEffect(() => {
+    const savedSize = localStorage.getItem(DELETE_ACCOUNT_PAGE_SIZE_KEY);
+    if (savedSize) {
+      updateMemberListFilter({ size: Number(savedSize) });
+    }
+  }, []);
+  useEffect(() => {
     fetchUserListByDeleteAccount();
   }, []);
-
-  useEffect(() => {
-    return () => {
-      resetMemberListFilter();
-    };
-  }, [resetMemberListFilter]);
 
   return (
     <div className="h-full pb-7">

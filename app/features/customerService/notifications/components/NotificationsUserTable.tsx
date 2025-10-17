@@ -227,15 +227,54 @@ const NotificationsUserTable = () => {
     };
   }, [dispatch]);
 
+  const handleChangePage = useCallback(
+    (value: number) => {
+      updateFilters({ page: value });
+      fetchNotifications({
+        page: value,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
+    },
+    [updateFilters, fetchNotifications]
+  );
+
+  const handleChangeItemPerPage = useCallback(
+    (value: number) => {
+      localStorage.setItem("notificationsUserPageSize", value.toString());
+      updateFilters({ limit: value, page: 1 });
+      fetchNotifications({
+        limit: value,
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
+    },
+    [updateFilters, fetchNotifications]
+  );
+
+  useEffect(() => {
+    const savedSize = localStorage.getItem("notificationsUserPageSize");
+    if (savedSize) {
+      updateFilters({ limit: Number(savedSize) });
+      fetchNotifications({
+        limit: Number(savedSize),
+        page: 1,
+        notificationType: TYPE_NOTIFICATION.USER,
+      });
+    }
+  }, []);
   return (
     <div className="col-span-1 border-t">
       <Table
         columns={columnsUser}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={(value) => updateFilters({ page: value })}
+        handleChangePage={(value) => {
+          handleChangePage(value);
+        }}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={(value) => updateFilters({ limit: value })}
+        handleChangeItemPerPage={(value) => {
+          handleChangeItemPerPage(value);
+        }}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

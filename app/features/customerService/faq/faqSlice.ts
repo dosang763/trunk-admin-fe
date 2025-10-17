@@ -92,10 +92,12 @@ const updateFaqDetail = createAsyncThunk(
 );
 
 const _resetState: CaseReducer<TFaqState> = (state) => {
+  const currentLimit = state.filters.limit;
   state.listFaq = initialState.listFaq;
   state.loading = true;
   state.filters = {
     ...initialState.filters,
+    limit: currentLimit,
   };
 };
 
