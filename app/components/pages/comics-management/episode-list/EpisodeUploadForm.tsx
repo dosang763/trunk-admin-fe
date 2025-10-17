@@ -103,7 +103,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         })
       )
         .unwrap()
-        .finally(() => { });
+        .finally(() => {});
     }
     dispatch(comicAsyncActions.getNextEpisode(Number(comicId)));
   }, [comicId, dispatch]);
