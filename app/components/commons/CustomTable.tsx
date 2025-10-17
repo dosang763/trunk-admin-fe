@@ -60,6 +60,7 @@ type CustomTableProps<TData> = {
   customClassTable?: string;
   rowEndDecorator?: (((data: TData[], index: number) => React.ReactNode) | null)[];
   classNameRoot?: string;
+  rowEndDecoratorClassName?: string;
 };
 
 const CustomTable = <TData,>({
@@ -76,6 +77,7 @@ const CustomTable = <TData,>({
   customClassTable,
   rowEndDecorator,
   classNameRoot,
+  rowEndDecoratorClassName,
 }: CustomTableProps<TData>) => {
   const [indexHovered, setIndexHovered] = useState<number>(-1);
   const isRowExist = useMemo(() => rows.length !== 0, [rows]);
@@ -144,14 +146,14 @@ const CustomTable = <TData,>({
                     return col.field ? (
                       <td
                         key={i}
-                        align={col.bodyAlign || "left"}
+                        align={col.bodyAlign || "center"}
                         style={{
                           backgroundColor: i === indexHovered && hoverLineTable ? "#f5f5f5" : "",
                         }}
                         onMouseEnter={() => setIndexHovered(i)}
                         onMouseLeave={() => setIndexHovered(-1)}
                         className={classNames(
-                          "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0",
+                          "font-primary min-w-[80px] px-1.5 py-1 border border-t-0 border-l-0",
                           col.isStickyHeader && "sticky left-0 z-[4] bg-white",
                           // ele.Date === "Total" && "bg-[#fff] h-[33px] border-t-[1px]",
                           // index === 0 && "bg-[#fff] z-[1]",
@@ -187,7 +189,8 @@ const CustomTable = <TData,>({
                     key={colIndex}
                     className={classNames(
                       "font-primary min-w-[80px] px-1.5 py-1 border text-center border-t-0 border-l-0",
-                      colIndex === 0 && "sticky left-0 z-[4] bg-white"
+                      colIndex === 0 && "sticky left-0 z-[4] bg-white",
+                      rowEndDecoratorClassName
                     )}
                   >
                     {rowEndDecorator[colIndex]?.(rows, colIndex)}

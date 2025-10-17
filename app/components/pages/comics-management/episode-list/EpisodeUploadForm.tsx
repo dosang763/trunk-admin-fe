@@ -43,7 +43,7 @@ const defaultValues: EpisodeForm = {
 
 const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   const router = useRouter();
-  const { comicId } = router.query;
+  const { comicId, title } = router.query;
   const dispatch = useAppDispatch();
   const { nextEpisode, episodes, episodeFilter } = useAppSelector((state) => state.comic);
 
@@ -132,9 +132,9 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode) {
-      reset({ ...defaultValues, episodeNumber: currentNextEpisode });
+      reset({ ...defaultValues, episodeNumber: currentNextEpisode, title: title?.toString() });
     }
-  }, [currentNextEpisode, episode]);
+  }, [currentNextEpisode, episode, title]);
 
   const rows = [
     <FormGrid.Column

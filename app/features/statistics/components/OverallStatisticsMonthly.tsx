@@ -6,6 +6,7 @@ import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
 import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
+import { formattedNumberWithDecimal } from "@/app/utils/FormatNumber";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -38,7 +39,7 @@ const OverallStatisticsMonthly = () => {
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
-      bodyAlign: "right",
+      bodyAlign: "center",
       isStickyHeader: true,
     },
     {
@@ -190,7 +191,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value, 0)}</>;
       },
     },
     {
@@ -232,7 +233,7 @@ const OverallStatisticsMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value, 0)}</>;
       },
     },
     {
@@ -292,7 +293,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value, 0)}</>;
       },
     },
     {
@@ -329,7 +330,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.cancelledAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value, 0)}</>;
       },
     },
     {
@@ -341,7 +342,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundCount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value)}</>;
       },
     },
     {
@@ -353,7 +354,7 @@ const OverallStatisticsMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = rowItem.refundAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formattedNumberWithDecimal(value, 0)}</>;
       },
     },
   ];
@@ -384,7 +385,7 @@ const OverallStatisticsMonthly = () => {
       (data: IUserStatsMonthly[]) =>
         formatIntBalance(sum(...data.map((i) => i.firstPurchaseCount))),
       (data: IUserStatsMonthly[]) =>
-        formatIntBalance(sum(...data.map((i) => i.firstPurchaseAmount))),
+        formattedNumberWithDecimal(sum(...data.map((i) => i.firstPurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.firstPurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -392,7 +393,8 @@ const OverallStatisticsMonthly = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
-      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
+      (data: IUserStatsMonthly[]) =>
+        formattedNumberWithDecimal(sum(...data.map((i) => i.rePurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -400,7 +402,8 @@ const OverallStatisticsMonthly = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseCount))),
-      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.rePurchaseAmount))),
+      (data: IUserStatsMonthly[]) =>
+        formattedNumberWithDecimal(sum(...data.map((i) => i.rePurchaseAmount)), 0),
       (data: IUserStatsMonthly[]) => {
         const totalPurchase = sum(...data.map((i) => i.rePurchaseCount));
         const totalRegister = sum(...data.map((i) => i.newRegistrations));
@@ -408,9 +411,11 @@ const OverallStatisticsMonthly = () => {
         return `${formatPercentage(rate)}%`;
       }, //Purchase Rate
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.cancelledCount))), //Cancelled Count
-      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.cancelledAmount))), //Cancelled Amount
+      (data: IUserStatsMonthly[]) =>
+        formattedNumberWithDecimal(sum(...data.map((i) => i.cancelledAmount)), 0), //Cancelled Amount
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.refundCount))), //Refund Count
-      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.refundAmount))), //Refund Amount
+      (data: IUserStatsMonthly[]) =>
+        formattedNumberWithDecimal(sum(...data.map((i) => i.refundAmount)), 0), //Refund Amount
     ];
   }, []);
 
@@ -453,6 +458,7 @@ const OverallStatisticsMonthly = () => {
           hoverLineTable
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
+          rowEndDecoratorClassName="first:text-center text-right"
         />
       </div>
     </>

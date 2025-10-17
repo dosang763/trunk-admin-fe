@@ -109,9 +109,18 @@ const EpisodeListComponent = () => {
     },
     [dispatch]
   );
-  const handleNavigateToUploadEpisode = useCallback(() => {
-    router.push(`/contents/comics-management/${comicId}/episode-list/upload`);
-  }, [comicId, router]);
+
+  const handleNavigateToUploadEpisode = useCallback(
+    (title: string) => {
+      router.push(
+        `/contents/comics-management/${comicId}/episode-list/upload${
+          title ? `?title=${title}` : ""
+        }`
+      );
+    },
+    [comicId, router]
+  );
+
   const handleNavigateToEditEpisode = useCallback(
     (episodeId: number) => {
       router.push(`/contents/comics-management/${comicId}/episode-list/${episodeId}`);
@@ -272,7 +281,7 @@ const EpisodeListComponent = () => {
           )}
           <Button
             className="btn btn-md btn-green-primary ml-auto"
-            onClick={handleNavigateToUploadEpisode}
+            onClick={() => handleNavigateToUploadEpisode(episodes[0]?.title || "")}
           >
             Upload Episode
           </Button>
