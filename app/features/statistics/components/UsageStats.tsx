@@ -46,7 +46,7 @@ const UsageStats = () => {
       colSpan: 1,
       rowSpan: 3,
       lineRow: 1,
-      bodyAlign: "right",
+      bodyAlign: "center",
       isStickyHeader: true,
       format(value) {
         return (
@@ -254,6 +254,7 @@ const UsageStats = () => {
           rows={usageStatList.map((i, index) => ({ ...i, id: index }))}
           rowEndDecorator={renderTotal()}
           hoverLineTable
+          rowEndDecoratorClassName="first:text-center text-right"
         />
       </div>
     </>
