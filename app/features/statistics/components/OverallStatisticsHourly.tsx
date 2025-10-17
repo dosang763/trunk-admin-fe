@@ -53,7 +53,7 @@ const OverallStatisticsHourly = () => {
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
-      bodyAlign: "right",
+      bodyAlign: "center",
       isStickyHeader: true,
       render(rowItem) {
         return <>{`${rowItem.hour}~${rowItem.hour + 1}`}</>;
@@ -480,6 +480,7 @@ const OverallStatisticsHourly = () => {
           hoverLineTable
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
+          rowEndDecoratorClassName="first:text-center text-right"
         />
       </div>
     </>

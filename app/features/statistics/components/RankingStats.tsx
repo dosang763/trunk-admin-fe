@@ -26,7 +26,7 @@ const RankingStats = () => {
     {
       field: "title",
       headerName: "Rank",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render() {
         return <></>;
       },
@@ -34,12 +34,12 @@ const RankingStats = () => {
     {
       field: "title",
       headerName: "Title",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "title",
       headerName: "Release Date",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render() {
         return <></>;
       },
@@ -47,7 +47,7 @@ const RankingStats = () => {
     {
       field: "type",
       headerName: "Type",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render(rowItem) {
         return <>{comicsType.find((i) => i.value === rowItem.type)?.label}</>;
       },
@@ -55,7 +55,7 @@ const RankingStats = () => {
     {
       field: "title",
       headerName: "Day",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render() {
         return <></>;
       },
@@ -63,17 +63,17 @@ const RankingStats = () => {
     {
       field: "episodes",
       headerName: "Episodes",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "author",
       headerName: "Author",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "series",
       headerName: "Series",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render(rowItem) {
         return <>{seriesOption.find((i) => i.value === rowItem.series)?.label}</>;
       },
@@ -81,12 +81,12 @@ const RankingStats = () => {
     {
       field: "genre",
       headerName: "Genre",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "title",
       headerName: "Exclusivity",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render() {
         return <></>;
       },
@@ -94,22 +94,22 @@ const RankingStats = () => {
     {
       field: "freeEpisodeRead",
       headerName: "Free Episodes Read",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "paidEpisodeRead",
       headerName: "Paid Episodes Read",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "totalEpisodeRead",
       headerName: "Total Episodes Read",
-      bodyAlign: "right",
+      bodyAlign: "center",
     },
     {
       field: "title",
       headerName: "Details",
-      bodyAlign: "right",
+      bodyAlign: "center",
       render(rowItem) {
         return (
           <Button
