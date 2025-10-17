@@ -155,16 +155,6 @@ const FAQComponent = () => {
     dispatch(faqActions.resetDeleting());
   }, [dispatch, bDeleting]);
 
-  useEffect(() => {
-    setIsLoading(true);
-    fetchFaqList()
-      .unwrap()
-      .finally(() => setIsLoading(false));
-    return () => {
-      dispatch(faqActions.resetState());
-    };
-  }, [dispatch]);
-
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
       localStorage.setItem("faqPageSize", size.toString());
@@ -172,13 +162,31 @@ const FAQComponent = () => {
     },
     [dispatch, filters]
   );
+  const handleChangePage = useCallback(
+    (page: number) => {
+      dispatch(faqActions.setFilter({ ...filters, page }));
+    },
+    [dispatch, filters]
+  );
   useEffect(() => {
     const savedPageSize = localStorage.getItem("faqPageSize");
     if (savedPageSize) {
       updateFilters({ limit: Number(savedPageSize) });
-      fetchFaqList();
     }
   }, []);
+
+  useEffect(() => {
+    setIsLoading(true);
+    fetchFaqList()
+      .unwrap()
+      .finally(() => setIsLoading(false));
+  }, [filters]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(faqActions.resetState());
+    };
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3 overflow-auto">
@@ -195,7 +203,7 @@ const FAQComponent = () => {
           columns={column}
           data={listFaq}
           displayIndexNumber={false}
-          handleChangePage={(page) => updateFilters({ page })}
+          handleChangePage={handleChangePage}
           filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
           isDisplayHeaderCenter
