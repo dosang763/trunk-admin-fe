@@ -8,6 +8,8 @@ import Link from "next/link";
 import { IPaymentHistoryFilterParams } from "./transactionSlice";
 import { IPaymentData } from "./types";
 import { formatIntBalance } from "@/app/utils/format";
+import { PAYMENT_STATUS } from "@/app/utils/enum";
+import classNames from "classnames";
 
 interface PaymentTransactionTableProps {
   loading: boolean;
@@ -131,11 +133,16 @@ const PaymentTransactionTable = ({
       render(value) {
         if (!value) return "";
         const renderStatus = (status: string) => {
-          if (status === "cancelled") {
-            return <span className="text-[#FF0000] capitalize">{status}</span>;
-          } else {
-            return <span className="capitalize">{status}</span>;
-          }
+          return (
+            <span
+              className={classNames("capitalize text-black", {
+                "!text-[#FF0000]": status === PAYMENT_STATUS.CANCELLED,
+                "!text-blue-900": status === PAYMENT_STATUS.REFUNDED,
+              })}
+            >
+              {status}
+            </span>
+          );
         };
         return renderStatus(value as string);
       },
