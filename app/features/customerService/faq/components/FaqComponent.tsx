@@ -197,12 +197,13 @@ const FAQComponent = () => {
 
       <div className="row-span-2 border-t pt-4">
         <Table
+          displayTotal
           displayCheckbox
-          displayIndexNumberWithoutFilter={true}
+          // displayIndexNumberWithoutFilter={false}
           isRevertIndexNumber={true}
           columns={column}
           data={listFaq}
-          displayIndexNumber={false}
+          displayIndexNumber={true}
           handleChangePage={handleChangePage}
           filter={{ ...filters, size: filters.limit }}
           handleChangeItemPerPage={handleChangeItemPerPage}
