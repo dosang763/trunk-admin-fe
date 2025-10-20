@@ -107,6 +107,24 @@ const SubscriptionTable = ({
       },
     },
     {
+      title: "Pre-Discount Price",
+      dataIndex: "originalPrice",
+      render: (value, item) => {
+        return item?.action === "add" ? (
+          <Input
+            value={value as string}
+            onChange={(e) => {
+              if (item?.id) onHandleChangeValue(item?.id, Number(e.target.value), "originalPrice");
+            }}
+            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
+        ) : (
+          <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
+        );
+      },
+    },
+    {
       title: "Usage Period (Month)",
       dataIndex: "duration",
       render: (value, item) => {
@@ -133,6 +151,35 @@ const SubscriptionTable = ({
             value={value as string}
             onChange={(e) => {
               if (item?.id) onHandleChangeValue(item?.id, e.target.value, "price");
+            }}
+            inputMode="decimal"
+            onKeyPress={(e) => {
+              const isNumber = /[0-9]/.test(e.key);
+              const isDot = e.key === ".";
+              const value = e.currentTarget.value;
+              const alreadyHasDot = value.includes(".");
+              const isDotAtStart = value === "";
+              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
+                e.preventDefault();
+              }
+            }}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
+        ) : (
+          formatSmartNumber(value as string)
+        );
+      },
+    },
+    {
+      title: `Price(${currency.toUpperCase()}) / Month`,
+      dataIndex: "pricePerDuration",
+      render: (value, item) => {
+        return item?.action === "add" ? (
+          <Input
+            value={value as string}
+            onChange={(e) => {
+              if (item?.id)
+                onHandleChangeValue(item?.id, Number(e.target.value), "pricePerDuration");
             }}
             inputMode="decimal"
             onKeyPress={(e) => {
@@ -208,6 +255,8 @@ const SubscriptionTable = ({
           description: item?.description,
           price: item?.price,
           duration: item?.duration,
+          originalPrice: item?.originalPrice,
+          pricePerDuration: item?.pricePerDuration,
         });
         return (
           <>
@@ -251,7 +300,6 @@ const SubscriptionTable = ({
         duration: 1,
         currency,
         status: STATUS.INACTIVE,
-        discountPrice: 0,
         isPopular: false,
         subheader: "",
         createdAt: "",
@@ -260,6 +308,8 @@ const SubscriptionTable = ({
         action: "add",
         language: languageCode,
         languageId: languageId,
+        originalPrice: "",
+        pricePerDuration: "",
       })
     );
   };
@@ -325,8 +375,9 @@ const SubscriptionTable = ({
                 duration: Number(i.duration),
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
-                discountPrice: i.discountPrice,
                 languageId: i.languageId,
+                originalPrice: Number(i.originalPrice),
+                pricePerDuration: Number(i.pricePerDuration),
               })
             ).unwrap()
           );
@@ -345,9 +396,10 @@ const SubscriptionTable = ({
                 duration: Number(i.duration) ?? undefined,
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
-                discountPrice: i.discountPrice,
                 languageId: i.languageId,
                 isPopular: i.isPopular,
+                originalPrice: Number(i.originalPrice),
+                pricePerDuration: Number(i.pricePerDuration),
               })
             ).unwrap()
           );
