@@ -160,21 +160,21 @@ const AuthorManagementComponent = () => {
       width: "50px",
       render: (_, item) => <>{formatSmartNumber(item?.totalViewPurchases || 0)}</>,
     },
-    {
-      title: "Revenue",
-      width: "150px",
-      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
-    },
-    {
-      title: "Author Earnings",
-      width: "150px",
-      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
-    },
-    {
-      title: "Payment Completed Amount",
-      width: "150px",
-      render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
-    },
+    // {
+    //   title: "Revenue",
+    //   width: "150px",
+    //   render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
+    // },
+    // {
+    //   title: "Author Earnings",
+    //   width: "150px",
+    //   render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
+    // },
+    // {
+    //   title: "Payment Completed Amount",
+    //   width: "150px",
+    //   render: (_, item) => <>{formatSmartNumber(0)} KRW</>,
+    // },
     {
       title: "Edit",
       width: "100px",
