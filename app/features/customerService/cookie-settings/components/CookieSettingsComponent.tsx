@@ -16,8 +16,16 @@ import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
 const CookieSettingsComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { legalList, loading, fetchLegalList, deleteMultiLegal, updateStatusLegal, legalFilter } =
-    useLegal();
+  const {
+    legalList,
+    loading,
+    fetchLegalList,
+    deleteMultiLegal,
+    updateStatusLegal,
+    legalFilter,
+    legalFilterPage,
+    updateFilter,
+  } = useLegal();
   const { username } = useProfileUser();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
@@ -221,11 +229,12 @@ const CookieSettingsComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (size: number, page: number) => {
-      localStorage.setItem("cookieSettingsPageSize", size.toString());
+    (limit: number) => {
+      localStorage.setItem("privacyPolicyPageSize", limit.toString());
+      updateFilter({ limit, page: 1 });
       fetchLegalList({
-        limit: size,
-        page: page,
+        limit,
+        page: 1,
         type: LEGAL_TYPE.COOKIE_SETTINGS,
       });
     },
@@ -233,8 +242,9 @@ const CookieSettingsComponent = () => {
   );
   const handleChangePage = useCallback(
     (page: number) => {
+      updateFilter({ page });
       fetchLegalList({
-        page: page,
+        page,
         type: LEGAL_TYPE.COOKIE_SETTINGS,
       });
     },
@@ -249,16 +259,17 @@ const CookieSettingsComponent = () => {
         page: 1,
         type: LEGAL_TYPE.COOKIE_SETTINGS,
       });
+    } else {
+      fetchLegalList({
+        type: LEGAL_TYPE.COOKIE_SETTINGS,
+      });
     }
-    fetchLegalList({
-      type: LEGAL_TYPE.COOKIE_SETTINGS,
-    });
   }, []);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
-        Admin {">"} Custemer Service {">"} Cookie Settings
+        Admin {">"} Customer Service {">"} Cookie Settings
       </div>
       <div className="relative flex flex-col border-t gap-5 pl-6 pt-3">
         <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">Cookie Settings</p>
@@ -280,6 +291,12 @@ const CookieSettingsComponent = () => {
           loading={loading}
           handleChangeItemPerPage={handleChangeItemPerPage}
           handleChangePage={handleChangePage}
+          filter={{
+            page: legalFilter.page,
+            size: legalFilter.limit,
+            total: legalFilterPage.total,
+            totalPage: legalFilterPage.totalPages,
+          }}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button

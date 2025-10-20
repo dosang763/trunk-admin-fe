@@ -16,7 +16,17 @@ import { LEGAL_TYPE, STATUS } from "@/app/utils/enum";
 const PrivacyPolicyComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const { legalList, loading, fetchLegalList, deleteMultiLegal, updateStatusLegal } = useLegal();
+  const {
+    legalList,
+    loading,
+    fetchLegalList,
+    deleteMultiLegal,
+    updateStatusLegal,
+    updateFilter,
+    legalFilter,
+    legalFilterPage,
+  } = useLegal();
+
   const { username } = useProfileUser();
   const [listActiveCheckbox, setListActiveCheckbox] = useState<number[]>([]);
 
@@ -220,21 +230,22 @@ const PrivacyPolicyComponent = () => {
   );
 
   const handleChangeItemPerPage = useCallback(
-    (size: number, page: number) => {
-      localStorage.setItem("privacyPolicyPageSize", size.toString());
+    (limit: number) => {
+      localStorage.setItem("privacyPolicyPageSize", limit.toString());
+      updateFilter({ limit, page: 1 });
       fetchLegalList({
-        limit: size,
-        page: page,
+        limit,
+        page: 1,
         type: LEGAL_TYPE.PRIVACY_POLICY,
       });
     },
     [fetchLegalList]
   );
-
   const handleChangePage = useCallback(
     (page: number) => {
+      updateFilter({ page });
       fetchLegalList({
-        page: page,
+        page,
         type: LEGAL_TYPE.PRIVACY_POLICY,
       });
     },
@@ -249,16 +260,17 @@ const PrivacyPolicyComponent = () => {
         page: 1,
         type: LEGAL_TYPE.PRIVACY_POLICY,
       });
+    } else {
+      fetchLegalList({
+        type: LEGAL_TYPE.PRIVACY_POLICY,
+      });
     }
-    fetchLegalList({
-      type: LEGAL_TYPE.PRIVACY_POLICY,
-    });
   }, []);
 
   return (
     <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
-        Admin {">"} Custemer Service {">"} Privacy Policy
+        Admin {">"} Customer Service {">"} Privacy Policy
       </div>
       <div className="relative flex flex-col border-t gap-5 pl-6 pt-3">
         <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">Privacy Policy</p>
@@ -280,6 +292,12 @@ const PrivacyPolicyComponent = () => {
           loading={loading}
           handleChangePage={handleChangePage}
           handleChangeItemPerPage={handleChangeItemPerPage}
+          filter={{
+            page: legalFilter.page,
+            size: legalFilter.limit,
+            total: legalFilterPage.total,
+            totalPage: legalFilterPage.totalPages,
+          }}
         />
         <div className="flex flex-row justify-start items-center gap-3">
           <Button
