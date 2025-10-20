@@ -39,6 +39,7 @@ const _filterDefault: ComicFilter = {
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
+  isMainBanner: true,
 };
 
 export default function ModalSearchComics({
@@ -142,7 +143,7 @@ export default function ModalSearchComics({
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${item?.imagePc})` }}
+          style={{ backgroundImage: `url(${item?.mainBanner})` }}
         ></div>
       ),
     },
