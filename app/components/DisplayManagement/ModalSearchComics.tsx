@@ -39,7 +39,7 @@ const _filterDefault: ComicFilter = {
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
-  isMainBanner: true, 
+  isMainBanner: true,
 };
 
 export default function ModalSearchComics({
@@ -120,7 +120,6 @@ export default function ModalSearchComics({
           ? searchFilterDraft.search
           : undefined,
       author: searchFilterDraft.searchBy === "author" ? searchFilterDraft.search : undefined,
-      isMainBanner: searchFilterDraft.isMainBanner !== undefined ? searchFilterDraft.isMainBanner : undefined,
     };
     setSearchFilter((preV) => ({ ...preV, ...transformFilter }));
   }, [searchFilter, setSearchFilter, searchFilterDraft]);
