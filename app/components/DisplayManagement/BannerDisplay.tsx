@@ -73,7 +73,6 @@ export const BannerDisplay = () => {
   const handleRemove: ComicsItemProps["onRemove"] = (item) => {
     setComics((arr) => arr.filter((i) => i.id !== item.id));
   };
-  console.log(comics, "comics");
 
   return (
     <>

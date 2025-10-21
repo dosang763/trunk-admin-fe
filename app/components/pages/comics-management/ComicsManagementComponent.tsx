@@ -202,7 +202,9 @@ const ComicsManagementComponent = () => {
     {
       title: "Language",
       dataIndex: "settingLanguage.language",
-      width: "150px",
+      width: "70px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[7px]",
       render(_, item) {
         if (!item?.settingLanguage?.language) return "";
         return (
@@ -215,7 +217,8 @@ const ComicsManagementComponent = () => {
     {
       title: "Adult / Non-adult",
       dataIndex: "isAdult",
-      width: "150px",
+      width: "130px",
+      customHeaderTable: "!px-[10px]",
       render(_, item) {
         if (!item) return "";
         return <span className="capitalize">{item.isAdult ? "Adult" : "Non-adult"}</span>;
@@ -223,6 +226,7 @@ const ComicsManagementComponent = () => {
     },
     {
       title: "Image",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
@@ -243,6 +247,7 @@ const ComicsManagementComponent = () => {
       title: "Title",
       dataIndex: "title",
       width: "150px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <div className="line-clamp-2 text-ellipsis">{shortenString(item?.title || "", 40)}</div>
       ),
@@ -250,13 +255,16 @@ const ComicsManagementComponent = () => {
     {
       title: "Registered Date",
       dataIndex: "createdAt",
-      width: "160px",
+      width: "130px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[7px]",
       render: (_, item) => <>{moment(item?.createdAt).format("YYYY.MM.DD HH:mm")}</>,
     },
     {
       title: "Release Date",
       dataIndex: "expectedReleaseDate",
-      width: "160px",
+      width: "140px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <>
           {item?.expectedReleaseDate
@@ -268,7 +276,9 @@ const ComicsManagementComponent = () => {
     {
       title: "Description",
       dataIndex: "description",
-      width: "180px",
+      width: "100px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
       render: (_, item) => (
         <div className="line-clamp-2 text-ellipsis">{item?.description || "-"}</div>
       ),
@@ -276,18 +286,25 @@ const ComicsManagementComponent = () => {
     {
       title: "Author",
       dataIndex: "author.name",
-      width: "150px",
+      width: "50px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
     },
     {
       title: "Genre",
       dataIndex: "contentGenres",
-      width: "150px",
+      width: "50px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
+
       render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre?.name).join(", ") || "-"}</>,
     },
     {
       title: "Classification",
       dataIndex: "settingClassification.setting.value",
       width: "150px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
       render: (_, item) => (
         <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
       ),
@@ -296,14 +313,18 @@ const ComicsManagementComponent = () => {
       title: "Day",
       dataIndex: "settingDate.setting.value",
       width: "100px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
       render: (_, item) => <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>,
     },
     {
       title: "Episode",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => <>{item?.episodeCount || 0}</>,
     },
     {
       title: "Views",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => <>{item?.totalViewEpisode || 0}</>,
     },
     // {
@@ -312,17 +333,20 @@ const ComicsManagementComponent = () => {
     // },
     {
       title: "Likes Count",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => <>{item?.likeCount || 0}</>,
     },
     {
       title: "Author Payment Format",
       dataIndex: "paymentFormat",
       width: "150px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => <>0 KRW</>,
     },
     {
       title: "Episode List",
       width: "100px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <Button
           className="btn btn-md btn-third w-full"
@@ -335,6 +359,7 @@ const ComicsManagementComponent = () => {
     {
       title: "Edit",
       width: "100px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <Button
           className="btn btn-md btn-third w-full"
@@ -347,6 +372,7 @@ const ComicsManagementComponent = () => {
     {
       title: "Status",
       width: "100px",
+      customHeaderTable: "!px-[10px]",
       render: (_, item) => (
         <Button
           className={cn(
@@ -475,6 +501,7 @@ const ComicsManagementComponent = () => {
             isDisplayHeaderCenter={true}
             customDisplayData="text-center"
             isRevertIndexNumber={true}
+            customClassForNoTh="px-0"
           />
         </div>
       </div>
