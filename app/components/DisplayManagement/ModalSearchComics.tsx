@@ -16,6 +16,8 @@ import { Input } from "../bases/Input";
 import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
+import { adultOptions } from "../pages/comics-management/helper";
+import { ADULT_STATUS } from "@/app/utils/enum";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -120,6 +122,12 @@ export default function ModalSearchComics({
           ? searchFilterDraft.search
           : undefined,
       author: searchFilterDraft.searchBy === "author" ? searchFilterDraft.search : undefined,
+      isAdult:
+        searchFilterDraft.isAdult === ADULT_STATUS.TRUE
+          ? true
+          : searchFilterDraft.isAdult === ADULT_STATUS.FALSE
+          ? false
+          : undefined,
     };
     setSearchFilter((preV) => ({ ...preV, ...transformFilter }));
   }, [searchFilter, setSearchFilter, searchFilterDraft]);
@@ -262,6 +270,13 @@ export default function ModalSearchComics({
         <div className="flex items-center gap-4 mt-4">
           <div className="text-sm w-1/12">Search</div>
           <div className="flex gap-2">
+            <SelectBox
+              defaultValue={searchFilterDraft.isAdult || 1}
+              options={adultOptions}
+              onChange={(value) => setSearchFilterDraft((f) => ({ ...f, isAdult: value as any }))}
+              customClassName="text-[14px] w-[200px]"
+              placeholder="Adult / Non-adult"
+            />
             <SelectBox
               defaultValue={searchFilterDraft.genre}
               options={genreOptions}
