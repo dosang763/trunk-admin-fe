@@ -44,7 +44,10 @@ const AdminList = () => {
 
   const [filters, setFilters] = useState({
     page: 1,
-    size: DEFAULT_PAGE_LIMIT,
+    size: (() => {
+      const savedPageSize = localStorage.getItem("adminListPageSize");
+      return savedPageSize ? parseInt(savedPageSize, 10) : DEFAULT_PAGE_LIMIT;
+    })(),
     total: 0,
   });
   const [timeStampFetch, setTimeStampFetch] = useState<number>();
@@ -215,6 +218,7 @@ const AdminList = () => {
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
+      localStorage.setItem("adminListPageSize", size.toString());
       setFilters((prevFilter) => {
         return {
           ...prevFilter,
@@ -260,6 +264,20 @@ const AdminList = () => {
     },
     [router]
   );
+
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("adminListPageSize");
+    if (savedPageSize) {
+      const pageSize = parseInt(savedPageSize, 10);
+      if (pageSize !== filters.size) {
+        setFilters((prevFilter) => ({
+          ...prevFilter,
+          size: pageSize,
+          page: 1,
+        }));
+      }
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {

@@ -32,7 +32,6 @@ export type ISubscriptionManagementState = {
   currency: string;
   status: STATUS;
   isPopular: boolean;
-  discountPrice: number;
   action?: "init" | "add" | "edit" | "delete" | "registered";
 
   createdAt: string;
@@ -43,6 +42,8 @@ export type ISubscriptionManagementState = {
   subscriptions?: Subscription[];
   language?: string;
   languageId?: number;
+  originalPrice?: number | string;
+  pricePerDuration?: number | string;
 };
 
 export interface Subscription {
@@ -74,6 +75,8 @@ export type IAddSubscriptionRequest = {
   discountRate?: number;
   language?: string;
   languageId?: number;
+  originalPrice?: number;
+  pricePerDuration?: number;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {

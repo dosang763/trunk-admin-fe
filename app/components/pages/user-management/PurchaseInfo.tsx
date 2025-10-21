@@ -111,8 +111,10 @@ const PurchaseInfo = ({
         if (!value) return "";
         return (
           <span
-            className={classNames("capitalize", {
+            className={classNames("capitalize text-black", {
               "cursor-pointer": item?.status === PAYMENT_STATUS.SUCCESS,
+              "!text-[#FF0000]": item?.status === PAYMENT_STATUS.CANCELLED,
+              "!text-blue-900": item?.status === PAYMENT_STATUS.REFUNDED,
             })}
             onClick={() => {
               if (item?.status === PAYMENT_STATUS.SUCCESS) {

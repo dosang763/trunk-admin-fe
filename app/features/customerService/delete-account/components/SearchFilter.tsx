@@ -61,7 +61,7 @@ const SearchFilter = () => {
       page: 1,
       dateFieldFilter: "deletedAt",
       userType: "deleted",
-      inputFieldFilter: "email",
+      inputFieldFilter: "id",
     });
   }, [fetchUserList, handleChangeFilters]);
 
@@ -73,7 +73,7 @@ const SearchFilter = () => {
           limit: 20,
           dateFieldFilter: "deletedAt",
           userType: "deleted",
-          inputFieldFilter: "email",
+          inputFieldFilter: "id",
           email: text,
         });
 

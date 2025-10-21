@@ -166,7 +166,7 @@ const TermOfUseForm = ({ dataForm, onSubmit }: TermOfUseFormProps) => {
     <>
       <div className="grid grid-cols-none grid-rows-[80px_100px_1fr] h-full pb-7 px-9 mt-3">
         <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
-          Admin {">"} Custemer Service {">"} Term of Use {">"} Registration
+          Admin {">"} Customer Service {">"} Term of Use {">"} Registration
         </div>
         <div className="relative flex flex-col border-t gap-5 pl-6 pt-3">
           <p className="font-bold text-[#171717]/90 w-full text-[18px] underline">Term of Use</p>
