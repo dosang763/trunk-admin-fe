@@ -281,7 +281,7 @@ const EpisodeListComponent = () => {
           )}
           <Button
             className="btn btn-md btn-green-primary ml-auto"
-            onClick={() => handleNavigateToUploadEpisode(episodes[0]?.title || "")}
+            onClick={() => handleNavigateToUploadEpisode(comic?.firstEpisode?.title || "")}
           >
             Upload Episode
           </Button>
