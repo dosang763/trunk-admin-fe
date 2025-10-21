@@ -137,7 +137,7 @@ const PaymentTransactionTable = ({
             <span
               className={classNames("capitalize text-black", {
                 "!text-[#FF0000]": status === PAYMENT_STATUS.CANCELLED,
-                "!text-blue-900": status === PAYMENT_STATUS.REFUNDED,
+                "!text-blue-500": status === PAYMENT_STATUS.REFUNDED,
               })}
             >
               {status}
