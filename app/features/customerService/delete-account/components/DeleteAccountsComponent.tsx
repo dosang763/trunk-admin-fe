@@ -35,16 +35,16 @@ const DeleteAccountsComponent = () => {
         return formatDate(String(text), "YYYY-MM-DD HH:mm:ss");
       },
     },
-    {
-      title: "Comment",
-      dataIndex: "comment",
-      sortable: false,
-      customClassTd: "text-center",
-      customWrapper: "flex justify-center",
-      render: (text, item) => {
-        return <AppTextWithTooltip text={"-"}>{"-"}</AppTextWithTooltip>;
-      },
-    },
+    // {
+    //   title: "Comment",
+    //   dataIndex: "comment",
+    //   sortable: false,
+    //   customClassTd: "text-center",
+    //   customWrapper: "flex justify-center",
+    //   render: (text, item) => {
+    //     return <AppTextWithTooltip text={"-"}>{"-"}</AppTextWithTooltip>;
+    //   },
+    // },
     {
       title: "ID",
       dataIndex: "email",
