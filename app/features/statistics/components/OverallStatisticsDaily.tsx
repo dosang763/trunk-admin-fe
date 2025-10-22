@@ -406,7 +406,8 @@ const OverallStatisticsDaily = () => {
     return [
       () => <div>Total</div>,
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => Number(i.viewCount)))),
-      (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.activeUsers))),
+      // (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.activeUsers))),
+      () => "-",
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.loginCount))),
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.newRegistrations))),
       (data: IUserStats[]) => {
