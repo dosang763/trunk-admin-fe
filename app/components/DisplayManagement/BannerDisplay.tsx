@@ -1,3 +1,4 @@
+import { DISPLAY_TYPE, TAB_DISPLAY_MANAGEMENT } from "@/app/utils/enum";
 import {
   closestCenter,
   DndContext,
@@ -9,7 +10,14 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { arrayMove, rectSortingStrategy, SortableContext } from "@dnd-kit/sortable";
-import { Dispatch, PropsWithChildren, SetStateAction, useEffect, useState } from "react";
+import {
+  Dispatch,
+  PropsWithChildren,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { WebtoonComicsService } from "../../API/WebtoonComicsService";
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
@@ -20,9 +28,8 @@ import { ComicsItemProps } from "../commons/ComicItem";
 import ConfigurationSection from "../commons/ConfigurationSection";
 import { DnDGridSortableBanner } from "./DnD";
 import { NoData } from "./NoData";
-import { DISPLAY_TYPE } from "@/app/utils/enum";
 
-export const BannerDisplay = () => {
+export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT }) => {
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
@@ -74,6 +81,16 @@ export const BannerDisplay = () => {
     setComics((arr) => arr.filter((i) => i.id !== item.id));
   };
 
+  const dataBanner = useCallback(() => {
+    if (activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT) {
+      return comics.filter((i) => !i.content.isAdult);
+    } else if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
+      return comics.filter((i) => i.content.isAdult);
+    }
+
+    return comics;
+  }, [comics, activeTab]);
+
   return (
     <>
       <ConfigurationSection
@@ -91,6 +108,10 @@ export const BannerDisplay = () => {
                   modalSliceActions.addToQueue({
                     type: "popup/search-comics",
                     idsSelected: comics.map((i) => i.content.id),
+                    filterDefault: {
+                      isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
+                      isMainBanner: true,
+                    },
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
@@ -106,7 +127,7 @@ export const BannerDisplay = () => {
           className: "bg-[#f2f2f2]",
         }}
       >
-        <BoxOrder items={comics} swapItem={setComics} onRemove={handleRemove} />
+        <BoxOrder items={dataBanner()} swapItem={setComics} onRemove={handleRemove} />
       </ConfigurationSection>
     </>
   );

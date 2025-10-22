@@ -17,9 +17,9 @@ import { IComicsDisplay } from "../../shared/types/comics";
 import ConfigurationSection from "../commons/ConfigurationSection";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
-import { DISPLAY_TYPE } from "@/app/utils/enum";
+import { DISPLAY_TYPE, TAB_DISPLAY_MANAGEMENT } from "@/app/utils/enum";
 
-export const PopularDisplay = () => {
+export const PopularDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT }) => {
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);

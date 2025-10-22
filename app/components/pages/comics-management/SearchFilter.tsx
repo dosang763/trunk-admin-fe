@@ -68,7 +68,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             placeholder="Language"
           />
           <SelectBox
-            defaultValue={filter.isAdult || ""}
+            defaultValue={Number(filter.isAdult) || ""}
             options={adultOptions}
             onChange={(value) => onChangeFilters?.(value, "isAdult")}
             customClassName="text-[14px] w-[200px]"

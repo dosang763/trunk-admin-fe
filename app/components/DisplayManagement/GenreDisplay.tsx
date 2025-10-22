@@ -39,6 +39,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Input } from "../bases/Input";
 import { DnDGridSortable } from "./DnD";
 import { NoData } from "./NoData";
+import { TAB_DISPLAY_MANAGEMENT } from "@/app/utils/enum";
 
 const autoFill = (arr: IComicsDisplay[]) => {
   return Array(5)
@@ -70,6 +71,7 @@ interface GenreItemProps {
   onSwapItem: (id: number, newArr: IComicsDisplay[]) => void;
   onRemoveComics: (item: IComicsDisplay, idGenre: number) => void;
   onAddComics: (item: IComicsDisplay, idGenre: number) => void;
+  activeTab: TAB_DISPLAY_MANAGEMENT;
 }
 
 const GenreItem = memo(
@@ -82,6 +84,7 @@ const GenreItem = memo(
     onSwapItem,
     onRemoveComics,
     onAddComics,
+    activeTab,
   }: GenreItemProps) => {
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
       id: section.id,
@@ -125,7 +128,26 @@ const GenreItem = memo(
       [section.id, onAddComics]
     );
 
-    const displayItems = section.displays || autoFill(section.contents || []);
+    const displayItemsActiveTab = useCallback(
+      (items?: IComicsDisplay[]) => {
+        if (!items) return [];
+
+        const filteredItems = items.filter((i) => i.itemNew !== true);
+
+        if (activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT) {
+          return filteredItems.filter((i) => !i.isAdult) as IComicsDisplay[];
+        } else if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
+          return filteredItems.filter((i) => i.isAdult) as IComicsDisplay[];
+        }
+
+        return filteredItems as IComicsDisplay[];
+      },
+      [activeTab]
+    );
+
+    const displayItems =
+      autoFill(displayItemsActiveTab(section.displays) || []) ||
+      autoFill(displayItemsActiveTab(section.contents) || []);
 
     return (
       <div ref={setNodeRef} style={style} {...attributes} className="mb-4">
@@ -183,7 +205,7 @@ const GenreItem = memo(
 
 GenreItem.displayName = "GenreItem";
 
-export const GenreDisplay = () => {
+export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT }) => {
   const dispatch = useAppDispatch();
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -422,24 +444,26 @@ export const GenreDisplay = () => {
       const section = state.sections.find((s) => s.id === idGenre);
       if (!section) return;
 
-      // console.log(idGenre);
-
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/search-comics",
           idsSelected: (section.displays || []).filter((i) => !i.itemNew).map((i) => i.id),
-          filterDefault: { genre: undefined },
+          filterDefault: {
+            isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
+            isMainBanner: true,
+            genre: undefined,
+          },
           onActionHandler: (data: IComicsDisplay[]) => {
             const currentItems = section.displays || [];
             const existingItems = currentItems.filter((i) => !i.itemNew);
             updateSection(idGenre, {
-              displays: autoFill([...existingItems, ...data]),
+              displays: [...existingItems, ...data],
             });
           },
         })
       );
     },
-    [state.sections, dispatch, updateSection]
+    [state.sections, dispatch, updateSection, activeTab]
   );
 
   const handleRemoveComics = useCallback(
@@ -537,6 +561,7 @@ export const GenreDisplay = () => {
                   onSwapItem={handleSwapItem}
                   onRemoveComics={handleRemoveComics}
                   onAddComics={handleAddComics}
+                  activeTab={activeTab}
                 />
               ))}
             </SortableContext>

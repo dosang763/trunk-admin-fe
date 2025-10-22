@@ -36,6 +36,7 @@ export interface Content {
   expectedReleaseDate: string;
   status: string;
   mainBanner: string;
+  isAdult: boolean;
 }
 
 export interface Genre {

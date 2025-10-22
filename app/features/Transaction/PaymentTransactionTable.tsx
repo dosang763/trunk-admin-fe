@@ -71,9 +71,10 @@ const PaymentTransactionTable = ({
         return (
           <div className="flex flex-row items-center gap-2">
             <div
-              className={
+              className={classNames(
+                "flex-shrink-0",
                 listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.class
-              }
+              )}
             >
               {listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.icon}
             </div>
