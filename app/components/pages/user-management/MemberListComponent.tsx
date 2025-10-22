@@ -278,7 +278,7 @@ const MemberList = () => {
       render(rowItem) {
         return (
           <div className="flex flex-row items-center gap-[5px]">
-            <div className={listLoginSNS.find((ele) => ele.type === rowItem.loginType)?.class}>
+            <div className={listLoginSNS.find((ele) => ele.type === rowItem.signUpMethod)?.class}>
               {listLoginSNS.find((ele) => ele.type === rowItem.signUpMethod)?.icon}
             </div>
             <div>{rowItem.email}</div>

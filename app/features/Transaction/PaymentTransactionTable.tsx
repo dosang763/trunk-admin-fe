@@ -70,7 +70,13 @@ const PaymentTransactionTable = ({
       render(_, rowItem) {
         return (
           <div className="flex flex-row items-center gap-2">
-            <div>{listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.icon}</div>
+            <div
+              className={
+                listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.class
+              }
+            >
+              {listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.icon}
+            </div>
             <AppTextWithTooltip text={rowItem?.paymentId}>{rowItem?.paymentId}</AppTextWithTooltip>
           </div>
         );
