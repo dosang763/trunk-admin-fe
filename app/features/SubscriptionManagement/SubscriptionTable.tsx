@@ -114,9 +114,19 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, Number(e.target.value), "originalPrice");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "originalPrice");
             }}
-            onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            inputMode="decimal"
+            onKeyPress={(e) => {
+              const isNumber = /[0-9]/.test(e.key);
+              const isDot = e.key === ".";
+              const value = e.currentTarget.value;
+              const alreadyHasDot = value.includes(".");
+              const isDotAtStart = value === "";
+              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
+                e.preventDefault();
+              }
+            }}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
@@ -138,6 +148,24 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
+          // <Input
+          //   value={value as string}
+          //   onChange={(e) => {
+          //     if (item?.id) onHandleChangeValue(item?.id, e.target.value, "duration");
+          //   }}
+          //   inputMode="decimal"
+          //   onKeyPress={(e) => {
+          //     const isNumber = /[0-9]/.test(e.key);
+          //     const isDot = e.key === ".";
+          //     const value = e.currentTarget.value;
+          //     const alreadyHasDot = value.includes(".");
+          //     const isDotAtStart = value === "";
+          //     if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
+          //       e.preventDefault();
+          //     }
+          //   }}
+          //   className="border-2 h-[36px] px-2 min-w-0 w-full"
+          // />
           <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
         );
       },
@@ -178,8 +206,7 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id)
-                onHandleChangeValue(item?.id, Number(e.target.value), "pricePerDuration");
+              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "pricePerDuration");
             }}
             inputMode="decimal"
             onKeyPress={(e) => {
