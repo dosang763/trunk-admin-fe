@@ -126,3 +126,8 @@ export enum EUserLoginWithSocial {
   APPLE = "apple",
   NORMAL = "normal",
 }
+
+export enum TAB_DISPLAY_MANAGEMENT {
+  ADULT = "adult",
+  NON_ADULT = "non-Adult",
+}

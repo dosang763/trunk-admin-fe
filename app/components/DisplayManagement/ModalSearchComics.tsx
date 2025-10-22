@@ -41,7 +41,7 @@ const _filterDefault: ComicFilter = {
   searchBy: "title",
   isComicRelease: true,
   genre: undefined,
-  isMainBanner: true,
+  isMainBanner: false,
 };
 
 export default function ModalSearchComics({
@@ -61,11 +61,18 @@ export default function ModalSearchComics({
   const [searchFilter, setSearchFilter] = useState<ComicFilter>({
     ..._filterDefault,
     ...filterDefault,
+    isAdult:
+      filterDefault.isAdult === ADULT_STATUS.TRUE
+        ? true
+        : filterDefault.isAdult === ADULT_STATUS.FALSE
+        ? false
+        : undefined,
   });
   const [searchFilterDraft, setSearchFilterDraft] = useState<ComicFilter>({
     ..._filterDefault,
     ...filterDefault,
   });
+
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -95,7 +102,9 @@ export default function ModalSearchComics({
         imageMobile: v.imageMobile,
         title: v.title,
         mainBanner: v.mainBanner,
+        isAdult: v.isAdult,
       },
+      isAdult: v.isAdult,
       genre: { name: v.title },
     }));
     onSave?.(mappedData);
@@ -235,29 +244,32 @@ export default function ModalSearchComics({
     setSearchFilter((f) => ({ ...f, page: 1, limit: size }));
   }, []);
 
-  const searchComics = useCallback((searchFilter: ComicFilter) => {
-    setLoading(true);
+  const searchComics = useCallback(
+    (searchFilter: ComicFilter) => {
+      setLoading(true);
 
-    const res = comicApi
-      .getComics(searchFilter as any)
-      .then((response) => {
-        setComics(response.data.data.contents);
-        setComicTotal(response.data.data.total);
-      })
-      .catch(() => {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "System error!",
-            description: "",
-            type: "danger",
-          })
-        );
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-    return res;
-  }, []);
+      const res = comicApi
+        .getComics(searchFilter as any)
+        .then((response) => {
+          setComics(response.data.data.contents);
+          setComicTotal(response.data.data.total);
+        })
+        .catch(() => {
+          dispatch(
+            toastMessageActions.addToastMessage({
+              title: "System error!",
+              description: "",
+              type: "danger",
+            })
+          );
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+      return res;
+    },
+    [searchFilter]
+  );
 
   useEffect(() => {
     searchComics(searchFilter);
@@ -271,11 +283,12 @@ export default function ModalSearchComics({
           <div className="text-sm w-1/12">Search</div>
           <div className="flex gap-2">
             <SelectBox
-              defaultValue={searchFilterDraft.isAdult || 1}
+              defaultValue={Number(filterDefault.isAdult) || 1}
               options={adultOptions}
               onChange={(value) => setSearchFilterDraft((f) => ({ ...f, isAdult: value as any }))}
-              customClassName="text-[14px] w-[200px]"
+              customClassName="text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"
               placeholder="Adult / Non-adult"
+              disabled
             />
             <SelectBox
               defaultValue={searchFilterDraft.genre}

@@ -73,7 +73,7 @@ export type ComicFilter = {
   search?: string;
   isSearchAbsolute?: boolean;
   isComicRelease?: boolean;
-  isAdult?: number | undefined;
+  isAdult?: number | undefined | boolean;
   isMainBanner?: boolean;
 };
 

@@ -217,6 +217,7 @@ class Modal implements IModal {
     this._qaId = initializeObject.qaId;
     // For: Display management
     this._idsSelected = initializeObject.idsSelected;
+    this._filterDefault = initializeObject.filterDefault;
     this._disableButtonConfirm = initializeObject.disableButtonConfirm;
     this._disableButtonCancel = initializeObject.disableButtonCancel;
   }
