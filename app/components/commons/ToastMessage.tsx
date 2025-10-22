@@ -6,7 +6,10 @@ const ToastMessage = () => {
   const { toastList } = useAppSelector((state) => state.toastMessage);
 
   return (
-    <div className="fixed box-border transition-transform duration-500 ease-in-out top-5 right-3 flex flex-col-reverse justify-end z-50">
+    <div
+      className="fixed box-border transition-transform duration-500 ease-in-out top-5 right-3 flex flex-col-reverse justify-end"
+      style={{ zIndex: 100 }}
+    >
       {toastList.map((toast) => {
         return (
           <div key={toast.id}>
