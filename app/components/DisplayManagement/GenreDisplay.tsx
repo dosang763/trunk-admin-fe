@@ -450,7 +450,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
           idsSelected: (section.displays || []).filter((i) => !i.itemNew).map((i) => i.id),
           filterDefault: {
             isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
-            isMainBanner: true,
+            isMainBanner: false,
             genre: undefined,
           },
           onActionHandler: (data: IComicsDisplay[]) => {
