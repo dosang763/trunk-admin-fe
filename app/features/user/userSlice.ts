@@ -449,6 +449,7 @@ export const initialStateUsers: UserState = {
     recentPaymentMethod: "",
     recentPayment: null,
     totalAmountKrwPurchase: 0,
+    signUpMethod: "",
   },
   nftHistory: [],
   nftHistoryFilter: {

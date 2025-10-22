@@ -18,6 +18,7 @@ import {
 } from "../questionAndAnswerSlice";
 import useQuestionAndAnswer from "../useQuestionAndAnswer";
 import SearchFilters from "./SearchFilters";
+import { EUserLoginWithSocial } from "@/app/utils/enum";
 
 const QuestionAndAnswer = () => {
   const {
@@ -220,13 +221,13 @@ const QuestionAndAnswer = () => {
       customClassTd: "text-center",
       render: (user: any) => {
         if (!user) return "-";
+        const socialData = listLoginSNS.find((ele) => ele.type === user?.signUpMethod);
+        const isFacebook = user?.signUpMethod === EUserLoginWithSocial.FACEBOOK;
         return (
-          <div className="flex flex-row items-center gap-2">
-            <div className="w-[27px] h-[27px]">
-              {user?.social && (
-                <div className={listLoginSNS.find((ele) => ele.type === user?.social?.type)?.class}>
-                  {listLoginSNS.find((ele) => ele.type === user?.social?.type)?.icon}
-                </div>
+          <div className="flex flex-row items-center justify-center gap-[2px]">
+            <div className="w-[27px] h-[27px] flex-shrink-0 flex justify-center items-center">
+              {user?.signUpMethod && (
+                <div>{listLoginSNS.find((ele) => ele.type === user?.signUpMethod)?.icon}</div>
               )}
             </div>
             {/* <Tooltip

@@ -48,6 +48,7 @@ export interface IResponseQA {
   safeModeAvailable?: boolean;
   recentPayment: IRecentPayment | null;
   totalAmountKrwPurchase: number;
+  signUpMethod: string;
 }
 
 export interface LatestSession {

@@ -13,7 +13,7 @@ export const listLoginSNS: TIconSocial[] = [
     type: EUserLoginWithSocial.GOOGLE,
     icon: <GoogleIcon className="w-[18px] h-[15px]" />,
     class:
-      "bg-white border-[1px] border-[#0000001A] w-[27px] h-[27px] flex justify-center items-center rounded-[50%]",
+      "bg-white border-[1px] border-[#0000001A] w-[27px] h-[27px] flex justify-center items-center rounded-[50%] {classNames}",
   },
   {
     type: EUserLoginWithSocial.FACEBOOK,
