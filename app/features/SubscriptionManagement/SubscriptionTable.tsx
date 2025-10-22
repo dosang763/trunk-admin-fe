@@ -93,16 +93,7 @@ const SubscriptionTable = ({
         ) : !value ? (
           "-"
         ) : (
-          <div className="text-center">
-            {`${value}%`}
-            <br />(
-            {formatSmartNumber(
-              calcOriginalPrice(Number(item?.price) || 0, Number(item?.discountRate) || 0).toFixed(
-                2
-              )
-            )}
-            )
-          </div>
+          <div className="text-center">{`${value}%`}</div>
         );
       },
     },
