@@ -107,8 +107,18 @@ export default function ModalSearchComics({
       isAdult: v.isAdult,
       genre: { name: v.title },
     }));
-    onSave?.(mappedData);
-    dispatch(modalSliceActions.shiftFromQueue());
+    if (mappedData.length > 5) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Maximum selection exceeded",
+          description: "You can only select up to 5 items",
+          type: "danger",
+        })
+      );
+    } else {
+      onSave?.(mappedData);
+      dispatch(modalSliceActions.shiftFromQueue());
+    }
   }, [comicsSelected, dispatch, onSave]);
 
   const handleOnClickCancelButton = useCallback(() => {
