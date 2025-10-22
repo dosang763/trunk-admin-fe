@@ -46,6 +46,7 @@ export interface IFromOrToUser {
   id: number | string;
   email: string;
   socialId: string;
+  signUpMethod: string;
 }
 
 type TResponse = {
@@ -110,6 +111,7 @@ export type TUserManagement = {
   lastActiveTime: string;
 
   initialRef: null | string;
+  signUpMethod: string;
 };
 export interface IActiveSanction {
   id: number;

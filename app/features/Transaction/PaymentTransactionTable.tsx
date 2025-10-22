@@ -10,6 +10,7 @@ import { IPaymentData } from "./types";
 import { formatIntBalance } from "@/app/utils/format";
 import { PAYMENT_STATUS } from "@/app/utils/enum";
 import classNames from "classnames";
+import { listLoginSNS } from "@/app/constants/social";
 
 interface PaymentTransactionTableProps {
   loading: boolean;
@@ -43,7 +44,7 @@ const PaymentTransactionTable = ({
       dataIndex: "purchaseType",
       render(value) {
         if (!value) return "";
-        return <span className="capitalize">{value}</span>;
+        return <span className="capitalize">{value as string}</span>;
       },
     },
     {
@@ -51,7 +52,7 @@ const PaymentTransactionTable = ({
       dataIndex: "productType",
       render(value) {
         if (!value) return "";
-        return <span className="capitalize">{value}</span>;
+        return <span className="capitalize">{value as string}</span>;
       },
     },
     {
@@ -69,6 +70,13 @@ const PaymentTransactionTable = ({
       render(_, rowItem) {
         return (
           <div className="flex flex-row items-center gap-2">
+            <div
+              className={
+                listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.class
+              }
+            >
+              {listLoginSNS.find((ele) => ele.type === rowItem?.user?.signUpMethod)?.icon}
+            </div>
             <AppTextWithTooltip text={rowItem?.paymentId}>{rowItem?.paymentId}</AppTextWithTooltip>
           </div>
         );
@@ -103,7 +111,7 @@ const PaymentTransactionTable = ({
       dataIndex: "paymentType",
       render(value) {
         if (!value) return "";
-        return <span className="capitalize">{value}</span>;
+        return <span className="capitalize">{value as string}</span>;
       },
     },
     {

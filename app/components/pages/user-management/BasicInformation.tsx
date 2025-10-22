@@ -4,6 +4,8 @@ import { useAppSelector } from "@/app/hooks/common";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 import { PaymentMethodDisplayName, PayPalPayMethodDisplayName } from "@/app/utils/enum";
+import { listLoginSNS } from "@/app/constants/social";
+import classNames from "classnames";
 
 interface BasicInformationProps {
   memberDetail: IResponseQA;
@@ -29,7 +31,15 @@ const BasicInformation = ({
           </div>
           <div className="flex flex-col items-center justify-center">
             <>{memberDetail?.id} /</>
-            <div className="w-full flex items-center justify-center gap-2 px-3">
+            <div className="w-full flex items-center justify-center gap-[5px] px-3">
+              <div
+                className={classNames(
+                  listLoginSNS.find((ele) => ele.type === memberDetail.signUpMethod)?.class +
+                    " w-[27px] h-[27px] flex justify-center items-center flex-shrink-0"
+                )}
+              >
+                {listLoginSNS.find((ele) => ele.type === memberDetail.signUpMethod)?.icon}
+              </div>
               <AppTextWithTooltip text={memberDetail?.email as string}>
                 <span className="text-sky-600 underline">{memberDetail?.email as string}</span>
               </AppTextWithTooltip>

@@ -28,6 +28,35 @@ export interface IPaymentData {
   providerOrderId: string;
   paymentStatus: string;
   userId: number;
+  user: UserPayment;
+}
+
+export interface UserPayment {
+  id: number;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: null;
+  email: string;
+  password: string;
+  status: string;
+  forgotPasswordToken: null;
+  forgotPasswordTokenExpiresAt: null;
+  signUpIp: string;
+  signUpMethod: string;
+  verificationIp: null;
+  verifiedAt: Date;
+  platform: string;
+  initialRef: string;
+  ref: string;
+  gender: string;
+  agreeUseInfomation: boolean;
+  agreeUseInfomationAt: null;
+  isMatureContent: boolean;
+  isAdultVerified: boolean;
+  countAdultVerified: number;
+  language: string;
+  safeModeAvailable: boolean;
+  lastLoginTime: number;
 }
 
 export type TPaymentHistoryListReturn = IResponseData<IPaymentHistory>;
