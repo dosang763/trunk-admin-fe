@@ -153,6 +153,7 @@ export type TModalData = {
   // For: Display management
   idsSelected?: number[];
   filterDefault?: Partial<ComicFilter>;
+  maxItems?: number;
   cssButtonConfirm?: string;
   cssButtonCancel?: string;
   disableButtonConfirm?: boolean;
@@ -187,6 +188,7 @@ class Modal implements IModal {
   // For: Display management
   protected _idsSelected?: number[];
   protected _filterDefault?: Partial<ComicFilter>;
+  protected _maxItems?: number;
   protected _disableButtonConfirm?: boolean;
   protected _disableButtonCancel?: boolean;
 
@@ -218,6 +220,7 @@ class Modal implements IModal {
     // For: Display management
     this._idsSelected = initializeObject.idsSelected;
     this._filterDefault = initializeObject.filterDefault;
+    this._maxItems = initializeObject.maxItems;
     this._disableButtonConfirm = initializeObject.disableButtonConfirm;
     this._disableButtonCancel = initializeObject.disableButtonCancel;
   }
@@ -535,6 +538,7 @@ class Modal implements IModal {
           container,
           idsSelected: this._idsSelected ?? [],
           filterDefault: this._filterDefault ?? {},
+          maxItems: this._maxItems,
           onSave: this._onActionHandler,
         });
       }
