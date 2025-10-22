@@ -107,11 +107,12 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                 dispatch(
                   modalSliceActions.addToQueue({
                     type: "popup/search-comics",
-                    idsSelected: comics.map((i) => i.content.id),
+                    idsSelected: dataBanner().map((i) => i.content.id),
                     filterDefault: {
                       isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
                       isMainBanner: true,
                     },
+                    maxItems: 20,
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
