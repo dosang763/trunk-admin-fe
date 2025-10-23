@@ -331,7 +331,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   }, []);
 
   useEffect(() => {
-    dispatch(getGenreContent({ type: "display" }));
+    dispatch(getGenreContent({ limit: 10, type: "display" }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -418,7 +418,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         })
       );
 
-      dispatch(getGenreContent({ type: "display" }));
+      dispatch(getGenreContent({ limit: 10, type: "display" }));
     } catch (err: any) {
       dispatch(
         toastMessageActions.addToastMessage({
