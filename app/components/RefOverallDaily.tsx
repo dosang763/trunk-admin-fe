@@ -315,7 +315,7 @@ const RefOverallDaily = () => {
         if (!rowItem.date) return "";
         return (
           <div className="flex justify-center gap-[5px]">
-            <div>{(rowItem.date as string) + " "}</div>
+            <div>{moment(rowItem.date as string).format("YYYY-MM-DD") + " "}</div>
             <Link
               href={{
                 pathname: "/statistics/referral-stats",

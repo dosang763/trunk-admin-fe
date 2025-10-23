@@ -1,6 +1,6 @@
 import moment from "moment";
 import { useRouter } from "next/router";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useLayoutEffect } from "react";
 import { DAILY, HOURLY, MONTHLY } from "../constants/constant";
 import { TTypeAdminStatisticsHeader } from "../features/overallStatistics/overallStatisticSlice";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
@@ -92,17 +92,37 @@ const AdminReferralOverallComponent = () => {
     }
   }, [headerTab, isSearching]);
 
+  // Handle tab from URL query parameters
+  useLayoutEffect(() => {
+    if (!router.query.tab) {
+      dispatch(
+        refOverallActions.changeHeaderTab({
+          tab: DAILY as TTypeAdminStatisticsHeader,
+        })
+      );
+    }
+    if (typeof router.query.tab === "string") {
+      dispatch(
+        refOverallActions.changeHeaderTab({
+          tab: router.query.tab as TTypeAdminStatisticsHeader,
+        })
+      );
+    }
+  }, [router.query.tab, dispatch]);
+
   useEffect(() => {
-    const { date, month } = router.query;
+    const { date, month, currentRef } = router.query;
     if (date) {
       dispatch(
         refOverallActions.handleChangeFilterHourly({
           from: date.toString(),
           to: date.toString(),
-          languageCode: filtersHourly.languageCode,
+          languageCode: filtersDaily.languageCode,
         })
       );
       handleClickChangeHeaderTab(HOURLY);
+      // Trigger search after setting filter and changing tab
+      // dispatch(refOverallActions.handleChangeStateSearch(true));
       return;
     }
 
@@ -118,6 +138,9 @@ const AdminReferralOverallComponent = () => {
           languageCode: filtersDaily.languageCode,
         })
       );
+      if (currentRef) {
+        dispatch(refOverallActions.setRef(currentRef as string));
+      }
       const dateObj = {
         startDate: objDate.from,
         endDate: objDate.to,
