@@ -361,7 +361,8 @@ const OverallStatisticsMonthly = () => {
     return [
       () => <div>Total</div>,
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => sum(i.viewCount)))),
-      (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      // (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      () => "-",
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.loginCount))),
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.newRegistrations))),
       (data: IUserStatsMonthly[]) => {

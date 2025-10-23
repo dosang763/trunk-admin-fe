@@ -27,6 +27,7 @@ export interface ModalSearchComicsProps extends BaseHTMLAttributes<HTMLDivElemen
   container: HTMLElement;
   idsSelected: number[];
   filterDefault: Partial<ComicFilter>;
+  maxItems?: number | undefined;
   onSave?: (data: IComicsDisplayWith[]) => void;
 }
 
@@ -48,6 +49,7 @@ export default function ModalSearchComics({
   container,
   idsSelected,
   filterDefault,
+  maxItems,
   onSave,
 }: ModalSearchComicsProps): React.ReactElement {
   const dispatch = useAppDispatch();
@@ -107,9 +109,19 @@ export default function ModalSearchComics({
       isAdult: v.isAdult,
       genre: { name: v.title },
     }));
-    onSave?.(mappedData);
-    dispatch(modalSliceActions.shiftFromQueue());
-  }, [comicsSelected, dispatch, onSave]);
+    if (maxItems && comicsSelected.length + idsSelected.length > maxItems) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Maximum selection exceeded",
+          description: `You can only select up to ${maxItems} items`,
+          type: "danger",
+        })
+      );
+    } else {
+      onSave?.(mappedData);
+      dispatch(modalSliceActions.shiftFromQueue());
+    }
+  }, [comicsSelected, dispatch, onSave, maxItems]);
 
   const handleOnClickCancelButton = useCallback(() => {
     dispatch(modalSliceActions.shiftFromQueue());

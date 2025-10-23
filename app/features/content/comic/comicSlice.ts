@@ -75,6 +75,7 @@ export type ComicFilter = {
   isComicRelease?: boolean;
   isAdult?: number | undefined | boolean;
   isMainBanner?: boolean;
+  maxItem?: number | undefined;
 };
 
 export type EpisodeFilter = {

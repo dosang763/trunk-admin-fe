@@ -331,14 +331,14 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   }, []);
 
   useEffect(() => {
-    dispatch(getGenreContent({ limit: 5, type: "display" }));
+    dispatch(getGenreContent({ limit: 10, type: "display" }));
   }, [dispatch]);
 
   useEffect(() => {
     if (apiSections && apiSections.length > 0) {
       const formattedSections: any[] = apiSections.map((section) => ({
         ...section,
-        displays: autoFill((section.contents as IComicsDisplay[]) || []),
+        displays: (section.contents as IComicsDisplay[]) || [],
       }));
 
       const { errors } = validateAllSections(formattedSections);
@@ -418,7 +418,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         })
       );
 
-      dispatch(getGenreContent({ limit: 5, type: "display" }));
+      dispatch(getGenreContent({ limit: 10, type: "display" }));
     } catch (err: any) {
       dispatch(
         toastMessageActions.addToastMessage({
@@ -439,20 +439,35 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
     [removeSection]
   );
 
+  const dataBanner = useCallback(
+    (displays: IComicsDisplay[]) => {
+      if (activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT) {
+        return displays.filter((i) => !i.isAdult);
+      } else if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
+        return displays.filter((i) => i.isAdult);
+      }
+
+      return displays;
+    },
+    [activeTab]
+  );
+
   const handleAddComics = useCallback(
     (item: IComicsDisplay, idGenre: number) => {
       const section = state.sections.find((s) => s.id === idGenre);
       if (!section) return;
-
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/search-comics",
-          idsSelected: (section.displays || []).filter((i) => !i.itemNew).map((i) => i.id),
+          idsSelected: dataBanner((section.displays || []).filter((i) => !i.itemNew)).map(
+            (i) => i.id
+          ),
           filterDefault: {
             isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
             isMainBanner: true,
             genre: undefined,
           },
+          maxItems: 5,
           onActionHandler: (data: IComicsDisplay[]) => {
             const currentItems = section.displays || [];
             const existingItems = currentItems.filter((i) => !i.itemNew);
@@ -475,7 +490,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
       const filteredItems = currentItems.filter((i) => i.id !== item.id);
 
       updateSection(idGenre, {
-        displays: autoFill(filteredItems.filter((i) => !i.itemNew)),
+        displays: filteredItems.filter((i) => !i.itemNew),
       });
     },
     [state.sections, updateSection]
@@ -484,7 +499,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   const handleSwapItem = useCallback(
     (id: number, newArr: IComicsDisplay[]) => {
       updateSection(id, {
-        displays: autoFill(newArr.filter((i) => !i.itemNew)),
+        displays: newArr.filter((i) => !i.itemNew),
       });
     },
     [updateSection]

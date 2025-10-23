@@ -9,6 +9,7 @@ import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
 import { Button } from "@/app/components/bases/Button";
 import { useRouter } from "next/router";
 import useDeleteAccount from "../useDeleteAccount";
+import { listLoginSNS } from "@/app/constants/social";
 
 const DELETE_ACCOUNT_PAGE_SIZE_KEY = "delete_account_size";
 
@@ -54,13 +55,13 @@ const DeleteAccountsComponent = () => {
       render: (text, item) => {
         return (
           <div className="flex flex-row justify-center items-center gap-2">
-            {/* <div className="w-[27px] h-[27px]">
-              {item?.social && (
-                <div className={listLoginSNS.find((ele) => ele.type === item.social?.type)?.class}>
-                  {listLoginSNS.find((ele) => ele.type === item.social?.type)?.icon}
+            <div className="w-[27px] h-[27px]">
+              {item?.signUpMethod && (
+                <div className={listLoginSNS.find((ele) => ele.type === item.signUpMethod)?.class}>
+                  {listLoginSNS.find((ele) => ele.type === item.signUpMethod)?.icon}
                 </div>
               )}
-            </div> */}
+            </div>
             <AppTextWithTooltip text={item?.email}>{item?.email}</AppTextWithTooltip>
           </div>
         );
