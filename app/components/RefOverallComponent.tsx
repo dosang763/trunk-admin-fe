@@ -12,6 +12,7 @@ import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
+import AdminReferralOverallComponent from "./AdminReferralOverallComponent";
 
 const RefOverallComponent = () => {
   const dispatch = useAppDispatch();
@@ -87,28 +88,8 @@ const RefOverallComponent = () => {
   const handleClickOnRef = useCallback(
     (ref: TRefList) => {
       dispatch(refOverallActions.setRef(ref.ref));
-      handleChangeFilter(ref.ref, "search");
-
-      try {
-        const params: any = {};
-
-        if (filters.languageCode && filters.languageCode !== "") {
-          params.languageCode = filters.languageCode;
-        }
-        if (filters.startDate && filters.startDate !== "") {
-          params.startDate = filters.startDate;
-        }
-        if (filters.endDate && filters.endDate !== "") {
-          params.endDate = filters.endDate;
-        }
-        params.search = ref.ref.trim();
-
-        dispatch(refOverallAsyncActions.fetchRefOverall(params));
-      } catch {
-        return;
-      }
     },
-    [dispatch, filters]
+    [dispatch]
   );
 
   // const fetchSuggestList = useCallback(
@@ -157,28 +138,6 @@ const RefOverallComponent = () => {
   // useEffect(() => {
   //   handleRenderBodyTable();
   // }, [refList, indexHovered]);
-
-  useEffect(() => {
-    handleGetData();
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (isSearching) {
-      handleGetData();
-    }
-  }, [isSearching]);
-
-  useEffect(() => {
-    const { currentRef } = router.query;
-    if (currentRef) {
-      dispatch(refOverallActions.setRef(currentRef as string));
-    }
-  }, [router.query, dispatch]);
-
-  useEffect(() => {
-    getLanguage();
-    dispatch(refOverallActions.setRef(""));
-  }, []);
 
   const RE_OVERALL_COLUMNS: CustomTableColumnDef<TRefList>[] = [
     {
@@ -500,10 +459,38 @@ const RefOverallComponent = () => {
       }, //Total Purchase Rate
     ];
   }, []);
-  return (
+
+  useEffect(() => {
+    handleGetData();
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (isSearching) {
+      handleGetData();
+    }
+  }, [isSearching]);
+
+  useEffect(() => {
+    const { currentRef } = router.query;
+    if (currentRef) {
+      dispatch(refOverallActions.setRef(currentRef as string));
+    }
+  }, [router.query, dispatch]);
+
+  useEffect(() => {
+    getLanguage();
+    const { currentRef } = router.query;
+    if (!currentRef) {
+      dispatch(refOverallActions.setRef(""));
+    }
+  }, []);
+
+  return currentRef ? (
+    <AdminReferralOverallComponent />
+  ) : (
     <div className="h-full pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90  h-[80px] flex items-center gap-[10px]">
-        Referral Stats {currentRef && <div className="text-[22px]">[{currentRef}]</div>}
+        Referral Stats
       </div>
 
       <div className="flex flex-wrap items-center border-t gap-3 pt-5">
@@ -532,7 +519,7 @@ const RefOverallComponent = () => {
         <SearchTerm
           handleChangeInput={(value) => {
             handleChangeFilter(value, "search");
-            dispatch(refOverallActions.setRef(""));
+            // dispatch(refOverallActions.setRef(""));
           }}
           placeHolder="REF"
           defaultValue={filters.search}
