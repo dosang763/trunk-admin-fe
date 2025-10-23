@@ -94,7 +94,7 @@ export type GenreUpdateResponse = {
 };
 
 export type GenreContentRequest = {
-  limit: number;
+  limit?: number;
   type: string;
   genreIds?: number[];
   genreId?: number;
