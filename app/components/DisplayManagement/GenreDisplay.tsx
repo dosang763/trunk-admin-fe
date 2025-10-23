@@ -464,7 +464,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
           ),
           filterDefault: {
             isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
-            isMainBanner: true,
+            isMainBanner: false,
             genre: undefined,
           },
           maxItems: 5,
