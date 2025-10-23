@@ -367,6 +367,11 @@ const MemberList = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      classNameCell: "!min-w-[100px]",
+      render(rowItem) {
+        if (!rowItem.deletedAt) return "";
+        return formatDate(String(rowItem.deletedAt), "YYYY-MM-DD HH:mm:ss");
+      },
     },
     {
       field: "activeSanction",
