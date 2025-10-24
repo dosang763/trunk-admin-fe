@@ -180,26 +180,31 @@ const MemberDetails = ({ email, id }: Props) => {
     );
   }, [dispatch, id, memberDetail.safeModeAvailable]);
 
-  const onPaymentRefund = useCallback(async (idRefund: number) => {
-    setLoadingAction(true);
-    try {
-      const data = await transactionAPI.paymentRefund(idRefund);
-      if (!id || !data) return;
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Refund successfully",
-          type: "success",
-        })
-      );
-    } catch (error) {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Refund failed",
-          type: "danger",
-        })
-      );
-    }
-  }, [dispatch, id]);
+  const onPaymentRefund = useCallback(
+    async (idRefund: number) => {
+      setLoadingAction(true);
+      try {
+        const data = await transactionAPI.paymentRefund(idRefund);
+        if (!id || !data) return;
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Refund successfully",
+            type: "success",
+          })
+        );
+      } catch (error: any) {
+        setLoadingAction(false);
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Refund failed",
+            description: error?.response?.data?.message,
+            type: "danger",
+          })
+        );
+      }
+    },
+    [dispatch, id]
+  );
 
   useListenCancelRefundPayment((data: IResponsePayment) => {
     if (Number(data.userId) === Number(id) && id) {
@@ -208,27 +213,31 @@ const MemberDetails = ({ email, id }: Props) => {
     }
   });
 
-  const onCancelSubscription = useCallback(async (idCancel: number) => {
-    setLoadingAction(true);
-    try {
-      const data = await transactionAPI.cancelSubscriptions(idCancel);
-      if (!id || !data) return;
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Cancel successfully",
-          type: "success",
-        })
-      );
-    } catch (error) {
-      dispatch(
-        toastMessageActions.addToastMessage({
-          title: "Cancel failed",
-          type: "danger",
-        })
-      );
-    }
-  }, [id, dispatch]);
-
+  const onCancelSubscription = useCallback(
+    async (idCancel: number) => {
+      setLoadingAction(true);
+      try {
+        const data = await transactionAPI.cancelSubscriptions(idCancel);
+        if (!id || !data) return;
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Cancel successfully",
+            type: "success",
+          })
+        );
+      } catch (error: any) {
+        setLoadingAction(false);
+        dispatch(
+          toastMessageActions.addToastMessage({
+            title: "Cancel failed",
+            description: error?.response?.data?.message,
+            type: "danger",
+          })
+        );
+      }
+    },
+    [id, dispatch]
+  );
 
   const handleOpenConfirmCancelOrRefundSubscription = useCallback(
     (data: Payment) => {
@@ -245,8 +254,10 @@ const MemberDetails = ({ email, id }: Props) => {
           confirmText: "Cancel",
           cancelText: "Refund",
           customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
-          cssButtonConfirm: "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
-          cssButtonCancel: "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
+          cssButtonConfirm:
+            "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
+          cssButtonCancel:
+            "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
           disableButtonConfirm: data?.subscription?.status !== STATUS.ACTIVE,
           disableButtonCancel: data?.status !== PAYMENT_STATUS.SUCCESS,
         })
@@ -323,7 +334,13 @@ const MemberDetails = ({ email, id }: Props) => {
               handleClickWalletIntegrationTime={handleClickWalletIntegrationTime}
               handleClickLoginCount={handleClickLoginCount}
             />
-            <PurchaseInfo memberDetail={memberDetail} handleClickView={handleClickView} handleOpenConfirmCancelOrRefundSubscription={handleOpenConfirmCancelOrRefundSubscription} />
+            <PurchaseInfo
+              memberDetail={memberDetail}
+              handleClickView={handleClickView}
+              handleOpenConfirmCancelOrRefundSubscription={
+                handleOpenConfirmCancelOrRefundSubscription
+              }
+            />
             <UsageHistory handleClickView={handleClickView} />
             <InquiryHistory
               id={id}
