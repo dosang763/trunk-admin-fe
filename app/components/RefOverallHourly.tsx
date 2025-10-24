@@ -12,6 +12,7 @@ import useLanguage from "../features/admin/useLanguage";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
+import SearchTerm from "./commons/SearchTerm";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
@@ -19,9 +20,18 @@ const RefOverallHourly = () => {
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [indexHovered, setIndexHovered] = useState<number>(-1);
+  const [searchInput, setSearchInput] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
 
   const handleSearch = useCallback(() => {
     try {
+      const searchValue = searchInput.trim();
+
+      // Set the ref if search input is provided
+      if (searchValue) {
+        dispatch(refOverallActions.setRef(searchValue));
+      }
+
       const params: any = {};
 
       if (filtersHourly.languageCode && filtersHourly.languageCode !== "") {
@@ -31,8 +41,9 @@ const RefOverallHourly = () => {
         params.startDate = filtersHourly.from;
         params.endDate = filtersHourly.from;
       }
-      if (currentRef && currentRef !== "") {
-        params.search = currentRef;
+      // Use searchValue directly instead of relying on currentRef state
+      if (searchValue) {
+        params.search = searchValue;
       }
       params.type = HOURLY;
 
@@ -40,7 +51,7 @@ const RefOverallHourly = () => {
     } catch {
       return;
     }
-  }, [filtersHourly, dispatch]);
+  }, [filtersHourly, dispatch, searchInput]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -58,10 +69,9 @@ const RefOverallHourly = () => {
           })
         );
       }
-
       if (isArrow) {
-        // setIsSearching(true);
-        handleSearch();
+        // handleSearch();
+        setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
@@ -108,10 +118,11 @@ const RefOverallHourly = () => {
           onMouseEnter={() => setIndexHovered(index)}
           onMouseLeave={() => setIndexHovered(-1)}
         >
-          {`${addFloatNumber
-            ? shortenString((+text).toFixed(2).toString(), 10, true)
-            : shortenString(formatIntBalance(text as string), 10, true)
-            }`}
+          {`${
+            addFloatNumber
+              ? shortenString((+text).toFixed(2).toString(), 10, true)
+              : shortenString(formatIntBalance(text as string), 10, true)
+          }`}
         </td>
       );
     },
@@ -621,9 +632,27 @@ const RefOverallHourly = () => {
     ];
   }, []);
 
+  const handleGetData = useCallback(async () => {
+    const params = {
+      startDate: filtersHourly.from || "",
+      endDate: filtersHourly.to || "",
+      languageCode: filtersHourly.languageCode || "",
+      search: currentRef || "",
+      type: HOURLY as "Hourly",
+    };
+    await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
+    setIsSearching(false);
+  }, [dispatch, filtersHourly, currentRef]);
+
   useEffect(() => {
     getLanguage();
   }, []);
+
+  useEffect(() => {
+    if (isSearching) {
+      handleGetData();
+    }
+  }, [isSearching]);
   return (
     <>
       <div className="flex items-center gap-4">
@@ -649,7 +678,13 @@ const RefOverallHourly = () => {
           to={filtersHourly.to}
           customClass={"justify-start"}
           arrowForDate={true}
-        // noValidateToCurrent={true}
+          // noValidateToCurrent={true}
+        />
+        <SearchTerm
+          handleChangeInput={setSearchInput}
+          placeHolder="Search..."
+          defaultValue={searchInput}
+          handleEnterSearch={handleSearch}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

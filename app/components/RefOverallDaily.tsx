@@ -9,10 +9,11 @@ import { TDataRefOverallReturn } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
-import { Button } from "./bases/Button";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
+import SearchTerm from "./commons/SearchTerm";
+import { Button } from "./bases/Button";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
@@ -20,12 +21,20 @@ const RefOverallDaily = () => {
     (state) => state.refOverall
   );
   const [isSearching, setIsSearching] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
 
   const handleSearch = useCallback(() => {
     try {
+      const searchValue = searchInput.trim();
+
+      // Set the ref if search input is provided
+      if (searchValue) {
+        dispatch(refOverallActions.setRef(searchValue));
+      }
+
       const params: any = {};
 
       if (filtersDaily.languageCode && filtersDaily.languageCode !== "") {
@@ -37,8 +46,9 @@ const RefOverallDaily = () => {
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
       }
-      if (currentRef && currentRef !== "") {
-        params.search = currentRef;
+      // Use searchValue directly instead of relying on currentRef state
+      if (searchValue) {
+        params.search = searchValue;
       }
       params.type = DAILY;
 
@@ -46,7 +56,7 @@ const RefOverallDaily = () => {
     } catch {
       return;
     }
-  }, [filtersDaily, currentRef, dispatch]);
+  }, [filtersDaily, dispatch, searchInput, filtersDailyAfterSearch]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -694,6 +704,12 @@ const RefOverallDaily = () => {
           hadBothMonthAndDate={true}
           arrowForDate={true}
         />
+        <SearchTerm
+          handleChangeInput={setSearchInput}
+          placeHolder="Search..."
+          defaultValue={searchInput}
+          handleEnterSearch={handleSearch}
+        />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search
         </Button>
@@ -701,7 +717,6 @@ const RefOverallDaily = () => {
       <div className="mt-3 h-[24px]">
         {errorMsg && <div className="text-[#D72E33] text-[14px]">{errorMsg}</div>}
       </div>
-
       <div className="mt-5">
         <CustomTable
           columns={RE_OVERALL_COLUMNS}
