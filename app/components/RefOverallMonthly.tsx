@@ -12,12 +12,14 @@ import { MONTHLY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
+import SearchTerm from "./commons/SearchTerm";
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
   const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
     (state) => state.refOverall
   );
   const [isSearching, setIsSearching] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
@@ -38,6 +40,13 @@ const RefOverallMonthly = () => {
 
   const handleSearch = useCallback(() => {
     try {
+      const searchValue = searchInput.trim();
+
+      // Set the ref if search input is provided
+      if (searchValue) {
+        dispatch(refOverallActions.setRef(searchValue));
+      }
+
       const params: any = {};
 
       if (filtersMonthly.languageCode && filtersMonthly.languageCode !== "") {
@@ -49,8 +58,9 @@ const RefOverallMonthly = () => {
       if (filtersMonthly.to && filtersMonthly.to !== "") {
         params.endDate = filtersMonthly.to;
       }
-      if (currentRef && currentRef !== "") {
-        params.search = currentRef;
+      // Use searchValue directly instead of relying on currentRef state
+      if (searchValue) {
+        params.search = searchValue;
       }
       params.type = MONTHLY;
 
@@ -58,7 +68,16 @@ const RefOverallMonthly = () => {
     } catch {
       return;
     }
-  }, [filtersMonthly, dispatch]);
+  }, [filtersMonthly, dispatch, searchInput]);
+
+  const handleKeyPress = useCallback(
+    (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter") {
+        handleSearch();
+      }
+    },
+    [handleSearch]
+  );
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -67,10 +86,6 @@ const RefOverallMonthly = () => {
           [key]: value,
         }) as any
       );
-      if (isArrow) {
-        // handleSearch();
-        setIsSearching(true);
-      }
     },
     [dispatch, handleSearch]
   );
@@ -642,6 +657,12 @@ const RefOverallMonthly = () => {
           customClass={"justify-start"}
           onlyMonth={true}
           noValidateToCurrent={true}
+        />
+        <SearchTerm
+          handleChangeInput={setSearchInput}
+          placeHolder="REF"
+          defaultValue={searchInput}
+          handleEnterSearch={handleSearch}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

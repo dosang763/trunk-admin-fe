@@ -348,7 +348,7 @@ const DatePicker = ({
                 "p-[12px] rounded-[12px] input-border border-2 cursor-pointer",
                 !hasFromTo &&
                   !noValidateToCurrent &&
-                  moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf() &&
+                  moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") <= fromDate &&
                   "bg-[#17171738] cursor-not-allowed"
               )}
               onClick={() =>
@@ -356,7 +356,7 @@ const DatePicker = ({
                   false,
                   !hasFromTo &&
                     !noValidateToCurrent &&
-                    moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf(),
+                    moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") <= fromDate,
                   true
                 )
               }
@@ -370,7 +370,7 @@ const DatePicker = ({
                 "p-[12px] rounded-[12px] input-border border-2 cursor-pointer flex gap-[2px]",
                 !hasFromTo &&
                   !noValidateToCurrent &&
-                  moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf() &&
+                  moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") <= fromDate &&
                   "bg-[#17171738] cursor-not-allowed"
               )}
               onClick={() =>
@@ -378,7 +378,7 @@ const DatePicker = ({
                   false,
                   !hasFromTo &&
                     !noValidateToCurrent &&
-                    moment(fromDatePicker.maxDate).valueOf() <= moment(fromDate).valueOf(),
+                    moment().format(onlyMonth ? "YYYY-MM" : "YYYY-MM-DD") <= fromDate,
                   true,
                   true
                 )
