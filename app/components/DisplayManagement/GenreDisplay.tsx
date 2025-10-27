@@ -156,14 +156,14 @@ const GenreItem = memo(
             <tr className="bg-white">
               <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-1/5">
                 <div className="flex items-center gap-3">
-                  <button
+                  <Button
                     type="button"
                     {...listeners}
                     aria-label={`drag ${section.id}`}
                     className="p-1 rounded hover:bg-slate-100 cursor-grab"
                   >
                     ⠿
-                  </button>
+                  </Button>
                   <div className="flex items-center">
                     <Button className="btn btn-primary btn-md mr-10" onClick={handleRemoveGenre}>
                       Delete

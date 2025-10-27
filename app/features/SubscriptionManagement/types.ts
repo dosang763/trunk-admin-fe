@@ -21,6 +21,7 @@ export interface ISubscription {
   subscriptions?: Subscription[];
   language?: string;
   languageId?: number;
+  order?: number;
 }
 
 export type ISubscriptionManagementState = {
@@ -44,6 +45,7 @@ export type ISubscriptionManagementState = {
   languageId?: number;
   originalPrice?: number | string;
   pricePerDuration?: number | string;
+  order?: number;
 };
 
 export interface Subscription {
@@ -77,8 +79,14 @@ export type IAddSubscriptionRequest = {
   languageId?: number;
   originalPrice?: number;
   pricePerDuration?: number;
+  order?: number;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
   id: number;
+};
+
+// Reorder request payload for PUT /admin/subscription-plans/reorder
+export type IReorderSubscriptionRequest = {
+  planIds: number[];
 };

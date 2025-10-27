@@ -1,16 +1,21 @@
 import PlusIcon from "../../../public/svg/plus-icon.svg";
 
+import AppTextWithTooltip from "@/app/components/bases/AppTextWithTooltip";
 import { Button } from "@/app/components/bases/Button";
 import { Input } from "@/app/components/bases/Input";
-import Table, { IColumn } from "@/app/components/commons/Table";
+import { IColumn } from "@/app/components/commons/Table";
 import { useAppDispatch } from "@/app/hooks/common";
+import store from "@/app/store";
 import { STATUS } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
 import { validateRequiredFields } from "@/app/utils/utils";
+import { closestCenter, DndContext, DragEndEvent } from "@dnd-kit/core";
+import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import classNames from "classnames";
 import { modalSliceActions } from "../modal/modal";
 import { toastMessageActions } from "../toastMessage/toastMessageSlice";
+import DraggableTable from "./DraggableTable";
 import { subscriptionActions, subscriptionAsyncActions } from "./subscriptionSlice";
 import { ISubscriptionManagementState } from "./types";
 import useSubscription from "./useSubscription";
@@ -29,14 +34,15 @@ const SubscriptionTable = ({
 }: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
-  const listData = subscriptionList.filter(
-    (item) => item.action !== "delete" && item.language === languageCode
+  const listData = [
+    ...subscriptionList.filter(
+      (item) => item.action !== "delete" && item.language === languageCode
+    ),
+  ].sort(
+    (a, b) =>
+      (typeof a.order === "number" ? a.order : Number.MAX_SAFE_INTEGER) -
+      (typeof b.order === "number" ? b.order : Number.MAX_SAFE_INTEGER)
   );
-
-  const calcOriginalPrice = (price: number, discountRate: number): number => {
-    if (discountRate === 0) return price;
-    return price / (1 - discountRate / 100);
-  };
 
   const columns: IColumn<ISubscriptionManagementState>[] = [
     {
@@ -52,7 +58,10 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          (value as string)
+          <AppTextWithTooltip
+            className="flex text-center content-center justify-center"
+            text={value as string}
+          />
         );
       },
     },
@@ -220,6 +229,7 @@ const SubscriptionTable = ({
     {
       title: "Info",
       dataIndex: "description",
+      width: "300px",
       render: (value, item) => {
         return item?.action === "add" ? (
           <textarea
@@ -230,7 +240,10 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 py-1 min-w-0 w-full"
           />
         ) : (
-          (value as string)
+          <AppTextWithTooltip
+            className="flex text-center content-center justify-center"
+            text={value as string}
+          />
         );
       },
       customClassTd: "max-w-[343px]",
@@ -238,6 +251,7 @@ const SubscriptionTable = ({
     {
       title: "Date of Registration",
       dataIndex: "createdAt",
+      width: "200px",
       render: (value) => {
         if (!value) return "";
         return formatDate(value as string);
@@ -246,6 +260,7 @@ const SubscriptionTable = ({
     {
       title: "Status",
       dataIndex: "status",
+      width: "120px",
       render: (status, item) => {
         const checkValid = item?.id && item.action !== "add" && item.action !== "registered";
         return (
@@ -266,6 +281,8 @@ const SubscriptionTable = ({
     },
     {
       title: "Delete/Add",
+      width: "120px",
+
       render: (_text, item) => {
         const checkValid = validateRequiredFields({
           id: item?.id,
@@ -309,6 +326,9 @@ const SubscriptionTable = ({
   };
   const handleAdd = () => {
     const maxId = Math.max(...subscriptionList.map((item) => item.id));
+    const maxOrder = listData.length
+      ? Math.max(...listData.map((i) => (typeof i.order === "number" ? i.order : 0)))
+      : 0;
     dispatch(
       subscriptionActions.createNewSubscription({
         id: maxId + 1,
@@ -328,6 +348,7 @@ const SubscriptionTable = ({
         languageId: languageId,
         originalPrice: "",
         pricePerDuration: "",
+        order: maxOrder + 1,
       })
     );
   };
@@ -437,7 +458,17 @@ const SubscriptionTable = ({
           type: "success",
         })
       );
-      dispatch(subscriptionAsyncActions.getSubscriptionList());
+      await dispatch(subscriptionAsyncActions.getSubscriptionList()).unwrap();
+      // After reload, persist order via reorder API using latest IDs for this language
+      const refreshedList = store
+        .getState()
+        .subscription.subscriptionList.filter((item: any) => item.language === languageCode);
+      const planIds = refreshedList
+        .filter((i: any) => i.action !== "delete" && i.action !== "add")
+        .map((i: any) => i.id);
+      if (planIds.length) {
+        await dispatch(subscriptionAsyncActions.reorderSubscriptionPlans(planIds)).unwrap();
+      }
     } catch (err: any) {
       const errorData = err.message;
       dispatch(
@@ -446,12 +477,44 @@ const SubscriptionTable = ({
           type: "danger",
         })
       );
-      console.error("Update Language Error:", err);
+    }
+  };
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (!over || active.id === over.id) {
+      return;
+    }
+
+    // Determine current order of IDs for the visible list (same language, non-deleted)
+    const ids = listData.map((item) => item.id);
+    const oldIndex = ids.indexOf(Number(active.id));
+    const newIndex = ids.indexOf(Number(over.id));
+    if (oldIndex === -1 || newIndex === -1) return;
+
+    // Compute new order after drag
+    const newOrderedIds = arrayMove(ids, oldIndex, newIndex);
+
+    // Persist the new positions to Redux store so the order is saved
+    dispatch(
+      subscriptionActions.reorderSubscriptionByLanguage({
+        language: languageCode,
+        orderedIds: newOrderedIds,
+      })
+    );
+
+    // Call reorder API with server IDs only (exclude local 'add' items)
+    const orderedPersistedIds = newOrderedIds.filter((id) => {
+      const found = listData.find((x) => x.id === id);
+      return found && found.action !== "add";
+    });
+    if (orderedPersistedIds.length) {
+      dispatch(subscriptionAsyncActions.reorderSubscriptionPlans(orderedPersistedIds));
     }
   };
   return (
     <div className="border p-5 rounded-lg">
-      <div className="flex flex-row items-center justify-between">
+      <div className="flex flex-row items-center justify-between mb-8">
         <div className="text-[28px] font-bold">{title}</div>
         <div className="flex flex-row items-center gap-2">
           <Button className="btn btn-primary btn-md" onClick={handleSubmitUpdate}>
@@ -462,14 +525,22 @@ const SubscriptionTable = ({
           </Button>
         </div>
       </div>
-      <Table
-        columns={columns}
-        data={listData}
-        customDisplayData="flex flex-row items-center justify-center"
-        loading={loading}
-        showPagination={false}
-        isDisplayHeaderCenter
-      />
+
+      <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <SortableContext
+          items={listData.map((item) => item.id.toString())}
+          strategy={verticalListSortingStrategy}
+        >
+          <DraggableTable
+            columns={columns}
+            data={listData}
+            isDraggable={true}
+            loading={loading}
+            customDisplayData="flex flex-row items-center justify-center"
+            isDisplayHeaderCenter
+          />
+        </SortableContext>
+      </DndContext>
     </div>
   );
 };
