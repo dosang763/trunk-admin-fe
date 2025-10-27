@@ -50,6 +50,7 @@ const autoFill = (arr: IComicsDisplay[]) => {
 interface GenreSection {
   id: number;
   name: string;
+  adultName: string;
   type: string;
   order: number;
   contentCount: number;
@@ -67,7 +68,7 @@ interface GenreItemProps {
   index: number;
   error?: string;
   onRemoveGenre: (idGenre: number) => void;
-  onSectionNameChange: (id: number, name: string) => void;
+  onSectionNameChange: (id: number, name: string, adultName: string) => void;
   onSwapItem: (id: number, newArr: IComicsDisplay[]) => void;
   onRemoveComics: (item: IComicsDisplay, idGenre: number) => void;
   onAddComics: (item: IComicsDisplay, idGenre: number) => void;
@@ -98,9 +99,16 @@ const GenreItem = memo(
 
     const handleNameChange = useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) => {
-        onSectionNameChange(section.id, e.target.value);
+        const value = e.target.value;
+        if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
+          // editing adult label when ADULT tab active
+          onSectionNameChange(section.id, section.name, value);
+        } else {
+          // editing non-adult label when NON_ADULT or default tab active
+          onSectionNameChange(section.id, value, section.adultName);
+        }
       },
-      [section.id, onSectionNameChange]
+      [section.id, section.name, section.adultName, onSectionNameChange, activeTab]
     );
 
     const handleRemoveGenre = useCallback(() => {
@@ -145,9 +153,9 @@ const GenreItem = memo(
       [activeTab]
     );
 
-    const displayItems =
-      autoFill(displayItemsActiveTab(section.displays) || []) ||
-      autoFill(displayItemsActiveTab(section.contents) || []);
+    // Build display items per active tab, fallback gracefully if displays undefined
+    const baseItems = displayItemsActiveTab(section.displays ?? section.contents ?? []);
+    const displayItems = autoFill(baseItems);
 
     return (
       <div ref={setNodeRef} style={style} {...attributes} className="mb-4">
@@ -174,13 +182,24 @@ const GenreItem = memo(
               </td>
               <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-4/5">
                 <div className="flex items-center">
-                  <Input
-                    type="text"
-                    className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
-                    value={section.name}
-                    onChange={handleNameChange}
-                    placeholder="Enter section name"
-                  />
+                  {activeTab === TAB_DISPLAY_MANAGEMENT.ADULT && (
+                    <Input
+                      type="text"
+                      className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
+                      value={section.adultName}
+                      onChange={handleNameChange}
+                      placeholder="Enter section name"
+                    />
+                  )}
+                  {activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT && (
+                    <Input
+                      type="text"
+                      className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
+                      value={section.name}
+                      onChange={handleNameChange}
+                      placeholder="Enter section name"
+                    />
+                  )}
                   {error && <span className="text-red-500 ml-2">{error}</span>}
                 </div>
               </td>
@@ -219,21 +238,31 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
   // Validation functions
   const validateSectionName = useCallback(
-    (name: string, sections: GenreSection[], currentId?: number): string => {
-      if (!name.trim()) {
+    (name: string, adultName: string, sections: GenreSection[], currentId?: number): string => {
+      const normalizedName = (name ?? "").trim();
+      const normalizedAdultName = (adultName ?? "").trim();
+
+      if (!normalizedName || !normalizedAdultName) {
         return "Section name is required";
       }
 
-      if (name.length > 100) {
+      if (normalizedName.length > 100 || normalizedAdultName.length > 100) {
         return "Section name must be less than 100 characters";
       }
 
-      const isDuplicate = sections.some(
-        (section) => section.name.toLowerCase() === name.toLowerCase() && section.id !== currentId
+      const isDuplicateName = sections.some(
+        (section) =>
+          (section.name ?? "").toLowerCase() === normalizedName.toLowerCase() &&
+          section.id !== currentId
+      );
+      const isDuplicateAdultName = sections.some(
+        (section) =>
+          (section.adultName ?? "").toLowerCase() === normalizedAdultName.toLowerCase() &&
+          section.id !== currentId
       );
 
-      if (isDuplicate) {
-        return "Section name must be unique";
+      if (isDuplicateName || isDuplicateAdultName) {
+        return "Section names must be unique";
       }
 
       return "";
@@ -247,7 +276,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
       let isValid = true;
 
       sections.forEach((section) => {
-        const error = validateSectionName(section.name, sections, section.id);
+        const error = validateSectionName(section.name, section.adultName, sections, section.id);
         if (error) {
           errors[section.id] = error;
           isValid = false;
@@ -267,10 +296,15 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
           section.id === id ? { ...section, ...updates } : section
         );
 
-        // Validate the updated section
+        // Validate the updated section when either name or adultName changes
         const updatedSection = updatedSections.find((s) => s.id === id);
-        if (updatedSection && updates.name !== undefined) {
-          const error = validateSectionName(updates.name, updatedSections, id);
+        if (updatedSection && (updates.name !== undefined || updates.adultName !== undefined)) {
+          const error = validateSectionName(
+            updatedSection.name,
+            updatedSection.adultName,
+            updatedSections,
+            id
+          );
           return {
             sections: updatedSections,
             errors: { ...prev.errors, [id]: error },
@@ -296,10 +330,11 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   }, []);
 
   const addSection = useCallback(
-    (name: string = "New Section") => {
+    (name: string = "New Section", adultName: string = "New Section") => {
       const newSection: GenreSection = {
         id: Date.now() * -1,
         name,
+        adultName,
         type: "display",
         order: state.sections.length + 1,
         contentCount: 0,
@@ -309,7 +344,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
       setState((prev) => {
         const newSections = [...prev.sections, newSection];
-        const error = validateSectionName(name, newSections, newSection.id);
+        const error = validateSectionName(name, adultName, newSections, newSection.id);
 
         return {
           sections: newSections,
@@ -338,6 +373,8 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
     if (apiSections && apiSections.length > 0) {
       const formattedSections: any[] = apiSections.map((section) => ({
         ...section,
+        name: section?.name ?? "",
+        adultName: section?.adultName ?? "",
         displays: (section.contents as IComicsDisplay[]) || [],
       }));
 
@@ -386,6 +423,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
       const newGenres = sectionsToCreate.map((section) => ({
         name: section.name,
+        adultName: section.adultName,
         type: "display",
         order: section.order,
         contents: (section.displays || [])
@@ -399,6 +437,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
       const updateGenres = sectionsToUpdate.map((section) => ({
         genreId: section.id,
         name: section.name,
+        adultName: section.adultName,
         order: section.order,
         contents: (section.displays || [])
           .filter((display) => !display.itemNew)
@@ -506,14 +545,14 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   );
 
   const handleSectionNameChange = useCallback(
-    (id: number, name: string) => {
-      updateSection(id, { name });
+    (id: number, name: string, adultName: string) => {
+      updateSection(id, { name, adultName });
     },
     [updateSection]
   );
 
   const handleAddNew: MouseEventHandler<HTMLButtonElement> = useCallback(() => {
-    addSection("New Section");
+    addSection("New Section", "New Section");
 
     setTimeout(() => {
       containerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -604,6 +643,8 @@ const BoxOrder = ({ items, swapItem, onRemove, onAdd, genreId }: BoxOrderProps) 
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {
       const { active, over } = event;
+
+      if (!over) return;
 
       if (active.id !== over?.id) {
         const oldIndex = items.findIndex((i) => i.id === active.id);
