@@ -34,6 +34,7 @@ export interface IColumn<Item> {
   customHeaderTable?: string;
   customClassTd?: string;
   customWrapper?: string;
+  textAlign?: "left" | "center" | "right";
 }
 
 export interface ITable<Item> {

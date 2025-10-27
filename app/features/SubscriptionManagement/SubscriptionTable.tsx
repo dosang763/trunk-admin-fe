@@ -251,7 +251,8 @@ const SubscriptionTable = ({
     {
       title: "Date of Registration",
       dataIndex: "createdAt",
-      width: "200px",
+      width: "150px",
+      textAlign: "left",
       render: (value) => {
         if (!value) return "";
         return formatDate(value as string);

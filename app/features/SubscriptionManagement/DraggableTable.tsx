@@ -10,9 +10,17 @@ interface SortableRowProps {
   id: string;
   children: React.ReactNode;
   isDraggable?: boolean;
+  alignTextClass?: string;
+  justifyClass?: string;
 }
 
-const SortableRow = ({ id, children, isDraggable = false }: SortableRowProps) => {
+const SortableRow = ({
+  id,
+  children,
+  isDraggable = false,
+  alignTextClass = "text-center",
+  justifyClass = "justify-center",
+}: SortableRowProps) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id,
   });
@@ -36,15 +44,23 @@ const SortableRow = ({ id, children, isDraggable = false }: SortableRowProps) =>
     >
       {isDraggable ? (
         <>
-          {childrenArray[0]}
-          <td className="px-4 py-3 text-center overflow-hidden" style={{ width: "60px" }}>
-            <div
-              {...listeners}
-              className="flex items-center justify-center cursor-grab active:cursor-grabbing"
-            >
-              ⠿
-            </div>
-          </td>
+          {React.isValidElement(childrenArray[0])
+            ? React.cloneElement(
+                childrenArray[0] as React.ReactElement,
+                undefined,
+                <div className="flex items-center justify-center gap-2">
+                  <div className="flex-1">
+                    {(childrenArray[0] as React.ReactElement).props.children}
+                  </div>
+                  <div
+                    {...listeners}
+                    className={classNames("flex items-center cursor-grab active:cursor-grabbing")}
+                  >
+                    ⠿
+                  </div>
+                </div>
+              )
+            : childrenArray[0]}
           {childrenArray.slice(1)}
         </>
       ) : (
@@ -94,47 +110,49 @@ export default function DraggableTable<Item extends { id: number }>({
                 <span>No</span>
               </div>
             </th>
-            {/* Drag column after NO */}
-            {isDraggable && (
-              <th className="px-4 pt-3.5 pb-2 text-[14px] text-center" style={{ width: "60px" }}>
-                <div className="flex items-center justify-center">
-                  <span>Drag</span>
-                </div>
-              </th>
-            )}
-            {/* Data columns */}
-            {columns.map((column, index) => (
-              <th
-                key={index}
-                className={classNames(
-                  "px-4 pt-3.5 pb-2 text-[14px]",
-                  {
-                    "text-center": isDisplayHeaderCenter,
-                  },
 
-                  column.width ? `!w-[${column.width}]` : "min-w-auto",
-                  column.customClassTd ? column.customClassTd : ""
-                )}
-                style={{
-                  width: `calc((100% - ${60 + (isDraggable ? 60 : 0)}px) / ${columns.length})`,
-                }}
-              >
-                <div
-                  className={classNames("flex items-center gap-x-1", {
-                    "justify-center": isDisplayHeaderCenter,
-                  })}
+            {/* Data columns */}
+            {columns.map((column, index) => {
+              const headerAlign = column.textAlign ?? (isDisplayHeaderCenter ? "center" : "left");
+              const headerAlignTextClass =
+                headerAlign === "left"
+                  ? "text-left"
+                  : headerAlign === "right"
+                  ? "text-right"
+                  : "text-center";
+              const headerJustifyClass =
+                headerAlign === "left"
+                  ? "justify-start"
+                  : headerAlign === "right"
+                  ? "justify-end"
+                  : "justify-center";
+
+              return (
+                <th
+                  key={index}
+                  className={classNames(
+                    "px-4 pt-3.5 pb-2 text-[14px]",
+                    headerAlignTextClass,
+                    column.width ? `!w-[${column.width}]` : "min-w-auto",
+                    column.customClassTd ? column.customClassTd : ""
+                  )}
+                  style={{
+                    width: `calc((100% - 60px) / ${columns.length})`,
+                  }}
                 >
-                  <span>{column.title}</span>
-                </div>
-              </th>
-            ))}
+                  <div className={classNames("flex items-center gap-x-1", headerJustifyClass)}>
+                    <span>{column.title}</span>
+                  </div>
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
           {loading ? (
             <tr>
               {/* Add +1 colSpan for NO column */}
-              <td colSpan={columns.length + (isDraggable ? 1 : 0) + 1} className="px-4 py-[63.5px]">
+              <td colSpan={columns.length + 1} className="px-4 py-[63.5px]">
                 <div className="flex justify-center items-center min-h-[30vh]">
                   <div className="w-[34px] h-[37px] animate-spin">
                     <LoadingIcon className="w-full h-full" />
@@ -161,31 +179,54 @@ export default function DraggableTable<Item extends { id: number }>({
                 </td>
               );
 
-              const rowContent = columns.map((column, colIndex) => (
-                <td
-                  key={colIndex}
-                  className={classNames("px-4 py-3 overflow-hidden", {
-                    "border-b border-gray-200": !isLastRow,
-                  })}
-                >
-                  {/* Outer may be flex from customDisplayData; keep content inside a non-flex wrapper */}
-                  <div className={classNames("w-full h-full text-center", customDisplayData)}>
-                    {column.render ? (
-                      // For rendered content, allow flexible children but ensure shrink via min-w-0
-                      <div className="flex min-w-0 w-full h-full text-center justify-center">
-                        {column.dataIndex
-                          ? column.render(item[column.dataIndex as keyof Item], item, rowIndex)
-                          : column.render(undefined, item, rowIndex)}
-                      </div>
-                    ) : (
-                      // For plain text content, apply truncation inside a non-flex wrapper
-                      <div className="block max-w-full min-w-0 truncate text-center">
-                        {column.dataIndex ? (item as any)[column.dataIndex] : ""}
-                      </div>
-                    )}
-                  </div>
-                </td>
-              ));
+              const rowContent = columns.map((column, colIndex) => {
+                const align = column.textAlign ?? "center";
+                const alignTextClass =
+                  align === "left" ? "text-left" : align === "right" ? "text-right" : "text-center";
+                const justifyClass =
+                  align === "left"
+                    ? "justify-start"
+                    : align === "right"
+                    ? "justify-end"
+                    : "justify-center";
+
+                return (
+                  <td
+                    key={colIndex}
+                    className={classNames("px-4 py-3 overflow-hidden", alignTextClass, {
+                      "border-b border-gray-200": !isLastRow,
+                    })}
+                  >
+                    {/* Outer may be flex from customDisplayData; keep content inside a non-flex wrapper */}
+                    <div className={classNames("w-full h-full", alignTextClass, customDisplayData)}>
+                      {column.render ? (
+                        // For rendered content, allow flexible children but ensure shrink via min-w-0
+                        <div
+                          className={classNames(
+                            "flex min-w-0 w-full h-full",
+                            alignTextClass,
+                            justifyClass
+                          )}
+                        >
+                          {column.dataIndex
+                            ? column.render(item[column.dataIndex as keyof Item], item, rowIndex)
+                            : column.render(undefined, item, rowIndex)}
+                        </div>
+                      ) : (
+                        // For plain text content, apply truncation inside a non-flex wrapper
+                        <div
+                          className={classNames(
+                            "block max-w-full min-w-0 truncate",
+                            alignTextClass
+                          )}
+                        >
+                          {column.dataIndex ? (item as any)[column.dataIndex] : ""}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                );
+              });
 
               if (isDraggable) {
                 return (
@@ -196,7 +237,10 @@ export default function DraggableTable<Item extends { id: number }>({
                 );
               } else {
                 return (
-                  <tr key={item.id} className="border-b border-gray-200 hover:bg-gray-50 last:border-b-0">
+                  <tr
+                    key={item.id}
+                    className="border-b border-gray-200 hover:bg-gray-50 last:border-b-0"
+                  >
                     {noCell}
                     {rowContent}
                   </tr>
@@ -206,7 +250,7 @@ export default function DraggableTable<Item extends { id: number }>({
           ) : (
             <tr>
               {/* Add +1 colSpan for NO column */}
-              <td colSpan={columns.length + (isDraggable ? 1 : 0) + 1} className="px-4 py-[63.5px]">
+              <td colSpan={columns.length + 1} className="px-4 py-[63.5px]">
                 <div className="flex flex-col justify-center items-center">
                   {isDisplayWhenNoData && (
                     <>
