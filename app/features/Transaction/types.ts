@@ -29,6 +29,7 @@ export interface IPaymentData {
   paymentStatus: string;
   userId: number;
   user: UserPayment;
+  currency: string;
 }
 
 export interface UserPayment {
