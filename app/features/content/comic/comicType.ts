@@ -295,7 +295,6 @@ export interface EpisodeParams {
 
 export interface EpisodeForm {
   title: string;
-  isAdult: boolean | null;
   episodeNumber: number | null;
   episodeString: string;
   expectedReleaseDate: string;
