@@ -28,6 +28,7 @@ export interface ContentOrder {
 
 export interface NewGenre {
   name: string;
+  adultName: string;
   type: string;
   order: number;
   contents: ContentOrder[];
@@ -36,6 +37,7 @@ export interface NewGenre {
 export interface UpdateGenre {
   genreId: number;
   name: string;
+  adultName: string;
   contents: ContentOrder[];
 }
 

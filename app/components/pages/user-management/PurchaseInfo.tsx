@@ -65,8 +65,12 @@ const PurchaseInfo = ({
     {
       title: "Payment Amount",
       dataIndex: "amount",
-      render: (text) => {
-        return <>{text}</>;
+      render(_, rowItem) {
+        return (
+          <div>
+            {rowItem?.currency} {rowItem?.amount}
+          </div>
+        );
       },
     },
     {

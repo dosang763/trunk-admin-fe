@@ -1019,6 +1019,13 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     {
       title: "Payment Amount",
       dataIndex: "paymentAmount",
+      render(_, rowItem) {
+        return (
+          <div>
+            {rowItem?.currency} {rowItem?.paymentAmount}
+          </div>
+        );
+      },
     },
     {
       title: "Sign-up Date",

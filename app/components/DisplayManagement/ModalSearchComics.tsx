@@ -172,7 +172,11 @@ export default function ModalSearchComics({
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${item?.mainBanner})` }}
+          style={{
+            backgroundImage: `url(${
+              searchFilterDraft.isMainBanner ? item?.mainBanner : item?.imagePc
+            })`,
+          }}
         ></div>
       ),
     },

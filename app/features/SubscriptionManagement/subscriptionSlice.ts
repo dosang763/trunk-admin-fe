@@ -9,13 +9,13 @@ import {
 import { AxiosError } from "axios";
 import subscriptionAPI from "./subscriptionAPI";
 
-export type TSubscriptiontState = {
+export type TSubscriptionState = {
   subscriptionList: ISubscriptionManagementState[];
   subscriptionAddNew: ISubscriptionAddNewData[];
   loading: boolean;
 };
 
-const initialState: TSubscriptiontState = {
+const initialState: TSubscriptionState = {
   subscriptionList: [],
   subscriptionAddNew: [],
   loading: false,
@@ -74,14 +74,29 @@ const deleteSubscription = createAsyncThunk(
     }
   }
 );
+
+// Reorder subscription plans by sending ordered plan IDs to backend
+const reorderSubscriptionPlans = createAsyncThunk(
+  "content/reorderSubscriptionPlans",
+  async (planIds: number[], { rejectWithValue }) => {
+    try {
+      await subscriptionAPI.reorderSubscription({ planIds });
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return rejectWithValue(err.response?.data);
+      }
+      return rejectWithValue(err);
+    }
+  }
+);
 const _createNewSubscription: CaseReducer<
-  TSubscriptiontState,
+  TSubscriptionState,
   PayloadAction<ISubscriptionAddNewData>
 > = (state, action) => {
   state.subscriptionList.push({ ...action.payload, action: "add" });
 };
 const _changeFieldOfSubscription: CaseReducer<
-  TSubscriptiontState,
+  TSubscriptionState,
   PayloadAction<{ id: number; fieldName: keyof ISubscriptionAddNewData; value: unknown }>
 > = (state, action) => {
   state.subscriptionList = state.subscriptionList.map((item) => {
@@ -95,7 +110,7 @@ const _changeFieldOfSubscription: CaseReducer<
   });
 };
 const _changeMultiFieldSubscription: CaseReducer<
-  TSubscriptiontState,
+  TSubscriptionState,
   PayloadAction<{ id: number; data: Partial<ISubscriptionManagementState> }>
 > = (state, action) => {
   state.subscriptionList = state.subscriptionList.map((item) => {
@@ -108,7 +123,7 @@ const _changeMultiFieldSubscription: CaseReducer<
     return item;
   });
 };
-const _registerSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id: number }>> = (
+const _registerSubscription: CaseReducer<TSubscriptionState, PayloadAction<{ id: number }>> = (
   state,
   action
 ) => {
@@ -123,7 +138,7 @@ const _registerSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id
     return item;
   });
 };
-const _deleteLocalSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{ id: number }>> = (
+const _deleteLocalSubscription: CaseReducer<TSubscriptionState, PayloadAction<{ id: number }>> = (
   state,
   action
 ) => {
@@ -135,6 +150,35 @@ const _deleteLocalSubscription: CaseReducer<TSubscriptiontState, PayloadAction<{
     state.subscriptionList = state.subscriptionList.filter((item) => item.id !== action.payload.id);
   }
 };
+const _reorderSubscriptionByLanguage: CaseReducer<
+  TSubscriptionState,
+  PayloadAction<{ language: string; orderedIds: number[] }>
+> = (state, action) => {
+  const { language, orderedIds } = action.payload;
+  // Build a map for quick lookup of items by id (only non-deleted items in the given language)
+  const itemsToReorder = state.subscriptionList.filter(
+    (item) => item.language === language && item.action !== "delete"
+  );
+  const idToItem = new Map(itemsToReorder.map((i) => [i.id, i]));
+  // Create reordered list based on the orderedIds passed from drag end, update order and keep action untouched
+  const reorderedItems = orderedIds
+    .map((id, idx) => {
+      const item = idToItem.get(id);
+      if (!item) return undefined;
+      // Keep action as-is; do not mark as 'edit' for reorder
+      return { ...item, order: idx + 1 } as ISubscriptionManagementState;
+    })
+    .filter(Boolean) as ISubscriptionManagementState[];
+  let replaceIndex = 0;
+  // Replace in-place while preserving positions of other languages and deleted items
+  state.subscriptionList = state.subscriptionList.map((item) => {
+    if (item.language === language && item.action !== "delete") {
+      const nextItem = reorderedItems[replaceIndex++];
+      return nextItem ?? item;
+    }
+    return item;
+  });
+};
 
 const subscriptionSlice = createSlice({
   name: "subscriptionSlice",
@@ -145,6 +189,8 @@ const subscriptionSlice = createSlice({
     registerSubscription: _registerSubscription,
     deleteLocalSubscription: _deleteLocalSubscription,
     changeMultiFieldSubscription: _changeMultiFieldSubscription,
+    // Persist reordered positions from drag-and-drop in the store
+    reorderSubscriptionByLanguage: _reorderSubscriptionByLanguage,
   },
   extraReducers: (builder) => {
     builder
@@ -169,6 +215,7 @@ export const subscriptionAsyncActions = {
   createSubscription,
   updateSubscription,
   deleteSubscription,
+  reorderSubscriptionPlans,
 };
 
 export default subscriptionSlice.reducer;
