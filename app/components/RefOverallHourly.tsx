@@ -703,6 +703,7 @@ const RefOverallHourly = () => {
               : []
           }
           rowEndDecorator={renderTotal()}
+          rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
           customClassTable="!border-separate !border-spacing-0 !border-0"
           hoverLineTable

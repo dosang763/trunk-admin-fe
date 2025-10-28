@@ -265,6 +265,7 @@ export interface EpisodeInfo {
   enableEpisodeString: boolean;
   status: STATUS;
   viewCount: number;
+  isAdult: boolean;
 }
 
 export interface Image {
@@ -294,6 +295,7 @@ export interface EpisodeParams {
 
 export interface EpisodeForm {
   title: string;
+  isAdult: boolean | null;
   episodeNumber: number | null;
   episodeString: string;
   expectedReleaseDate: string;
