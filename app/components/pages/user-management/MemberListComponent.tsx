@@ -367,10 +367,10 @@ const MemberList = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
-      classNameCell: "!min-w-[100px]",
+      classNameCell: "!min-w-[110px]",
       render(rowItem) {
         if (!rowItem.deletedAt) return "";
-        return formatDate(String(rowItem.deletedAt), "YYYY-MM-DD HH:mm:ss");
+        return formatDate(String(rowItem.deletedAt), "YYYY-MM-DD HH:mm:ss A");
       },
     },
     {
