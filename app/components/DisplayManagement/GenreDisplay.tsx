@@ -484,7 +484,6 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
             isMainBanner: false,
             genre: undefined,
           },
-          // Giới hạn số lượng thêm mới theo số slot còn trống trên tab hiện tại
           maxItems: Math.max(
             0,
             5 - dataBanner((section.displays || []).filter((i) => !i.itemNew)).length
@@ -496,10 +495,8 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
               .filter((i) => !i.itemNew)
               .filter((i) => (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? !i.isAdult : i.isAdult));
 
-            // Chèn vào cuối subset hiện tại và giới hạn tối đa 5
             const mergedActive = [...existingActiveItems, ...data].slice(0, 5);
 
-            // Lưu union: phần đang active đứng trước, phần còn lại giữ nguyên
             updateSection(idGenre, {
               displays: [...mergedActive, ...otherItems],
             });
