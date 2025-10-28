@@ -181,10 +181,10 @@ const MemberDetails = ({ email, id }: Props) => {
   }, [dispatch, id, memberDetail.safeModeAvailable]);
 
   const onPaymentRefund = useCallback(
-    async (idRefund: number) => {
+    async (idRefund: number, reason: string) => {
       setLoadingAction(true);
       try {
-        const data = await transactionAPI.paymentRefund(idRefund);
+        const data = await transactionAPI.paymentRefund({ id: idRefund, reason });
         if (!id || !data) return;
         dispatch(
           toastMessageActions.addToastMessage({
@@ -214,10 +214,10 @@ const MemberDetails = ({ email, id }: Props) => {
   });
 
   const onCancelSubscription = useCallback(
-    async (idCancel: number) => {
+    async (idCancel: number, reason: string) => {
       setLoadingAction(true);
       try {
-        const data = await transactionAPI.cancelSubscriptions(idCancel);
+        const data = await transactionAPI.cancelSubscriptions({ id: idCancel, reason });
         if (!id || !data) return;
         dispatch(
           toastMessageActions.addToastMessage({
@@ -241,15 +241,33 @@ const MemberDetails = ({ email, id }: Props) => {
 
   const handleOpenConfirmCancelOrRefundSubscription = useCallback(
     (data: Payment) => {
+      let reasonInput = "";
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
-          content: "Do you want to cancel your subscription or request a refund?",
+          content: (
+            <div className="flex flex-col items-start">
+              <div>Do you want to cancel your subscription or request a refund?</div>
+              <label className="mt-5 mb-1.5 font-bold" htmlFor="reason">
+                Cancel & Refund Reason
+              </label>
+              <textarea
+                defaultValue=""
+                id="reason"
+                placeholder="User Request"
+                maxLength={150}
+                className="w-full border p-2 rounded mb-2 border-[#171717]/20 outline-none overflow-hidden min-h-[150px] resize-none"
+                onChange={(e) => {
+                  reasonInput = e.target.value;
+                }}
+              />
+            </div>
+          ),
           onActionHandler: () => {
-            handleOpenConfirmCancelSubscription(data);
+            handleOpenConfirmCancelSubscription(data, reasonInput);
           },
           onCancelHandler: () => {
-            handleOpenConfirmRefundSubscription(data);
+            handleOpenConfirmRefundSubscription(data, reasonInput);
           },
           confirmText: "Cancel",
           cancelText: "Refund",
@@ -267,12 +285,12 @@ const MemberDetails = ({ email, id }: Props) => {
   );
 
   const handleOpenConfirmCancelSubscription = useCallback(
-    (data: Payment) => {
+    (data: Payment, reason: string) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Are you sure you want to cancel your subscription?",
-          onActionHandler: () => onCancelSubscription(data.subscription.id),
+          onActionHandler: () => onCancelSubscription(data.subscription.id, reason),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
@@ -283,12 +301,12 @@ const MemberDetails = ({ email, id }: Props) => {
   );
 
   const handleOpenConfirmRefundSubscription = useCallback(
-    (data: Payment) => {
+    (data: Payment, reason: string) => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
           content: "Are you sure you want to request a refund?",
-          onActionHandler: () => onPaymentRefund(data.id),
+          onActionHandler: () => onPaymentRefund(data.id, reason),
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
