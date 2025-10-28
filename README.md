@@ -11,20 +11,53 @@
 
 After cloning:
 
-- SHOULD:
+- Install dependencies
+```
+yarn
+```
 
+- Copy environment example to a real env file
 ```
-    yarn
-    yarn start
+# macOS/Linux
+cp .env.example .env
+
+# Windows (PowerShell)
+Copy-Item .env.example .env
 ```
+
+- IMPORTANT: update `.env` values
+  - `NEXT_PUBLIC_API_URL`: set to your API base URL
+  - `NEXT_PUBLIC_IMAGE_SERVER`: set to your image host/domain (URL or hostname)
 
 After pulling:
 
-- SHOULD:
+- Re-install dependencies (if packages changed)
+```
+yarn
+```
 
+Run (development):
+
+- Start the dev server on port `3005`
 ```
-    yarn
+yarn dev
 ```
+- Optional: start staging dev on port `3333`
+```
+yarn staging
+```
+
+Build (production):
+
+- Create the production build
+```
+yarn build
+```
+- Run the production server on port `3005`
+```
+yarn start
+```
+- Note: environment variables are read at build/start time. Ensure `.env` has correct `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_IMAGE_SERVER` before running `yarn build` or `yarn start`.
 
 ## IDE
 
@@ -204,7 +237,11 @@ Use sans-serif font family
 
 - Create build folder:
   ```
-      yarn && yarn build
+  yarn build
   ```
 - Setup environment: `.env` file
-- The build folder is ready to be deployed. You may serve it with a static server.
+- Start production server:
+  ```
+  yarn start
+  ```
+- Ensure `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_IMAGE_SERVER` in `.env` match your deployment environment.
