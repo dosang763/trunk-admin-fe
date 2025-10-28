@@ -57,8 +57,8 @@ export default function ConfirmReasonModal({
           </label>
           <textarea
             id="reason"
-            placeholder="User Request"
-            maxLength={250}
+            placeholder="Enter Reason"
+            maxLength={500}
             className="w-full border p-2 rounded mb-2 border-[#171717]/20 outline-none overflow-hidden min-h-[150px] resize-none"
             value={reason}
             onChange={(e) => setReason(e.target.value)}

@@ -1,7 +1,8 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import useLanguage from "@/app/features/admin/useLanguage";
 import { IResponseQA, Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
-import { useAppSelector } from "@/app/hooks/common";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { modalSliceActions } from "@/app/features/modal/modal";
 import { PAYMENT_STATUS } from "@/app/utils/enum";
 import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
@@ -21,6 +22,7 @@ const PurchaseInfo = ({
   handleOpenConfirmCancelOrRefundSubscription,
   memberDetail,
 }: Props) => {
+  const dispatch = useAppDispatch();
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
@@ -116,15 +118,30 @@ const PurchaseInfo = ({
         return (
           <span
             className={classNames("capitalize text-black", {
-              "cursor-pointer": item?.status === PAYMENT_STATUS.SUCCESS,
+              "cursor-pointer":
+                item?.status === PAYMENT_STATUS.SUCCESS ||
+                item?.status === PAYMENT_STATUS.CANCELLED ||
+                item?.status === PAYMENT_STATUS.REFUNDED,
               "!text-[#FF0000]": item?.status === PAYMENT_STATUS.CANCELLED,
               "!text-blue-500": item?.status === PAYMENT_STATUS.REFUNDED,
             })}
             onClick={() => {
               if (item?.status === PAYMENT_STATUS.SUCCESS) {
                 handleOpenConfirmCancelOrRefundSubscription(item);
-              } else {
-                return;
+              } else if (
+                item?.status === PAYMENT_STATUS.CANCELLED ||
+                item?.status === PAYMENT_STATUS.REFUNDED
+              ) {
+                const isCancelled = item?.status === PAYMENT_STATUS.CANCELLED;
+                const reasonText = (item as any)?.reason || "-";
+                dispatch(
+                  modalSliceActions.addToQueue({
+                    type: "popup/announcement",
+                    title: `${isCancelled ? "Cancel" : "Refund"} Reason : ${reasonText}`,
+                    content: "• User Request",
+                    customClassnameContent: "!text-[18px]",
+                  })
+                );
               }
             }}
           >
