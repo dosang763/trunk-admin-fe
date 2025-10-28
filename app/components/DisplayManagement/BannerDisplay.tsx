@@ -117,7 +117,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                       isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
                       isMainBanner: true,
                     },
-                    maxItems: 20,
+                    maxItems: 10,
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
