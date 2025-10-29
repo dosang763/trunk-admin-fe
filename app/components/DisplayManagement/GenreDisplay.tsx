@@ -250,20 +250,20 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         return "Section name must be less than 100 characters";
       }
 
-      const isDuplicateName = sections.some(
-        (section) =>
-          (section.name ?? "").toLowerCase() === normalizedName.toLowerCase() &&
-          section.id !== currentId
-      );
-      const isDuplicateAdultName = sections.some(
-        (section) =>
-          (section.adultName ?? "").toLowerCase() === normalizedAdultName.toLowerCase() &&
-          section.id !== currentId
-      );
+      // const isDuplicateName = sections.some(
+      //   (section) =>
+      //     (section.name ?? "").toLowerCase() === normalizedName.toLowerCase() &&
+      //     section.id !== currentId
+      // );
+      // const isDuplicateAdultName = sections.some(
+      //   (section) =>
+      //     (section.adultName ?? "").toLowerCase() === normalizedAdultName.toLowerCase() &&
+      //     section.id !== currentId
+      // );
 
-      if (isDuplicateName || isDuplicateAdultName) {
-        return "Section names must be unique";
-      }
+      // if ( || isDuplicateAdultName) {
+      //   return "Section names must be unique";
+      // }
 
       return "";
     },

@@ -149,6 +149,10 @@ const MemberSanctionsModal = ({ container }: IMemberSanctionsModalProps) => {
                 <Input
                   type="date"
                   className="input-sm input-border cursor-pointer input-date text-[14px]"
+                  style={{
+                    color: "#000000 !important",
+                    WebkitTextFillColor: "#000000",
+                  }}
                   value={params.startTheBanTime}
                   min={fromDatePicker.minDate}
                   max={fromDatePicker.maxDate}
@@ -165,6 +169,10 @@ const MemberSanctionsModal = ({ container }: IMemberSanctionsModalProps) => {
                 <Input
                   type="date"
                   className="input-sm input-border cursor-pointer input-date text-[14px]"
+                  style={{
+                    color: "#000000 !important",
+                    WebkitTextFillColor: "#000000",
+                  }}
                   value={params.endTheBanTime}
                   min={toDatePicker.minDate}
                   max={toDatePicker.maxDate}

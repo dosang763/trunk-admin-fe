@@ -58,9 +58,7 @@ const initialState: TMemberSanctionsState = {
     reasons: "",
     notes: "",
     startTheBanTime: moment().format("YYYY-MM-DD"),
-    endTheBanTime: moment()
-      .year(Number(moment().year()) + 100)
-      .format("YYYY-MM-DD"),
+    endTheBanTime: moment().format("YYYY-MM-DD"),
   },
   originParams: {
     type: "none",
@@ -68,9 +66,7 @@ const initialState: TMemberSanctionsState = {
     reasons: "",
     notes: "",
     startTheBanTime: moment().format("YYYY-MM-DD"),
-    endTheBanTime: moment()
-      .year(Number(moment().year()) + 100)
-      .format("YYYY-MM-DD"),
+    endTheBanTime: moment().format("YYYY-MM-DD"),
   },
   memberSanctionsInfo: [
     {
