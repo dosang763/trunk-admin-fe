@@ -71,8 +71,9 @@ export interface INotificationDetailData {
   content: string;
   createdAt: string;
   updatedAt: string;
-  deletedAt: null;
+  deletedAt: string | null;
   notificationType: string;
+  viewCount: number;
 }
 
 export interface TUserNotifications {
@@ -154,6 +155,7 @@ const initialState: TNotificationsState = {
   listUserNotifications: [],
   listDelete: [],
   notificationsDetail: {
+    viewCount: 0,
     content: "",
     createdAt: "",
     deletedAt: null,

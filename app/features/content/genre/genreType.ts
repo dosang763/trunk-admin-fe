@@ -39,6 +39,7 @@ export interface ContentSaction {
 export type DataSactionItem = {
   id: number;
   name: string;
+  adultName: string;
   type: "display" | string; // nếu bạn chỉ có "display" thì có thể để union hẹp
   order: number;
   contentCount: number;

@@ -3,6 +3,11 @@ import { attachAbortController } from "../../classes/AbortSignal";
 import axiosInstance from "../configuration/AxiosSetup";
 import { TPaymentHistoryListRequest, TPaymentHistoryListReturn } from "./types";
 
+export type TReasonOptions = {
+  id: number;
+  reason: string;
+};
+
 const _fetchPaymentHistory: TRequest<TPaymentHistoryListReturn, TPaymentHistoryListRequest> =
   requestCreator<TPaymentHistoryListReturn, TPaymentHistoryListRequest>((params) => {
     return new Promise((resolve) => {
@@ -14,22 +19,28 @@ const _fetchPaymentHistory: TRequest<TPaymentHistoryListReturn, TPaymentHistoryL
     });
   });
 
-const _paymentRefund: TRequest<TPaymentHistoryListReturn, unknown> = requestCreator<
+const _paymentRefund: TRequest<TPaymentHistoryListReturn, TReasonOptions> = requestCreator<
   TPaymentHistoryListReturn,
-  unknown
->((id) => {
+  TReasonOptions
+>(({ id, reason }) => {
   return new Promise((resolve) => {
-    resolve(axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/payments/refund/${id}`));
+    resolve(
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/payments/refund/${id}`, {
+        reason,
+      })
+    );
   });
 });
 
-const _cancelSubscriptions: TRequest<TPaymentHistoryListReturn, unknown> = requestCreator<
+const _cancelSubscriptions: TRequest<TPaymentHistoryListReturn, TReasonOptions> = requestCreator<
   TPaymentHistoryListReturn,
-  unknown
->((id) => {
+  TReasonOptions
+>(({ id, reason }) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/subscriptions/cancel/${id}`)
+      axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/admin/subscriptions/cancel/${id}`, {
+        reason,
+      })
     );
   });
 });
@@ -39,8 +50,10 @@ const fetchPaymentHistory = attachAbortController<
   TPaymentHistoryListRequest
 >(_fetchPaymentHistory);
 
-const paymentRefund = attachAbortController<TPaymentHistoryListReturn, unknown>(_paymentRefund);
-const cancelSubscriptions = attachAbortController<TPaymentHistoryListReturn, unknown>(
+const paymentRefund = attachAbortController<TPaymentHistoryListReturn, TReasonOptions>(
+  _paymentRefund
+);
+const cancelSubscriptions = attachAbortController<TPaymentHistoryListReturn, TReasonOptions>(
   _cancelSubscriptions
 );
 

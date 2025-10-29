@@ -4,17 +4,16 @@ import React from "react";
 interface ColumnProps {
   title: string | React.ReactNode;
   item: React.ReactNode;
+  itemClassName?: string;
 }
 
-const GridColumn: React.FC<ColumnProps> = ({ title, item }) => {
+const GridColumn: React.FC<ColumnProps> = ({ title, item, itemClassName }) => {
   return (
     <>
       <div className="flex-1 flex justify-center items-center border-r border-[#171717]/30 p-4 text-center">
         <div>{title}</div>
       </div>
-      <div className="flex-[3] p-4">
-        {item}
-      </div>
+      <div className={cn("flex-[3] p-4", itemClassName)}>{item}</div>
     </>
   );
 };
@@ -34,7 +33,7 @@ const FormGrid: React.FC<FormGridProps> & { Column: typeof GridColumn } = ({
         <div
           className={cn(
             "flex w-full border-b border-[#171717]/30",
-            index === rows.length - 1 && "!border-b-0",
+            index === rows.length - 1 && "!border-b-0"
           )}
           key={index}
         >

@@ -2,7 +2,7 @@ import { TRequest, requestCreator } from "../../classes/API";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { IResponseData } from "@/app/shared/types/type";
 import axiosInstance from "../configuration/AxiosSetup";
-import { IAddSubscriptionRequest, ISubscription, IUpdateSubscriptionRequest } from "./types";
+import { IAddSubscriptionRequest, ISubscription, IUpdateSubscriptionRequest, IReorderSubscriptionRequest } from "./types";
 
 export type TSubscriptionListReturn = IResponseData<ISubscription[]>;
 
@@ -49,6 +49,23 @@ const _deleteSubscription: TRequest<boolean, number> = requestCreator<boolean, n
   });
 });
 
+// Add reorder endpoint for subscription plans
+const _reorderSubscription: TRequest<boolean, IReorderSubscriptionRequest> = requestCreator<
+  boolean,
+  IReorderSubscriptionRequest
+>((options) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.put(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/subscription-plans/reorder`,
+        {
+          ...options,
+        }
+      )
+    );
+  });
+});
+
 const fetchSubscription = attachAbortController<TSubscriptionListReturn, unknown>(
   _fetchSubscription
 );
@@ -62,12 +79,14 @@ const updateSubscription = attachAbortController<boolean, IUpdateSubscriptionReq
 );
 
 const deleteSubscription = attachAbortController<boolean, number>(_deleteSubscription);
+const reorderSubscription = attachAbortController<boolean, IReorderSubscriptionRequest>(_reorderSubscription);
 
 const subscriptionAPI = {
   fetchSubscription,
   createSubscription,
   updateSubscription,
   deleteSubscription,
+  reorderSubscription,
 };
 
 export default subscriptionAPI;

@@ -50,31 +50,36 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
     getBannerDisplay();
   }, []);
 
-  const handleUpdate = () => {
+  const handleUpdate = async () => {
     setUpdating(true);
-    WebtoonComicsService.putDisplay({
-      type: DISPLAY_TYPE.MAIN_BANNER,
-      displays: comics.map((v, index) => ({ contentId: v.content.id, order: index + 1 })),
-    })
-      .then(() => {
-        dispatch(
-          toastMessageActions.addToastMessage({
-            title: "Changes saved",
-            description: "All your changes have been saved",
-            type: "success",
-          })
-        );
-      })
-      .catch(() => {
+    try {
+      const res = await WebtoonComicsService.putDisplay({
+        type: DISPLAY_TYPE.MAIN_BANNER,
+        displays: comics.map((v, index) => ({ contentId: v.content.id, order: index + 1 })),
+      });
+
+      if (!res?.data) {
+        throw new Error("Invalid config");
+      }
+
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "All your changes have been saved",
+          type: "success",
+        })
+      );
+    } catch (error: any) {
+      dispatch(
         toastMessageActions.addToastMessage({
           title: "Update unsuccessfully",
-          description: "Invalid config",
+          description: error?.response?.data?.message || error?.message || "Invalid config",
           type: "danger",
-        });
-      })
-      .finally(() => {
-        setUpdating(false);
-      });
+        })
+      );
+    } finally {
+      setUpdating(false);
+    }
   };
 
   const handleRemove: ComicsItemProps["onRemove"] = (item) => {
@@ -112,7 +117,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                       isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
                       isMainBanner: true,
                     },
-                    maxItems: 20,
+                    maxItems: 10,
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },

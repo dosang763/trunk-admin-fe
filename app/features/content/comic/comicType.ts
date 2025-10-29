@@ -265,6 +265,7 @@ export interface EpisodeInfo {
   enableEpisodeString: boolean;
   status: STATUS;
   viewCount: number;
+  isAdult: boolean;
 }
 
 export interface Image {

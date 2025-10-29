@@ -1,5 +1,21 @@
 /** @type {import('next').NextConfig} */
 
+// Derive valid image domain from NEXT_PUBLIC_IMAGE_SERVER environment variable.
+// Supports full URLs (e.g., https://image.smiletoon.com:8080) or plain hostnames (image.smiletoon.com)
+const envImageDomain = (() => {
+  const v = process.env.NEXT_PUBLIC_IMAGE_SERVER;
+  if (!v) return null;
+  try {
+    if (v.includes("://")) {
+      const u = new URL(v);
+      return u.port ? `${u.hostname}:${u.port}` : u.hostname;
+    }
+    return v;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig = {
   reactStrictMode: false,
   images: {
@@ -19,15 +35,8 @@ const nextConfig = {
       "dev-api.smiletoon.com",
       "ai-image.smiletoon.com",
       "thumbs.dreamstime.com",
-      "64.62.132.61",
-      "admin-image.smiletoon.com",
-    ],
-    remotePatterns: [
-      {
-        protocol: "http",
-        hostname: "64.62.132.61",
-        port: "8080",
-      },
+      "64.62.132.61:8080",
+      ...(envImageDomain ? [envImageDomain] : []),
     ],
   },
   // webpack(config, { dev, isServer }) {

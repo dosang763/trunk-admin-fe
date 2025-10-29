@@ -45,7 +45,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   const router = useRouter();
   const { comicId, title } = router.query;
   const dispatch = useAppDispatch();
-  const { nextEpisode, episodes, episodeFilter } = useAppSelector((state) => state.comic);
+  const { nextEpisode, episodes, episodeFilter, comic } = useAppSelector((state) => state.comic);
 
   // Calculate next episode number from existing episodes
   const calculatedNextEpisode = useMemo(() => {
@@ -132,11 +132,30 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode) {
-      reset({ ...defaultValues, episodeNumber: currentNextEpisode, title: title?.toString() });
+      reset({
+        ...defaultValues,
+        episodeNumber: currentNextEpisode,
+        title: title?.toString(),
+      });
     }
-  }, [currentNextEpisode, episode, title]);
+  }, [currentNextEpisode, episode, title, comic?.isAdult]);
 
   const rows = [
+    <FormGrid.Column
+      key="Title"
+      title="Title"
+      itemClassName="!py-0"
+      item={
+        <div className="w-full h-full flex ">
+          <div className="w-[50%] h-full border-r border-[#171717]/30 pr-2 flex items-center font-bold">
+            {comic?.title}
+          </div>
+          <div className="w-[50%] h-full flex items-center ml-[30px] font-bold">
+            {comic?.isAdult ? "Adult" : "Non-adult"}
+          </div>
+        </div>
+      }
+    />,
     <FormGrid.Column
       key="Episode"
       title="Episode"

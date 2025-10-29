@@ -1,6 +1,7 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import { accessOnOffSettingAsyncActions } from "@/app/features/configuration/accessOnOffSettingSlice";
 import { getGenres } from "@/app/features/content/genre/genreSlice";
+import { ADULT_STATUS } from "@/app/utils/enum";
 import moment from "moment";
 import React, { BaseHTMLAttributes, useCallback, useEffect, useMemo, useState } from "react";
 import comicApi from "../../features/content/comic/comicApi";
@@ -9,15 +10,12 @@ import { ComicItem, TClassificationItem } from "../../features/content/comic/com
 import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/common";
-import { shortenString } from "../../utils/format";
-import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { Button } from "../bases/Button";
 import { Input } from "../bases/Input";
 import Modal from "../bases/Modal";
 import SelectBox from "../bases/SelectBox";
 import Table, { IColumn } from "../commons/Table";
 import { adultOptions } from "../pages/comics-management/helper";
-import { ADULT_STATUS } from "@/app/utils/enum";
 type IComicsDisplayWith = {
   id: number;
   content: { imagePc: string; imageMobile: string; title: string };
@@ -75,6 +73,8 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
+  console.log(maxItems);
+
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -109,7 +109,7 @@ export default function ModalSearchComics({
       isAdult: v.isAdult,
       genre: { name: v.title },
     }));
-    if (maxItems && comicsSelected.length + idsSelected.length > maxItems) {
+    if (maxItems && comicsSelected.length > maxItems) {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Maximum selection exceeded",
@@ -172,7 +172,11 @@ export default function ModalSearchComics({
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${item?.mainBanner})` }}
+          style={{
+            backgroundImage: `url(${
+              searchFilterDraft.isMainBanner ? item?.mainBanner : item?.imagePc
+            })`,
+          }}
         ></div>
       ),
     },
@@ -180,11 +184,7 @@ export default function ModalSearchComics({
       title: "Title",
       dataIndex: "title",
       width: "150px",
-      render: (_, item) => (
-        <div className="line-clamp-1 text-ellipsis" title={item?.title}>
-          {shortenString(item?.title || "", 40)}
-        </div>
-      ),
+      render: (_, item) => <div>{item?.title}</div>,
     },
     {
       title: "Registered Date",
@@ -205,16 +205,6 @@ export default function ModalSearchComics({
       ),
     },
     {
-      title: "Description",
-      dataIndex: "description",
-      width: "180px",
-      render: (_, item) => (
-        <div className="line-clamp-1 text-ellipsis" title={item?.description}>
-          {item?.description || "-"}
-        </div>
-      ),
-    },
-    {
       title: "Author",
       width: "150px",
       render: (_, item) => <div>{item?.author.name}</div>,
@@ -229,22 +219,14 @@ export default function ModalSearchComics({
       title: "Classification",
       width: "150px",
       render: (_, item) => (
-        <AppTextWithTooltip
-          text={item?.settingClassification.map((v) => v.setting.value).join(", ")}
-        >
-          {item?.settingClassification.map((v) => v.setting.value).join(", ")}
-        </AppTextWithTooltip>
+        <div>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</div>
       ),
     },
     {
       title: "Day",
       dataIndex: "day",
       width: "100px",
-      render: (_, item) => (
-        <AppTextWithTooltip text={item?.settingDate.map((v) => v.setting.value).join(", ")}>
-          {item?.settingDate.map((v) => v.setting.value).join(", ")}
-        </AppTextWithTooltip>
-      ),
+      render: (_, item) => <div>{item?.settingDate.map((v) => v.setting.value).join(", ")}</div>,
     },
   ];
 
