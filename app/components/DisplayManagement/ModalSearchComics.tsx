@@ -73,6 +73,8 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
+  console.log(maxItems);
+
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -107,7 +109,7 @@ export default function ModalSearchComics({
       isAdult: v.isAdult,
       genre: { name: v.title },
     }));
-    if (maxItems && comicsSelected.length + idsSelected.length > maxItems) {
+    if (maxItems && comicsSelected.length > maxItems) {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Maximum selection exceeded",

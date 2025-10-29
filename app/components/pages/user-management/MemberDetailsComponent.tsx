@@ -3,24 +3,22 @@ import { useCallback, useEffect, useState } from "react";
 // import { adminActions } from "../../../features/admin/adminSlice";
 import { detailBasicInfoActions } from "../../../features/detailBasicInfo/detailBasicInfoSlice";
 // import { distributeNftActions } from "../../../features/distributeNft/distributeNftSlice";
+import transactionAPI from "@/app/features/Transaction/transactionAPI";
+import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import classNames from "classnames";
 import { modalSliceActions } from "../../../features/modal/modal";
 import { getBasicInfoMemberDetail, userActions } from "../../../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
+import AppLoading from "../../AppLoading";
 import { Button } from "../../bases/Button";
 import LoadingIcon from "../../icons/LoadingIcon";
 import BasicInformation from "./BasicInformation";
-import PurchaseInfo from "./PurchaseInfo";
-import UsageHistory from "./UsageHistory";
 import InquiryHistory from "./InquiryHistory";
 import MemberSanctions from "./MemberSanctions";
-import classNames from "classnames";
-import { Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
-import { PAYMENT_STATUS, STATUS } from "@/app/utils/enum";
-import transactionAPI from "@/app/features/Transaction/transactionAPI";
-import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import AppLoading from "../../AppLoading";
+import PurchaseInfo from "./PurchaseInfo";
+import UsageHistory from "./UsageHistory";
 import { IResponsePayment, useListenCancelRefundPayment } from "./useListenCancelRefundPayment";
-
 export type TTabelName = {
   nftHistory: string;
   nftTransHistory: string;
@@ -241,43 +239,23 @@ const MemberDetails = ({ email, id }: Props) => {
 
   const handleOpenConfirmCancelOrRefundSubscription = useCallback(
     (data: Payment) => {
-      let reasonInput = "";
       dispatch(
         modalSliceActions.addToQueue({
-          type: "popup/confirm",
-          content: (
-            <div className="flex flex-col items-start">
-              <div>Do you want to cancel your subscription or request a refund?</div>
-              <label className="mt-5 mb-1.5 font-bold" htmlFor="reason">
-                Cancel & Refund Reason
-              </label>
-              <textarea
-                defaultValue=""
-                id="reason"
-                placeholder="User Request"
-                maxLength={150}
-                className="w-full border p-2 rounded mb-2 border-[#171717]/20 outline-none overflow-hidden min-h-[150px] resize-none"
-                onChange={(e) => {
-                  reasonInput = e.target.value;
-                }}
-              />
-            </div>
-          ),
-          onActionHandler: () => {
-            handleOpenConfirmCancelSubscription(data, reasonInput);
+          type: "popup/confirm-reason",
+          title: "Do you want to cancel your Subscription or request a refund?",
+          onActionHandler: (reason: string) => {
+            handleOpenConfirmCancelSubscription(data, reason);
           },
-          onCancelHandler: () => {
-            handleOpenConfirmRefundSubscription(data, reasonInput);
+          onCancelHandler: (reason: string) => {
+            handleOpenConfirmRefundSubscription(data, reason);
           },
-          confirmText: "Cancel",
-          cancelText: "Refund",
+          confirmText: "Cancel Subscription",
+          cancelText: "Refund Subscription",
           customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
           cssButtonConfirm:
             "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
           cssButtonCancel:
             "bg-[#D9D9D9] text-[#000000] border-none hover:bg-[#DC413A] hover:text-[#ffffff] disabled:bg-[#D9D9D9] disabled:text-[#000000]",
-          disableButtonConfirm: data?.subscription?.status !== STATUS.ACTIVE,
-          disableButtonCancel: data?.status !== PAYMENT_STATUS.SUCCESS,
         })
       );
     },

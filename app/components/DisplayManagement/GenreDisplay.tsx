@@ -68,7 +68,7 @@ interface GenreItemProps {
   index: number;
   error?: string;
   onRemoveGenre: (idGenre: number) => void;
-  onSectionNameChange: (id: number, name: string, adultName: string) => void;
+  onSectionNameChange: (id: number, name: string) => void;
   onSwapItem: (id: number, newArr: IComicsDisplay[]) => void;
   onRemoveComics: (item: IComicsDisplay, idGenre: number) => void;
   onAddComics: (item: IComicsDisplay, idGenre: number) => void;
@@ -100,15 +100,9 @@ const GenreItem = memo(
     const handleNameChange = useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
-        if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
-          // editing adult label when ADULT tab active
-          onSectionNameChange(section.id, section.name, value);
-        } else {
-          // editing non-adult label when NON_ADULT or default tab active
-          onSectionNameChange(section.id, value, section.adultName);
-        }
+        onSectionNameChange(section.id, value);
       },
-      [section.id, section.name, section.adultName, onSectionNameChange, activeTab]
+      [section.id, onSectionNameChange]
     );
 
     const handleRemoveGenre = useCallback(() => {
@@ -182,24 +176,13 @@ const GenreItem = memo(
               </td>
               <td className="px-6 py-4 whitespace-nowrap border border-gray-300 w-4/5">
                 <div className="flex items-center">
-                  {activeTab === TAB_DISPLAY_MANAGEMENT.ADULT && (
-                    <Input
-                      type="text"
-                      className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
-                      value={section.adultName}
-                      onChange={handleNameChange}
-                      placeholder="Enter section name"
-                    />
-                  )}
-                  {activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT && (
-                    <Input
-                      type="text"
-                      className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
-                      value={section.name}
-                      onChange={handleNameChange}
-                      placeholder="Enter section name"
-                    />
-                  )}
+                  <Input
+                    type="text"
+                    className="input-md input-border h-10 text-left font-semibold rounded-md w-[250px]"
+                    value={section.name}
+                    onChange={handleNameChange}
+                    placeholder="Enter section name"
+                  />
                   {error && <span className="text-red-500 ml-2">{error}</span>}
                 </div>
               </td>
@@ -238,15 +221,14 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
   // Validation functions
   const validateSectionName = useCallback(
-    (name: string, adultName: string, sections: GenreSection[], currentId?: number): string => {
+    (name: string, sections: GenreSection[], currentId?: number): string => {
       const normalizedName = (name ?? "").trim();
-      const normalizedAdultName = (adultName ?? "").trim();
 
-      if (!normalizedName || !normalizedAdultName) {
+      if (!normalizedName) {
         return "Section name is required";
       }
 
-      if (normalizedName.length > 100 || normalizedAdultName.length > 100) {
+      if (normalizedName.length > 100) {
         return "Section name must be less than 100 characters";
       }
 
@@ -276,7 +258,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
       let isValid = true;
 
       sections.forEach((section) => {
-        const error = validateSectionName(section.name, section.adultName, sections, section.id);
+        const error = validateSectionName(section.name, sections, section.id);
         if (error) {
           errors[section.id] = error;
           isValid = false;
@@ -296,15 +278,10 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
           section.id === id ? { ...section, ...updates } : section
         );
 
-        // Validate the updated section when either name or adultName changes
+        // Validate the updated section when name changes
         const updatedSection = updatedSections.find((s) => s.id === id);
-        if (updatedSection && (updates.name !== undefined || updates.adultName !== undefined)) {
-          const error = validateSectionName(
-            updatedSection.name,
-            updatedSection.adultName,
-            updatedSections,
-            id
-          );
+        if (updatedSection && updates.name !== undefined) {
+          const error = validateSectionName(updatedSection.name, updatedSections, id);
           return {
             sections: updatedSections,
             errors: { ...prev.errors, [id]: error },
@@ -330,12 +307,12 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   }, []);
 
   const addSection = useCallback(
-    (name: string = "New Section", adultName: string = "New Section") => {
+    (name: string = "New Section", adultNameParam?: string) => {
       const newSection: GenreSection = {
         id: Date.now() * -1,
         name,
-        adultName,
-        type: "display",
+        adultName: adultNameParam ?? name,
+        type: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? "display_adult" : "display",
         order: state.sections.length + 1,
         contentCount: 0,
         contents: [],
@@ -344,7 +321,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
       setState((prev) => {
         const newSections = [...prev.sections, newSection];
-        const error = validateSectionName(name, adultName, newSections, newSection.id);
+        const error = validateSectionName(name, newSections, newSection.id);
 
         return {
           sections: newSections,
@@ -352,7 +329,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         };
       });
     },
-    [state.sections.length, validateSectionName]
+    [state.sections.length, validateSectionName, activeTab]
   );
 
   const reorderSections = useCallback((newSections: GenreSection[]) => {
@@ -366,15 +343,16 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   }, []);
 
   useEffect(() => {
-    dispatch(getGenreContent({ limit: 10, type: "display" }));
-  }, [dispatch]);
+    const typeParam = activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? "display_adult" : "display";
+    dispatch(getGenreContent({ limit: 10, type: typeParam }));
+  }, [dispatch, activeTab]);
 
   useEffect(() => {
     if (apiSections && apiSections.length > 0) {
       const formattedSections: any[] = apiSections.map((section) => ({
         ...section,
         name: section?.name ?? "",
-        adultName: section?.adultName ?? "",
+        adultName: section?.adultName ?? section?.name ?? "",
         displays: (section.contents as IComicsDisplay[]) || [],
       }));
 
@@ -423,28 +401,28 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
       const newGenres = sectionsToCreate.map((section) => ({
         name: section.name,
-        adultName: section.adultName,
-        type: "display",
+        adultName: section.adultName ?? section.name,
+        type: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? "display_adult" : "display",
         order: section.order,
-        contents: (section.displays || [])
-          .filter((display) => !display.itemNew)
-          .map((display, index) => ({
+        contents: dataBanner((section.displays || []).filter((d) => !d.itemNew)).map(
+          (display, index) => ({
             contentId: display.id,
             order: index + 1,
-          })),
+          })
+        ),
       }));
 
       const updateGenres = sectionsToUpdate.map((section) => ({
         genreId: section.id,
         name: section.name,
-        adultName: section.adultName,
+        adultName: section.adultName ?? section.name,
         order: section.order,
-        contents: (section.displays || [])
-          .filter((display) => !display.itemNew)
-          .map((display, index) => ({
+        contents: dataBanner((section.displays || []).filter((d) => !d.itemNew)).map(
+          (display, index) => ({
             contentId: display.id,
             order: index + 1,
-          })),
+          })
+        ),
       }));
 
       await WebtoonComicsService.updateGenreContents({ newGenres, updateGenres });
@@ -457,7 +435,12 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         })
       );
 
-      dispatch(getGenreContent({ limit: 10, type: "display" }));
+      dispatch(
+        getGenreContent({
+          limit: 10,
+          type: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? "display_adult" : "display",
+        })
+      );
     } catch (err: any) {
       dispatch(
         toastMessageActions.addToastMessage({
@@ -469,7 +452,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
     } finally {
       setUpdating(false);
     }
-  }, [state.sections, dispatch, validateAllSections]);
+  }, [state.sections, dispatch, validateAllSections, activeTab]);
 
   const handleRemoveGenre = useCallback(
     (idGenre: number) => {
@@ -506,18 +489,27 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
             isMainBanner: false,
             genre: undefined,
           },
-          maxItems: 5,
+          maxItems: Math.max(
+            0,
+            5 - dataBanner((section.displays || []).filter((i) => !i.itemNew)).length
+          ),
           onActionHandler: (data: IComicsDisplay[]) => {
             const currentItems = section.displays || [];
-            const existingItems = currentItems.filter((i) => !i.itemNew);
+            const existingActiveItems = dataBanner(currentItems.filter((i) => !i.itemNew));
+            const otherItems = currentItems
+              .filter((i) => !i.itemNew)
+              .filter((i) => (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? !i.isAdult : i.isAdult));
+
+            const mergedActive = [...existingActiveItems, ...data].slice(0, 5);
+
             updateSection(idGenre, {
-              displays: [...existingItems, ...data],
+              displays: [...mergedActive, ...otherItems],
             });
           },
         })
       );
     },
-    [state.sections, dispatch, updateSection, activeTab]
+    [state.sections, dispatch, updateSection, activeTab, dataBanner]
   );
 
   const handleRemoveComics = useCallback(
@@ -537,22 +529,31 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
 
   const handleSwapItem = useCallback(
     (id: number, newArr: IComicsDisplay[]) => {
+      const section = state.sections.find((s) => s.id === id);
+      if (!section) return;
+
+      const activeItems = newArr.filter((i) => !i.itemNew);
+      const otherItems = (section.displays || [])
+        .filter((i) => !i.itemNew)
+        .filter((i) => (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? !i.isAdult : i.isAdult));
+
       updateSection(id, {
-        displays: newArr.filter((i) => !i.itemNew),
+        // Lưu lại chỉ reorder subset theo tab hiện tại, giữ nguyên phần còn lại
+        displays: [...activeItems, ...otherItems],
       });
     },
-    [updateSection]
+    [state.sections, updateSection, activeTab]
   );
 
   const handleSectionNameChange = useCallback(
-    (id: number, name: string, adultName: string) => {
-      updateSection(id, { name, adultName });
+    (id: number, name: string) => {
+      updateSection(id, { name, adultName: name });
     },
     [updateSection]
   );
 
   const handleAddNew: MouseEventHandler<HTMLButtonElement> = useCallback(() => {
-    addSection("New Section", "New Section");
+    addSection("New Section");
 
     setTimeout(() => {
       containerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });

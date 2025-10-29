@@ -31,6 +31,9 @@ import ConfirmLogoutModal, {
   IConfirmLogoutModalProps,
 } from "../components/modals/ConfirmLogoutModal";
 import ConfirmModal, { IConfirmModalProps } from "../components/modals/ConfirmModal";
+import ConfirmReasonModal, {
+  IConfirmReasonModalProps,
+} from "../components/modals/ConfirmReasonModal";
 import ConfirmPurchaseModal, {
   IConfirmPurchaseModalProps,
 } from "../components/modals/ConfirmPurchaseModal";
@@ -100,6 +103,7 @@ export const MODALS = [
   "popup/make-offer",
   "popup/permission-setting",
   "popup/confirm",
+  "popup/confirm-reason",
   "popup/create-admin-account",
   "popup/upload-images",
   "popup/confirm-delete-badge",
@@ -143,7 +147,7 @@ export type TModalData = {
   content?: ReactNode;
   bCloseButtonOn?: boolean;
   onActionHandler?: (data?: any) => void;
-  onCancelHandler?: () => void;
+  onCancelHandler?: (data?: any) => void;
   propsState?: unknown;
   confirmText?: string;
   cancelText?: string;
@@ -175,7 +179,7 @@ class Modal implements IModal {
   protected _container?: HTMLBodyElement;
   protected _bCloseButtonOn = true;
   protected _onCloseHandler?: () => void;
-  protected _onCancelHandler?: () => void;
+  protected _onCancelHandler?: (data?: any) => void;
   protected _onActionHandler?: (data?: any) => void;
   protected _propsState?: unknown;
   protected _confirmText?: string;
@@ -276,8 +280,10 @@ class Modal implements IModal {
           container,
           title: this._title,
           content: this._content,
-          onConfirmHandler: this._onActionHandler,
-          onCancelHandler: this._onCancelHandler,
+          onConfirmHandler: this._onActionHandler
+            ? () => this._onActionHandler?.()
+            : undefined,
+          onCancelHandler: this._onCancelHandler ? () => this._onCancelHandler?.() : undefined,
           confirmText: this._confirmText,
           cancelText: this._cancelText,
           customClassnameContent: this._customClassnameContent,
@@ -285,6 +291,25 @@ class Modal implements IModal {
           cssButtonCancel: this._cssButtonCancel,
           disableButtonConfirm: this._disableButtonConfirm,
           disableButtonCancel: this._disableButtonCancel,
+        });
+      }
+
+      case "popup/confirm-reason": {
+        return React.createElement<IConfirmReasonModalProps>(ConfirmReasonModal, {
+          container,
+          title: this._title,
+          content: this._content,
+          onConfirmHandler: this._onActionHandler
+            ? (reason: string) => this._onActionHandler?.(reason)
+            : undefined,
+          onCancelHandler: this._onCancelHandler
+            ? (reason: string) => this._onCancelHandler?.(reason)
+            : undefined,
+          confirmText: this._confirmText,
+          cancelText: this._cancelText,
+          customClassnameContent: this._customClassnameContent,
+          cssButtonConfirm: this._cssButtonConfirm,
+          cssButtonCancel: this._cssButtonCancel,
         });
       }
 
