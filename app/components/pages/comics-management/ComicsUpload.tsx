@@ -37,7 +37,7 @@ const ComicsCreateComponent = () => {
         );
         router.back();
       }
-    } catch (err) {
+    } catch (err: any) {
       const type = err instanceof AxiosError ? err.response?.data?.type : undefined;
       if (typeof type === "string") {
         switch (type) {
