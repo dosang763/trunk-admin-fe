@@ -54,7 +54,7 @@ const ComicsCreateComponent = () => {
       }
       dispatch(
         toastMessageActions.addToastMessage({
-          title: "Upload Comic Failed",
+          title: err?.response?.data?.message || "Upload Comic Failed",
           type: "danger",
         })
       );
