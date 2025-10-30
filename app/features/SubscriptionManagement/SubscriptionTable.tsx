@@ -49,7 +49,7 @@ const SubscriptionTable = ({
       title: "Product",
       dataIndex: "name",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -70,7 +70,7 @@ const SubscriptionTable = ({
       title: "Product Subheader",
       dataIndex: "subheader",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -90,7 +90,7 @@ const SubscriptionTable = ({
       title: "Discount Rate",
       dataIndex: "discountRate",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -110,7 +110,7 @@ const SubscriptionTable = ({
       title: "Pre-Discount Price",
       dataIndex: "originalPrice",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -202,7 +202,7 @@ const SubscriptionTable = ({
       title: `Price(${currency.toUpperCase()}) / Month`,
       dataIndex: "pricePerDuration",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -231,7 +231,7 @@ const SubscriptionTable = ({
       dataIndex: "description",
       width: "300px",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <textarea
             value={value as string}
             onChange={(e) => {
@@ -276,6 +276,48 @@ const SubscriptionTable = ({
             }}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
+          </Button>
+        );
+      },
+    },
+    {
+      title: "Edit",
+      width: "120px",
+      render: (_text, item) => {
+        if (!item) return;
+        const canEdit = !!item?.id && item.action !== "add" && item.action !== "registered";
+        const canSave = validateRequiredFields({
+          id: item?.id,
+          name: item?.name,
+          description: item?.description,
+          price: item?.price,
+          duration: item?.duration,
+          originalPrice: item?.originalPrice,
+          pricePerDuration: item?.pricePerDuration,
+        });
+        // When in edit mode, show Save button
+        if (item.action === "edit") {
+          return (
+            <Button
+              className="btn btn-md btn-third min-w-[60px]"
+              disabled={!canSave}
+              onClick={() => {
+                if (canSave) handleSaveEditItem(item);
+              }}
+            >
+              Save
+            </Button>
+          );
+        }
+        return (
+          <Button
+            className="btn btn-md btn-primary min-w-[60px]"
+            disabled={!canEdit}
+            onClick={() => {
+              if (canEdit && item?.id) onHandleChangeField(item.id, { action: "edit" });
+            }}
+          >
+            Edit
           </Button>
         );
       },
@@ -389,6 +431,52 @@ const SubscriptionTable = ({
       })
     );
   };
+  const handleSaveEditItem = async (i: ISubscriptionManagementState) => {
+    try {
+      const isValid = validateRequiredFields({
+        id: i?.id,
+        name: i?.name,
+        description: i?.description,
+        price: i?.price,
+        duration: i?.duration,
+        originalPrice: i?.originalPrice,
+        pricePerDuration: i?.pricePerDuration,
+      });
+      if (!isValid) return;
+      await dispatch(
+        subscriptionAsyncActions.updateSubscription({
+          id: i.id,
+          name: i.name,
+          description: i.description,
+          currency: i.currency.toUpperCase(),
+          status: i.status,
+          price: Number(i.price),
+          duration: Number(i.duration),
+          discountRate: i.discountRate ? Number(i.discountRate) : undefined,
+          subheader: i.subheader,
+          languageId: i.languageId,
+          isPopular: i.isPopular,
+          originalPrice: Number(i.originalPrice),
+          pricePerDuration: Number(i.pricePerDuration),
+        })
+      ).unwrap();
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "Row updated successfully.",
+          type: "success",
+        })
+      );
+      await dispatch(subscriptionAsyncActions.getSubscriptionList()).unwrap();
+    } catch (err: any) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: err.message,
+          type: "danger",
+        })
+      );
+    }
+  };
   const handleSubmitUpdate = async () => {
     try {
       const listFinal = subscriptionList.filter((item) => item.action !== "add");
@@ -416,6 +504,7 @@ const SubscriptionTable = ({
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
                 languageId: i.languageId,
+                isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
               })
