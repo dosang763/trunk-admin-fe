@@ -10,6 +10,7 @@ import { STATUS } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
 import { validateRequiredFields } from "@/app/utils/utils";
+import { useRef } from "react";
 import { closestCenter, DndContext, DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import classNames from "classnames";
@@ -34,6 +35,8 @@ const SubscriptionTable = ({
 }: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
+  // Keep a local backup of row values when entering edit mode, so we can restore on cancel
+  const editBackupsRef = useRef<Record<number, Partial<ISubscriptionManagementState>>>({});
   const listData = [
     ...subscriptionList.filter(
       (item) => item.action !== "delete" && item.language === languageCode
@@ -282,7 +285,7 @@ const SubscriptionTable = ({
     },
     {
       title: "Edit",
-      width: "120px",
+      width: "180px",
       render: (_text, item) => {
         if (!item) return;
         const canEdit = !!item?.id && item.action !== "add" && item.action !== "registered";
@@ -295,18 +298,28 @@ const SubscriptionTable = ({
           originalPrice: item?.originalPrice,
           pricePerDuration: item?.pricePerDuration,
         });
-        // When in edit mode, show Save button
+        // When in edit mode, show Save + Cancel buttons
         if (item.action === "edit") {
           return (
-            <Button
-              className="btn btn-md btn-third min-w-[60px]"
-              disabled={!canSave}
-              onClick={() => {
-                if (canSave) handleSaveEditItem(item);
-              }}
-            >
-              Save
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                className="btn btn-md btn-third min-w-[60px]"
+                disabled={!canSave}
+                onClick={() => {
+                  if (canSave) handleSaveEditItem(item);
+                }}
+              >
+                Save
+              </Button>
+              <Button
+                className="btn btn-md btn-secondary min-w-[60px]"
+                onClick={() => {
+                  if (item?.id) handleCancelEditItem(item.id);
+                }}
+              >
+                Cancel
+              </Button>
+            </div>
           );
         }
         return (
@@ -314,7 +327,30 @@ const SubscriptionTable = ({
             className="btn btn-md btn-primary min-w-[60px]"
             disabled={!canEdit}
             onClick={() => {
-              if (canEdit && item?.id) onHandleChangeField(item.id, { action: "edit" });
+              if (canEdit && item?.id) {
+                // Backup current values before switching to edit
+                editBackupsRef.current[item.id] = {
+                  name: item.name,
+                  subheader: item.subheader,
+                  description: item.description,
+                  status: item.status,
+                  isPopular: item.isPopular,
+                  discountRate: item.discountRate,
+                  originalPrice: item.originalPrice,
+                  pricePerDuration: item.pricePerDuration,
+                  price: item.price,
+                  duration: item.duration,
+                  currency: item.currency,
+                  languageId: item.languageId,
+                  language: item.language,
+                  order: item.order,
+                  createdAt: item.createdAt,
+                  updatedAt: item.updatedAt,
+                  deletedAt: item.deletedAt,
+                  action: item.action,
+                };
+                onHandleChangeField(item.id, { action: "edit" });
+              }
             }}
           >
             Edit
@@ -467,6 +503,8 @@ const SubscriptionTable = ({
           type: "success",
         })
       );
+      // Clear backup for this row after successful save
+      if (i?.id) delete editBackupsRef.current[i.id];
       await dispatch(subscriptionAsyncActions.getSubscriptionList()).unwrap();
     } catch (err: any) {
       dispatch(
@@ -476,6 +514,24 @@ const SubscriptionTable = ({
         })
       );
     }
+  };
+  const handleCancelEditItem = (id: number) => {
+    const backup = editBackupsRef.current[id];
+    if (backup) {
+      // Restore all backed-up fields and exit edit mode
+      onHandleChangeField(id, { ...backup, action: backup.action });
+      delete editBackupsRef.current[id];
+    } else {
+      // If no backup found, simply exit edit mode
+      onHandleChangeField(id, { action: undefined });
+    }
+    dispatch(
+      toastMessageActions.addToastMessage({
+        title: "Edit canceled",
+        description: "Changes reverted.",
+        type: "success",
+      })
+    );
   };
   const handleSubmitUpdate = async () => {
     try {
