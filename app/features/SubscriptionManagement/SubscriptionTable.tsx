@@ -147,7 +147,15 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "duration");
+              if (item?.id) {
+                const nextDuration = e.target.value;
+                onHandleChangeValue(item?.id, nextDuration, "duration");
+                // Auto-calculate pricePerDuration when duration or price changes (add mode only)
+                const priceNum = Number(item?.price);
+                const durationNum = Number(nextDuration);
+                const nextPPD = priceNum && durationNum ? String(priceNum / durationNum) : "";
+                onHandleChangeValue(item?.id, nextPPD, "pricePerDuration");
+              }
             }}
             onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
@@ -183,7 +191,15 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "price");
+              if (item?.id) {
+                const nextPrice = e.target.value;
+                onHandleChangeValue(item?.id, nextPrice, "price");
+                // Auto-calculate pricePerDuration when price changes (add mode only)
+                const priceNum = Number(nextPrice);
+                const durationNum = Number(item?.duration);
+                const nextPPD = priceNum && durationNum ? String(priceNum / durationNum) : "";
+                onHandleChangeValue(item?.id, nextPPD, "pricePerDuration");
+              }
             }}
             inputMode="decimal"
             onKeyPress={(e) => {
@@ -207,28 +223,9 @@ const SubscriptionTable = ({
       title: `Price(${currency.toUpperCase()}) / Month`,
       dataIndex: "pricePerDuration",
       render: (value, item) => {
-        return item?.action === "add" || item?.action === "edit" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "pricePerDuration");
-            }}
-            inputMode="decimal"
-            onKeyPress={(e) => {
-              const isNumber = /[0-9]/.test(e.key);
-              const isDot = e.key === ".";
-              const value = e.currentTarget.value;
-              const alreadyHasDot = value.includes(".");
-              const isDotAtStart = value === "";
-              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
-                e.preventDefault();
-              }
-            }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
-          />
-        ) : (
-          formatSmartNumber(value as string)
-        );
+        // Always read-only; computed from price and duration
+        const display = formatSmartNumber(value as string);
+        return display || "-";
       },
     },
     {
@@ -266,7 +263,7 @@ const SubscriptionTable = ({
     {
       title: "Status",
       dataIndex: "status",
-      width: "120px",
+      width: "100px",
       render: (status, item) => {
         const checkValid = item?.id && item.action !== "add" && item.action !== "registered";
         return (
@@ -287,8 +284,8 @@ const SubscriptionTable = ({
     },
     {
       title: "Edit",
-      width: isAnyEditing ? "180px" : "120px",
-      customClassTd: isAnyEditing ? "!w-[180px]" : "w-[120px]",
+      width: isAnyEditing ? "180px" : "100px",
+      customClassTd: isAnyEditing ? "!w-[180px]" : "w-[100px]",
       render: (_text, item) => {
         if (!item) return;
         const canEdit = !!item?.id && item.action !== "add" && item.action !== "registered";
@@ -528,13 +525,6 @@ const SubscriptionTable = ({
       // If no backup found, simply exit edit mode
       onHandleChangeField(id, { action: undefined });
     }
-    dispatch(
-      toastMessageActions.addToastMessage({
-        title: "Edit canceled",
-        description: "Changes reverted.",
-        type: "success",
-      })
-    );
   };
   const handleSubmitUpdate = async () => {
     try {
