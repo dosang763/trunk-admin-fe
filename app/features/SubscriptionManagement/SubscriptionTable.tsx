@@ -37,6 +37,8 @@ const SubscriptionTable = ({
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
   // Keep a local backup of row values when entering edit mode, so we can restore on cancel
   const editBackupsRef = useRef<Record<number, Partial<ISubscriptionManagementState>>>({});
+  // Determine if any row is currently in edit mode to adjust Edit column width
+  const isAnyEditing = subscriptionList.some((i) => i.action === "edit");
   const listData = [
     ...subscriptionList.filter(
       (item) => item.action !== "delete" && item.language === languageCode
@@ -285,7 +287,8 @@ const SubscriptionTable = ({
     },
     {
       title: "Edit",
-      width: "180px",
+      width: isAnyEditing ? "180px" : "120px",
+      customClassTd: isAnyEditing ? "!w-[180px]" : "w-[120px]",
       render: (_text, item) => {
         if (!item) return;
         const canEdit = !!item?.id && item.action !== "add" && item.action !== "registered";
