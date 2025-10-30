@@ -10,6 +10,7 @@ import { STATUS } from "@/app/utils/enum";
 import { formatDate } from "@/app/utils/formatDate";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
 import { validateRequiredFields } from "@/app/utils/utils";
+import { useRef } from "react";
 import { closestCenter, DndContext, DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import classNames from "classnames";
@@ -34,6 +35,10 @@ const SubscriptionTable = ({
 }: SubscriptionTableProps) => {
   const dispatch = useAppDispatch();
   const { subscriptionList, loading, onHandleChangeField, onHandleChangeValue } = useSubscription();
+  // Keep a local backup of row values when entering edit mode, so we can restore on cancel
+  const editBackupsRef = useRef<Record<number, Partial<ISubscriptionManagementState>>>({});
+  // Determine if any row is currently in edit mode to adjust Edit column width
+  const isAnyEditing = subscriptionList.some((i) => i.action === "edit");
   const listData = [
     ...subscriptionList.filter(
       (item) => item.action !== "delete" && item.language === languageCode
@@ -49,7 +54,7 @@ const SubscriptionTable = ({
       title: "Product",
       dataIndex: "name",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -70,7 +75,7 @@ const SubscriptionTable = ({
       title: "Product Subheader",
       dataIndex: "subheader",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -90,7 +95,7 @@ const SubscriptionTable = ({
       title: "Discount Rate",
       dataIndex: "discountRate",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -110,7 +115,7 @@ const SubscriptionTable = ({
       title: "Pre-Discount Price",
       dataIndex: "originalPrice",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <Input
             value={value as string}
             onChange={(e) => {
@@ -142,7 +147,15 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "duration");
+              if (item?.id) {
+                const nextDuration = e.target.value;
+                onHandleChangeValue(item?.id, nextDuration, "duration");
+                // Auto-calculate pricePerDuration when duration or price changes (add mode only)
+                const priceNum = Number(item?.price);
+                const durationNum = Number(nextDuration);
+                const nextPPD = priceNum && durationNum ? String(priceNum / durationNum) : "";
+                onHandleChangeValue(item?.id, nextPPD, "pricePerDuration");
+              }
             }}
             onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
             className="border-2 h-[36px] px-2 min-w-0 w-full"
@@ -178,7 +191,15 @@ const SubscriptionTable = ({
           <Input
             value={value as string}
             onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "price");
+              if (item?.id) {
+                const nextPrice = e.target.value;
+                onHandleChangeValue(item?.id, nextPrice, "price");
+                // Auto-calculate pricePerDuration when price changes (add mode only)
+                const priceNum = Number(nextPrice);
+                const durationNum = Number(item?.duration);
+                const nextPPD = priceNum && durationNum ? String(priceNum / durationNum) : "";
+                onHandleChangeValue(item?.id, nextPPD, "pricePerDuration");
+              }
             }}
             inputMode="decimal"
             onKeyPress={(e) => {
@@ -202,28 +223,9 @@ const SubscriptionTable = ({
       title: `Price(${currency.toUpperCase()}) / Month`,
       dataIndex: "pricePerDuration",
       render: (value, item) => {
-        return item?.action === "add" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "pricePerDuration");
-            }}
-            inputMode="decimal"
-            onKeyPress={(e) => {
-              const isNumber = /[0-9]/.test(e.key);
-              const isDot = e.key === ".";
-              const value = e.currentTarget.value;
-              const alreadyHasDot = value.includes(".");
-              const isDotAtStart = value === "";
-              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
-                e.preventDefault();
-              }
-            }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
-          />
-        ) : (
-          formatSmartNumber(value as string)
-        );
+        // Always read-only; computed from price and duration
+        const display = formatSmartNumber(value as string);
+        return display || "-";
       },
     },
     {
@@ -231,7 +233,7 @@ const SubscriptionTable = ({
       dataIndex: "description",
       width: "300px",
       render: (value, item) => {
-        return item?.action === "add" ? (
+        return item?.action === "add" || item?.action === "edit" ? (
           <textarea
             value={value as string}
             onChange={(e) => {
@@ -261,7 +263,7 @@ const SubscriptionTable = ({
     {
       title: "Status",
       dataIndex: "status",
-      width: "120px",
+      width: "100px",
       render: (status, item) => {
         const checkValid = item?.id && item.action !== "add" && item.action !== "registered";
         return (
@@ -276,6 +278,82 @@ const SubscriptionTable = ({
             }}
           >
             {status === STATUS.ACTIVE ? "Active" : "Inactive"}
+          </Button>
+        );
+      },
+    },
+    {
+      title: "Edit",
+      width: isAnyEditing ? "180px" : "100px",
+      customClassTd: isAnyEditing ? "!w-[180px]" : "w-[100px]",
+      render: (_text, item) => {
+        if (!item) return;
+        const canEdit = !!item?.id && item.action !== "add" && item.action !== "registered";
+        const canSave = validateRequiredFields({
+          id: item?.id,
+          name: item?.name,
+          description: item?.description,
+          price: item?.price,
+          duration: item?.duration,
+          originalPrice: item?.originalPrice,
+          pricePerDuration: item?.pricePerDuration,
+        });
+        // When in edit mode, show Save + Cancel buttons
+        if (item.action === "edit") {
+          return (
+            <div className="flex gap-2">
+              <Button
+                className="btn btn-md btn-third min-w-[60px]"
+                disabled={!canSave}
+                onClick={() => {
+                  if (canSave) handleSaveEditItem(item);
+                }}
+              >
+                Save
+              </Button>
+              <Button
+                className="btn btn-md btn-secondary min-w-[60px]"
+                onClick={() => {
+                  if (item?.id) handleCancelEditItem(item.id);
+                }}
+              >
+                Cancel
+              </Button>
+            </div>
+          );
+        }
+        return (
+          <Button
+            className="btn btn-md btn-primary min-w-[60px]"
+            disabled={!canEdit}
+            onClick={() => {
+              if (canEdit && item?.id) {
+                // Backup current values before switching to edit
+                editBackupsRef.current[item.id] = {
+                  name: item.name,
+                  subheader: item.subheader,
+                  description: item.description,
+                  status: item.status,
+                  isPopular: item.isPopular,
+                  discountRate: item.discountRate,
+                  originalPrice: item.originalPrice,
+                  pricePerDuration: item.pricePerDuration,
+                  price: item.price,
+                  duration: item.duration,
+                  currency: item.currency,
+                  languageId: item.languageId,
+                  language: item.language,
+                  order: item.order,
+                  createdAt: item.createdAt,
+                  updatedAt: item.updatedAt,
+                  deletedAt: item.deletedAt,
+                  action: item.action,
+                };
+                onHandleChangeField(item.id, { action: "edit" });
+              }
+            }}
+          >
+            Edit
           </Button>
         );
       },
@@ -389,6 +467,65 @@ const SubscriptionTable = ({
       })
     );
   };
+  const handleSaveEditItem = async (i: ISubscriptionManagementState) => {
+    try {
+      const isValid = validateRequiredFields({
+        id: i?.id,
+        name: i?.name,
+        description: i?.description,
+        price: i?.price,
+        duration: i?.duration,
+        originalPrice: i?.originalPrice,
+        pricePerDuration: i?.pricePerDuration,
+      });
+      if (!isValid) return;
+      await dispatch(
+        subscriptionAsyncActions.updateSubscription({
+          id: i.id,
+          name: i.name,
+          description: i.description,
+          currency: i.currency.toUpperCase(),
+          status: i.status,
+          price: Number(i.price),
+          duration: Number(i.duration),
+          discountRate: i.discountRate ? Number(i.discountRate) : undefined,
+          subheader: i.subheader,
+          languageId: i.languageId,
+          isPopular: i.isPopular,
+          originalPrice: Number(i.originalPrice),
+          pricePerDuration: Number(i.pricePerDuration),
+        })
+      ).unwrap();
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: "Changes saved",
+          description: "Row updated successfully.",
+          type: "success",
+        })
+      );
+      // Clear backup for this row after successful save
+      if (i?.id) delete editBackupsRef.current[i.id];
+      await dispatch(subscriptionAsyncActions.getSubscriptionList()).unwrap();
+    } catch (err: any) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: err.message,
+          type: "danger",
+        })
+      );
+    }
+  };
+  const handleCancelEditItem = (id: number) => {
+    const backup = editBackupsRef.current[id];
+    if (backup) {
+      // Restore all backed-up fields and exit edit mode
+      onHandleChangeField(id, { ...backup, action: backup.action });
+      delete editBackupsRef.current[id];
+    } else {
+      // If no backup found, simply exit edit mode
+      onHandleChangeField(id, { action: undefined });
+    }
+  };
   const handleSubmitUpdate = async () => {
     try {
       const listFinal = subscriptionList.filter((item) => item.action !== "add");
@@ -416,6 +553,7 @@ const SubscriptionTable = ({
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
                 subheader: i.subheader,
                 languageId: i.languageId,
+                isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
               })
