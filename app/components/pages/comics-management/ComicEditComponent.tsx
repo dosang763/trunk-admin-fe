@@ -22,7 +22,7 @@ const ComicEditComponent = () => {
           body: {
             ...data,
             expectedReleaseDate: moment(data.expectedReleaseDate).utc().format(),
-            isAdult: !!data.isAdult,
+            isAdult: data.isAdult === 0 ? false : true,
             isFifteen: !!data.isFifteen,
             exclusiveness: data.exclusiveness,
           } as any,

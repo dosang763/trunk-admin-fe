@@ -59,6 +59,7 @@ const _updateComic: TRequest<ComicUploadResponse, ComicEditRequest> = requestCre
   ComicEditRequest
 >((params) => {
   const { id, body } = params;
+  console.log("body", body);
   return new Promise((resolve) => {
     resolve(
       axiosInstance.put(
