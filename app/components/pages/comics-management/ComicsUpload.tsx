@@ -24,7 +24,7 @@ const ComicsCreateComponent = () => {
       });
       const res = await comicApi.createComic({
         ...params,
-        isAdult: data.isAdult === 0 ? false : true,
+        isAdult: !!data.isAdult,
         isFifteen: !!data.isFifteen,
         exclusiveness: data.exclusiveness,
       });
