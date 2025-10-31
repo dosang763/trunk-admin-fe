@@ -450,6 +450,16 @@ export const initialStateUsers: UserState = {
     recentPayment: null,
     totalAmountKrwPurchase: 0,
     signUpMethod: "",
+    activeVip: {
+      id: 0,
+      createdAt: "",
+      updatedAt: "",
+      deletedAt: "",
+      adminNote: "",
+      startDate: "",
+      endDate: "",
+      reason: "",
+    },
   },
   nftHistory: [],
   nftHistoryFilter: {

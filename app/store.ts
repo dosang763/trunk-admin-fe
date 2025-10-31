@@ -70,6 +70,7 @@ import preview3Reducer from "./features/ai-webtoon/preview3/preview3Slice";
 import contentHistoryReducer from "./features/content-history/contentHistorySlice";
 import categoryFAQReducer from "./features/customerService/faq/categoryFAQSlice";
 import loginHistoryReducer from "./features/detailBasicInfo/loginHistorySlice";
+import vipMembershipReducer from "./features/vipMembeship/vipMembershipSlice";
 const rootReducer = combineReducers({
   route: routeReducer,
   toastMessage: toastMessageReducer,
@@ -135,6 +136,7 @@ const rootReducer = combineReducers({
   contentHistory: contentHistoryReducer,
   categoryFAQ: categoryFAQReducer,
   loginHistory: loginHistoryReducer,
+  vipMembership: vipMembershipReducer,
 });
 
 const authTransform = createTransform<TAuthState, TAuthState>(

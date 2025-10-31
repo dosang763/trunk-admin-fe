@@ -110,6 +110,20 @@ const MemberDetails = ({ email, id }: Props) => {
     );
   }, [dispatch]);
 
+  const handleClickPopupVipMembership = useCallback(() => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/vip-membership",
+        propsState: {
+          activeVip: memberDetail.activeVip?.id ? memberDetail.activeVip : undefined,
+        },
+        onActionHandler: () => {
+          dispatch(getBasicInfoMemberDetail({ id: id as string }));
+        },
+      })
+    );
+  }, [dispatch, id, memberDetail.activeVip]);
+
   const handleClickPopupChangePassword = useCallback(() => {
     dispatch(
       modalSliceActions.addToFirstIndexOfQueue({
@@ -350,8 +364,18 @@ const MemberDetails = ({ email, id }: Props) => {
         <div className="absolute right-1 top-1 flex flex-row gap-5">
           <Button
             className={classNames("p-3 btn btn-primary btn-md", {
-              "btn-primary": !memberDetail.safeModeAvailable,
-              "btn-third": !!memberDetail.safeModeAvailable,
+              "btn-primary": !memberDetail.activeVip?.id,
+              "btn-third": !!memberDetail.activeVip?.id,
+            })}
+            onClick={handleClickPopupVipMembership}
+            disabled={memberDetail && !!memberDetail.deletedAt}
+          >
+            VIP Membership
+          </Button>
+          <Button
+            className={classNames("p-3 btn btn-primary btn-md", {
+              "btn-primary": !memberDetail.id || !memberDetail.safeModeAvailable,
+              "btn-third": !!memberDetail.id && !!memberDetail.safeModeAvailable,
             })}
             onClick={handleClickPopupFamilySafe}
             disabled={memberDetail && !!memberDetail.deletedAt}
