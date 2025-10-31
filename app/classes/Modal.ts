@@ -95,6 +95,9 @@ import DetailContentStatsModal, {
   IDetailContentStatsModalProps,
 } from "../components/modals/DetailContentStatsModal";
 import SafeModeModal, { ISafeModeModalProps } from "../components/modals/SafeModeModal";
+import ModalVipMembership, {
+  IModalVipMembershipProps,
+} from "../components/modals/ModalVipMembership";
 
 export const MODALS = [
   "popup/announcement",
@@ -137,6 +140,7 @@ export const MODALS = [
   "popup/search-comics",
   "popup/detail-contents-stats",
   "popup/family-safe",
+  "popup/vip-membership",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -280,9 +284,7 @@ class Modal implements IModal {
           container,
           title: this._title,
           content: this._content,
-          onConfirmHandler: this._onActionHandler
-            ? () => this._onActionHandler?.()
-            : undefined,
+          onConfirmHandler: this._onActionHandler ? () => this._onActionHandler?.() : undefined,
           onCancelHandler: this._onCancelHandler ? () => this._onCancelHandler?.() : undefined,
           confirmText: this._confirmText,
           cancelText: this._cancelText,
@@ -457,6 +459,14 @@ class Modal implements IModal {
       case "popup/member-sanctions": {
         return React.createElement<IMemberSanctionsModalProps>(MemberSanctionsModal, {
           container,
+        });
+      }
+
+      case "popup/vip-membership": {
+        return React.createElement<IModalVipMembershipProps>(ModalVipMembership, {
+          container,
+          onActionHandler: this._onActionHandler,
+          propsState: this._propsState as IModalVipMembershipProps["propsState"],
         });
       }
 

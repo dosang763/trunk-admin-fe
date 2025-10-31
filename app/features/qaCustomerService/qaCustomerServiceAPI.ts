@@ -49,6 +49,18 @@ export interface IResponseQA {
   recentPayment: IRecentPayment | null;
   totalAmountKrwPurchase: number;
   signUpMethod: string;
+  activeVip: IActiveVip;
+}
+
+export interface IActiveVip {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string;
+  adminNote: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
 }
 
 export interface LatestSession {
