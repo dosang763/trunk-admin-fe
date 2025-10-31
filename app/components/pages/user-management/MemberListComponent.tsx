@@ -381,8 +381,8 @@ const MemberList = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        if (!rowItem.activeSanction?.startDate) return "";
-        return formatDate(rowItem.activeSanction.startDate);
+        if (!rowItem.activeSanction?.createdAt) return "";
+        return formatDate(rowItem.activeSanction.createdAt);
       },
     },
     {
