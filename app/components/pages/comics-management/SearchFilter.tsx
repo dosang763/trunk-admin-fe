@@ -1,7 +1,8 @@
 import { TClassificationItem } from "@/app/features/content/comic/comicType";
 import { useAppSelector } from "@/app/hooks/common";
 import moment from "moment";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import useDebounce from "@/app/hooks/useDebounce";
 import { ComicFilter } from "../../../features/content/comic/comicSlice";
 import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
@@ -21,6 +22,22 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
   const { genres } = useAppSelector((state) => state.genre);
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
+
+  // Local state for search input to avoid dispatching on every keystroke
+  const [searchText, setSearchText] = useState<string>(filter.search || "");
+  const debouncedSearch = useDebounce(searchText, 400);
+
+  // Sync local state when external filter.search changes (e.g., from router query)
+  useEffect(() => {
+    setSearchText(filter.search || "");
+  }, [filter.search]);
+
+  // Dispatch search value only after debounce
+  useEffect(() => {
+    if (debouncedSearch !== filter.search) {
+      onChangeFilters?.(debouncedSearch, "search");
+    }
+  }, [debouncedSearch]);
 
   const genreOptions = useMemo(() => {
     return [
@@ -155,8 +172,8 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
           />
           <Input
             className="input-sm input-border input-date text-[14px] min-w-[200px]"
-            value={filter.search}
-            onChange={(e) => onChangeFilters?.(e.target.value, "search")}
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
           />
           <Button className="btn btn-primary btn-md" onClick={onSearch}>
             Search
