@@ -51,6 +51,7 @@ import { IImageState } from "./modals/modal-edit-bubble3/EditArea";
 // import ModalEditBubble from "./modals/modal-edit-bubble3/ModalEditBubble";
 import InpaintNormalModal from "./modals/modal-image3/InpaintNormalModal";
 import SketchModal from "./modals/modal-image3/SketchModal";
+import GenGPUModal from "./modals/modal-image3/GenGPUModal";
 import ModalKO from "./modals/ModalKO";
 import { MAX_SEED_NUMBER } from "../constants/constant";
 
@@ -145,6 +146,12 @@ const SceneFrameItem3 = memo(
     const [isDetailSketchModalOpen, setIsDetailSketchModalOpen] = useState(false);
     const [isAddCharacterModalOpen, setIsAddCharacterModalOpen] = useState(false);
     const [addedCharacters, setAddedCharacters] = useState<CharacterImages3[]>([]);
+    const [isGenGPUModalOpen, setIsGenGPUModalOpen] = useState(false);
+    const [pendingGenerateParams, setPendingGenerateParams] = useState<{
+      index: number;
+      item: Cut;
+      gpuType?: string;
+    } | null>(null);
 
     // Form state
     const [seedNumber, setSeedNumber] = useState<string | null>(item.seed || null);
@@ -2017,7 +2024,7 @@ const SceneFrameItem3 = memo(
                     <Button
                       className="btn btn-primary px-3 py-[10px] rounded-lg max-h-[40px] btn-md"
                       disabled={isDisableGenerate}
-                      onClick={async () => {
+                      onClick={() => {
                         const heightToUse =
                           imageSizeType === EAiFrameImageSize3Type.DEFAULT
                             ? 720
@@ -2030,12 +2037,16 @@ const SceneFrameItem3 = memo(
                           imageSizeType === EAiFrameImageSize3Type.DEFAULT
                             ? 1280
                             : roundToNearestEightAndValidate(parseInt(tempImageWidth, 10), 688, 8);
-                        await onGen(index, {
-                          ...item,
-                          imageHeight: heightToUse,
-                          imageWidth: widthToUse,
-                          isDaft: false,
+                        setPendingGenerateParams({
+                          index,
+                          item: {
+                            ...item,
+                            imageHeight: heightToUse,
+                            imageWidth: widthToUse,
+                            isDaft: false,
+                          },
                         });
+                        setIsGenGPUModalOpen(true);
                       }}
                     >
                       {isRegGenerating ? "Generating..." : "Generate Image"}
@@ -2163,6 +2174,24 @@ const SceneFrameItem3 = memo(
           onSave={handleAddCharacter}
           characterFlux={characterFlux}
           listCharacter={listCharacter}
+        />
+        <GenGPUModal
+          isOpen={isGenGPUModalOpen}
+          selectedGpu={undefined}
+          onClose={() => {
+            setIsGenGPUModalOpen(false);
+            setPendingGenerateParams(null);
+          }}
+          onConfirm={async (gpuType: string) => {
+            if (pendingGenerateParams) {
+              await onGen(pendingGenerateParams.index, {
+                ...pendingGenerateParams.item,
+                ...(gpuType && { gpuType }),
+              } as Cut & { gpuType?: string });
+            }
+            setIsGenGPUModalOpen(false);
+            setPendingGenerateParams(null);
+          }}
         />
       </>
     );
