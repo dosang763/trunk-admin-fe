@@ -95,7 +95,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
   useEffect(() => {
     if (comic) {
       setValue("language", comic?.settingLanguage?.language || "");
-      setValue("isAdult", !!comic.isAdult ? 1 : 0);
+      setValue("isAdult", comic?.isAdult === false ? 0 : 1);
       setValue("isFifteen", comic.isFifteen);
       setValue("genreIds", comic?.contentGenres?.map((i) => i.genre?.id).filter(Boolean) || []);
       setValue("authorId", comic.author.id || null);
@@ -140,12 +140,12 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     />,
     ...(isAdult === 0
       ? [
-        <FormGrid.Column
-          key="fifteen"
-          title="15+"
-          item={<FifteenField control={control} name="isFifteen" />}
-        />,
-      ]
+          <FormGrid.Column
+            key="fifteen"
+            title="15+"
+            item={<FifteenField control={control} name="isFifteen" />}
+          />,
+        ]
       : []),
     <FormGrid.Column
       key="Genres 1"
