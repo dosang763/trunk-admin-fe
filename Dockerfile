@@ -15,7 +15,7 @@ RUN apk add --no-cache \
 ARG BUILD_ENV=dev
 
 # Copy package files first to leverage Docker cache
-COPY package.json yarn.lock ./
+COPY yarn.lock ./
 RUN yarn install --frozen-lockfile
 
 # Copy rest of the code
