@@ -15,14 +15,14 @@ RUN apk add --no-cache \
 ARG BUILD_ENV=dev
 
 # Copy package files first to leverage Docker cache
-COPY package*.json ./
-RUN npm i -f
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
 
 # Copy rest of the code
 COPY . .
 # Copy environment file based on build arg
 COPY .env.${BUILD_ENV} ./.env
-RUN npm run build
+RUN yarn build
 
 # Production stage
 FROM node:20-alpine
@@ -38,7 +38,7 @@ COPY --from=builder /app/.env.${BUILD_ENV} ./.env.${BUILD_ENV}
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/languages ./languages
 COPY --from=builder /app/cache ./cache
-COPY package*.json ./
+COPY package.json yarn.lock ./
 COPY next.config.js ./
 COPY next-env.d.ts ./
 COPY postcss.config.js ./
@@ -51,4 +51,4 @@ EXPOSE 3000
 # Use non-root user for better security
 USER node
 
-CMD ["npm", "run", "start"]
+CMD ["yarn", "start"]
