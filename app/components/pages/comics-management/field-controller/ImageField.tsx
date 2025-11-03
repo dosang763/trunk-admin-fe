@@ -102,7 +102,6 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
                   style={{ backgroundImage: `url(${convertImageUrl(imageUrl)})` }}
                 ></div>
               )}
-              111
               <div className={classNames("w-[20px] h-[20px]")}>
                 <label htmlFor={name}>
                   <OpenFolderIcon
