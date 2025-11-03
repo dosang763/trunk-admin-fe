@@ -122,3 +122,8 @@ export interface IResStoryUsedByCharacter {
   updatedAt: Date;
   deletedAt: null;
 }
+export enum EGpuType {
+  RTX_4090 = "rtx_4090",
+  RTX_5060_1X = "rtx_5060_1x",
+  RTX_5060_2X = "rtx_5060_2x",
+}
