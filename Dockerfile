@@ -15,7 +15,7 @@ RUN apk add --no-cache \
 ARG BUILD_ENV=dev
 
 # Copy package files first to leverage Docker cache
-COPY yarn.lock ./
+COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 
 # Copy rest of the code
@@ -38,7 +38,7 @@ COPY --from=builder /app/.env.${BUILD_ENV} ./.env.${BUILD_ENV}
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/languages ./languages
 COPY --from=builder /app/cache ./cache
-COPY yarn.lock ./
+COPY package.json yarn.lock ./
 COPY next.config.js ./
 COPY next-env.d.ts ./
 COPY postcss.config.js ./
