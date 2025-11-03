@@ -16,6 +16,8 @@ ARG BUILD_ENV=dev
 
 # Copy package files first to leverage Docker cache
 COPY package.json yarn.lock ./
+# Copy local dependency before install
+COPY ckeditor5 ./ckeditor5
 RUN yarn install --frozen-lockfile
 
 # Copy rest of the code
