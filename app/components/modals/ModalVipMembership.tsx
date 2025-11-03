@@ -155,7 +155,7 @@ const ModalVipMembership = ({
           reason: "",
           adminNote: "",
           startDate: moment().format("YYYY-MM-DD"),
-          endDate: moment().format("YYYY-MM-DD"),
+          endDate: moment().add(1, "month").format("YYYY-MM-DD"),
         })
       );
     }

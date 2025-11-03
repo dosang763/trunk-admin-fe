@@ -44,14 +44,14 @@ const initialState: TVipMembershipState = {
     reason: "",
     adminNote: "",
     startDate: moment().format("YYYY-MM-DD"),
-    endDate: moment().format("YYYY-MM-DD"),
+    endDate: moment().add(1, "month").format("YYYY-MM-DD"),
   },
   originParams: {
     userId: 0,
     reason: "",
     adminNote: "",
     startDate: moment().format("YYYY-MM-DD"),
-    endDate: moment().format("YYYY-MM-DD"),
+    endDate: moment().add(1, "month").format("YYYY-MM-DD"),
   },
   vipMembershipInfo: [],
   filters: {
