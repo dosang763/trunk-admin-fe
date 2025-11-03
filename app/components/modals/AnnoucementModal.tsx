@@ -6,7 +6,7 @@ export interface IAnnoucementModalProps extends BaseHTMLAttributes<HTMLDivElemen
   container: HTMLElement;
   content?: ReactNode;
   kind?: "warning" | "success" | "error" | "normal";
-  tittle?: string;
+  title?: string;
   onCloseHandler?: () => void;
 }
 
@@ -21,12 +21,12 @@ export default function AnnoucementModal({
       <div className="w-modal">
         <div
           className={classNames("text-[28px] leading-[40px] font-bold", {
-            "mb-3 border-b border-b-[#171717]/10": title && content,
+            "mb-3 border-b border-b-[#171717]/10 pb-3": title && content,
           })}
         >
           {title}
         </div>
-        <div className="text-[#171717] text-center ">{content}</div>
+        <div className="text-[#171717] text-center">{content}</div>
       </div>
     </Modal>
   );

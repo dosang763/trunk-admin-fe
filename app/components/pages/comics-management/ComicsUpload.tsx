@@ -37,7 +37,7 @@ const ComicsCreateComponent = () => {
         );
         router.back();
       }
-    } catch (err) {
+    } catch (err: any) {
       const type = err instanceof AxiosError ? err.response?.data?.type : undefined;
       if (typeof type === "string") {
         switch (type) {
@@ -54,7 +54,7 @@ const ComicsCreateComponent = () => {
       }
       dispatch(
         toastMessageActions.addToastMessage({
-          title: "Upload Comic Failed",
+          title: err?.response?.data?.message || "Upload Comic Failed",
           type: "danger",
         })
       );

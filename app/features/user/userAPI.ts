@@ -121,6 +121,9 @@ export interface IActiveSanction {
   endDate: string;
   isPermanent: boolean;
   remainingDays: number;
+  createdAt: string;
+  deletedAt: string | null;
+  updatedAt: string;
 }
 export interface LatestSession {
   id: number;

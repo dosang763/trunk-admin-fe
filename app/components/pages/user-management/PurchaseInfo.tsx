@@ -1,8 +1,8 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
 import useLanguage from "@/app/features/admin/useLanguage";
+import { modalSliceActions } from "@/app/features/modal/modal";
 import { IResponseQA, Payment } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { modalSliceActions } from "@/app/features/modal/modal";
 import { PAYMENT_STATUS } from "@/app/utils/enum";
 import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
@@ -30,14 +30,51 @@ const PurchaseInfo = ({
     getLanguage();
   }, []);
 
-  // Calculate totals dynamically
   const payments = memberDetail?.payments || [];
 
-  const totalPurchases = payments.length;
-  const totalAmount = payments.reduce((sum, payment) => {
-    const amount = parseFloat(payment.amountKrw || "0") || 0;
-    return sum + amount;
-  }, 0);
+  const isCancelledStatus = (status?: string) => status === PAYMENT_STATUS.CANCELLED;
+  const isRefundedStatus = (status?: string) => status === PAYMENT_STATUS.REFUNDED;
+  const isSuccessStatus = (status?: string) => status === PAYMENT_STATUS.SUCCESS;
+  const isClickableStatus = (status?: string) =>
+    isSuccessStatus(status) || isCancelledStatus(status) || isRefundedStatus(status);
+
+  const getAdminAndReason = (item: Payment) => {
+    const isCancelled = isCancelledStatus(item?.status);
+    const nameAdmin = isCancelled
+      ? item?.subscription?.cancellationAdmin?.username || "-"
+      : item?.refundByAdmin?.username || item?.refundByAdmin?.username || "-";
+    const textReason = isCancelled
+      ? item?.subscription?.cancellationReason || "-"
+      : item?.refundReason || item?.refundReason || "-";
+    return { isCancelled, nameAdmin, textReason };
+  };
+
+  const onClickStatus = (item: Payment | undefined) => {
+    if (!isClickableStatus(item?.status) || !item) return;
+    if (isSuccessStatus(item?.status)) {
+      handleOpenConfirmCancelOrRefundSubscription(item);
+      return;
+    }
+
+    const hasAdminInfo =
+      !!item?.subscription?.cancellationAdmin || !!item?.refundByAdmin || !!item?.refundByAdmin;
+    if (!hasAdminInfo) return;
+
+    const { isCancelled, nameAdmin, textReason } = getAdminAndReason(item);
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/announcement",
+        title: `${isCancelled ? "Cancel" : "Refund"} Reason : ${nameAdmin}`,
+        content: (
+          <div
+            className="flex text-[18px] text-left"
+            dangerouslySetInnerHTML={{ __html: textReason }}
+          />
+        ),
+        customClassnameContent: "!text-[18px]",
+      })
+    );
+  };
 
   const columns: IGridColumn<Payment>[] = [
     {
@@ -118,32 +155,11 @@ const PurchaseInfo = ({
         return (
           <span
             className={classNames("capitalize text-black", {
-              "cursor-pointer":
-                item?.status === PAYMENT_STATUS.SUCCESS ||
-                item?.status === PAYMENT_STATUS.CANCELLED ||
-                item?.status === PAYMENT_STATUS.REFUNDED,
-              "!text-[#FF0000]": item?.status === PAYMENT_STATUS.CANCELLED,
-              "!text-blue-500": item?.status === PAYMENT_STATUS.REFUNDED,
+              "cursor-pointer": isClickableStatus(item?.status),
+              "!text-[#FF0000]": isCancelledStatus(item?.status),
+              "!text-blue-500": isRefundedStatus(item?.status),
             })}
-            onClick={() => {
-              if (item?.status === PAYMENT_STATUS.SUCCESS) {
-                handleOpenConfirmCancelOrRefundSubscription(item);
-              } else if (
-                item?.status === PAYMENT_STATUS.CANCELLED ||
-                item?.status === PAYMENT_STATUS.REFUNDED
-              ) {
-                const isCancelled = item?.status === PAYMENT_STATUS.CANCELLED;
-                const reasonText = (item as any)?.reason || "-";
-                dispatch(
-                  modalSliceActions.addToQueue({
-                    type: "popup/announcement",
-                    title: `${isCancelled ? "Cancel" : "Refund"} Reason : ${reasonText}`,
-                    content: "• User Request",
-                    customClassnameContent: "!text-[18px]",
-                  })
-                );
-              }
-            }}
+            onClick={() => onClickStatus(item)}
           >
             {item?.status}
           </span>

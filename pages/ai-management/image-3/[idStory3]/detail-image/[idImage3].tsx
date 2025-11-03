@@ -10,6 +10,7 @@ import {
 } from "@/app/API/AIChapterService3.type";
 import { Character } from "@/app/API/CharacterService.type";
 import { TestingService } from "@/app/API/Testing";
+import { EGpuType } from "@/app/API/AIGenImage3.type";
 import { EAiWebtoonCharacterType } from "@/app/API/Testing.type";
 import { Button } from "@/app/components/bases/Button";
 import Tooltip from "@/app/components/bases/Tooltip";
@@ -29,6 +30,7 @@ import AddCutModal from "@/app/components/modals/modal-image3/AddCutModal";
 import AddSceneDetailModal from "@/app/components/modals/modal-image3/AddSceneDetailModal";
 import AddSceneModal from "@/app/components/modals/modal-image3/AddSceneModal";
 import EditTitleScene from "@/app/components/modals/modal-image3/EditTitleScene";
+import GenGPUModal from "@/app/components/modals/modal-image3/GenGPUModal";
 import ModalPreview3 from "@/app/components/modals/modal-preview/ModalPreview3";
 import ModalSetColor from "@/app/components/modals/ModalSetColor";
 import SceneFrameAll from "@/app/components/SceneFrameAll";
@@ -108,6 +110,7 @@ const AIImagePage3 = () => {
   const [areAllSectionsOpen, setAreAllSectionsOpen] = useState(false);
   const [isNotFound, setIsNotFound] = useState<boolean>(false);
   const [configBorderDefault, setConfigBorderDefault] = useState<IBorderConfig | null>(null);
+  const [isGenGPUModalOpen, setIsGenGPUModalOpen] = useState(false);
 
   const handleSetBackground = (color: string) => {
     if (!data?.id) return;
@@ -818,11 +821,12 @@ const AIImagePage3 = () => {
     }
   };
 
-  const handleGenerateAllCutNormal = async () => {
+  const handleGenerateAllCutNormal = async (gpuType?: EGpuType) => {
     try {
       setLoading(true);
       const res = await AIChapterService3.generateCut(Number(idImage3), {
         cutId: undefined,
+        gpu: gpuType,
       });
 
       if (res) {
@@ -866,6 +870,7 @@ const AIImagePage3 = () => {
       setLoadingCut(true);
       const res = await AIChapterService3.generateCut(Number(idImage3), {
         cutId: item.id,
+        gpu: (item as any).gpuType,
       });
 
       if (res) {
@@ -1228,7 +1233,7 @@ const AIImagePage3 = () => {
                 <Button
                   disabled={isDisableGenerateImageAll}
                   className="btn btn-primary px-3 py-[10px] rounded-lg"
-                  onClick={handleGenerateAllCutNormal}
+                  onClick={() => setIsGenGPUModalOpen(true)}
                 >
                   Generate Image
                 </Button>
@@ -1538,6 +1543,15 @@ const AIImagePage3 = () => {
           <PreviewSceneEditedOnly color={bgColor} />
           <PreviewScene useCharacter={useCharacter} color={bgColor} />
           <PreviewSceneWithoutItem color={bgColor} />
+          <GenGPUModal
+            isOpen={isGenGPUModalOpen}
+            selectedGpu={undefined}
+            onClose={() => setIsGenGPUModalOpen(false)}
+            onConfirm={async (gpuType: string) => {
+              await handleGenerateAllCutNormal(gpuType as EGpuType);
+              setIsGenGPUModalOpen(false);
+            }}
+          />
         </div>
       </div>
     </DefaultLayout>

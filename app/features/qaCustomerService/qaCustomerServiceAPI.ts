@@ -49,6 +49,18 @@ export interface IResponseQA {
   recentPayment: IRecentPayment | null;
   totalAmountKrwPurchase: number;
   signUpMethod: string;
+  activeVip: IActiveVip;
+}
+
+export interface IActiveVip {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string;
+  adminNote: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
 }
 
 export interface LatestSession {
@@ -61,6 +73,9 @@ export interface LatestSession {
 export interface ISubscription {
   id: number;
   status: STATUS;
+  // Extended fields for admin actions and reasons
+  cancellationAdmin?: { username: string } | null;
+  cancellationReason?: string | null;
 }
 
 export interface Payment {
@@ -82,6 +97,8 @@ export interface Payment {
   platform: string;
   isFirstPurchase: boolean;
   subscription: ISubscription;
+  refundReason?: string | null;
+  refundByAdmin?: { username: string } | null;
 }
 
 export interface Session {

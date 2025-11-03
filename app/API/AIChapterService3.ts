@@ -16,6 +16,7 @@ import {
   IResGetSketchImageByUuid,
   ISaveSketchImageRequest,
 } from "./AIChapterService3.type";
+import { EGpuType } from "./AIGenImage3.type";
 
 export const AIChapterService3 = {
   /* api Gen 3 */
@@ -99,7 +100,11 @@ export const AIChapterService3 = {
       config
     );
   },
-  generateCut: (id: number, body: { cutId?: number }, config?: AxiosRequestConfig) => {
+  generateCut: (
+    id: number,
+    body: { cutId?: number; gpu?: EGpuType },
+    config?: AxiosRequestConfig
+  ) => {
     return axiosInstance.post<boolean>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/generate-images/${id}`,
       body,
