@@ -38,7 +38,7 @@ COPY --from=builder /app/.env.${BUILD_ENV} ./.env.${BUILD_ENV}
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/languages ./languages
 COPY --from=builder /app/cache ./cache
-COPY package.json yarn.lock ./
+COPY yarn.lock ./
 COPY next.config.js ./
 COPY next-env.d.ts ./
 COPY postcss.config.js ./
