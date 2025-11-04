@@ -1,13 +1,12 @@
 import { TClassificationItem } from "@/app/features/content/comic/comicType";
 import { useAppSelector } from "@/app/hooks/common";
+import useDebounce from "@/app/hooks/useDebounce";
 import moment from "moment";
 import { useEffect, useMemo, useState } from "react";
-import useDebounce from "@/app/hooks/useDebounce";
 import { ComicFilter } from "../../../features/content/comic/comicSlice";
 import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
 import SelectBox from "../../bases/SelectBox";
-import { paymentFormatOptions } from "./ComicsManagementComponent";
 import { adultOptions, dateOptions, searchOptions, statusOptions } from "./helper";
 import { TDatePicker } from "./type";
 
@@ -122,13 +121,13 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             customClassName="text-[14px] w-[200px]"
             placeholder="Day"
           />
-          <SelectBox
+          {/* <SelectBox
             defaultValue={filter.authorPaymentFormat}
             options={paymentFormatOptions}
             onChange={(value) => onChangeFilters?.(value, "authorPaymentFormat")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Author Payment Format"
-          />
+          /> */}
         </div>
       </div>
       <div className="flex items-center gap-4 mt-4">
