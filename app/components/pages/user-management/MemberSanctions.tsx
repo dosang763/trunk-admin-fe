@@ -33,9 +33,11 @@ const MemberSanctions = ({ handleClickView }: IMemberSanctions) => {
       render: (text, item) => {
         if (text === "period") {
           const startDate = item?.startDate
-            ? formatDate(item?.startDate as string, "YYYY/MM/DD")
+            ? formatDate(item?.startDate as string, "YYYY/MM/DD", true)
             : "";
-          const endDate = item?.endDate ? formatDate(item?.endDate as string, "YYYY/MM/DD") : "";
+          const endDate = item?.endDate
+            ? formatDate(item?.endDate as string, "YYYY/MM/DD", true)
+            : "";
           return <>{"from " + startDate + " to " + endDate}</>;
         }
         return "-";

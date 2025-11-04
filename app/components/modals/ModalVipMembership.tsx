@@ -36,6 +36,8 @@ const ModalVipMembership = ({
   const { params } = useAppSelector((state) => state.vipMembership);
   const { memberDetail } = useAppSelector((state) => state.user);
 
+  console.log(params);
+
   const [isInvalidFromDate, setIsInvalidFromDate] = useState<boolean>(false);
   const [isInvalidToDate, setIsInvalidToDate] = useState<boolean>(false);
 
@@ -143,8 +145,8 @@ const ModalVipMembership = ({
           userId: memberDetail.id,
           reason: activeVip.reason || "",
           adminNote: activeVip.adminNote || "",
-          startDate: formatDate(activeVip.startDate, "YYYY-MM-DD"),
-          endDate: formatDate(activeVip.endDate, "YYYY-MM-DD"),
+          startDate: formatDate(activeVip.startDate, "YYYY-MM-DD", true),
+          endDate: formatDate(activeVip.endDate, "YYYY-MM-DD", true),
         })
       );
     } else {
