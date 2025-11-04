@@ -78,9 +78,9 @@ const AdminReferralOverallComponent = () => {
       const dateObj = dateObject ? dateObject : handleGenerateDateObj(headerTab);
       const body = {
         ...dateObj,
-        search: currentRef,
         type: headerTab,
         languageCode: dateObj.languageCode,
+        ...(currentRef && { absoluteSearch: currentRef }),
       };
       dispatch(refOverallAsyncActions.fetchRefOverallDetail(body));
     },

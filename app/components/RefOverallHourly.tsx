@@ -1,4 +1,3 @@
-import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
 import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
@@ -13,17 +12,13 @@ import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
-import router from "next/router";
-import dayjs from "dayjs";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
   const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-  const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [searchInput, setSearchInput] = useState("");
-  const [isSearching, setIsSearching] = useState(false);
 
   // Sync searchInput with currentRef when currentRef changes
   useEffect(() => {
@@ -53,9 +48,7 @@ const RefOverallHourly = () => {
       }
       // Use currentRef if it exists, otherwise use searchValue
       if (currentRef) {
-        params.search = currentRef;
-      } else if (searchValue) {
-        params.search = searchValue;
+        params.absoluteSearch = currentRef;
       }
       params.type = HOURLY;
 
@@ -83,7 +76,6 @@ const RefOverallHourly = () => {
       }
       if (isArrow) {
         handleSearch();
-        // setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
@@ -113,199 +105,6 @@ const RefOverallHourly = () => {
     });
     return total;
   }, [hourlyList]);
-
-  const renderTd = useCallback(
-    (ele: TRefOverall, text: string, index: number, addFloatNumber = false) => {
-      return (
-        <td
-          key={index}
-          className={classNames(
-            "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-            ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-          )}
-          style={{
-            backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-          }}
-          onMouseEnter={() => setIndexHovered(index)}
-          onMouseLeave={() => setIndexHovered(-1)}
-        >
-          {`${
-            addFloatNumber
-              ? shortenString((+text).toFixed(2).toString(), 10, true)
-              : shortenString(formatIntBalance(text as string), 10, true)
-          }`}
-        </td>
-      );
-    },
-    [indexHovered]
-  );
-
-  // const handleRenderBodyTable = useCallback(() => {
-  //   const total = calculateTotal();
-  //   const listBody = [...Array(24).fill(0), total].map((ele, index) => {
-  //     const indexReverse: number = 23 - index;
-  //     const newEle: any =
-  //       ele.Date === "Total"
-  //         ? ele
-  //         : hourlyList.find((e) => +moment(e.createdAtUnique).format("HH") === indexReverse);
-  //     return {
-  //       listTd: [
-  //         {
-  //           value:
-  //             ele.Date === "Total"
-  //               ? "Total"
-  //               : `${indexReverse < 10 ? "0" : ""}${indexReverse}~${
-  //                   indexReverse + 1 < 10 ? "0" : ""
-  //                 }${indexReverse + 1}`,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //               >
-  //                 {(text as string) + " "}
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.views ? newEle.views : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.DAU ? (newEle.ref === "Total" ? "-" : newEle.DAU) : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.login ? newEle.login : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission1 ? newEle.mission1 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission1 !== 0 && +newEle.views !== 0
-  //               ? ((+newEle.mission1 / +newEle.views) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission2 ? newEle.mission2 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission2 !== 0 && +newEle.mission1 !== 0
-  //               ? ((+newEle.mission2 / +newEle.mission1) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission3 ? newEle.mission3 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission3 !== 0 && +newEle.mission2 !== 0
-  //               ? ((+newEle.mission3 / +newEle.mission2) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //       ],
-  //     };
-  //   });
-  //   setListBody(listBody as any[]);
-  // }, [hourlyList, calculateTotal, indexHovered, renderTd]);
-
-  // useEffect(() => {
-  //   handleRenderBodyTable();
-  // }, [hourlyList, indexHovered]);
-
-  // useEffect(() => {
-  //   const heightTh = document.querySelector(".sign-ups-col")?.clientHeight;
-  //   if (heightTh) {
-  //     setHeightTh(heightTh + 1);
-  //   }
-  // }, [hourlyList]);
 
   const RE_OVERALL_COLUMNS_HOURLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
@@ -649,7 +448,7 @@ const RefOverallHourly = () => {
       startDate: filtersHourly.from || "",
       endDate: filtersHourly.from || filtersHourly.to || "",
       languageCode: filtersHourly.languageCode || "",
-      search: currentRef || "",
+      absoluteSearch: currentRef || "",
       type: HOURLY as "Hourly",
     };
     // For hourly, startDate and endDate should be the same (same day)
@@ -658,22 +457,11 @@ const RefOverallHourly = () => {
       params.endDate = filtersHourly.from;
     }
     await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
-    setIsSearching(false);
   }, [dispatch, filtersHourly, currentRef]);
 
   useEffect(() => {
     getLanguage();
   }, []);
-
-  useEffect(() => {
-    handleGetData();
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (isSearching) {
-      handleGetData();
-    }
-  }, [isSearching]);
 
   // Auto search when currentRef changes (from URL or external source)
   useEffect(() => {
@@ -682,20 +470,15 @@ const RefOverallHourly = () => {
     }
   }, [currentRef, handleGetData]);
 
-  useEffect(() => {
-    async () => {
-      const currentDate = dayjs().format("YYYY-MM-DD");
-      const dateFromQuery = (router.query.date as string) || currentDate;
-      const params: any = {
-        startDate: dateFromQuery,
-        endDate: dateFromQuery,
-        languageCode: filtersHourly.languageCode || "",
-        search: currentRef || "",
-        type: HOURLY as "Hourly",
-      };
-      await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
-    };
-  }, [router.query.date, dispatch, filtersHourly, currentRef]);
+  const onChangeSearch = useCallback(
+    (value: string) => {
+      dispatch(refOverallActions.setRef(""));
+      setSearchInput(value);
+    },
+    [dispatch]
+  );
+
+  // Removed unused effect that never invoked its async function
 
   return (
     <>
@@ -725,7 +508,7 @@ const RefOverallHourly = () => {
           // noValidateToCurrent={true}
         />
         <SearchTerm
-          handleChangeInput={setSearchInput}
+          handleChangeInput={onChangeSearch}
           placeHolder="Search..."
           defaultValue={searchInput}
           handleEnterSearch={handleSearch}
@@ -734,10 +517,6 @@ const RefOverallHourly = () => {
           Search
         </Button>
       </div>
-      <div className="mt-3 h-[24px]">
-        {/* {errorMsg && <div className="text-[#D72E33] text-[14px]">{errorMsg}</div>} */}
-      </div>
-
       <div className="mt-5">
         <CustomTable
           columns={RE_OVERALL_COLUMNS_HOURLY}
