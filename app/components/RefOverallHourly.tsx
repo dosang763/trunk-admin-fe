@@ -13,6 +13,8 @@ import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
+import router from "next/router";
+import dayjs from "dayjs";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
@@ -23,13 +25,21 @@ const RefOverallHourly = () => {
   const [searchInput, setSearchInput] = useState("");
   const [isSearching, setIsSearching] = useState(false);
 
+  // Sync searchInput with currentRef when currentRef changes
+  useEffect(() => {
+    if (currentRef && currentRef !== searchInput) {
+      setSearchInput(currentRef);
+    }
+  }, [currentRef]);
+
   const handleSearch = useCallback(() => {
     try {
-      const searchValue = searchInput.trim();
+      // Prioritize currentRef if it exists, otherwise use searchInput
+      const searchValue = currentRef || searchInput.trim();
 
-      // Set the ref if search input is provided
-      if (searchValue) {
-        dispatch(refOverallActions.setRef(searchValue));
+      // Set the ref if search input is provided and different from currentRef
+      if (searchInput.trim() && searchInput.trim() !== currentRef) {
+        dispatch(refOverallActions.setRef(searchInput.trim()));
       }
 
       const params: any = {};
@@ -41,8 +51,10 @@ const RefOverallHourly = () => {
         params.startDate = filtersHourly.from;
         params.endDate = filtersHourly.from;
       }
-      // Use searchValue directly instead of relying on currentRef state
-      if (searchValue) {
+      // Use currentRef if it exists, otherwise use searchValue
+      if (currentRef) {
+        params.search = currentRef;
+      } else if (searchValue) {
         params.search = searchValue;
       }
       params.type = HOURLY;
@@ -51,7 +63,7 @@ const RefOverallHourly = () => {
     } catch {
       return;
     }
-  }, [filtersHourly, dispatch, searchInput]);
+  }, [filtersHourly, dispatch, searchInput, currentRef]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -70,8 +82,8 @@ const RefOverallHourly = () => {
         );
       }
       if (isArrow) {
-        // handleSearch();
-        setIsSearching(true);
+        handleSearch();
+        // setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
@@ -633,13 +645,18 @@ const RefOverallHourly = () => {
   }, []);
 
   const handleGetData = useCallback(async () => {
-    const params = {
+    const params: any = {
       startDate: filtersHourly.from || "",
-      endDate: filtersHourly.to || "",
+      endDate: filtersHourly.from || filtersHourly.to || "",
       languageCode: filtersHourly.languageCode || "",
       search: currentRef || "",
       type: HOURLY as "Hourly",
     };
+    // For hourly, startDate and endDate should be the same (same day)
+    if (filtersHourly.from && filtersHourly.from !== "") {
+      params.startDate = filtersHourly.from;
+      params.endDate = filtersHourly.from;
+    }
     await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
     setIsSearching(false);
   }, [dispatch, filtersHourly, currentRef]);
@@ -649,10 +666,37 @@ const RefOverallHourly = () => {
   }, []);
 
   useEffect(() => {
+    handleGetData();
+  }, [dispatch]);
+
+  useEffect(() => {
     if (isSearching) {
       handleGetData();
     }
   }, [isSearching]);
+
+  // Auto search when currentRef changes (from URL or external source)
+  useEffect(() => {
+    if (currentRef) {
+      handleGetData();
+    }
+  }, [currentRef, handleGetData]);
+
+  useEffect(() => {
+    async () => {
+      const currentDate = dayjs().format("YYYY-MM-DD");
+      const dateFromQuery = (router.query.date as string) || currentDate;
+      const params: any = {
+        startDate: dateFromQuery,
+        endDate: dateFromQuery,
+        languageCode: filtersHourly.languageCode || "",
+        search: currentRef || "",
+        type: HOURLY as "Hourly",
+      };
+      await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
+    };
+  }, [router.query.date, dispatch, filtersHourly, currentRef]);
+
   return (
     <>
       <div className="flex items-center gap-4">

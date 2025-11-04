@@ -14,23 +14,34 @@ import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
 import { Button } from "./bases/Button";
+import { HOURLY } from "@/app/constants/constant";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
-  const { filtersDaily, dailyList, currentRef } = useAppSelector((state) => state.refOverall);
+  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
+    (state) => state.refOverall
+  );
   const [isSearching, setIsSearching] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [errorMsg] = useState<string>("");
 
+  // Sync searchInput with currentRef when currentRef changes
+  useEffect(() => {
+    if (currentRef && currentRef !== searchInput) {
+      setSearchInput(currentRef);
+    }
+  }, [currentRef]);
+
   const handleSearch = useCallback(() => {
     try {
-      const searchValue = searchInput.trim();
+      // Prioritize currentRef if it exists, otherwise use searchInput
+      const searchValue = currentRef || searchInput.trim();
 
-      // Set the ref if search input is provided
-      if (searchValue) {
-        dispatch(refOverallActions.setRef(searchValue));
+      // Set the ref if search input is provided and different from currentRef
+      if (searchInput.trim() && searchInput.trim() !== currentRef) {
+        dispatch(refOverallActions.setRef(searchInput.trim()));
       }
 
       const params: any = {};
@@ -39,13 +50,15 @@ const RefOverallDaily = () => {
         params.languageCode = filtersDaily.languageCode;
       }
       if (filtersDaily.from && filtersDaily.from !== "") {
-        params.startDate = filtersDaily.from;
+        params.startDate = filtersDailyAfterSearch.from;
       }
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
       }
-      // Use searchValue directly instead of relying on currentRef state
-      if (searchValue) {
+      // Use currentRef if it exists, otherwise use searchValue
+      if (currentRef) {
+        params.search = currentRef;
+      } else if (searchValue) {
         params.search = searchValue;
       }
       params.type = DAILY;
@@ -54,7 +67,7 @@ const RefOverallDaily = () => {
     } catch {
       return;
     }
-  }, [filtersDaily, dispatch, searchInput]);
+  }, [filtersDaily, dispatch, searchInput, filtersDailyAfterSearch, currentRef]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -64,8 +77,8 @@ const RefOverallDaily = () => {
         })
       );
       if (isArrow) {
-        handleSearch();
-        // setIsSearching(true);
+        // handleSearch();
+        setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
@@ -103,6 +116,13 @@ const RefOverallDaily = () => {
       handleGetData();
     }
   }, [isSearching]);
+
+  // Auto search when currentRef changes (from URL or external source)
+  useEffect(() => {
+    if (currentRef) {
+      handleGetData();
+    }
+  }, [currentRef, handleGetData]);
 
   // const renderTd = useCallback(
   //   (ele: TRefOverall, text: string, index: number, addFloatNumber = false) => {
@@ -328,8 +348,9 @@ const RefOverallDaily = () => {
               href={{
                 pathname: "/statistics/referral-stats",
                 query: {
+                  tab: HOURLY,
                   date: moment(rowItem.date).format("YYYY-MM-DD"),
-                  currentRef,
+                  currentRef: currentRef,
                 },
               }}
             >
