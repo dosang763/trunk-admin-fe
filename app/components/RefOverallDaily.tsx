@@ -17,9 +17,7 @@ import { Button } from "./bases/Button";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
-  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall
-  );
+  const { filtersDaily, dailyList, currentRef } = useAppSelector((state) => state.refOverall);
   const [isSearching, setIsSearching] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
@@ -41,7 +39,7 @@ const RefOverallDaily = () => {
         params.languageCode = filtersDaily.languageCode;
       }
       if (filtersDaily.from && filtersDaily.from !== "") {
-        params.startDate = filtersDailyAfterSearch.from;
+        params.startDate = filtersDaily.from;
       }
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
@@ -56,7 +54,7 @@ const RefOverallDaily = () => {
     } catch {
       return;
     }
-  }, [filtersDaily, dispatch, searchInput, filtersDailyAfterSearch]);
+  }, [filtersDaily, dispatch, searchInput]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -66,8 +64,8 @@ const RefOverallDaily = () => {
         })
       );
       if (isArrow) {
-        // handleSearch();
-        setIsSearching(true);
+        handleSearch();
+        // setIsSearching(true);
       }
     },
     [dispatch, handleSearch]
