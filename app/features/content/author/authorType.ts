@@ -139,6 +139,7 @@ export interface AuthorParams {
   dateFilterEnd?: string;
   // searchBy?: string;
   name?: string;
+  dateFilter?: string;
 }
 
 export interface AuthorRegistrationRequest {

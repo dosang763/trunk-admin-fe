@@ -28,6 +28,7 @@ const AuthorManagementComponent = () => {
       dateFilterStart: searchFilter.fromTime,
       dateFilterEnd: searchFilter.toTime,
       name: searchFilter.search,
+      dateFilter: "createdAt",
       // ...searchFilter,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);

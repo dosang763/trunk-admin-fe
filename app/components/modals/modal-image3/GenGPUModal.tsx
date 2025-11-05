@@ -42,7 +42,7 @@ const GenGPUModal: React.FC<GenGPUModalProps> = ({ isOpen, selectedGpu, onClose,
               className="w-4 h-4"
             />
             <label htmlFor="gpu_4090" className="font-bold">
-              {"GPU 4090"}
+              {"Gen 4090"}
             </label>
           </div>
 
@@ -56,7 +56,7 @@ const GenGPUModal: React.FC<GenGPUModalProps> = ({ isOpen, selectedGpu, onClose,
               className="w-4 h-4"
             />
             <label htmlFor="gpu_5060_1x" className="font-bold">
-              {"GPU 5060 1X"}
+              {"Gen 5060 1X"}
             </label>
           </div>
           <div className="flex items-center gap-3">
@@ -69,7 +69,7 @@ const GenGPUModal: React.FC<GenGPUModalProps> = ({ isOpen, selectedGpu, onClose,
               className="w-4 h-4"
             />
             <label htmlFor="gpu_5060_2x" className="font-bold">
-              {"GPU 5060 2X"}
+              {"Gen 5060 2X"}
             </label>
           </div>
         </div>
