@@ -505,7 +505,7 @@ const RefOverallHourly = () => {
           to={filtersHourly.to}
           customClass={"justify-start"}
           arrowForDate={true}
-          // noValidateToCurrent={true}
+          noValidateToCurrent={true}
         />
         <SearchTerm
           handleChangeInput={onChangeSearch}
