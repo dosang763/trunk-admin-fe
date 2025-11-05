@@ -114,7 +114,7 @@ const RefOverallMonthly = () => {
     },
     {
       field: "activeUsers",
-      headerName: "DAU",
+      headerName: "MAU",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,

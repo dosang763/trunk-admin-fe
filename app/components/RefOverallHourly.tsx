@@ -505,7 +505,7 @@ const RefOverallHourly = () => {
           to={filtersHourly.to}
           customClass={"justify-start"}
           arrowForDate={true}
-          // noValidateToCurrent={true}
+          noValidateToCurrent={true}
         />
         <SearchTerm
           handleChangeInput={onChangeSearch}
@@ -522,7 +522,9 @@ const RefOverallHourly = () => {
           columns={RE_OVERALL_COLUMNS_HOURLY}
           rows={
             Array.isArray(hourlyList) && hourlyList.length > 0
-              ? hourlyList.map((item, index) => ({ ...item, id: index.toString() }))
+              ? [...hourlyList]
+                  .sort((a, b) => (Number(b.hour) ?? 0) - (Number(a.hour) ?? 0))
+                  .map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
           rowEndDecorator={renderTotal()}

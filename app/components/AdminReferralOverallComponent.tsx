@@ -41,7 +41,7 @@ const AdminReferralOverallComponent = () => {
         })
       );
       dispatch(refOverallActions.handleChangeStateSearch(true));
-      window.history.pushState({}, "", `/referral-stats?tab=${tab}`);
+      window.history.pushState({}, "", `/statistics/referral-stats?tab=${tab}`);
     },
     [dispatch, headerTab]
   );
