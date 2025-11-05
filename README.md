@@ -7,16 +7,29 @@
 - Developers have to do if encounter: HAVE TO;
 - This guideline has not finished yet and may change in the future.
 
+## Requirements
+
+- Node.js: `>=16.x` (see `.nvmrc`) (LTS recommended)
+- Yarn: 1.22.x (Yarn Classic)
+
+Notes:
+
+- Use Yarn exclusively. Do not mix `npm` and `yarn` to avoid lockfile conflicts and inconsistent dependency trees.
+- On Windows, consider using nvm-windows or ensure your Node version matches `.nvmrc`.
+- If you encounter SSL/OpenSSL-related errors after upgrading Node, revert to Node 16 to align with this project.
+
 ## Setup
 
 After cloning:
 
 - Install dependencies
+
 ```
 yarn
 ```
 
 - Copy environment example to a real env file
+
 ```
 # macOS/Linux
 cp .env.example .env
@@ -32,6 +45,7 @@ Copy-Item .env.example .env
 After pulling:
 
 - Re-install dependencies (if packages changed)
+
 ```
 yarn
 ```
@@ -39,24 +53,45 @@ yarn
 Run (development):
 
 - Start the dev server on port `3005`
+
 ```
 yarn dev
 ```
+
 - Optional: start staging dev on port `3333`
+
 ```
 yarn staging
+```
+
+Type Check and Lint:
+
+- Run TypeScript checks without emitting files
+
+```
+yarn tsc --noEmit
+```
+
+- Run ESLint
+
+```
+yarn lint
 ```
 
 Build (production):
 
 - Create the production build
+
 ```
 yarn build
 ```
+
 - Run the production server on port `3005`
+
 ```
 yarn start
 ```
+
 - Note: environment variables are read at build/start time. Ensure `.env` has correct `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_IMAGE_SERVER` before running `yarn build` or `yarn start`.
 
 ## IDE
