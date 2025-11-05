@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { sum } from "lodash";
 import moment from "moment";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DAILY } from "../constants/constant";
 import useLanguage from "../features/admin/useLanguage";
 import { TDataRefOverallReturn } from "../features/refOverall/refOverallAPI";
@@ -34,6 +34,9 @@ const RefOverallDaily = () => {
 
   const handleSearch = useCallback(() => {
     try {
+      // Prioritize currentRef if it exists, otherwise use searchInput
+      const searchValue = currentRef || searchInput.trim();
+
       // Set the ref if search input is provided and different from currentRef
       if (searchInput.trim() && searchInput.trim() !== currentRef) {
         dispatch(refOverallActions.setRef(searchInput.trim()));
@@ -50,7 +53,7 @@ const RefOverallDaily = () => {
       if (filtersDaily.to && filtersDaily.to !== "") {
         params.endDate = filtersDaily.to;
       }
-      // Use currentRef if it exists
+      // Use currentRef if it exists, otherwise use searchValue
       if (currentRef) {
         params.absoluteSearch = currentRef;
       }
@@ -411,50 +414,6 @@ const RefOverallDaily = () => {
       },
     },
   ];
-  const completeDailyList = useMemo(() => {
-    const fromDate = filtersDailyAfterSearch?.from || filtersDaily.from;
-    const toDate = filtersDailyAfterSearch?.to || filtersDaily.to;
-
-    if (!fromDate || !toDate) {
-      return Array.isArray(dailyList) ? dailyList : [];
-    }
-
-    const dateMap = new Map(
-      (dailyList || []).map((item) => [moment(item.date).format("YYYY-MM-DD"), item])
-    );
-    const allDates: TDataRefOverallReturn[] = [];
-    const currentDate = moment(fromDate);
-
-    while (currentDate.isSameOrBefore(moment(toDate), "day")) {
-      const dateKey = currentDate.format("YYYY-MM-DD");
-      allDates.push(
-        dateMap.get(dateKey) || {
-          ref: currentRef || "",
-          hour: 0,
-          activeUsers: "0",
-          newRegistrations: "0",
-          deletedAccounts: "0",
-          adultVerifiedCount: "0",
-          firstPurchaseCount: "0",
-          firstPurchaseAttemptCount: "0",
-          firstPurchaseAmount: "0",
-          rePurchaseCount: "0",
-          rePurchaseAttemptCount: "0",
-          rePurchaseAmount: "0",
-          viewCount: "0",
-          loginCount: "0",
-          totalPurchase: "0",
-          totalPurchaseAmount: "0",
-          date: dateKey,
-          month: "",
-        }
-      );
-      currentDate.add(1, "day");
-    }
-
-    return allDates.reverse();
-  }, [dailyList, filtersDaily.from, filtersDaily.to, filtersDailyAfterSearch?.from, filtersDailyAfterSearch?.to, currentRef]);
-
   const renderTotal = useCallback(() => {
     return [
       () => <div>Total</div>,
@@ -567,8 +526,8 @@ const RefOverallDaily = () => {
         <CustomTable
           columns={RE_OVERALL_COLUMNS}
           rows={
-            completeDailyList.length > 0
-              ? completeDailyList.map((item, index) => ({ ...item, id: index.toString() }))
+            Array.isArray(dailyList) && dailyList.length > 0
+              ? dailyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
           rowEndDecorator={renderTotal()}
