@@ -25,6 +25,7 @@ export type AuthorFilter = {
   searchBy?: SearchBy;
   search?: string;
   isSearchAbsolute: boolean;
+  dateFilter?: string;
 };
 
 type AuthorState = {
@@ -46,6 +47,7 @@ export const initialStateAuthor: AuthorState = {
     searchBy: SearchBy.AUTHOR,
     search: "",
     isSearchAbsolute: false,
+    dateFilter: "",
   },
   authors: [],
   authorEditLogs: [],
