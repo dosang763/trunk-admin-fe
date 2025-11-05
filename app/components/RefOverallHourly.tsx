@@ -1,4 +1,3 @@
-import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
 import { TDataRefOverallReturn, TRefOverall } from "../features/refOverall/refOverallAPI";
 import { refOverallActions, refOverallAsyncActions } from "../features/refOverall/refOverallSlice";
@@ -19,17 +18,23 @@ const RefOverallHourly = () => {
   const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-  const [indexHovered, setIndexHovered] = useState<number>(-1);
   const [searchInput, setSearchInput] = useState("");
-  const [isSearching, setIsSearching] = useState(false);
+
+  // Sync searchInput with currentRef when currentRef changes
+  useEffect(() => {
+    if (currentRef && currentRef !== searchInput) {
+      setSearchInput(currentRef);
+    }
+  }, [currentRef]);
 
   const handleSearch = useCallback(() => {
     try {
-      const searchValue = searchInput.trim();
+      // Prioritize currentRef if it exists, otherwise use searchInput
+      const searchValue = currentRef || searchInput.trim();
 
-      // Set the ref if search input is provided
-      if (searchValue) {
-        dispatch(refOverallActions.setRef(searchValue));
+      // Set the ref if search input is provided and different from currentRef
+      if (searchInput.trim() && searchInput.trim() !== currentRef) {
+        dispatch(refOverallActions.setRef(searchInput.trim()));
       }
 
       const params: any = {};
@@ -41,9 +46,9 @@ const RefOverallHourly = () => {
         params.startDate = filtersHourly.from;
         params.endDate = filtersHourly.from;
       }
-      // Use searchValue directly instead of relying on currentRef state
-      if (searchValue) {
-        params.search = searchValue;
+      // Use currentRef if it exists, otherwise use searchValue
+      if (currentRef) {
+        params.absoluteSearch = currentRef;
       }
       params.type = HOURLY;
 
@@ -51,7 +56,7 @@ const RefOverallHourly = () => {
     } catch {
       return;
     }
-  }, [filtersHourly, dispatch, searchInput]);
+  }, [filtersHourly, dispatch, searchInput, currentRef]);
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -70,8 +75,7 @@ const RefOverallHourly = () => {
         );
       }
       if (isArrow) {
-        // handleSearch();
-        setIsSearching(true);
+        handleSearch();
       }
     },
     [dispatch, handleSearch]
@@ -102,199 +106,6 @@ const RefOverallHourly = () => {
     return total;
   }, [hourlyList]);
 
-  const renderTd = useCallback(
-    (ele: TRefOverall, text: string, index: number, addFloatNumber = false) => {
-      return (
-        <td
-          key={index}
-          className={classNames(
-            "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-            ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-            index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-          )}
-          style={{
-            backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-          }}
-          onMouseEnter={() => setIndexHovered(index)}
-          onMouseLeave={() => setIndexHovered(-1)}
-        >
-          {`${
-            addFloatNumber
-              ? shortenString((+text).toFixed(2).toString(), 10, true)
-              : shortenString(formatIntBalance(text as string), 10, true)
-          }`}
-        </td>
-      );
-    },
-    [indexHovered]
-  );
-
-  // const handleRenderBodyTable = useCallback(() => {
-  //   const total = calculateTotal();
-  //   const listBody = [...Array(24).fill(0), total].map((ele, index) => {
-  //     const indexReverse: number = 23 - index;
-  //     const newEle: any =
-  //       ele.Date === "Total"
-  //         ? ele
-  //         : hourlyList.find((e) => +moment(e.createdAtUnique).format("HH") === indexReverse);
-  //     return {
-  //       listTd: [
-  //         {
-  //           value:
-  //             ele.Date === "Total"
-  //               ? "Total"
-  //               : `${indexReverse < 10 ? "0" : ""}${indexReverse}~${
-  //                   indexReverse + 1 < 10 ? "0" : ""
-  //                 }${indexReverse + 1}`,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //               >
-  //                 {(text as string) + " "}
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.views ? newEle.views : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.DAU ? (newEle.ref === "Total" ? "-" : newEle.DAU) : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.login ? newEle.login : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission1 ? newEle.mission1 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission1 !== 0 && +newEle.views !== 0
-  //               ? ((+newEle.mission1 / +newEle.views) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission2 ? newEle.mission2 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission2 !== 0 && +newEle.mission1 !== 0
-  //               ? ((+newEle.mission2 / +newEle.mission1) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission3 ? newEle.mission3 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission3 !== 0 && +newEle.mission2 !== 0
-  //               ? ((+newEle.mission3 / +newEle.mission2) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //       ],
-  //     };
-  //   });
-  //   setListBody(listBody as any[]);
-  // }, [hourlyList, calculateTotal, indexHovered, renderTd]);
-
-  // useEffect(() => {
-  //   handleRenderBodyTable();
-  // }, [hourlyList, indexHovered]);
-
-  // useEffect(() => {
-  //   const heightTh = document.querySelector(".sign-ups-col")?.clientHeight;
-  //   if (heightTh) {
-  //     setHeightTh(heightTh + 1);
-  //   }
-  // }, [hourlyList]);
-
   const RE_OVERALL_COLUMNS_HOURLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
       field: "hour",
@@ -318,17 +129,6 @@ const RefOverallHourly = () => {
       bodyAlign: "right",
       render(rowItem) {
         return <>{formatIntBalance(rowItem.viewCount)}</>;
-      },
-    },
-    {
-      field: "activeUsers",
-      headerName: "DAU",
-      colSpan: 1,
-      rowSpan: 2,
-      lineRow: 1,
-      bodyAlign: "right",
-      format(value) {
-        return <>{formatIntBalance(value)}</>;
       },
     },
     {
@@ -567,7 +367,6 @@ const RefOverallHourly = () => {
       () => <div>Total</div>,
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.viewCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.loginCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.newRegistrations))),
       (data: TDataRefOverallReturn[]) => {
         const totalViews = sum(data.map((i) => Number(i.viewCount)));
@@ -633,26 +432,42 @@ const RefOverallHourly = () => {
   }, []);
 
   const handleGetData = useCallback(async () => {
-    const params = {
+    const params: any = {
       startDate: filtersHourly.from || "",
-      endDate: filtersHourly.to || "",
+      endDate: filtersHourly.from || filtersHourly.to || "",
       languageCode: filtersHourly.languageCode || "",
-      search: currentRef || "",
+      absoluteSearch: currentRef || "",
       type: HOURLY as "Hourly",
     };
+    // For hourly, startDate and endDate should be the same (same day)
+    if (filtersHourly.from && filtersHourly.from !== "") {
+      params.startDate = filtersHourly.from;
+      params.endDate = filtersHourly.from;
+    }
     await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
-    setIsSearching(false);
   }, [dispatch, filtersHourly, currentRef]);
 
   useEffect(() => {
     getLanguage();
   }, []);
 
+  // Auto search when currentRef changes (from URL or external source)
   useEffect(() => {
-    if (isSearching) {
+    if (currentRef) {
       handleGetData();
     }
-  }, [isSearching]);
+  }, [currentRef, handleGetData]);
+
+  const onChangeSearch = useCallback(
+    (value: string) => {
+      dispatch(refOverallActions.setRef(""));
+      setSearchInput(value);
+    },
+    [dispatch]
+  );
+
+  // Removed unused effect that never invoked its async function
+
   return (
     <>
       <div className="flex items-center gap-4">
@@ -678,10 +493,10 @@ const RefOverallHourly = () => {
           to={filtersHourly.to}
           customClass={"justify-start"}
           arrowForDate={true}
-          // noValidateToCurrent={true}
+          noValidateToCurrent={true}
         />
         <SearchTerm
-          handleChangeInput={setSearchInput}
+          handleChangeInput={onChangeSearch}
           placeHolder="Search..."
           defaultValue={searchInput}
           handleEnterSearch={handleSearch}
@@ -690,16 +505,14 @@ const RefOverallHourly = () => {
           Search
         </Button>
       </div>
-      <div className="mt-3 h-[24px]">
-        {/* {errorMsg && <div className="text-[#D72E33] text-[14px]">{errorMsg}</div>} */}
-      </div>
-
       <div className="mt-5">
         <CustomTable
           columns={RE_OVERALL_COLUMNS_HOURLY}
           rows={
             Array.isArray(hourlyList) && hourlyList.length > 0
-              ? hourlyList.map((item, index) => ({ ...item, id: index.toString() }))
+              ? [...hourlyList]
+                  .sort((a, b) => (Number(b.hour) ?? 0) - (Number(a.hour) ?? 0))
+                  .map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
           rowEndDecorator={renderTotal()}

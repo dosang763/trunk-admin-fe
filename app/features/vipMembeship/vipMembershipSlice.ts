@@ -78,6 +78,8 @@ const confirmVipMembership = createAsyncThunk(
         };
         return rejectWithValue({ error });
       });
+
+    console.log("------------", res);
     return res;
   }
 );

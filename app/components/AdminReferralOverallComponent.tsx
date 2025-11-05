@@ -41,6 +41,7 @@ const AdminReferralOverallComponent = () => {
         })
       );
       dispatch(refOverallActions.handleChangeStateSearch(true));
+      window.history.pushState({}, "", `/statistics/referral-stats?tab=${tab}`);
     },
     [dispatch, headerTab]
   );
@@ -77,9 +78,9 @@ const AdminReferralOverallComponent = () => {
       const dateObj = dateObject ? dateObject : handleGenerateDateObj(headerTab);
       const body = {
         ...dateObj,
-        search: currentRef,
         type: headerTab,
         languageCode: dateObj.languageCode,
+        ...(currentRef && { absoluteSearch: currentRef }),
       };
       dispatch(refOverallAsyncActions.fetchRefOverallDetail(body));
     },
@@ -121,6 +122,11 @@ const AdminReferralOverallComponent = () => {
         })
       );
       handleClickChangeHeaderTab(HOURLY);
+      window.history.pushState(
+        {},
+        "",
+        `/statistics/referral-stats?tab=${HOURLY}&date=${date}&currentRef=${currentRef}`
+      );
       // Trigger search after setting filter and changing tab
       // dispatch(refOverallActions.handleChangeStateSearch(true));
       return;

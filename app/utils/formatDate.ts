@@ -11,12 +11,26 @@ dayjs.extend(timezone);
 //   return dayjs(date).tz(localTimezone).format(format);
 // };
 
-export function formatDate(date: string, dateFormat: string = "YYYY/MM/DD  hh:mm A") {
+export function formatDate(
+  date: string,
+  dateFormat: string = "YYYY/MM/DD  hh:mm A",
+  useUTC: boolean = false
+) {
+  if (useUTC) {
+    return dayjs.utc(date).format(dateFormat);
+  }
   const localTimezone = dayjs.tz.guess();
   return dayjs(date).tz(localTimezone).format(dateFormat);
 }
 
-export function formatDateByTimestamp(time: number, dateFormat: string = "YYYY/MM/DD  hh:mm A") {
+export function formatDateByTimestamp(
+  time: number,
+  dateFormat: string = "YYYY/MM/DD  hh:mm A",
+  useUTC: boolean = false
+) {
+  if (useUTC) {
+    return dayjs.unix(time).utc().format(dateFormat);
+  }
   const localTimezone = dayjs.tz.guess();
   return dayjs.unix(time).tz(localTimezone).format(dateFormat);
 }

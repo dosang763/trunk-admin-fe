@@ -173,6 +173,7 @@ export interface IUserStatsMonthly {
   cancelledCount: number;
   refundAmount: number;
   refundCount: number;
+  monthlyActiveUsers: number;
 }
 
 export interface IContentStatsRankingData {

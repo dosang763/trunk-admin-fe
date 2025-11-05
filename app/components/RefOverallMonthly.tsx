@@ -18,25 +18,15 @@ const RefOverallMonthly = () => {
   const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
     (state) => state.refOverall
   );
-  const [isSearching, setIsSearching] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-  const [errorMsg] = useState<string>("");
 
-  const getDataBaseOnDate = useCallback(() => {
-    const cloneDateObj = { ...filtersMonthlyAfterSearch };
-    let date = cloneDateObj.to;
-    const arrDate = [];
-    while (date !== cloneDateObj.from) {
-      const [yearTo, monthTo] = date.split("-");
-      date = `${+monthTo === 1 ? +yearTo - 1 : yearTo}-${convertDateNumber(
-        +monthTo === 1 ? 12 : +monthTo - 1
-      )}`;
-      arrDate.push(date);
+  useEffect(() => {
+    if (currentRef && currentRef !== searchInput) {
+      setSearchInput(currentRef);
     }
-    return arrDate;
-  }, [filtersMonthlyAfterSearch]);
+  }, [currentRef]);
 
   const handleSearch = useCallback(() => {
     try {
@@ -59,8 +49,8 @@ const RefOverallMonthly = () => {
         params.endDate = filtersMonthly.to;
       }
       // Use searchValue directly instead of relying on currentRef state
-      if (searchValue) {
-        params.search = searchValue;
+      if (currentRef) {
+        params.absoluteSearch = currentRef;
       }
       params.type = MONTHLY;
 
@@ -69,15 +59,6 @@ const RefOverallMonthly = () => {
       return;
     }
   }, [filtersMonthly, dispatch, searchInput]);
-
-  const handleKeyPress = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") {
-        handleSearch();
-      }
-    },
-    [handleSearch]
-  );
 
   const handleChangeDate = useCallback(
     (value: string, key: string, isArrow?: boolean) => {
@@ -99,195 +80,11 @@ const RefOverallMonthly = () => {
       type: MONTHLY as "Monthly",
     };
     await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
-    setIsSearching(false);
   }, [dispatch, filtersMonthly, currentRef]);
 
   useEffect(() => {
     handleGetData();
   }, [dispatch]);
-
-  useEffect(() => {
-    if (isSearching) {
-      handleGetData();
-    }
-  }, [isSearching]);
-
-  // const handleRenderBodyTable = useCallback(() => {
-  //   const total = calculateTotal();
-  //   const newArrDate = generateArrayDate();
-
-  //   const listBody = [...newArrDate, total].map((ele) => {
-  //     const newEle =
-  //       ele.Date === "Total"
-  //         ? ele
-  //         : monthlyList.find((e) => +e.Month === +moment(ele.Date).format("MM"));
-  //     return {
-  //       listTd: [
-  //         {
-  //           value: ele.Date === "Total" ? "Total" : moment(ele.Date).format("MMM-YYYY"),
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-center border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //               >
-  //                 {ele.Date === "Total" && (text as string) + " "}
-  //                 {ele.Date !== "Total" && (
-  //                   <Link
-  //                     href={{
-  //                       pathname: "/statistics/referral-stats",
-  //                       query: {
-  //                         month: moment(ele.Date).format("YYYY-MM"),
-  //                         currentRef,
-  //                       },
-  //                     }}
-  //                   >
-  //                     <a className="text-[#006dff]" target="_blank">
-  //                       {(text as string) + " "}
-  //                     </a>
-  //                   </Link>
-  //                 )}
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.views ? newEle.views : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.DAU ? (newEle.ref === "Total" ? "-" : newEle.DAU) : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.login ? newEle.login : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.walletCreation ? newEle.walletCreation : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission1 ? newEle.mission1 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission1 !== 0 && +newEle.views !== 0
-  //               ? ((+newEle.mission1 / +newEle.views) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission2 ? newEle.mission2 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission2 !== 0 && +newEle.mission1 !== 0
-  //               ? ((+newEle.mission2 / +newEle.mission1) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //         {
-  //           value: newEle && newEle.mission3 ? newEle.mission3 : 0,
-  //           render: (text: string, index: number) => {
-  //             return renderTd(ele, text, index);
-  //           },
-  //         },
-  //         {
-  //           value:
-  //             newEle && +newEle.mission3 !== 0 && +newEle.mission2 !== 0
-  //               ? ((+newEle.mission3 / +newEle.mission2) * 100).toFixed(2)
-  //               : 0,
-  //           render: (text: string, index: number) => {
-  //             return (
-  //               <td
-  //                 key={index}
-  //                 className={classNames(
-  //                   "font-primary min-w-[80px] px-1.5 py-1 border border-solid border-[#1717171a] text-right border-t-0 border-l-0",
-  //                   ele.Date === "Total" && "sticky bottom-0 bg-[#fff] h-[33px] border-t-[1px]",
-  //                   index === 0 && "sticky left-0 bg-[#fff] z-[1]"
-  //                 )}
-  //                 style={{
-  //                   backgroundColor: index === indexHovered ? "#f5f5f5" : "",
-  //                 }}
-  //                 onMouseEnter={() => setIndexHovered(index)}
-  //                 onMouseLeave={() => setIndexHovered(-1)}
-  //               >
-  //                 {`${text ? shortenString(formatIntBalance(text as string), 10, true) : "0.00"}`} %
-  //               </td>
-  //             );
-  //           },
-  //         },
-  //       ],
-  //     };
-  //   });
-  //   setListBody(listBody as any[]);
-  // }, [monthlyList, calculateTotal, renderTd, indexHovered, generateArrayDate, currentRef]);
-
-  // useEffect(() => {
-  //   handleRenderBodyTable();
-  // }, [monthlyList, indexHovered]);
-
-  // useEffect(() => {
-  //   const heightTh = document.querySelector(".sign-ups-col")?.clientHeight;
-  //   if (heightTh) {
-  //     setHeightTh(heightTh + 1);
-  //   }
-  // }, [monthlyList]);
 
   const RE_OVERALL_COLUMNS_MONTHLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
@@ -317,7 +114,7 @@ const RefOverallMonthly = () => {
     },
     {
       field: "activeUsers",
-      headerName: "DAU",
+      headerName: "MAU",
       colSpan: 1,
       rowSpan: 2,
       lineRow: 1,
@@ -631,6 +428,14 @@ const RefOverallMonthly = () => {
     getLanguage();
   }, []);
 
+  const onChangeSearch = useCallback(
+    (value: string) => {
+      dispatch(refOverallActions.setRef(""));
+      setSearchInput(value);
+    },
+    [dispatch]
+  );
+
   return (
     <>
       <div className="flex items-center gap-4">
@@ -659,7 +464,7 @@ const RefOverallMonthly = () => {
           noValidateToCurrent={true}
         />
         <SearchTerm
-          handleChangeInput={setSearchInput}
+          handleChangeInput={onChangeSearch}
           placeHolder="REF"
           defaultValue={searchInput}
           handleEnterSearch={handleSearch}
@@ -668,10 +473,6 @@ const RefOverallMonthly = () => {
           Search
         </Button>
       </div>
-      <div className="mt-3 h-[24px]">
-        {errorMsg && <div className="text-[#D72E33] text-[14px]">{errorMsg}</div>}
-      </div>
-
       <div className="mt-5">
         <CustomTable
           columns={RE_OVERALL_COLUMNS_MONTHLY}

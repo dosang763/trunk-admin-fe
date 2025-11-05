@@ -51,9 +51,10 @@ export type TRefOverallRequest = {
 export type TRefOverallDetailRequest = {
   startDate: string;
   endDate: string;
-  search: string;
+  search?: string;
   type: "Monthly" | "Daily" | "Hourly";
   languageCode?: string;
+  absoluteSearch?: string;
 };
 
 type TRefOverallReturn = {
