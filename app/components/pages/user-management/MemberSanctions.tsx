@@ -61,9 +61,9 @@ const MemberSanctions = ({ handleClickView }: IMemberSanctions) => {
     },
     {
       title: "Created by",
-      dataIndex: "id",
-      render: (_text) => {
-        return <AppTextWithTooltip text={memberDetail.email} />;
+      dataIndex: "admin",
+      render: (_text, item) => {
+        return <AppTextWithTooltip text={item?.admin?.email as string} />;
       },
     },
   ];
