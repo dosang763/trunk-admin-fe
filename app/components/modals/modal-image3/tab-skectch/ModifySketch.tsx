@@ -387,7 +387,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         baseModel: selectedModel,
       });
       console.log(res);
-      const uuid = res?.data?.uuid;
+      const uuid = res?.data?.data?.uuid;
       setInpaintedImageUuid(uuid);
       setIsLoading(true);
 

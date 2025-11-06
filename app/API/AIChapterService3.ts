@@ -215,7 +215,7 @@ export const AIChapterService3 = {
   },
 
   inpaintSketchImage3: (id: number, body: InpaintRequest3, config?: AxiosRequestConfig) => {
-    return axiosInstance.post<{ uuid: string }>(
+    return axiosInstance.post<IData<{ uuid: string }>>(
       `${process.env.NEXT_PUBLIC_API_URL}/ai-webtoon-cut-chapter/sketch-inpaint-image/${id}`,
       body,
       {
