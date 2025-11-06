@@ -25,7 +25,6 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
 
   const enableEpisodeString = useWatch({ control, name: "enableEpisodeString" });
 
-
   const handleChangeEnableEpisodeString = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       setValue("enableEpisodeString", e.target.checked);
@@ -45,11 +44,11 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
           </>
         ),
         onCancelHandler: () => {
-          setValue("episodeNumber", currentEpisodeRef.current || 0);
-        },
-        onActionHandler: () => {
           const formEpisode = Number(getValues("episodeNumber")) || 0;
           currentEpisodeRef.current = formEpisode;
+        },
+        onActionHandler: () => {
+          setValue("episodeNumber", currentEpisodeRef.current || 0);
         },
 
         confirmText: "Confirm",
@@ -92,7 +91,7 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
               onChange={handleChangeEnableEpisodeString}
               className="w-5 h-5 cursor-pointer"
               checked={enableEpisodeString}
-            // disabled={isExpiredRelease || disabled}
+              // disabled={isExpiredRelease || disabled}
             />
             <Controller
               name="episodeString"

@@ -44,7 +44,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
   const router = useRouter();
   const { comicId, title } = router.query;
   const dispatch = useAppDispatch();
-  const { nextEpisode, episodes, episodeFilter, comic } = useAppSelector((state) => state.comic);
+  const { episodes, episodeFilter, comic } = useAppSelector((state) => state.comic);
 
   // Calculate next episode number from existing episodes
   const calculatedNextEpisode = useMemo(() => {
@@ -130,14 +130,14 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         thumbnail: episode.thumbnail,
         enableEpisodeString: false,
       });
-    } else if (currentNextEpisode) {
+    } else if (currentNextEpisode && !isEdit) {
       reset({
         ...defaultValues,
         episodeNumber: currentNextEpisode,
         title: title?.toString(),
       });
     }
-  }, [currentNextEpisode, episode, title, comic?.isAdult]);
+  }, [currentNextEpisode, episode, title, comic?.isAdult, isEdit, reset]);
 
   const rows = [
     <FormGrid.Column
