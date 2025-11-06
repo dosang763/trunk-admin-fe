@@ -161,11 +161,11 @@ const CutImageSlider: React.FC<CutImageSliderProps> = ({ images, isOpen, onClose
                     {renderPairDetail("GPU", renderGPU(img.gpu as EGpuType) || "")}
                     {renderPairDetail(
                       "Start Time",
-                      moment(img.startTime).format("YYYY-MM-DD HH:mm:ss ")
+                      img.startTime ? moment(img.startTime).format("YYYY-MM-DD HH:mm:ss ") : ""
                     )}
                     {renderPairDetail(
                       "End Time",
-                      moment(img.endTime).format("YYYY-MM-DD HH:mm:ss")
+                      img.endTime ? moment(img.endTime).format("YYYY-MM-DD HH:mm:ss") : ""
                     )}
                     {renderPairDetail("Duration", img.duration?.toString())}
                   </div>

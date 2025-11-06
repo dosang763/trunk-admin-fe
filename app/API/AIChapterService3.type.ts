@@ -207,8 +207,8 @@ export interface Image {
   frameHeightImageContainer?: number;
   originalConfig?: OriginalConfig;
   gpu?: EGpuType;
-  startTime?: string;
-  endTime?: string;
+  startTime?: string | null;
+  endTime?: string | null;
   duration?: number;
 }
 
