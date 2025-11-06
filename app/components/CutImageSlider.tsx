@@ -5,6 +5,8 @@ import { EAiBaseModelGenImageType, Image } from "../API/AIChapterService3.type";
 import ModalUI from "./bases/ModalUI";
 import { NextArrow, PrevArrow } from "./commons/SliderArrow";
 import DetailCharacterModal from "./DetailCharacterModal";
+import moment from "moment";
+import { EGpuType } from "../API/AIGenImage3.type";
 
 interface CutImageSliderProps {
   images: Image[];
@@ -70,6 +72,17 @@ const CutImageSlider: React.FC<CutImageSliderProps> = ({ images, isOpen, onClose
       )}
     </div>
   );
+
+  const renderGPU = (gpu: EGpuType): string => {
+    switch (gpu) {
+      case EGpuType.RTX_4090:
+        return "RTX 4090";
+      case EGpuType.RTX_5060_1X:
+        return "RTX 5060 1X";
+      case EGpuType.RTX_5060_2X:
+        return "RTX 5060 2X";
+    }
+  };
 
   return (
     <ModalUI
@@ -145,6 +158,16 @@ const CutImageSlider: React.FC<CutImageSliderProps> = ({ images, isOpen, onClose
                       BASE_MODEL_OPTIONS.find((o) => o.value === img.originalConfig?.baseModel)
                         ?.label
                     )}
+                    {renderPairDetail("GPU", renderGPU(img.gpu as EGpuType) || "")}
+                    {renderPairDetail(
+                      "Start Time",
+                      moment(img.startTime).format("YYYY-MM-DD HH:mm:ss ")
+                    )}
+                    {renderPairDetail(
+                      "End Time",
+                      moment(img.endTime).format("YYYY-MM-DD HH:mm:ss")
+                    )}
+                    {renderPairDetail("Duration", img.duration?.toString())}
                   </div>
                 </div>
               )}
