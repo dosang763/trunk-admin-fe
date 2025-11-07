@@ -84,7 +84,7 @@ const RefOverallMonthly = () => {
 
   useEffect(() => {
     handleGetData();
-  }, [dispatch]);
+  }, [dispatch, filtersMonthly]);
 
   const RE_OVERALL_COLUMNS_MONTHLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
