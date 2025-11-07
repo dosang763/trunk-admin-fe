@@ -411,7 +411,8 @@ const RefOverallDaily = () => {
     return [
       () => <div>Total</div>,
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.viewCount))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      // (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      () => "-",
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.loginCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.newRegistrations))),
       (data: TDataRefOverallReturn[]) => {
