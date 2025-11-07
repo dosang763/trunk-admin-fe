@@ -31,6 +31,20 @@ export type TMemberSanctionsInfo = {
   adminNote: string;
   startDate: string;
   endDate: string;
+  admin: TAdminInfo;
+};
+
+type TAdminInfo = {
+  createdAt: string;
+  deletedAt: string | null;
+  forgotPasswordToken: string | null;
+  forgotPasswordTokenExpiresAt: string | null;
+  email: string;
+  id: number;
+  role: string;
+  status: string;
+  updatedAt: string;
+  username: string;
 };
 
 type TFiltersMemberSanctionInfo = {
@@ -79,6 +93,18 @@ const initialState: TMemberSanctionsState = {
       updatedAt: "",
       deletedAt: null,
       createdAt: "",
+      admin: {
+        id: 0,
+        username: "",
+        email: "",
+        createdAt: "",
+        updatedAt: "",
+        deletedAt: null,
+        role: "",
+        status: "",
+        forgotPasswordToken: null,
+        forgotPasswordTokenExpiresAt: null,
+      },
     },
   ],
   filters: {

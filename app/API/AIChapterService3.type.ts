@@ -1,6 +1,7 @@
 import { IImageState } from "../components/modals/modal-edit-bubble/EditArea";
 import { FONT_STYLE_NAME } from "../constants/font";
 import { IMeta } from "../shared/types/type";
+import { EGpuType } from "./AIGenImage3.type";
 import { Status } from "./CharacterService.type";
 export interface IResGetByIDChapter3 {
   id: number;
@@ -205,6 +206,10 @@ export interface Image {
   frameWidthImageContainer?: number;
   frameHeightImageContainer?: number;
   originalConfig?: OriginalConfig;
+  gpu?: EGpuType;
+  startTime?: string | null;
+  endTime?: string | null;
+  duration?: number;
 }
 
 export interface AIWebtoonStory {
