@@ -11,10 +11,10 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
-import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
 import { Button } from "./bases/Button";
 import { HOURLY } from "@/app/constants/constant";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
@@ -66,17 +66,10 @@ const RefOverallDaily = () => {
   }, [filtersDaily, dispatch, searchInput, filtersDailyAfterSearch, currentRef]);
 
   const handleChangeDate = useCallback(
-    (value: string, key: string, isArrow?: boolean) => {
-      dispatch(
-        refOverallActions.handleChangeFilterDaily({
-          [key]: value,
-        })
-      );
-      if (isArrow) {
-        // handleSearch();
-      }
+    (data: { from?: string; to?: string }, isArrow?: boolean) => {
+      dispatch(refOverallActions.handleChangeFilterDaily({ ...data }));
     },
-    [dispatch, handleSearch]
+    [dispatch]
   );
 
   const handleChangeLanguage = useCallback(
@@ -500,7 +493,7 @@ const RefOverallDaily = () => {
           placeholder="Language"
         />
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
           handleChangeDate={handleChangeDate}
@@ -509,8 +502,7 @@ const RefOverallDaily = () => {
           to={filtersDaily.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          hadBothMonthAndDate={true}
-          arrowForDate={true}
+          arrowForDate={filtersDaily.from === filtersDaily.to}
         />
         <SearchTerm
           handleChangeInput={onChangeSearch}
