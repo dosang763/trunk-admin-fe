@@ -12,6 +12,7 @@ import classNames from "classnames";
 import moment from "moment";
 import { useAppSelector } from "@/app/hooks/common";
 import { formatIntBalance } from "@/app/utils/format";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
@@ -23,11 +24,11 @@ const UsageStats = () => {
 
   useEffect(() => {
     fetchUsageStatList();
-  }, []);
+  }, [usageStatsFilter]);
 
   const handleChangeDate = useCallback(
-    (data: string, key: string) => {
-      updateFilter({ [key]: data });
+    (data: { from?: string; to?: string }, isArrow?: boolean) => {
+      updateFilter({ from: data.from, to: data.to });
     },
     [updateFilter]
   );
@@ -35,6 +36,7 @@ const UsageStats = () => {
   const handleSearch = () => {
     fetchUsageStatList();
   };
+
   useEffect(() => {
     getLanguage();
   }, []);
@@ -227,16 +229,17 @@ const UsageStats = () => {
           placeholder="Language"
         />
         <div className="ml-5">Select Month</div>
-        <DatePicker
+
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={usageStatsFilter.from}
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+          arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

@@ -91,6 +91,7 @@ const useStatistics = () => {
     },
     [dispatch]
   );
+
   const fetchUsageStatList = useCallback(() => {
     dispatch(
       statisticsAsyncActions.fetchUsageStats({
@@ -100,6 +101,7 @@ const useStatistics = () => {
       })
     );
   }, [dispatch, usageStatsFilter]);
+
   const fetchContentStatRankingList = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
       dispatch(

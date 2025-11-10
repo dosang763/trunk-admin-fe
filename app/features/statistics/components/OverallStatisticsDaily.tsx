@@ -463,6 +463,7 @@ const OverallStatisticsDaily = () => {
       (data: IUserStats[]) => formatIntBalance(sum(data.map((i) => i.refundAmount)), 0), //Refund Amount
     ];
   }, []);
+
   return (
     <>
       <div className="flex items-center">
