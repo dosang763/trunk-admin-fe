@@ -1,7 +1,7 @@
 import SelectBox from "@/app/components/bases/SelectBox";
 import DatePicker2 from "@/app/components/commons/DatePicker2";
 import { HOURLY } from "@/app/constants/constant";
-import { useAppSelector } from "@/app/hooks/common";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { formatIntBalance, formatPercentage, shortenString } from "@/app/utils/format";
 import classNames from "classnames";
 import { sum } from "lodash";
@@ -13,9 +13,11 @@ import CustomTable, { CustomTableColumnDef } from "../../../components/commons/C
 import useLanguage from "../../admin/useLanguage";
 import { IUserStats, IUserStatsDailyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { statisticsActions } from "../statisticsSlice";
 
 const OverallStatisticsDaily = () => {
   const { getLanguage } = useLanguage();
+  const dispatch = useAppDispatch();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { userStatList, userStatsFilter, fetchUserStatsDaily, updateUserDailyFilter } =
     useStatistics();
@@ -42,9 +44,16 @@ const OverallStatisticsDaily = () => {
   useEffect(() => {
     getLanguage();
   }, [getLanguage]);
+
   useEffect(() => {
     fetchUserStatsDaily();
   }, []);
+
+  useEffect(() => {
+    return () => {
+      dispatch(statisticsActions.resetState());
+    };
+  }, [dispatch]);
 
   const STATS_COLUMNS: CustomTableColumnDef<IUserStats>[] = [
     {

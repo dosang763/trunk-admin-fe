@@ -486,6 +486,12 @@ const RefOverallComponent = () => {
     }
   }, []);
 
+  useEffect(() => {
+    return () => {
+      dispatch(refOverallActions.resetState());
+    };
+  }, [dispatch]);
+
   return currentRef ? (
     <AdminReferralOverallComponent />
   ) : (
