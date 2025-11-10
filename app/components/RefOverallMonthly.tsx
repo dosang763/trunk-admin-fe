@@ -15,9 +15,8 @@ import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import SearchTerm from "./commons/SearchTerm";
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
-  const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall
-  );
+  const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef, isSearching } =
+    useAppSelector((state) => state.refOverall);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -482,6 +481,7 @@ const RefOverallMonthly = () => {
               ? monthlyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
+          loading={isSearching}
           rowEndDecorator={renderTotal()}
           rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
