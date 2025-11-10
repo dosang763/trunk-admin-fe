@@ -35,7 +35,7 @@ import {
 } from "../features/user/userSlice";
 import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { fromDatePicker, toDatePicker } from "../utils/date";
-import { formatIntBalance, shortenString } from "../utils/format";
+import { convertOsToText, formatIntBalance, shortenString } from "../utils/format";
 import { getActionName, getAssetField, getFromSubType } from "../utils/userActivityTrackingUtils";
 import { capitalizeFirstLetter, convertRarity, removeEmptyElementFromObj } from "../utils/utils";
 import { Button } from "./bases/Button";
@@ -856,11 +856,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       title: "Device Type",
       dataIndex: "os",
       sortable: false,
-      render: (_, item) => {
+      render: (text, item) => {
         if (!item?.os) return "-";
+        const os = String(text);
         return (
-          <div>
-            <p className="capitalize">{item?.os}</p>
+          <div className="text-center">
+            <p className="">{convertOsToText(os)}</p>
             <p className="capitalize">({item?.browser})</p>
           </div>
         );
@@ -918,7 +919,13 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       dataIndex: "user.language",
       sortable: false,
       render: (_, item) => {
-        return <>{item?.language}</>;
+        const value = item?.language;
+        if (!value) return "-";
+        return (
+          <span className="capitalize">
+            {getNameByCodeLanguage(languagesSupport, value.toString())}
+          </span>
+        );
       },
     },
     {

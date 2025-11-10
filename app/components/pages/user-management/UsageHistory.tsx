@@ -5,6 +5,7 @@ import moment from "moment";
 import { TTabelName } from "./MemberDetailsComponent";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { convertOsToText } from "@/app/utils/format";
 
 interface Props {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -34,8 +35,9 @@ const UsageHistory = ({ handleClickView }: Props) => {
       title: "Devices Type",
       dataIndex: "os",
       render: (text) => {
+        // Use a common converter for OS code to display text
         const os = String(text);
-        return <>{os === "windows" ? "Windows" : "Mac"}</>;
+        return <>{convertOsToText(os)}</>;
       },
     },
     {
