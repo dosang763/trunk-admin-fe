@@ -91,6 +91,9 @@ const useStatistics = () => {
     },
     [dispatch]
   );
+  const resetStatisticsState = useCallback(() => {
+    dispatch(statisticsActions.resetState());
+  }, [dispatch]);
 
   const fetchUsageStatList = useCallback(() => {
     dispatch(
@@ -162,6 +165,7 @@ const useStatistics = () => {
     fetchUserStatsDaily,
     fetchUserStatsHourly,
     fetchUserStatsMonthly,
+    resetStatisticsState,
   };
 };
 
