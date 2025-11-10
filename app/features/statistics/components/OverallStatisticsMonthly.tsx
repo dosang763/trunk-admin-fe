@@ -6,6 +6,7 @@ import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { formatDate } from "@/app/utils/formatDate";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -23,9 +24,13 @@ const OverallStatisticsMonthly = () => {
 
   const handleChangeDate = useCallback(
     (date: { from?: string; to?: string }, isArrow?: boolean) => {
-      updateUserMonthlyFilter({ startMonth: date.from, endMonth: date.to });
-      if (isArrow) {
-        handleSearch({ startMonth: date.from, endMonth: date.to });
+      if (date.from && date.to) {
+        const from = formatDate(date.from, "YYYY/MM");
+        const to = formatDate(date.to, "YYYY/MM");
+        updateUserMonthlyFilter({ startMonth: from, endMonth: to });
+        if (isArrow) {
+          handleSearch({ startMonth: from, endMonth: to });
+        }
       }
     },
     [updateUserMonthlyFilter]
@@ -432,8 +437,8 @@ const OverallStatisticsMonthly = () => {
           hasArrow={true}
           handleChangeDate={handleChangeDate as any}
           handleBlurDate={handleChangeDate as any}
-          from={userStatsMonthlyFilter.startMonth}
-          to={userStatsMonthlyFilter.endMonth}
+          from={formatDate(userStatsMonthlyFilter.startMonth, "YYYY-MM")}
+          to={formatDate(userStatsMonthlyFilter.endMonth, "YYYY-MM")}
           customClass={"justify-start"}
           onlyMonth={true}
           noValidateToCurrent={true}

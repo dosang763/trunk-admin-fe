@@ -29,12 +29,14 @@ const RefOverallHourly = () => {
 
   const handleSearch = useCallback(() => {
     try {
-      // Prioritize currentRef if it exists, otherwise use searchInput
-      const searchValue = currentRef || searchInput.trim();
+      // Prepare search input
+      const trimmedInput = searchInput.trim();
+      const willUpdateRef = trimmedInput && trimmedInput !== currentRef;
 
-      // Set the ref if search input is provided and different from currentRef
-      if (searchInput.trim() && searchInput.trim() !== currentRef) {
-        dispatch(refOverallActions.setRef(searchInput.trim()));
+      // If local input differs from currentRef, update it and rely on effect to fetch
+      if (willUpdateRef) {
+        dispatch(refOverallActions.setRef(trimmedInput));
+        return; // avoid duplicate fetch; effect on currentRef will trigger once
       }
 
       const params: any = {};
@@ -46,9 +48,10 @@ const RefOverallHourly = () => {
         params.startDate = filtersHourly.from;
         params.endDate = filtersHourly.from;
       }
-      // Use currentRef if it exists, otherwise use searchValue
-      if (currentRef) {
-        params.absoluteSearch = currentRef;
+      // Attach absoluteSearch if any search value is present
+      const searchValue = currentRef || trimmedInput;
+      if (searchValue) {
+        params.absoluteSearch = searchValue;
       }
       params.type = HOURLY;
 
@@ -432,20 +435,9 @@ const RefOverallHourly = () => {
   }, []);
 
   const handleGetData = useCallback(async () => {
-    const params: any = {
-      startDate: filtersHourly.from || "",
-      endDate: filtersHourly.from || filtersHourly.to || "",
-      languageCode: filtersHourly.languageCode || "",
-      absoluteSearch: currentRef || "",
-      type: HOURLY as "Hourly",
-    };
-    // For hourly, startDate and endDate should be the same (same day)
-    if (filtersHourly.from && filtersHourly.from !== "") {
-      params.startDate = filtersHourly.from;
-      params.endDate = filtersHourly.from;
-    }
-    await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
-  }, [dispatch, filtersHourly, currentRef]);
+    // Reuse unified search logic to keep parameter handling consistent
+    handleSearch();
+  }, [handleSearch]);
 
   useEffect(() => {
     getLanguage();
