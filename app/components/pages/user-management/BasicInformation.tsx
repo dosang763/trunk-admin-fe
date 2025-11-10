@@ -1,11 +1,10 @@
 import { getNameByCodeLanguage } from "@/app/constants/constant";
+import { listLoginSNS } from "@/app/constants/social";
 import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { useAppSelector } from "@/app/hooks/common";
+import { PaymentMethodDisplayName, PayPalPayMethodDisplayName } from "@/app/utils/enum";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
-import { PaymentMethodDisplayName, PayPalPayMethodDisplayName } from "@/app/utils/enum";
-import { listLoginSNS } from "@/app/constants/social";
-import classNames from "classnames";
 
 interface BasicInformationProps {
   memberDetail: IResponseQA;
@@ -21,25 +20,34 @@ const BasicInformation = ({
 }: BasicInformationProps) => {
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
 
+  const loginMethodIcons = memberDetail.loginMethods?.map((method, index) => {
+    const socialInfo = listLoginSNS.find((ele) => ele.type === method);
+    if (!socialInfo) return null;
+
+    return (
+      <div
+        key={`${method}-${index}`}
+        className={socialInfo.class.replace("{classNames}", "flex-shrink-0")}
+      >
+        {socialInfo.icon}
+      </div>
+    );
+  });
+
   return (
     <div className="flex flex-col w-full">
       <p className="font-bold text-[#171717]/90 w-full text-[17px]">Basic Information</p>
       <div className=" grid-rows-[60px_60px_60px_60px] w-full border text-[#171717] mt-1.5">
         <div className="grid grid-cols-8">
-          <div className="border-r self-center text-center text-[#171717]/50 font-semibold">
+          <div className="border-r self-center text-center text-[#171717]/50 font-semibold h-full flex items-center justify-center leading-normal p-4">
             User Number / ID
           </div>
           <div className="flex flex-col items-center justify-center">
             <>{memberDetail?.id} /</>
             <div className="w-full flex items-center justify-center gap-[5px] px-3">
-              <div
-                className={classNames(
-                  listLoginSNS.find((ele) => ele.type === memberDetail.signUpMethod)?.class +
-                    " w-[27px] h-[27px] flex justify-center items-center flex-shrink-0"
-                )}
-              >
-                {listLoginSNS.find((ele) => ele.type === memberDetail.signUpMethod)?.icon}
-              </div>
+              {loginMethodIcons && loginMethodIcons.length > 0 && (
+                <div className="flex items-center gap-[5px]">{loginMethodIcons}</div>
+              )}
               <AppTextWithTooltip text={memberDetail?.email as string}>
                 <span className="text-sky-600 underline">{memberDetail?.email as string}</span>
               </AppTextWithTooltip>
