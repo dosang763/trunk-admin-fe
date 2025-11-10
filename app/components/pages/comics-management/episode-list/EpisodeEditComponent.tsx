@@ -28,7 +28,7 @@ const EpisodeEditComponent = () => {
           ...transformFilter,
           contentId: Number(comicId),
           title: data.title.trim(),
-          episodeNumber: Number(data.episodeNumber) || null,
+          episodeNumber: Number(data.episodeNumber),
           images: naturalSort(transformFilter.images as string[]).map((item: string) => ({
             path: item,
           })),
@@ -47,7 +47,7 @@ const EpisodeEditComponent = () => {
         })
       );
       router.back();
-    } catch (err) {
+    } catch {
       dispatch(
         toastMessageActions.addToastMessage({
           title: "Edit Episode Failed",
