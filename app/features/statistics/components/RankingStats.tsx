@@ -96,8 +96,8 @@ const RankingStats = () => {
             {rowItem.exclusiveness === EXCLUSIVENESS.EXCLUSIVE
               ? "Exclusive"
               : rowItem.exclusiveness === EXCLUSIVENESS.SOLD_OUT
-              ? "Sold Out"
-              : "Non-Exclusive"}
+              ? "Sold out"
+              : "Non-exclusive"}
           </>
         );
       },
