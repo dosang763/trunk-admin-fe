@@ -22,6 +22,7 @@ export interface ILoginHistory {
   isActive: boolean;
   loginDuration: number;
   lastActiveTime: string | null;
+  loginMethod: string;
 }
 
 export interface User {
