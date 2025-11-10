@@ -1,25 +1,25 @@
-import { useCallback, useEffect, useState } from "react";
-import useStatistics from "../useStatistics";
-import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker from "@/app/components/commons/DatePicker";
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
-import useLanguage from "../../admin/useLanguage";
-import { IUsageStats } from "../types";
+import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
 import { sum } from "@/app/utils/utils";
 import classNames from "classnames";
 import moment from "moment";
-import { useAppSelector } from "@/app/hooks/common";
-import { formatIntBalance } from "@/app/utils/format";
-import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { useCallback, useEffect, useState } from "react";
+import useLanguage from "../../admin/useLanguage";
+import { statisticsActions } from "../statisticsSlice";
+import { IUsageStats } from "../types";
+import useStatistics from "../useStatistics";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
   const { getLanguage } = useLanguage();
 
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-
+  const dispatch = useAppDispatch();
   const [errorMsg] = useState<string>("");
 
   useEffect(() => {
@@ -40,6 +40,12 @@ const UsageStats = () => {
   useEffect(() => {
     getLanguage();
   }, []);
+
+  useEffect(() => {
+    return () => {
+      dispatch(statisticsActions.resetState());
+    };
+  }, [dispatch]);
 
   const STATS_COLUMNS: CustomTableColumnDef<IUsageStats>[] = [
     {

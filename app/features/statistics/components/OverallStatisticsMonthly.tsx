@@ -7,6 +7,8 @@ import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
 import { formatDate } from "@/app/utils/formatDate";
+import { useAppDispatch } from "@/app/hooks/common";
+import { statisticsActions } from "../statisticsSlice";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -15,6 +17,7 @@ const OverallStatisticsMonthly = () => {
     fetchUserStatsMonthly,
     updateUserMonthlyFilter,
   } = useStatistics();
+  const dispatch = useAppDispatch();
   const handleSearch = useCallback(
     (params?: Partial<IUserStatsMonthlyDataRequest>) => {
       fetchUserStatsMonthly(params);
@@ -427,6 +430,12 @@ const OverallStatisticsMonthly = () => {
   useEffect(() => {
     fetchUserStatsMonthly();
   }, []);
+
+  useEffect(() => {
+    return () => {
+      dispatch(statisticsActions.resetState());
+    };
+  }, [dispatch]);
 
   return (
     <>
