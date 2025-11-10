@@ -18,9 +18,8 @@ import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
-  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall
-  );
+  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef, isSearching } =
+    useAppSelector((state) => state.refOverall);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -523,6 +522,7 @@ const RefOverallDaily = () => {
               ? dailyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
+          loading={isSearching}
           rowEndDecorator={renderTotal()}
           rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
