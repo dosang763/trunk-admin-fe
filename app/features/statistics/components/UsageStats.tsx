@@ -2,7 +2,7 @@ import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker2 from "@/app/components/commons/DatePicker2";
-import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { useAppSelector } from "@/app/hooks/common";
 import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
 import { sum } from "@/app/utils/utils";
@@ -10,7 +10,6 @@ import classNames from "classnames";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
 import useLanguage from "../../admin/useLanguage";
-import { statisticsActions } from "../statisticsSlice";
 import { IUsageStats } from "../types";
 import useStatistics from "../useStatistics";
 
@@ -19,7 +18,6 @@ const UsageStats = () => {
   const { getLanguage } = useLanguage();
 
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-  const dispatch = useAppDispatch();
   const [errorMsg] = useState<string>("");
 
   useEffect(() => {
@@ -27,7 +25,7 @@ const UsageStats = () => {
   }, [usageStatsFilter]);
 
   const handleChangeDate = useCallback(
-    (data: { from?: string; to?: string }, isArrow?: boolean) => {
+    (data: { from?: string; to?: string }) => {
       updateFilter({ from: data.from, to: data.to });
     },
     [updateFilter]
@@ -40,12 +38,6 @@ const UsageStats = () => {
   useEffect(() => {
     getLanguage();
   }, []);
-
-  useEffect(() => {
-    return () => {
-      dispatch(statisticsActions.resetState());
-    };
-  }, [dispatch]);
 
   const STATS_COLUMNS: CustomTableColumnDef<IUsageStats>[] = [
     {
