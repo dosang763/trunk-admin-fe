@@ -42,12 +42,21 @@ function SelectBox({
   maxHeightDropdown,
   isShowInputNumber = false,
 }: Props) {
-  const [selected, setSelected] = useState<TOption>(
-    options.find((option) => option.value === defaultValue) || {
-      label: allowBlank ? "" : placeholder || "-- Please Select --",
-      value: "",
+  const [selected, setSelected] = useState<TOption>(() => {
+    if (defaultValue === undefined && placeholder && !allowBlank) {
+      return {
+        label: placeholder,
+        value: "",
+      };
     }
-  );
+
+    return (
+      options.find((option) => option.value === defaultValue) || {
+        label: allowBlank ? "" : placeholder || "-- Please Select --",
+        value: "",
+      }
+    );
+  });
   const [expanded, setExpanded] = useState<boolean>(false);
   const [selectionPostion, setSelectionPosition] = useState("");
   const [generatedId, setGeneratedId] = useState("");
@@ -143,12 +152,39 @@ function SelectBox({
   }, []);
 
   useEffect(() => {
-    setSelected(
-      options.find((option) => option.value === defaultValue) || {
-        label: allowBlank ? "" : placeholder || "-- Please Select --",
-        value: "",
+    const matchedOption = options.find((option) => option.value === defaultValue);
+
+    if (defaultValue === undefined && placeholder && !allowBlank) {
+      if (!matchedOption) {
+        setSelected({
+          label: placeholder,
+          value: "",
+        });
+        return;
       }
-    );
+
+      setSelected((prev) => {
+        if (prev?.value === undefined) {
+          return matchedOption;
+        }
+
+        return {
+          label: placeholder,
+          value: "",
+        };
+      });
+      return;
+    }
+
+    if (matchedOption) {
+      setSelected(matchedOption);
+      return;
+    }
+
+    setSelected({
+      label: allowBlank ? "" : placeholder || "-- Please Select --",
+      value: "",
+    });
   }, [defaultValue, options, allowBlank, placeholder]);
 
   return (

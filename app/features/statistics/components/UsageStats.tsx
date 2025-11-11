@@ -181,7 +181,9 @@ const UsageStats = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.combinedBySection.adult, rowItem.combinedBySection.nonAdult).toString();
+        return formatIntBalance(
+          sum(rowItem.combinedBySection.adult, rowItem.combinedBySection.nonAdult)
+        );
       },
     },
   ];
