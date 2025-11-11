@@ -44,10 +44,10 @@ const EpisodeUploadComponent = () => {
           );
           router.back();
         }
-      } catch (err) {
+      } catch (err: any) {
         dispatch(
           toastMessageActions.addToastMessage({
-            title: "Upload Episode Failed",
+            title: err?.response?.data?.message || "Upload Episode Failed",
             type: "danger",
           })
         );
