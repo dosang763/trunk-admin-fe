@@ -58,7 +58,7 @@ const QuestionAndAnswer = () => {
         return "#FF0000";
       case "complete_add":
         return "#0054FF";
-      case "automated_reply":
+      case "automatedReply":
         return "#0054FF";
       default:
         break;
@@ -146,7 +146,7 @@ const QuestionAndAnswer = () => {
           >
             {renderStatus(item?.res) === "complete_add"
               ? "Complete (Add)"
-              : renderStatus(item?.res) === "automated_reply"
+              : renderStatus(item?.res) === "automatedReply"
               ? "Automated Reply"
               : renderStatus(item?.res)}
           </div>
