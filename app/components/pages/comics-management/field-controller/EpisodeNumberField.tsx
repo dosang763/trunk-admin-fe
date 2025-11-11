@@ -69,7 +69,7 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
             render={({ field: { value, ...rest } }) => (
               <Input
                 {...rest}
-                value={value || ""}
+                value={value ?? ""}
                 className={classNames(
                   "input-border input-sm w-[100px]",
                   errors.episodeNumber && "!border-red-400"

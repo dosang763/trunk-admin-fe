@@ -15,7 +15,9 @@ import SearchTerm from "./commons/SearchTerm";
 
 const RefOverallHourly = () => {
   const dispatch = useAppDispatch();
-  const { filtersHourly, hourlyList, currentRef } = useAppSelector((state) => state.refOverall);
+  const { filtersHourly, hourlyList, currentRef, isSearching } = useAppSelector(
+    (state) => state.refOverall
+  );
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const [searchInput, setSearchInput] = useState("");
@@ -507,6 +509,7 @@ const RefOverallHourly = () => {
                   .map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
+          loading={isSearching}
           rowEndDecorator={renderTotal()}
           rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"
