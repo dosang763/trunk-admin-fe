@@ -1,3 +1,4 @@
+import useNotifications from "@/app/features/customerService/notifications/useNotifications";
 import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
 import { listLoginSNS } from "../../constants/social";
@@ -10,12 +11,11 @@ import { modalSliceActions } from "../../features/modal/modal";
 import { toastMessageActions } from "../../features/toastMessage/toastMessageSlice";
 import { useAppDispatch } from "../../hooks/common";
 import { shortenString } from "../../utils/format";
+import AppTextWithTooltip from "../bases/AppTextWithTooltip";
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
-import Tooltip from "../bases/Tooltip";
 import SearchTerm from "../commons/SearchTerm";
 import Table, { IColumn } from "../commons/Table";
-import useNotifications from "@/app/features/customerService/notifications/useNotifications";
 
 export interface IUserIdNotificationIndividualModalProps {
   container: HTMLElement;
@@ -61,25 +61,20 @@ const UserIdNotificationIndividualModal = ({
                 </div>
               )}
             </div>
-            <Tooltip
-              message={(text as string) || (item?.social?.socialId as string)}
-              position="center"
-              positionX="bottom"
+            <AppTextWithTooltip
+              text={(text as string) || (item?.social?.socialId as string)}
+              tooltipPlacement="bottom"
+              trigger="hover"
             >
-              <div
-                className={classNames({
-                  "text-red-600": item?.userSanctions?.status === "banned",
-                })}
-              >
-                {shortenString(
-                  (text as string) || (item?.social?.socialId as string),
-                  text ? 20 : 18
-                )}
-              </div>
-            </Tooltip>
+              {shortenString(
+                (text as string) || (item?.social?.socialId as string),
+                text ? 20 : 18
+              )}
+            </AppTextWithTooltip>
           </div>
         );
       },
+      customClassTd: "relative  z-1",
     },
   ];
 
@@ -251,7 +246,9 @@ const UserIdNotificationIndividualModal = ({
           listBtnCheckbox={["Delete"]}
           handleClickBtnCheckbox={handleDeleteUserId}
           getListCheckbox={true}
-          customClassForTable={isLoading || !listUserId?.length ? "" : "table-scroll-body"}
+          customClassForTable={
+            isLoading || !listUserId?.length ? "" : "table-scroll-body relative z-1  "
+          }
           customClassForCheckboxTd="!px-4 !py-[19px]"
           customClassForListBtn="mt-5"
           loading={isLoading}
