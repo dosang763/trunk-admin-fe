@@ -17,12 +17,12 @@ const tabOptions: { label: string; value: CONTENT_STATS_TAB }[] = [
 ];
 
 const ContentStatistics = () => {
-  const { tab, changeTab } = useStatistics();
+  const { tab, changeTab, resetStatisticsState } = useStatistics();
   useLayoutEffect(() => {
     return () => {
-      changeTab(CONTENT_STATS_TAB.CONTENT_USAGE_STATS);
+      resetStatisticsState();
     };
-  }, [changeTab]);
+  }, [resetStatisticsState]);
   return (
     <div className="h-full pb-7">
       <SystemHeader
