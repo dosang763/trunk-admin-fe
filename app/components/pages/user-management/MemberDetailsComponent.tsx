@@ -39,7 +39,7 @@ export const TABLENAME: TTabelName = {
   tokenList: "Token List",
   tokenSwap: "Token Swap",
   walletTransactionHistory: "ENE Wallet Transaction History",
-  inquiryHistory: "Inquiry History",
+  inquiryHistory: "1:1 Q&A",
   memberSanctions: "Member Sanctions",
   contentHistory: "",
   paymentHistory: "Payment History",
