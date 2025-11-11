@@ -38,6 +38,13 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
       },
     },
     {
+      title: "SNS",
+      dataIndex: "loginMethod",
+      render: (text) => {
+        return <div className="capitalize">{(text as string) || "-"}</div>;
+      },
+    },
+    {
       title: "Access Device",
       dataIndex: "platform",
       render: (text) => {
@@ -66,7 +73,7 @@ const LoginHistoryModal = ({ container, userId }: ILoginHistoryModalProps) => {
 
   return (
     <Modal
-      className="max-h-[690px] max-w-[600px] min-w-[600px] overflow-auto scrollbar-thin flex flex-col h-max pb-7 px-9 mt-3"
+      className="max-h-[690px] max-w-[700px] min-w-[700px] overflow-auto scrollbar-thin flex flex-col h-max pb-7 px-9 mt-3"
       container={container}
     >
       <div className="w-modal text-[28px] text-[#171717] leading-[40px] font-bold">

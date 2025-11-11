@@ -50,6 +50,7 @@ export interface IResponseQA {
   totalAmountKrwPurchase: number;
   signUpMethod: string;
   activeVip: IActiveVip;
+  loginMethods: string[] | null;
 }
 
 export interface IActiveVip {

@@ -112,6 +112,7 @@ export type TUserManagement = {
 
   initialRef: null | string;
   signUpMethod: string;
+  loginMethods: string[] | null;
 };
 export interface IActiveSanction {
   id: number;

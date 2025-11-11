@@ -415,7 +415,8 @@ const RefOverallComponent = () => {
     return [
       () => <div>Total</div>,
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.viewCount))),
-      (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      // (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.activeUsers))),
+      () => "-",
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.loginCount))),
       (data: TRefList[]) => formatIntBalance(sum(...data.map((i) => i.newRegistrations))),
       (data: TRefList[]) => {
@@ -484,6 +485,12 @@ const RefOverallComponent = () => {
       dispatch(refOverallActions.setRef(""));
     }
   }, []);
+
+  useEffect(() => {
+    return () => {
+      dispatch(refOverallActions.resetState());
+    };
+  }, [dispatch]);
 
   return currentRef ? (
     <AdminReferralOverallComponent />
