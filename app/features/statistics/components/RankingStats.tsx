@@ -9,6 +9,7 @@ import { IContentStatsRanking } from "../types";
 import { comicsType, seriesOption } from "../helper";
 import { formatDate } from "@/app/utils/formatDate";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
+import { formatIntBalance } from "@/app/utils/format";
 
 const RankingStats = () => {
   const { contentStatRankingList, fetchContentStatRankingList } = useStatistics();
@@ -64,6 +65,9 @@ const RankingStats = () => {
       field: "episodes",
       headerName: "Episodes",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.episodes)}</>;
+      },
     },
     {
       field: "author",
@@ -106,16 +110,25 @@ const RankingStats = () => {
       field: "freeEpisodeRead",
       headerName: "Free Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.freeEpisodeRead)}</>;
+      },
     },
     {
       field: "paidEpisodeRead",
       headerName: "Paid Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.paidEpisodeRead)}</>;
+      },
     },
     {
       field: "totalEpisodeRead",
       headerName: "Total Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.totalEpisodeRead)}</>;
+      },
     },
     {
       field: "title",

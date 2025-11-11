@@ -29,3 +29,38 @@ export const seriesOption: (Omit<TOption, "value"> & { value: undefined | SERIES
     value: SERIES.COMPLETED,
   },
 ];
+
+export const dayOptions: (Omit<TOption, "value"> & { value: undefined | string })[] = [
+  {
+    label: "All",
+    value: undefined,
+  },
+  {
+    label: "Mon",
+    value: "mon",
+  },
+  {
+    label: "Tue",
+    value: "tue",
+  },
+  {
+    label: "Wed",
+    value: "wed",
+  },
+  {
+    label: "Thu",
+    value: "thu",
+  },
+  {
+    label: "Fri",
+    value: "fri",
+  },
+  {
+    label: "Sat",
+    value: "sat",
+  },
+  {
+    label: "Sun",
+    value: "sun",
+  },
+];
