@@ -133,7 +133,7 @@ const InquiryHistory = ({
             className="btn btn-primary btn-md"
             onClick={() => handleClickView?.("inquiryHistory")}
           >
-            View+s
+            View+
           </Button>
         </span>
       </p>
