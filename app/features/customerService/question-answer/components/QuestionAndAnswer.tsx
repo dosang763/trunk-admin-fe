@@ -5,6 +5,7 @@ import Table, { IColumn } from "@/app/components/commons/Table";
 import { listLoginSNS } from "@/app/constants/social";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { formatDate, formatDateByTimestamp } from "@/app/utils/formatDate";
+import { convertPresenceToOX } from "@/app/utils/format";
 import classNames from "classnames";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
@@ -194,7 +195,8 @@ const QuestionAndAnswer = () => {
       sortable: false,
       customClassTd: "text-center",
       render: (_, item) => {
-        return <>{item && item.files ? "o" : "x"}</>;
+        // Use common converter for presence display (o/x)
+        return <>{convertPresenceToOX(item?.files)}</>;
       },
     },
     {
