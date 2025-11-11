@@ -91,6 +91,10 @@ const useStatistics = () => {
     },
     [dispatch]
   );
+  const resetStatisticsState = useCallback(() => {
+    dispatch(statisticsActions.resetState());
+  }, [dispatch]);
+
   const fetchUsageStatList = useCallback(() => {
     dispatch(
       statisticsAsyncActions.fetchUsageStats({
@@ -100,6 +104,7 @@ const useStatistics = () => {
       })
     );
   }, [dispatch, usageStatsFilter]);
+
   const fetchContentStatRankingList = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
       dispatch(
@@ -160,6 +165,7 @@ const useStatistics = () => {
     fetchUserStatsDaily,
     fetchUserStatsHourly,
     fetchUserStatsMonthly,
+    resetStatisticsState,
   };
 };
 

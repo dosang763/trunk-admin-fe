@@ -276,11 +276,26 @@ const MemberList = () => {
       lineRow: 1,
       bodyAlign: "right",
       render(rowItem) {
+        const loginMethodIcons =
+          rowItem.loginMethods?.map((method, index) => {
+            const socialInfo = listLoginSNS.find((ele) => ele.type === method);
+            if (!socialInfo) return null;
+
+            return socialInfo ? (
+              <div
+                key={`${method}-${index}`}
+                className={socialInfo.class.replace("{classNames}", "flex-shrink-0")}
+              >
+                {socialInfo.icon}
+              </div>
+            ) : null;
+          }) ?? [];
+
         return (
           <div className="flex flex-row items-center gap-[5px]">
-            <div className={listLoginSNS.find((ele) => ele.type === rowItem.signUpMethod)?.class}>
-              {listLoginSNS.find((ele) => ele.type === rowItem.signUpMethod)?.icon}
-            </div>
+            {loginMethodIcons.length > 0 && (
+              <div className="flex items-center gap-[5px]">{loginMethodIcons}</div>
+            )}
             <div>{rowItem.email}</div>
           </div>
         );

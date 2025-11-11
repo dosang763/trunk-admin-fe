@@ -112,8 +112,9 @@ const NewSketch: React.FC<NewSketchProps> = ({
       setSketchImageData(null);
       const imageUrl = linkUploadUrl || selectedSketchImage?.image || "";
       const response = await AIChapterService3.sketchImage(imageUrl);
+      console.log(response);
       if (response) {
-        setSketchImageData(response.data);
+        setSketchImageData(response.data.data);
       }
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -195,6 +196,7 @@ const NewSketch: React.FC<NewSketchProps> = ({
     setSelectedSketchImage(image);
     setLinkUploadUrl(image.image);
   };
+
   return (
     <div>
       <p className="text-[20px] leading-10 font-bold text-[#171717]/90 self-center py-[30px] pb-[10px]">

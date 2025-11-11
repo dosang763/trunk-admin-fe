@@ -126,14 +126,14 @@ const InquiryHistory = ({
 
   return (
     <div className="flex flex-col w-full">
-      <p className="flex flex-rows items-center font-bold text-[#171717]/90 w-full text-[17px] pl-[15px] gap-16">
-        Inquiry History
+      <p className="flex flex-rows items-center font-bold text-[#171717]/90 w-full text-[17px] gap-16">
+        1:1 Q&A
         <span>
           <Button
             className="btn btn-primary btn-md"
             onClick={() => handleClickView?.("inquiryHistory")}
           >
-            View+
+            View+s
           </Button>
         </span>
       </p>

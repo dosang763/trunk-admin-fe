@@ -450,6 +450,7 @@ export const initialStateUsers: UserState = {
     recentPayment: null,
     totalAmountKrwPurchase: 0,
     signUpMethod: "",
+    loginMethods: [],
     activeVip: {
       id: 0,
       createdAt: "",

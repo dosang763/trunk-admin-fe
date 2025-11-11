@@ -380,8 +380,8 @@ export default function Table<Item>({
                         })}
                       >
                         {!isRevertIndexNumber
-                          ? rowIndex + 1 > 10
-                            ? `0${rowIndex + 1}`
+                          ? rowIndex + 1 < 10
+                            ? `${rowIndex + 1}`
                             : `${rowIndex + 1}`
                           : data.length - rowIndex < 10
                           ? `0${data.length - rowIndex}`

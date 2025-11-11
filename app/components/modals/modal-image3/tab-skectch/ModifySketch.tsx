@@ -386,7 +386,8 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         characterUuids: selectedCharacters.map((p) => p.uuid),
         baseModel: selectedModel,
       });
-      const uuid = res?.data?.uuid;
+      console.log(res);
+      const uuid = res?.data?.data?.uuid;
       setInpaintedImageUuid(uuid);
       setIsLoading(true);
 
@@ -422,7 +423,7 @@ const ModifySketch: React.FC<ModifySketchProps> = ({
         dispatch(
           toastMessageActions.addToastMessage({
             title: "Error",
-            description: error?.response?.data?.message?.message,
+            description: error?.response?.data?.message,
             type: "danger",
           })
         );

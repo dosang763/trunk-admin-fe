@@ -1,33 +1,32 @@
-import { useCallback, useEffect, useState } from "react";
-import useStatistics from "../useStatistics";
-import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker from "@/app/components/commons/DatePicker";
 import { Button } from "@/app/components/bases/Button";
 import SelectBox from "@/app/components/bases/SelectBox";
-import useLanguage from "../../admin/useLanguage";
-import { IUsageStats } from "../types";
+import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
+import { useAppSelector } from "@/app/hooks/common";
+import { formatIntBalance } from "@/app/utils/format";
 import { formatDate } from "@/app/utils/formatDate";
 import { sum } from "@/app/utils/utils";
 import classNames from "classnames";
 import moment from "moment";
-import { useAppSelector } from "@/app/hooks/common";
-import { formatIntBalance } from "@/app/utils/format";
+import { useCallback, useEffect, useState } from "react";
+import useLanguage from "../../admin/useLanguage";
+import { IUsageStats } from "../types";
+import useStatistics from "../useStatistics";
 
 const UsageStats = () => {
   const { usageStatList, usageStatsFilter, updateFilter, fetchUsageStatList } = useStatistics();
   const { getLanguage } = useLanguage();
 
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
-
   const [errorMsg] = useState<string>("");
 
   useEffect(() => {
     fetchUsageStatList();
-  }, []);
+  }, [usageStatsFilter]);
 
   const handleChangeDate = useCallback(
-    (data: string, key: string) => {
-      updateFilter({ [key]: data });
+    (data: { from?: string; to?: string }) => {
+      updateFilter({ from: data.from, to: data.to });
     },
     [updateFilter]
   );
@@ -35,6 +34,7 @@ const UsageStats = () => {
   const handleSearch = () => {
     fetchUsageStatList();
   };
+
   useEffect(() => {
     getLanguage();
   }, []);
@@ -181,7 +181,9 @@ const UsageStats = () => {
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.combinedBySection.adult, rowItem.combinedBySection.nonAdult).toString();
+        return formatIntBalance(
+          sum(rowItem.combinedBySection.adult, rowItem.combinedBySection.nonAdult)
+        );
       },
     },
   ];
@@ -227,16 +229,17 @@ const UsageStats = () => {
           placeholder="Language"
         />
         <div className="ml-5">Select Month</div>
-        <DatePicker
+
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={usageStatsFilter.from}
           to={usageStatsFilter.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          // arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
+          arrowForDate={usageStatsFilter.from === usageStatsFilter.to}
         />
         <Button onClick={handleSearch} className="btn-primary font-input px-3 py-[10px] rounded-lg">
           Search

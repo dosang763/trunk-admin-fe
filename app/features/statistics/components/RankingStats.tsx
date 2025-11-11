@@ -7,6 +7,9 @@ import SearchFilterRanking from "./SearchFilterRanking";
 import useModal from "../../modal/useModal";
 import { IContentStatsRanking } from "../types";
 import { comicsType, seriesOption } from "../helper";
+import { formatDate } from "@/app/utils/formatDate";
+import { EXCLUSIVENESS } from "@/app/utils/enum";
+import { formatIntBalance } from "@/app/utils/format";
 
 const RankingStats = () => {
   const { contentStatRankingList, fetchContentStatRankingList } = useStatistics();
@@ -24,24 +27,22 @@ const RankingStats = () => {
 
   const STATS_COLUMNS: CustomTableColumnDef<IContentStatsRanking>[] = [
     {
-      field: "title",
+      field: "rank",
       headerName: "Rank",
       bodyAlign: "center",
-      render() {
-        return <></>;
-      },
     },
     {
       field: "title",
       headerName: "Title",
       bodyAlign: "center",
     },
+
     {
-      field: "title",
+      field: "releaseDate",
       headerName: "Release Date",
       bodyAlign: "center",
-      render() {
-        return <></>;
+      render(rowItem) {
+        return <>{formatDate(rowItem.releaseDate)}</>;
       },
     },
     {
@@ -53,17 +54,20 @@ const RankingStats = () => {
       },
     },
     {
-      field: "title",
+      field: "days",
       headerName: "Day",
       bodyAlign: "center",
-      render() {
-        return <></>;
+      render(rowItem) {
+        return <>{rowItem.days.join(", ")}</>;
       },
     },
     {
       field: "episodes",
       headerName: "Episodes",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.episodes)}</>;
+      },
     },
     {
       field: "author",
@@ -79,32 +83,52 @@ const RankingStats = () => {
       },
     },
     {
-      field: "genre",
+      field: "genres",
       headerName: "Genre",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{rowItem.genres.map((i) => i.name).join(", ")}</>;
+      },
     },
     {
-      field: "title",
+      field: "exclusiveness",
       headerName: "Exclusivity",
       bodyAlign: "center",
-      render() {
-        return <></>;
+      render(rowItem) {
+        return (
+          <>
+            {rowItem.exclusiveness === EXCLUSIVENESS.EXCLUSIVE
+              ? "Exclusive"
+              : rowItem.exclusiveness === EXCLUSIVENESS.SOLD_OUT
+              ? "Sold out"
+              : "Non-exclusive"}
+          </>
+        );
       },
     },
     {
       field: "freeEpisodeRead",
       headerName: "Free Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.freeEpisodeRead)}</>;
+      },
     },
     {
       field: "paidEpisodeRead",
       headerName: "Paid Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.paidEpisodeRead)}</>;
+      },
     },
     {
       field: "totalEpisodeRead",
       headerName: "Total Episodes Read",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{formatIntBalance(rowItem.totalEpisodeRead)}</>;
+      },
     },
     {
       field: "title",

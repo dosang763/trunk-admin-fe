@@ -107,6 +107,7 @@ export interface IQueryContentStatsRanking {
   genre: string;
   limit: number;
   offset: number;
+  day?: string;
 }
 
 export interface IUserStats {
@@ -193,13 +194,25 @@ export interface IContentStatsRanking {
   episodes: number;
   author: string;
   series: string;
-  genre: string;
+  genres: IGenreInfoRanking[];
   freeEpisodeRead: string;
   paidEpisodeRead: string;
   totalEpisodeRead: string;
   lastUpdated: string;
+  rank: number;
+  days: string[];
+  exclusiveness: string;
 }
 
+export interface IGenreInfoRanking {
+  adultName: string;
+  darkColor: string;
+  id: number;
+  lightColor: string;
+  name: string;
+  order: number;
+  type: string;
+}
 export type IUsageStatsDataResponse = IResponseData<IUsageStatsData>;
 export type IUsageStatsDataRequest = IQueryInfo;
 

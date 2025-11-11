@@ -15,9 +15,8 @@ import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
 import SearchTerm from "./commons/SearchTerm";
 const RefOverallMonthly = () => {
   const dispatch = useAppDispatch();
-  const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall
-  );
+  const { filtersMonthly, monthlyList, filtersMonthlyAfterSearch, currentRef, isSearching } =
+    useAppSelector((state) => state.refOverall);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -84,7 +83,7 @@ const RefOverallMonthly = () => {
 
   useEffect(() => {
     handleGetData();
-  }, [dispatch]);
+  }, [dispatch, filtersMonthly]);
 
   const RE_OVERALL_COLUMNS_MONTHLY: CustomTableColumnDef<TDataRefOverallReturn>[] = [
     {
@@ -358,7 +357,8 @@ const RefOverallMonthly = () => {
     return [
       () => <div>Total</div>,
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.viewCount))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      // (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      () => "-",
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.loginCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.newRegistrations))),
       (data: TDataRefOverallReturn[]) => {
@@ -481,6 +481,7 @@ const RefOverallMonthly = () => {
               ? monthlyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
+          loading={isSearching}
           rowEndDecorator={renderTotal()}
           rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"

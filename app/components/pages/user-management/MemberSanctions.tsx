@@ -70,7 +70,7 @@ const MemberSanctions = ({ handleClickView }: IMemberSanctions) => {
 
   return (
     <div className="flex flex-col w-full">
-      <p className="flex flex-rows items-center font-bold text-[#171717]/90 w-full text-[17px] pl-[15px] gap-16">
+      <p className="flex flex-rows items-center font-bold text-[#171717]/90 w-full text-[17px]  gap-16">
         Member Sanctions
         <span>
           <Button

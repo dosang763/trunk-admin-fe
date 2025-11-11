@@ -11,16 +11,15 @@ import { useAppDispatch, useAppSelector } from "../hooks/common";
 import { formatIntBalance, shortenString } from "../utils/format";
 import SelectBox from "./bases/SelectBox";
 import CustomTable, { CustomTableColumnDef } from "./commons/CustomTable";
-import DatePicker from "./commons/DatePicker";
 import SearchTerm from "./commons/SearchTerm";
 import { Button } from "./bases/Button";
 import { HOURLY } from "@/app/constants/constant";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const RefOverallDaily = () => {
   const dispatch = useAppDispatch();
-  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef } = useAppSelector(
-    (state) => state.refOverall
-  );
+  const { filtersDaily, dailyList, filtersDailyAfterSearch, currentRef, isSearching } =
+    useAppSelector((state) => state.refOverall);
   const [searchInput, setSearchInput] = useState("");
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -66,17 +65,10 @@ const RefOverallDaily = () => {
   }, [filtersDaily, dispatch, searchInput, filtersDailyAfterSearch, currentRef]);
 
   const handleChangeDate = useCallback(
-    (value: string, key: string, isArrow?: boolean) => {
-      dispatch(
-        refOverallActions.handleChangeFilterDaily({
-          [key]: value,
-        })
-      );
-      if (isArrow) {
-        // handleSearch();
-      }
+    (data: { from?: string; to?: string }, isArrow?: boolean) => {
+      dispatch(refOverallActions.handleChangeFilterDaily({ ...data }));
     },
-    [dispatch, handleSearch]
+    [dispatch]
   );
 
   const handleChangeLanguage = useCallback(
@@ -418,7 +410,8 @@ const RefOverallDaily = () => {
     return [
       () => <div>Total</div>,
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.viewCount))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      // (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.activeUsers))),
+      () => "-",
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.loginCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.newRegistrations))),
       (data: TDataRefOverallReturn[]) => {
@@ -500,7 +493,7 @@ const RefOverallDaily = () => {
           placeholder="Language"
         />
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
           handleChangeDate={handleChangeDate}
@@ -509,8 +502,7 @@ const RefOverallDaily = () => {
           to={filtersDaily.to}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          hadBothMonthAndDate={true}
-          arrowForDate={true}
+          arrowForDate={filtersDaily.from === filtersDaily.to}
         />
         <SearchTerm
           handleChangeInput={onChangeSearch}
@@ -530,6 +522,7 @@ const RefOverallDaily = () => {
               ? dailyList.map((item, index) => ({ ...item, id: index.toString() }))
               : []
           }
+          loading={isSearching}
           rowEndDecorator={renderTotal()}
           rowEndDecoratorClassName="first:text-center text-right"
           customClass="max-h-[70vh] !border-t-[1px] !border-l-[1px] !border-[#1717171a]"

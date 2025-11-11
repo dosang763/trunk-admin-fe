@@ -6,6 +6,9 @@ import { sum } from "@/app/utils/utils";
 import { useCallback, useEffect } from "react";
 import { IUserStatsMonthly, IUserStatsMonthlyDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import { formatDate } from "@/app/utils/formatDate";
+import { useAppDispatch } from "@/app/hooks/common";
+import { statisticsActions } from "../statisticsSlice";
 
 const OverallStatisticsMonthly = () => {
   const {
@@ -14,6 +17,7 @@ const OverallStatisticsMonthly = () => {
     fetchUserStatsMonthly,
     updateUserMonthlyFilter,
   } = useStatistics();
+  const dispatch = useAppDispatch();
   const handleSearch = useCallback(
     (params?: Partial<IUserStatsMonthlyDataRequest>) => {
       fetchUserStatsMonthly(params);
@@ -23,9 +27,13 @@ const OverallStatisticsMonthly = () => {
 
   const handleChangeDate = useCallback(
     (date: { from?: string; to?: string }, isArrow?: boolean) => {
-      updateUserMonthlyFilter({ startMonth: date.from, endMonth: date.to });
-      if (isArrow) {
-        handleSearch({ startMonth: date.from, endMonth: date.to });
+      if (date.from && date.to) {
+        const from = formatDate(date.from, "YYYY/MM");
+        const to = formatDate(date.to, "YYYY/MM");
+        updateUserMonthlyFilter({ startMonth: from, endMonth: to });
+        if (isArrow) {
+          handleSearch({ startMonth: from, endMonth: to });
+        }
       }
     },
     [updateUserMonthlyFilter]
@@ -361,9 +369,9 @@ const OverallStatisticsMonthly = () => {
     return [
       () => <div>Total</div>,
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => sum(i.viewCount)))),
-      (data: IUserStatsMonthly[]) =>
-        formatIntBalance(sum(...data.map((i) => i.monthlyActiveUsers))),
-      // () => "-",
+      // (data: IUserStatsMonthly[]) =>
+      //   formatIntBalance(sum(...data.map((i) => i.monthlyActiveUsers))),
+      () => "-",
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.loginCount))),
       (data: IUserStatsMonthly[]) => formatIntBalance(sum(...data.map((i) => i.newRegistrations))),
       (data: IUserStatsMonthly[]) => {
@@ -423,6 +431,12 @@ const OverallStatisticsMonthly = () => {
     fetchUserStatsMonthly();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      dispatch(statisticsActions.resetState());
+    };
+  }, [dispatch]);
+
   return (
     <>
       <div className="flex items-center">
@@ -432,8 +446,8 @@ const OverallStatisticsMonthly = () => {
           hasArrow={true}
           handleChangeDate={handleChangeDate as any}
           handleBlurDate={handleChangeDate as any}
-          from={userStatsMonthlyFilter.startMonth}
-          to={userStatsMonthlyFilter.endMonth}
+          from={formatDate(userStatsMonthlyFilter.startMonth, "YYYY-MM")}
+          to={formatDate(userStatsMonthlyFilter.endMonth, "YYYY-MM")}
           customClass={"justify-start"}
           onlyMonth={true}
           noValidateToCurrent={true}

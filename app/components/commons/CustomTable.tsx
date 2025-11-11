@@ -182,7 +182,7 @@ const CustomTable = <TData,>({
                 </td>
               </tr>
             )}
-            {rowEndDecorator?.some(Boolean) && rows && rows.length > 0 && (
+            {!loading && rowEndDecorator?.some(Boolean) && rows && rows.length > 0 && (
               <tr>
                 {columnsByName.map((_column, colIndex) => (
                   <td

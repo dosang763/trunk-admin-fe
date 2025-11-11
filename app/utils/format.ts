@@ -133,3 +133,24 @@ export const formatPercentage = (value: number, decimalPlaces: number = 2): stri
     maximumFractionDigits: decimalPlaces,
   }).format(value);
 };
+
+// Convert OS code to display text
+// Accepts various OS codes and returns a human-friendly label.
+export const convertOsToText = (value?: string): string => {
+  if (!value) return "-";
+  const os = String(value).toLowerCase();
+  switch (os) {
+    case "ios":
+      return "iOS";
+    case "android":
+      return "Android";
+    case "windows":
+      return "Windows";
+    case "macos":
+      return "macOS";
+    case "linux":
+      return "Linux";
+    default:
+      return String(value);
+  }
+};

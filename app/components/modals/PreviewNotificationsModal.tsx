@@ -21,8 +21,8 @@ export default function PreviewNotificationsModal({
   data,
 }: IPreviewNotificationsModal): React.ReactElement {
   return (
-    <Modal onCloseHandler={onCloseHandler} className="max-w-[480px]" container={container}>
-      <div className="text-white max-h-[50vh] w-[100vw] scrollbar-thin">
+    <Modal onCloseHandler={onCloseHandler} className="min-w-[480px]" container={container}>
+      <div className="text-white max-h-[50vh] scrollbar-thin">
         <div className="text-[32px] leading-[42px] font-bold text-black mb-[20px]">
           {data.title}
         </div>

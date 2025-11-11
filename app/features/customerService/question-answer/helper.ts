@@ -38,7 +38,7 @@ export const statusOption = [
   // },
   {
     label: "Automated Reply",
-    value: "automated_reply",
+    value: "automatedReply",
   },
 ];
 
@@ -82,7 +82,7 @@ export const priorityOrder: TStatusQA[] = [
   "processing",
   "complete",
   "complete_add",
-  "automated_reply",
+  "automatedReply",
 ];
 
 export const statusOptions = [

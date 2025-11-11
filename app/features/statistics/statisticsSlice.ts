@@ -49,8 +49,9 @@ export interface IRankingStatsFilter {
     name: string;
   };
   exclusivity: string;
-  searchBy: "author";
+  searchBy: "author" | "title";
   search: string;
+  day: string | undefined;
 }
 export type TRankingStatsState = {
   usageStatList: IUsageStats[];
@@ -104,8 +105,9 @@ const initialState: TRankingStatsState = {
       name: "",
     },
     exclusivity: "All",
-    searchBy: "author",
+    searchBy: "title",
     search: "",
+    day: undefined,
   },
   tab: CONTENT_STATS_TAB.CONTENT_USAGE_STATS,
   loading: false,
