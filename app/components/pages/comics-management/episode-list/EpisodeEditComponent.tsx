@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
-import EpisodeUploadForm from "./EpisodeUploadForm";
-import { useRouter } from "next/router";
-import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
-import { comicActions, comicAsyncActions } from "../../../../features/content/comic/comicSlice";
-import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import { TEpisodeEditRequest } from "@/app/features/content/comic/comicType";
-import moment from "moment";
-import { naturalSort, removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
+import { TEpisodeEditRequest } from "@/app/features/content/comic/comicType";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
+import { naturalSort, removeEmptyElementFromObj } from "@/app/utils/utils";
+import moment from "moment";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { comicActions, comicAsyncActions } from "../../../../features/content/comic/comicSlice";
+import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
+import EpisodeUploadForm from "./EpisodeUploadForm";
 
 const EpisodeEditComponent = () => {
   const router = useRouter();
@@ -47,10 +47,10 @@ const EpisodeEditComponent = () => {
         })
       );
       router.back();
-    } catch {
+    } catch (err: any) {
       dispatch(
         toastMessageActions.addToastMessage({
-          title: "Edit Episode Failed",
+          title: err?.response?.data?.message || "Edit Episode Failed",
           type: "danger",
         })
       );
