@@ -44,11 +44,11 @@ const EpisodeNumberField = ({ control }: EpisodeNumberFieldProps) => {
           </>
         ),
         onCancelHandler: () => {
-          const formEpisode = Number(getValues("episodeNumber")) || 0;
-          currentEpisodeRef.current = formEpisode;
+          // const formEpisode = Number(getValues("episodeNumber")) || 0;
+          // currentEpisodeRef.current = formEpisode;
         },
         onActionHandler: () => {
-          setValue("episodeNumber", currentEpisodeRef.current || 0);
+          // setValue("episodeNumber", currentEpisodeRef.current || 0);
         },
 
         confirmText: "Confirm",

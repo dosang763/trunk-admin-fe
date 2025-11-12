@@ -18,7 +18,7 @@ export type TStatusQA =
   | "processing"
   | "complete"
   | "complete_add"
-  | "automated_reply"
+  | "automatedReply"
   | "unanswered";
 
 export type TStatusQAFilter = "all" | TStatusQA;
