@@ -108,12 +108,8 @@ const ForgotPassword = () => {
       <Head>
         <title>Forgot password</title>
       </Head>
-      <div className="max-w-[240px] w-[225px] h-[62px] mb-10 relative">
-        <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/toothree-logo.png`}
-          layout="fill"
-          alt="logo"
-        />
+      <div className="max-w-[245px] w-[245px] h-[97px] mb-10 relative">
+        <Image src={"/images/logo-login.svg"} layout="fill" alt="logo" />
       </div>
       <div className="w-[550px] max-w-[100%] h-[480px] rounded-[20px] bg-white drop-shadow-[0_4px_40px_rgba(0,0,0,0.1)] py-[50px] px-[60px] mb-[2%]">
         <div className="text-[28px] leading-[40px] font-bold mb-3 text-center">Password Help</div>

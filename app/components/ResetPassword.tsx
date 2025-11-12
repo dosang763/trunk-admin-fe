@@ -378,11 +378,7 @@ const ResetPassword = (props: Props) => {
     return (
       <React.Fragment>
         <div className="max-w-[240px] w-[225px] h-[62px] mb-10 relative">
-          <Image
-            src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/toothree-logo.png`}
-            layout="fill"
-            alt="logo"
-          />
+          <Image src={"/images/logo-login.svg"} layout="fill" alt="logo" />
         </div>
         <form ref={rfForm} className={classNames("w-[550px] max-w-[100%]")}>
           <Panel>
