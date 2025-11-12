@@ -92,6 +92,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     () => Boolean(comic && moment(comic.expectedReleaseDate).diff(now) < 0),
     [comic, now]
   );
+
   useEffect(() => {
     if (comic) {
       setValue("language", comic?.settingLanguage?.language || "");
@@ -199,7 +200,14 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
     <FormGrid.Column
       key="Expected Release Date"
       title={isExpiredRelease ? "Release Date" : "Expected Release Date"}
-      item={<ExpectedReleaseDateField control={control} name="expectedReleaseDate" />}
+      item={
+        <ExpectedReleaseDateField
+          control={control}
+          name="expectedReleaseDate"
+          expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
+          disableEditWhenExpired
+        />
+      }
     />,
     // <FormGrid.Column
     //   key="Author Payment Format"
