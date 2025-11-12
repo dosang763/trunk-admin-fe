@@ -88,6 +88,19 @@ export enum COMICS_TYPE {
   ADULT = "adult",
   GENERAL = "general",
 }
+export enum DAY {
+  MON = "Mon",
+  TUE = "Tue",
+  WED = "Wed",
+  THU = "Thu",
+  FRI = "Fri",
+  SAT = "Sat",
+  SUN = "Sun",
+}
+export enum SEARCH_TYPE {
+  AUTHOR = "author",
+  TITLE = "title",
+}
 export enum SERIES {
   ON_GOING = "ongoing",
   COMPLETED = "completed",

@@ -2,16 +2,16 @@ import { Button } from "@/app/components/bases/Button";
 import SelectBox, { TOption } from "@/app/components/bases/SelectBox";
 import DatePicker from "@/app/components/commons/DatePicker";
 import SearchTerm from "@/app/components/commons/SearchTerm";
-import { COMICS_TYPE, SERIES } from "@/app/utils/enum";
+import { useAppSelector } from "@/app/hooks/common";
+import { COMICS_TYPE, DAY, SEARCH_TYPE, SERIES } from "@/app/utils/enum";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import { useCallback, useEffect, useMemo } from "react";
 import useLanguage from "../../admin/useLanguage";
 import useGenre from "../../content/genre/useGenre";
-import { comicsType, seriesOption } from "../helper";
+import { comicsType, dayOptions, seriesOption } from "../helper";
 import statisticsAPI from "../statisticsAPI";
 import { IContentStatsRankingDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import { useAppSelector } from "@/app/hooks/common";
 
 const SearchFilterRanking = () => {
   const {
@@ -22,7 +22,6 @@ const SearchFilterRanking = () => {
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { genres, fetchGenreList } = useGenre();
-
   const genreOptions = useMemo(() => {
     return [
       { label: "All", value: undefined },
@@ -104,15 +103,18 @@ const SearchFilterRanking = () => {
 
   const handleSearch = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
-      fetchContentStatRankingList({
+      const searchParams = removeEmptyElementFromObj({
         startDate: filter.fromDate,
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
         author: filter.search,
         genre: filter.genre.name,
+        day: filter.day,
         ...params,
       });
+
+      fetchContentStatRankingList(searchParams);
     },
     [fetchContentStatRankingList, filter]
   );
@@ -175,17 +177,24 @@ const SearchFilterRanking = () => {
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
-            defaultValue={filter.exclusivity}
-            options={[]}
-            onChange={(value) => updateRankingFilter({ exclusivity: value as string })}
+            defaultValue={filter.day}
+            options={dayOptions as TOption[]}
+            onChange={(value) =>
+              updateRankingFilter({
+                day: value as DAY,
+              })
+            }
             customClassName="text-[14px] w-auto"
+            placeholder="Day"
           />
           <SelectBox
             defaultValue={filter.searchBy}
-            options={[{ label: "Author Name", value: "author" }]}
-            onChange={(value) => updateRankingFilter({ searchBy: value as "author" })}
+            options={[
+              { label: "Author Name", value: SEARCH_TYPE.AUTHOR },
+              { label: "Title", value: SEARCH_TYPE.TITLE },
+            ]}
+            onChange={(value) => updateRankingFilter({ searchBy: value as SEARCH_TYPE })}
             customClassName="text-[14px] w-auto min-w-[120px]"
-            placeholder="Title"
           />
         </div>
         <div className="flex flex-row flex-wrap items-center gap-4">
