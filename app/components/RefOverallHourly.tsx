@@ -122,7 +122,7 @@ const RefOverallHourly = () => {
       isStickyHeader: true,
       classNameCell: "!min-w-[162px] !text-center",
       render(rowItem) {
-        if (!rowItem.hour) return null;
+        if (rowItem.hour == null) return null;
         return <>{`${rowItem.hour}~${rowItem.hour + 1}`}</>;
       },
     },
