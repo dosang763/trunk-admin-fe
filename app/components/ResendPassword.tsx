@@ -14,12 +14,8 @@ const ResendPassword = () => {
       <Head>
         <title>Forgot password</title>
       </Head>
-      <div className="max-w-[240px] w-[225px] h-[62px] mb-10 relative">
-        <Image
-          src={`${process.env.NEXT_PUBLIC_IMAGE_SERVER}/public/images/toothree-logo.png`}
-          layout="fill"
-          alt="logo"
-        />
+      <div className="max-w-[245px] w-[245px] h-[97px] mb-10 relative">
+        <Image src={"/images/logo-login.svg"} layout="fill" alt="logo" />
       </div>
       <div className="w-[767px] max-w-[100%] rounded-[20px] bg-white drop-shadow-[0_4px_40px_rgba(0,0,0,0.1)] py-[42px] px-[76px] mb-[2%]">
         <p className="text-[28px] leading-10 font-bold text-black text-center">
