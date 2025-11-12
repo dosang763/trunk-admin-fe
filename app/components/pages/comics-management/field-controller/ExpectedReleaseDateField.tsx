@@ -11,6 +11,7 @@ interface ExpectedReleaseDateFieldProps<TFieldValues extends FieldValues = Field
   control: Control<TFieldValues>;
   withDay?: boolean;
   expectedReleaseDate?: string;
+  disableEditWhenExpired?: boolean;
 }
 
 const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues>({
@@ -18,6 +19,7 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
   name,
   withDay,
   expectedReleaseDate,
+  disableEditWhenExpired,
 }: ExpectedReleaseDateFieldProps<TFieldValues>) => {
   const { setValue } = useFormContext<TFieldValues>();
   const { comic } = useAppSelector((state) => state.comic);
@@ -47,9 +49,9 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
               <Input
                 {...field}
                 type="datetime-local"
-                // min={moment().format("YYYY-MM-DD HH:mm")}
+                min={moment().format("YYYY-MM-DDTHH:mm")}
                 className={classNames("input-border input-sm w-full", error && "!border-red-400")}
-                disabled={isExpiredRelease && !isEditExpiredRelease}
+                disabled={isExpiredRelease && (disableEditWhenExpired || !isEditExpiredRelease)}
                 onClick={() => {
                   setValue(name, moment().format("YYYY-MM-DD HH:mm") as any);
                 }}
@@ -57,7 +59,7 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
               {error && <p className="text-red-400">{error.message}</p>}
             </div>
             <div>
-              {isExpiredRelease && (
+              {isExpiredRelease && !disableEditWhenExpired && (
                 <Button
                   type="button"
                   className="btn btn-md btn-third"
