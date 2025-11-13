@@ -83,9 +83,15 @@ const ForgotPassword = () => {
 
   useEffect(() => {
     if (forgotPasswordErrors && forgotPasswordErrors.message) {
-      setErrors({
-        notRegisteredEmail: forgotPasswordErrors.message,
-      });
+      if (forgotPasswordErrors.message === "Forgot password token already exists") {
+        setErrors({
+          notRegisteredEmail: forgotPasswordErrors.message,
+        });
+      } else if (forgotPasswordErrors.message === "User not found") {
+        setErrors({
+          notRegisteredEmail: "The email address was not registered.",
+        });
+      }
     }
     if (
       (forgotPasswordErrors && forgotPasswordErrors.conflict) ||
