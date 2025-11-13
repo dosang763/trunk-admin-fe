@@ -154,3 +154,14 @@ export const convertOsToText = (value?: string): string => {
       return String(value);
   }
 };
+
+// Convert presence (array length/number/boolean) to "o"/"x"
+// Returns "o" if has content/presence, otherwise "x".
+export const convertPresenceToOX = (value?: unknown): string => {
+  if (Array.isArray(value)) return value.length > 0 ? "o" : "x";
+  if (typeof value === "number") return value > 0 ? "o" : "x";
+  if (typeof value === "boolean") return value ? "o" : "x";
+  if (value == null) return "x";
+  // For other types (e.g., object/string), treat truthy as presence
+  return value ? "o" : "x";
+};
