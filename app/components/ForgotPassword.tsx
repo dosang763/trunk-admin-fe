@@ -56,7 +56,6 @@ const ForgotPassword = () => {
       setErrors(validator.errors);
       return;
     }
-
     dispatch(
       authAsyncActions.forgotPassword({
         email: email.trim(),
@@ -150,7 +149,7 @@ const ForgotPassword = () => {
             </div>
             {errors.notRegisteredEmail && (
               <label className="text-[12px] leading-[18px] text-[#E36761] pt-1">
-                The email address was not registered.
+                {errors.notRegisteredEmail}
               </label>
             )}
             {errors.requireEmail && (
