@@ -28,6 +28,7 @@ interface Props {
   comic?: ComicItem;
   onSubmit: (data: ComicForm) => void;
   onCancel?: () => void;
+  isEdit?: boolean;
 }
 
 export interface ComicForm {
@@ -65,7 +66,7 @@ const defaultValues = {
   exclusiveness: EXCLUSIVENESS.SOLD_OUT,
 };
 
-const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
+const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit }) => {
   const dispatch = useAppDispatch();
   const { isUploadingImagePC, isUploadingImageMobile } = useAppSelector((state) => state.comic);
 
@@ -205,7 +206,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel }) => {
           control={control}
           name="expectedReleaseDate"
           expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-          disableEditWhenExpired
+          disableEditWhenExpired={isEdit}
         />
       }
     />,
