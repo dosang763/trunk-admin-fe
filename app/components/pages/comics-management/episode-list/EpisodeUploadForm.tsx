@@ -1,7 +1,7 @@
 import moment from "moment";
 import { useRouter } from "next/router";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { comicAsyncActions } from "../../../../features/content/comic/comicSlice";
 import { EpisodeForm, EpisodeInfo } from "../../../../features/content/comic/comicType";
 import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
@@ -169,7 +169,15 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     <FormGrid.Column
       key="Expected Release Date"
       title={isExpiredRelease && isEdit ? "Release Date" : "Expected Release Date"}
-      item={<ExpectedReleaseDateField name="expectedReleaseDate" control={control} withDay />}
+      item={
+        <ExpectedReleaseDateField
+          name="expectedReleaseDate"
+          control={control}
+          withDay
+          expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
+          disableEditWhenExpired={isEdit}
+        />
+      }
     />,
     <FormGrid.Column
       key="User Payment Type"

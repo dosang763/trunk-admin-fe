@@ -62,7 +62,12 @@ const ComicEditComponent = () => {
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Contents {">"} Comics Managements {">"} Edit Comics
       </div>
-      <ComicUploadForm comic={comic} onSubmit={handleUpdateComic} onCancel={() => router.back()} />
+      <ComicUploadForm
+        comic={comic}
+        onSubmit={handleUpdateComic}
+        onCancel={() => router.back()}
+        isEdit
+      />
     </div>
   );
 };
