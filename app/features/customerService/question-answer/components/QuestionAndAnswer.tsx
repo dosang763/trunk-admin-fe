@@ -303,6 +303,14 @@ const QuestionAndAnswer = () => {
     [dispatch, updateFilter, fetchQuestionAndAnswer]
   );
 
+  useEffect(() => {
+    const savedPageSize = localStorage.getItem("questionAnswerPageSize");
+    if (savedPageSize) {
+      updateFilter({ limit: parseInt(savedPageSize), page: 1 });
+      fetchQuestionAndAnswer({ limit: parseInt(savedPageSize), page: 1 });
+    }
+  }, []);
+
   const handleClearData = useCallback(() => {
     dispatch(
       adminQuestionAndAnswerActions.resetState({

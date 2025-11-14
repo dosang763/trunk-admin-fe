@@ -128,13 +128,7 @@ const AuthorManagementComponent = () => {
         })
       );
       const transformFilter = transformSearchFilter();
-      dispatch(
-        getAuthors({
-          ...transformFilter,
-          limit: size,
-          page: 1,
-        })
-      );
+      dispatch(getAuthors({ ...transformFilter, limit: size }));
     },
     [dispatch, searchFilter, transformSearchFilter]
   );

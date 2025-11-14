@@ -262,16 +262,19 @@ const NotificationsUserTable = () => {
       });
     }
   }, []);
-
   return (
     <div className="col-span-1 border-t">
       <Table
         columns={columnsUser}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={handleChangePage}
+        handleChangePage={(value) => {
+          handleChangePage(value);
+        }}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={handleChangeItemPerPage}
+        handleChangeItemPerPage={(value) => {
+          handleChangeItemPerPage(value);
+        }}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

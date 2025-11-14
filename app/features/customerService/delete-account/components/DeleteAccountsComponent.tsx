@@ -102,7 +102,7 @@ const DeleteAccountsComponent = () => {
       updateMemberListFilter({ size, page });
       fetchUserListByDeleteAccount({ limit: size, page });
     },
-    [fetchUserListByDeleteAccount, updateMemberListFilter]
+    [fetchUserListByDeleteAccount, updateMemberListFilter, DELETE_ACCOUNT_PAGE_SIZE_KEY]
   );
 
   useEffect(() => {
@@ -111,16 +111,9 @@ const DeleteAccountsComponent = () => {
       updateMemberListFilter({ size: Number(savedSize) });
     }
   }, []);
-
   useEffect(() => {
     fetchUserListByDeleteAccount();
   }, []);
-
-  useEffect(() => {
-    return () => {
-      resetMemberListFilter();
-    };
-  }, [resetMemberListFilter]);
 
   return (
     <div className="h-full pb-7">

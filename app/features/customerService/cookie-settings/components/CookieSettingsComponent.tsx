@@ -227,7 +227,6 @@ const CookieSettingsComponent = () => {
     },
     [legalList]
   );
-
   const handleChangeItemPerPage = useCallback(
     (limit: number) => {
       localStorage.setItem("privacyPolicyPageSize", limit.toString());

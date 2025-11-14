@@ -228,7 +228,6 @@ const PrivacyPolicyComponent = () => {
     },
     [legalList]
   );
-
   const handleChangeItemPerPage = useCallback(
     (limit: number) => {
       localStorage.setItem("privacyPolicyPageSize", limit.toString());
@@ -251,7 +250,6 @@ const PrivacyPolicyComponent = () => {
     },
     [fetchLegalList]
   );
-
   useEffect(() => {
     const savedPageSize = localStorage.getItem("privacyPolicyPageSize");
     if (savedPageSize) {
@@ -290,7 +288,6 @@ const PrivacyPolicyComponent = () => {
           handleChecked={handleChecked}
           showPagination
           loading={loading}
-          handleChangePage={handleChangePage}
           handleChangeItemPerPage={handleChangeItemPerPage}
           filter={{
             page: legalFilter.page,

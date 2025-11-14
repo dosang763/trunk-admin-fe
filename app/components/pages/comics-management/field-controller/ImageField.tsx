@@ -3,6 +3,7 @@ import { Button } from "@/app/components/bases/Button";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { convertImageUrl } from "@/app/utils/image";
 import { AxiosError } from "axios";
 import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
@@ -98,7 +99,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
                   key={name}
                   id={name}
                   className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-                  style={{ backgroundImage: `url(${imageUrl})` }}
+                  style={{ backgroundImage: `url(${convertImageUrl(imageUrl)})` }}
                 ></div>
               )}
               <div className={classNames("w-[20px] h-[20px]")}>

@@ -18,6 +18,7 @@ import ExpectedReleaseDateField from "../field-controller/ExpectedReleaseDateFie
 import UserPaymentType from "../field-controller/UserPaymentType";
 // import PaymentAmount from "../field-controller/PaymentAmount";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
+import { convertImageUrl } from "@/app/utils/image";
 
 interface Props {
   isEdit?: boolean;
@@ -196,7 +197,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           key="Image(PC)"
           name="thumbnail"
           control={control}
-          initImage={episode?.thumbnail}
+          initImage={convertImageUrl(episode?.thumbnail || "")}
           onProgressUploading={(state) => setUploadingImage(state)}
         />
       }

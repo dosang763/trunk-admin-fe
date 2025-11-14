@@ -243,9 +243,13 @@ const NotificationsSystemTable = () => {
         columns={columnsSystem}
         data={listNotifications}
         textNoDataSearch="No data found for this search"
-        handleChangePage={handleChangePage}
+        handleChangePage={(value) => {
+          handleChangePage(value);
+        }}
         filter={{ ...systemfilters, size: systemfilters.limit }}
-        handleChangeItemPerPage={handleChangeItemPerPage}
+        handleChangeItemPerPage={(value) => {
+          handleChangeItemPerPage(value);
+        }}
         isDisplayHeaderCenter={true}
         isBorderForNo={false}
         isRevertIndexNumber={true}

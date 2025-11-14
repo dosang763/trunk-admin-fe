@@ -13,6 +13,7 @@ import { modalSliceActions } from "../../../../features/modal/modal";
 import { PreviewEpisode } from "../../../modals/PreviewEpisodeModal";
 import { STATUS } from "@/app/utils/enum";
 import { naturalSort } from "@/app/utils/utils";
+import { convertImageUrl } from "@/app/utils/image";
 // import { formatIntBalance } from "../../../../utils/format";
 
 const EpisodeListComponent = () => {
@@ -165,7 +166,7 @@ const EpisodeListComponent = () => {
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${item?.thumbnail})` }}
+          style={{ backgroundImage: `url(${convertImageUrl(item?.thumbnail || "")})` }}
         ></div>
       ),
     },

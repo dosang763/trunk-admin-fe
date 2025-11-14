@@ -4,6 +4,7 @@ import { Input } from "@/app/components/bases/Input";
 import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
+import { convertImageUrl } from "@/app/utils/image";
 import { naturalSort } from "@/app/utils/utils";
 import { AxiosError } from "axios";
 import classNames from "classnames";
@@ -148,9 +149,9 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
               <div className="flex flex-row gap-4 flex-wrap">
                 {naturalSort(episodeImages).map((image, index) => (
                   <div key={`${image}${index}`} className="relative">
-                    <ImageNext
+                    {/* <ImageNext
                       className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
-                      src={image}
+                      src={convertImageUrl(image)}
                       onClick={() => {
                         if (deleteList && deleteList.length > 0 && deleteList.includes(image)) {
                           setDeleteList?.(deleteList.filter((item) => item !== image));
@@ -163,7 +164,20 @@ const ImageUploadMultiField = <TFieldValues extends FieldValues = FieldValues>({
                       width={74}
                       height={74}
                       objectFit="cover"
-                    ></ImageNext>
+                    ></ImageNext> */}
+                    <div
+                      onClick={() => {
+                        if (deleteList && deleteList.length > 0 && deleteList.includes(image)) {
+                          setDeleteList?.(deleteList.filter((item) => item !== image));
+                          // onChange(value.filter((item: string) => item !== image));
+                        } else {
+                          setDeleteList?.([...(deleteList || []), image]);
+                          // onChange([...value, image]);
+                        }
+                      }}
+                      className="w-[74px] h-[74px] bg-cover bg-center bg-no-repeat relative border-[1px] border-[#d3d0d0]"
+                      style={{ backgroundImage: `url(${convertImageUrl(image)})` }}
+                    ></div>
                     <Input
                       type="checkbox"
                       {...rest}
