@@ -39,15 +39,19 @@ const SearchFilterRanking = () => {
   const fetchUserList = useCallback(async () => {
     try {
       const params = removeEmptyElementFromObj({
-        author: filter.search,
+        ...(filter.searchBy === SEARCH_TYPE.AUTHOR
+          ? { author: filter.search }
+          : { title: filter.search }),
       });
       const res = await statisticsAPI.fetchContentRankingStats(params);
       return {
         total: Number(res.data.data.total),
         data: res.data.data.data.map((item) => {
           switch (filter.searchBy) {
-            case "author":
+            case SEARCH_TYPE.AUTHOR:
               return item.author || null;
+            case SEARCH_TYPE.TITLE:
+              return item.title || null;
             default:
               return null;
           }

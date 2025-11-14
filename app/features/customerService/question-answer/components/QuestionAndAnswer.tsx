@@ -210,7 +210,7 @@ const QuestionAndAnswer = () => {
           // className="cursor-pointer"
           // onClick={() => handleClickQA(Number(item?.id), item?.userId || -1, true)}
           >
-            {(item && item.res?.length > 0 && item.res[0].admin.username) || "-"}
+            {(item && item.assignedAdmin?.email) || "-"}
           </div>
         );
       },

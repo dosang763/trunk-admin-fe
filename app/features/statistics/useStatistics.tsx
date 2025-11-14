@@ -111,7 +111,6 @@ const useStatistics = () => {
         statisticsAsyncActions.fetchContentRankingStats({
           startDate: formatDate(rankingStatsFilter.fromDate, "YYYY-MM-DD"),
           endDate: formatDate(rankingStatsFilter.toDate, "YYYY-MM-DD"),
-          author: rankingStatsFilter.search,
           ...params,
         })
       );
