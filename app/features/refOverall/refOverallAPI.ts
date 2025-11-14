@@ -24,6 +24,7 @@ export type TDataRefOverallReturn = {
   date: string;
   month: string;
   [key: string]: string | number;
+  monthlyActiveUsers: string;
 };
 
 export type TRefOverall = {
