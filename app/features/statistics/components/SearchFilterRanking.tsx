@@ -112,10 +112,8 @@ const SearchFilterRanking = () => {
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
-        ...(filter.searchBy === SEARCH_TYPE.AUTHOR
-          ? { author: filter.search }
-          : { title: filter.search }),
-        genre: filter.genre.name,
+        author: filter.search,
+        genre: filter.genre.id?.toString(),
         day: filter.day,
         ...params,
       });
