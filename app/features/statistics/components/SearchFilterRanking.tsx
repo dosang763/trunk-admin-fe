@@ -109,7 +109,7 @@ const SearchFilterRanking = () => {
         type: filter.type,
         series: filter.series,
         author: filter.search,
-        genre: filter.genre.name,
+        genre: filter.genre.id?.toString(),
         day: filter.day,
         ...params,
       });
