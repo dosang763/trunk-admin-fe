@@ -249,7 +249,7 @@ const RefOverallMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -291,7 +291,7 @@ const RefOverallMonthly = () => {
       lineRow: 2,
       bodyAlign: "right",
       format(value) {
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -335,7 +335,7 @@ const RefOverallMonthly = () => {
       bodyAlign: "right",
       render(rowItem) {
         const value = +rowItem.firstPurchaseAmount + +rowItem.rePurchaseAmount;
-        return <>{formatIntBalance(value)}</>;
+        return <>{formatIntBalance(value, 0)}</>;
       },
     },
     {
@@ -383,7 +383,8 @@ const RefOverallMonthly = () => {
       }, //Verification Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseAttemptCount))),
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseCount))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseAmount))),
+      (data: TDataRefOverallReturn[]) =>
+        formatIntBalance(sum(data.map((i) => Number(i.firstPurchaseAmount))), 0),
       (data: TDataRefOverallReturn[]) => {
         const totalFirstPurchase = sum(data.map((i) => Number(i.firstPurchaseCount)));
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
@@ -396,7 +397,8 @@ const RefOverallMonthly = () => {
         )}%`;
       }, //First Purchase Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.rePurchaseCount))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.rePurchaseAmount))),
+      (data: TDataRefOverallReturn[]) =>
+        formatIntBalance(sum(data.map((i) => Number(i.rePurchaseAmount))), 0),
       (data: TDataRefOverallReturn[]) => {
         const totalRePurchase = sum(data.map((i) => Number(i.rePurchaseCount)));
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
@@ -409,7 +411,8 @@ const RefOverallMonthly = () => {
         )}%`;
       }, //Re-Purchase Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.totalPurchase))),
-      (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.totalPurchaseAmount))),
+      (data: TDataRefOverallReturn[]) =>
+        formatIntBalance(sum(data.map((i) => Number(i.totalPurchaseAmount))), 0),
       (data: TDataRefOverallReturn[]) => {
         const totalPurchase = sum(
           data.map((i) => Number(i.firstPurchaseCount) + Number(i.rePurchaseCount))
