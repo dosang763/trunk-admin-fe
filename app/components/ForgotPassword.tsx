@@ -59,7 +59,7 @@ const ForgotPassword = () => {
     dispatch(
       authAsyncActions.forgotPassword({
         email: email.trim(),
-        callback: () => router.push("/resend-password"),
+        callback: () => router.push(`/resend-password?email=${encodeURIComponent(email.trim())}`),
       })
     );
   };
