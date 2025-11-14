@@ -22,11 +22,15 @@ const MenuManagementComponent = () => {
     (state) => state.menuManagement
   );
 
-  const menuActive = statusMenu.filter((item) => item.status === STATUS.ACTIVE);
   // const [selectAll, setSelectAll] = useState<boolean>(true);
   const selectAll = useMemo(() => {
-    return statusMenu.length === menuActive.length;
-  }, [statusMenu, menuActive]);
+    // Check if all menus in menuManagement are active
+    if (menuManagement.length === 0) return false;
+    return menuManagement.every((menu) => {
+      const statusItem = statusMenu.find((item) => item.menuId === menu.id);
+      return statusItem?.status === STATUS.ACTIVE;
+    });
+  }, [statusMenu, menuManagement]);
   const { adminId, role } = router.query;
 
   const handleChangeChecked = useCallback(
