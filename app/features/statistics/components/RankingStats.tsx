@@ -130,7 +130,9 @@ const RankingStats = () => {
       headerName: "Total Episodes Read",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{formatIntBalance(rowItem?.totalEpisodeRead || 0)}</>;
+        const freeCount = Number(rowItem.freeEpisodeRead ?? 0);
+        const paidCount = Number(rowItem.paidEpisodeRead ?? 0);
+        return <>{formatIntBalance(freeCount + paidCount)}</>;
       },
     },
     {
