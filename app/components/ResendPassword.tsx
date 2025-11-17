@@ -1,13 +1,48 @@
 import Head from "next/head";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { authActions, authAsyncActions } from "../../app/features/auth/authSlice";
+import { useAppDispatch, useAppSelector } from "../../app/hooks/common";
+import { toastMessageActions } from "../features/toastMessage/toastMessageSlice";
 
 const ResendPassword = () => {
   const router = useRouter();
+  const dispatch = useAppDispatch();
+  const { bLoadingForgotPassword, forgotPasswordErrors } = useAppSelector((state) => state.auth);
+  const email = router.query.email as string;
 
   const handleOnRetrievePasswordBtnClicked = () => {
-    router.push("/forgot-password");
+    if (email) {
+      dispatch(
+        authAsyncActions.forgotPassword({
+          email: email,
+          callback: () => {
+            // Stay on resend-password page, no redirect
+          },
+        })
+      );
+    } else {
+      router.push("/forgot-password");
+    }
   };
+
+  useEffect(() => {
+    if (forgotPasswordErrors && forgotPasswordErrors.message) {
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: forgotPasswordErrors.message,
+
+          type: "danger",
+        })
+      );
+      dispatch(authActions.resetForgotPasswordErrors());
+    }
+  }, [forgotPasswordErrors, dispatch]);
+
+  useEffect(() => {
+    dispatch(authActions.resetForgotPasswordErrors());
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col items-center justify-center w-screen h-screen p-5">

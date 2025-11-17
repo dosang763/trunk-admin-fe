@@ -38,9 +38,13 @@ const SearchFilterRanking = () => {
 
   const fetchUserList = useCallback(async () => {
     try {
-      const params = removeEmptyElementFromObj({
-        author: filter.search,
-      });
+      const searchParams =
+        filter.search && filter.search.trim()
+          ? filter.searchBy === "title"
+            ? { title: filter.search }
+            : { author: filter.search }
+          : {};
+      const params = removeEmptyElementFromObj(searchParams);
       const res = await statisticsAPI.fetchContentRankingStats(params);
       return {
         total: Number(res.data.data.total),
@@ -48,6 +52,8 @@ const SearchFilterRanking = () => {
           switch (filter.searchBy) {
             case "author":
               return item.author || null;
+            case "title":
+              return item.title || null;
             default:
               return null;
           }
@@ -103,12 +109,18 @@ const SearchFilterRanking = () => {
 
   const handleSearch = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
+      const searchParam =
+        filter.search && filter.search.trim()
+          ? filter.searchBy === "title"
+            ? { title: filter.search }
+            : { author: filter.search }
+          : {};
       const searchParams = removeEmptyElementFromObj({
         startDate: filter.fromDate,
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
-        author: filter.search,
+        ...searchParam,
         genre: filter.genre.id,
         day: filter.day,
         ...params,
