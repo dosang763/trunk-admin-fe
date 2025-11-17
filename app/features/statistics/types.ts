@@ -104,7 +104,6 @@ export interface IQueryContentStatsRanking {
   startDate: string;
   endDate: string;
   author?: string;
-  title?: string;
   genre: string;
   limit: number;
   offset: number;
