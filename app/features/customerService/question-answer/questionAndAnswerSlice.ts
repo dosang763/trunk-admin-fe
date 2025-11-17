@@ -76,6 +76,12 @@ export type TDataListQuestion = {
   isRead: string;
   AdminResponseTime: string | null;
   responseTimeUserRead: string | null;
+  assignedAdmin: AssignedAdmin | null;
+};
+export type AssignedAdmin = {
+  id: number;
+  username: string;
+  email: string;
 };
 
 export type TListQuestion = {
@@ -172,6 +178,7 @@ const initialState: TQuestionAndAnswerState = {
     isRead: "",
     AdminResponseTime: null,
     responseTimeUserRead: null,
+    assignedAdmin: null,
   },
   bodyDetail: [
     {
@@ -314,6 +321,7 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
     isRead: "",
     AdminResponseTime: null,
     responseTimeUserRead: null,
+    assignedAdmin: null,
   };
 };
 

@@ -35,6 +35,9 @@ const RankingStats = () => {
       field: "title",
       headerName: "Title",
       bodyAlign: "center",
+      render(rowItem) {
+        return <>{rowItem?.title || ""}</>;
+      },
     },
 
     {
@@ -42,7 +45,7 @@ const RankingStats = () => {
       headerName: "Release Date",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{formatDate(rowItem.releaseDate)}</>;
+        return <>{formatDate(rowItem?.releaseDate || "")}</>;
       },
     },
     {
@@ -50,7 +53,7 @@ const RankingStats = () => {
       headerName: "Type",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{comicsType.find((i) => i.value === rowItem.type)?.label}</>;
+        return <>{comicsType.find((i) => i.value === rowItem?.type || "")?.label}</>;
       },
     },
     {
@@ -58,7 +61,7 @@ const RankingStats = () => {
       headerName: "Day",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{rowItem.days.join(", ")}</>;
+        return <>{rowItem?.days?.join(", ") || ""}</>;
       },
     },
     {
@@ -66,7 +69,7 @@ const RankingStats = () => {
       headerName: "Episodes",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{formatIntBalance(rowItem.episodes)}</>;
+        return <>{formatIntBalance(rowItem?.episodes || 0)}</>;
       },
     },
     {
@@ -79,7 +82,7 @@ const RankingStats = () => {
       headerName: "Series",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{seriesOption.find((i) => i.value === rowItem.series)?.label}</>;
+        return <>{seriesOption.find((i) => i.value === rowItem?.series || "")?.label}</>;
       },
     },
     {
@@ -87,7 +90,7 @@ const RankingStats = () => {
       headerName: "Genre",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{rowItem.genres.map((i) => i.name).join(", ")}</>;
+        return <>{rowItem?.genres?.map((i) => i.name).join(", ") || ""}</>;
       },
     },
     {
@@ -111,7 +114,7 @@ const RankingStats = () => {
       headerName: "Free Episodes Read",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{formatIntBalance(rowItem.freeEpisodeRead)}</>;
+        return <>{formatIntBalance(rowItem?.freeEpisodeRead || 0)}</>;
       },
     },
     {
@@ -119,7 +122,7 @@ const RankingStats = () => {
       headerName: "Paid Episodes Read",
       bodyAlign: "center",
       render(rowItem) {
-        return <>{formatIntBalance(rowItem.paidEpisodeRead)}</>;
+        return <>{formatIntBalance(rowItem?.paidEpisodeRead || 0)}</>;
       },
     },
     {

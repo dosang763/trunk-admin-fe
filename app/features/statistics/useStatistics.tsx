@@ -107,11 +107,17 @@ const useStatistics = () => {
 
   const fetchContentStatRankingList = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
+      const searchParams = rankingStatsFilter.search && rankingStatsFilter.search.trim()
+        ? (rankingStatsFilter.searchBy === "title" 
+          ? { title: rankingStatsFilter.search }
+          : { author: rankingStatsFilter.search })
+        : {};
+      
       dispatch(
         statisticsAsyncActions.fetchContentRankingStats({
           startDate: formatDate(rankingStatsFilter.fromDate, "YYYY-MM-DD"),
           endDate: formatDate(rankingStatsFilter.toDate, "YYYY-MM-DD"),
-          author: rankingStatsFilter.search,
+          ...searchParams,
           ...params,
         })
       );
