@@ -101,7 +101,7 @@ const CutImageSlider: React.FC<CutImageSliderProps> = ({ images, isOpen, onClose
           {images.map((img, index) => (
             <div
               key={index}
-              className="flex flex-col items-center overflow-x-auto w-full max-h-[720px]"
+              className="flex flex-col items-center overflow-x-auto w-full max-h-[72vh] h-[100%]"
             >
               <div
                 className={`w-[${img.imageWidth}px] h-[${img.imageHeight}px] text-center m-auto`}
@@ -125,7 +125,7 @@ const CutImageSlider: React.FC<CutImageSliderProps> = ({ images, isOpen, onClose
                   )}
                   {renderConfigDetail("Negative Prompt", img.originalConfig.negativePrompt)}
 
-                  <div>
+                  <div className="flex flex-col gap-2">
                     {renderPairDetail(
                       "Character",
                       img.originalConfig.characters?.map((c) => c.character).join(", ")
