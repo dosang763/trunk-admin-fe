@@ -109,6 +109,7 @@ export interface IQueryContentStatsRanking {
   limit: number;
   offset: number;
   day?: string;
+  title?: string;
 }
 
 export interface IUserStats {
