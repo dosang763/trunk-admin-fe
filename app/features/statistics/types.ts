@@ -104,7 +104,6 @@ export interface IQueryContentStatsRanking {
   startDate: string;
   endDate: string;
   author?: string;
-  title?: string;
   genre: string;
   limit: number;
   offset: number;
@@ -232,3 +231,42 @@ export type IUserStatsMonthlyDataRequest = IQueryMonth;
 
 export type IContentStatsRankingDataResponse = IResponseData<IContentStatsRankingData>;
 export type IContentStatsRankingDataRequest = IQueryContentStatsRanking;
+
+// Episode detail analytics
+export type IEpisodeDetailAnalyticsRequest = {
+  contentId: number;
+  episodeId?: number;
+  startDate?: string;
+  endDate?: string;
+};
+
+export interface IEpisodeDetailAnalyticRow {
+  episodeId?: number;
+  episodeNumber?: number;
+  id?: number;
+  episodeTitle?: string;
+  title?: string;
+  author?: string;
+  paidFree?: string; // "Free" | "Paid"
+  isPaid?: boolean;
+  freeEpisodeRead?: number;
+  freeReads?: number;
+  paidEpisodeRead?: number;
+  paidReads?: number;
+  totalEpisodeRead?: number;
+  totalReads?: number;
+  readingRetentionRate?: number; // percentage
+  retentionRate?: number;
+}
+
+export interface IEpisodeDetailAnalyticsData {
+  contentId?: number;
+  title?: string;
+  contentTitle?: string;
+  lastUpdated?: string;
+  total?: number;
+  data?: IEpisodeDetailAnalyticRow[];
+  episodes?: IEpisodeDetailAnalyticRow[];
+}
+
+export type IEpisodeDetailAnalyticsResponse = IResponseData<IEpisodeDetailAnalyticsData>;

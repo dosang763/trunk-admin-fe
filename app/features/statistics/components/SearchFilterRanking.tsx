@@ -1,6 +1,5 @@
 import { Button } from "@/app/components/bases/Button";
 import SelectBox, { TOption } from "@/app/components/bases/SelectBox";
-import DatePicker from "@/app/components/commons/DatePicker";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import { useAppSelector } from "@/app/hooks/common";
 import { COMICS_TYPE, DAY, SEARCH_TYPE, SERIES } from "@/app/utils/enum";
@@ -12,6 +11,7 @@ import { comicsType, dayOptions, seriesOption } from "../helper";
 import statisticsAPI from "../statisticsAPI";
 import { IContentStatsRankingDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const SearchFilterRanking = () => {
   const {
@@ -122,18 +122,19 @@ const SearchFilterRanking = () => {
 
   const handleSearch = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
-      const searchParam = filter.search && filter.search.trim()
-        ? (filter.searchBy === "title" 
-          ? { title: filter.search }
-          : { author: filter.search })
-        : {};
+      const searchParam =
+        filter.search && filter.search.trim()
+          ? filter.searchBy === "title"
+            ? { title: filter.search }
+            : { author: filter.search }
+          : {};
       const searchParams = removeEmptyElementFromObj({
         startDate: filter.fromDate,
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
         ...searchParam,
-        genre: filter.genre.name,
+        genre: filter.genre.id,
         day: filter.day,
         ...params,
       });
@@ -151,11 +152,11 @@ const SearchFilterRanking = () => {
     <div className="flex flex-col items-start gap-5">
       <div className="flex items-center">
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={filter.fromDate}
           to={filter.toDate}
           customClass={"justify-start"}

@@ -201,7 +201,7 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Handler",
-      dataIndex: "userId",
+      dataIndex: "assignedAdmin",
       sortable: false,
       customClassTd: "text-center",
       render: (text, item) => {
@@ -210,7 +210,7 @@ const QuestionAndAnswer = () => {
           // className="cursor-pointer"
           // onClick={() => handleClickQA(Number(item?.id), item?.userId || -1, true)}
           >
-            {(item && item.assignedAdmin?.email) || "-"}
+            {(item && item.assignedAdmin?.username) || "-"}
           </div>
         );
       },

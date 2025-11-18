@@ -95,7 +95,10 @@ const UsageStats = () => {
       lineRow: 3,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.freeEpisodeViews.adult, rowItem.freeEpisodeViews.nonAdult).toString();
+        return sum(
+          rowItem?.freeEpisodeViews?.adult || 0,
+          rowItem?.freeEpisodeViews?.nonAdult || 0
+        ).toString();
       },
     },
     {
@@ -105,6 +108,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.freeEpisodeViews?.adult || 0);
+      },
     },
     {
       field: "freeEpisodeViews.nonAdult",
@@ -113,6 +119,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.freeEpisodeViews?.nonAdult || 0);
+      },
     },
     {
       field: "",
@@ -121,6 +130,11 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(
+          sum(rowItem?.paidEpisodeReads?.adult || 0, rowItem?.paidEpisodeReads?.nonAdult || 0)
+        );
+      },
     },
     {
       field: "date",
@@ -130,7 +144,10 @@ const UsageStats = () => {
       lineRow: 3,
       bodyAlign: "right",
       render(rowItem) {
-        return sum(rowItem.paidEpisodeReads.adult, rowItem.paidEpisodeReads.nonAdult).toString();
+        return sum(
+          rowItem?.paidEpisodeReads?.adult || 0,
+          rowItem?.paidEpisodeReads?.nonAdult || 0
+        ).toString();
       },
     },
     {
@@ -140,6 +157,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.paidEpisodeReads?.adult || 0);
+      },
     },
     {
       field: "paidEpisodeReads.nonAdult",
@@ -148,6 +168,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.paidEpisodeReads?.nonAdult || 0);
+      },
     },
     {
       field: "",
@@ -156,6 +179,11 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(
+          sum(rowItem?.combinedBySection?.adult || 0, rowItem?.combinedBySection?.nonAdult || 0)
+        );
+      },
     },
     {
       field: "combinedBySection.adult",
@@ -164,6 +192,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.combinedBySection?.adult || 0);
+      },
     },
     {
       field: "combinedBySection.nonAdult",
@@ -172,6 +203,9 @@ const UsageStats = () => {
       rowSpan: 1,
       lineRow: 3,
       bodyAlign: "right",
+      render(rowItem) {
+        return formatIntBalance(rowItem?.combinedBySection?.nonAdult || 0);
+      },
     },
     {
       field: "date",
@@ -182,7 +216,7 @@ const UsageStats = () => {
       bodyAlign: "right",
       render(rowItem) {
         return formatIntBalance(
-          sum(rowItem.combinedBySection.adult, rowItem.combinedBySection.nonAdult)
+          sum(rowItem?.combinedBySection?.adult || 0, rowItem?.combinedBySection?.nonAdult || 0)
         );
       },
     },
@@ -192,7 +226,9 @@ const UsageStats = () => {
       () => <div>Total</div>,
       (data: IUsageStats[]) =>
         formatIntBalance(
-          sum(...data.map((i) => sum(i.freeEpisodeViews.adult, i.freeEpisodeViews.nonAdult)))
+          sum(
+            ...data.map((i) => sum(i.freeEpisodeViews.adult || 0, i.freeEpisodeViews.nonAdult || 0))
+          )
         ),
       (data: IUsageStats[]) => formatIntBalance(sum(...data.map((i) => i.freeEpisodeViews.adult))),
       (data: IUsageStats[]) =>
