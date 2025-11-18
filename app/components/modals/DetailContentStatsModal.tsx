@@ -67,6 +67,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Average Read Time",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
+        render: (rowItem) => <>{rowItem?.averageReadTime} %</>,
       },
     ],
     []
