@@ -36,15 +36,28 @@ const SearchFilterRanking = () => {
     getLanguage();
   }, [getLanguage]);
 
-  const fetchUserList = useCallback(async () => {
+  const fetchUserList = useCallback(async (searchText: string) => {
+    const keyword = searchText.trim();
+    if (!keyword) {
+      return {
+        total: 0,
+        data: [],
+      };
+    }
     try {
       const searchParams =
-        filter.search && filter.search.trim()
-          ? filter.searchBy === "title"
-            ? { title: filter.search }
-            : { author: filter.search }
-          : {};
-      const params = removeEmptyElementFromObj(searchParams);
+        filter.searchBy === "title"
+          ? { title: keyword }
+          : { author: keyword };
+      const params = removeEmptyElementFromObj({
+        startDate: filter.fromDate,
+        endDate: filter.toDate,
+        type: filter.type,
+        series: filter.series,
+        genre: filter.genre.id,
+        day: filter.day,
+        ...searchParams,
+      });
       const res = await statisticsAPI.fetchContentRankingStats(params);
       return {
         total: Number(res.data.data.total),

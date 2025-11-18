@@ -5,7 +5,7 @@ import { IUnverifiedMembersFilter } from "../../features/unverifiedMembers/unver
 import { IMemberListFilterParams, ISocial } from "../../features/user/userSlice";
 import { Input } from "../bases/Input";
 import CloseSmallIcon from "../icons/CloseSmallIcon";
-import FolderIcon from "../icons/FolderIcon";
+// import FolderIcon from "../icons/FolderIcon";
 import SearchIcon from "../icons/SearchIcon";
 import { IPaymentHistoryFilterParams } from "@/app/features/Transaction/transactionSlice";
 import { IRankingStatsFilter } from "@/app/features/statistics/statisticsSlice";
@@ -175,8 +175,8 @@ const SearchTerm = ({
                           )}
                           onClick={() => handleSelectSearchKey(item.toString())}
                         >
-                          <div className="w-[27px] h-[27px]">
-                            {socialList[index] && (
+                          {socialList[index] && (
+                            <div className="w-[27px] h-[27px]">
                               <div
                                 className={
                                   listLoginSNS.find((ele) => ele.type === socialList[index]?.type)
@@ -188,8 +188,8 @@ const SearchTerm = ({
                                     ?.icon
                                 }
                               </div>
-                            )}
-                          </div>
+                            </div>
+                          )}
                           <pre className="font-primary whitespace-nowrap text-ellipsis overflow-hidden">
                             {item}
                           </pre>
@@ -200,10 +200,11 @@ const SearchTerm = ({
                 })}
               </>
             ) : (
-              <div className="my-7 flex flex-col items-center justify-center">
-                <FolderIcon className="w-[55px]" />
-                <div className="mt-2 text-[#171717] opacity-30 text-[14px] leading-5">No Data</div>
-              </div>
+              // <div className="my-7 flex flex-col items-center justify-center">
+              //   <FolderIcon className="w-[55px]" />
+              //   <div className="mt-2 text-[#171717] opacity-30 text-[14px] leading-5">No Data</div>
+              // </div>
+              <></>
             )}
           </div>
         )}
