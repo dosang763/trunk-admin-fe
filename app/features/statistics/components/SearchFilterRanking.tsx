@@ -54,7 +54,7 @@ const SearchFilterRanking = () => {
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
-        genre: filter.genre.name,
+        genre: filter.genre.id,
         day: filter.day,
         ...searchParams,
       });
