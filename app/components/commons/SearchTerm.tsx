@@ -175,8 +175,8 @@ const SearchTerm = ({
                           )}
                           onClick={() => handleSelectSearchKey(item.toString())}
                         >
-                          <div className="w-[27px] h-[27px]">
-                            {socialList[index] && (
+                          {socialList[index] && (
+                            <div className="w-[27px] h-[27px]">
                               <div
                                 className={
                                   listLoginSNS.find((ele) => ele.type === socialList[index]?.type)
@@ -188,8 +188,8 @@ const SearchTerm = ({
                                     ?.icon
                                 }
                               </div>
-                            )}
-                          </div>
+                            </div>
+                          )}
                           <pre className="font-primary whitespace-nowrap text-ellipsis overflow-hidden">
                             {item}
                           </pre>
