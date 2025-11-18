@@ -57,17 +57,16 @@ const ComicEditComponent = () => {
     };
   }, [comicId, dispatch]);
 
+  const handleCancel = useCallback(() => {
+    router.push("/contents/comics-management");
+  }, [router]);
+
   return (
     <div className="grid grid-cols-none grid-rows-[80px_1fr] pb-7 px-9 mt-3">
       <div className="text-[28px] leading-10 font-bold text-[#171717]/90 self-center ">
         Admin {">"} Contents {">"} Comics Managements {">"} Edit Comics
       </div>
-      <ComicUploadForm
-        comic={comic}
-        onSubmit={handleUpdateComic}
-        onCancel={() => router.back()}
-        isEdit
-      />
+      <ComicUploadForm comic={comic} onSubmit={handleUpdateComic} onCancel={handleCancel} isEdit />
     </div>
   );
 };
