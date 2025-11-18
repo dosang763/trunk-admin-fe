@@ -4,8 +4,10 @@ import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/Cust
 import DatePicker2 from "../commons/DatePicker2";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import statisticsAPI from "@/app/features/statistics/statisticsAPI";
-import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
+import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "@/app/constants/constant";
 import dayjs from "dayjs";
+import DatePicker from "../commons/DatePicker";
+import moment from "moment";
 
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
@@ -18,8 +20,9 @@ export interface IDetailContentStatsModalProps {
 const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsModalProps) => {
   const [filters, setFilters] = useState({
     [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
-    [DATEPICKER_TO]: dayjs().format("YYYY-MM-DD"),
+    [DATEPICKER_TO]: moment().format("YYYY-MM-DD"),
   });
+
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [contentTitle, setContentTitle] = useState<string>(propsState.title || "");
@@ -31,10 +34,15 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
       {
         field: "episodeTitle",
         headerName: "Episode Title",
-        bodyAlign: "right",
+        bodyAlign: "center",
         classNameCell: "w-[250px]",
       },
-      { field: "author", headerName: "Author", bodyAlign: "right", classNameCell: "w-[250px]" },
+      {
+        field: "author",
+        headerName: "Author",
+        bodyAlign: "center",
+        classNameCell: "w-[250px]",
+      },
       {
         field: "paymentType",
         headerName: "Free/Paid",
@@ -46,25 +54,25 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
       },
       {
         field: "episodeViews",
-        headerName: "Episode Views",
+        headerName: "Episodes Read (Free)",
         bodyAlign: "right",
-        classNameCell: "w-[120px]",
+        classNameCell: "w-[130px]",
       },
       {
         field: "uniqueViewers",
-        headerName: "Unique Viewers",
+        headerName: "Episodes Read (Paid)",
         bodyAlign: "right",
-        classNameCell: "w-[120px]",
+        classNameCell: "w-[130px]",
       },
       {
         field: "totalReadTime",
-        headerName: "Total Read Time",
+        headerName: "Episodes Read (Free+Paid)",
         bodyAlign: "right",
-        classNameCell: "w-[150px]",
+        classNameCell: "w-[160px]",
       },
       {
         field: "averageReadTime",
-        headerName: "Average Read Time",
+        headerName: "Reading Rentention Rate",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
         render: (rowItem) => <>{rowItem?.averageReadTime} %</>,
@@ -73,13 +81,23 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
     []
   );
 
-  // Drop normalizeRow: use API data directly
+  const convertKeyToChange = useCallback((key: string) => {
+    switch (key) {
+      case DATEPICKER_FROM:
+        return START_DATE;
+      case DATEPICKER_TO:
+        return END_DATE;
+      default:
+        return key;
+    }
+  }, []);
 
-  const handleChangeDate = useCallback(
-    (data: { from?: string; to?: string }) => {
+  const handleChangeFilter = useCallback(
+    (value: string, keyToChange: string, isArrow?: boolean) => {
+      const key = convertKeyToChange(keyToChange);
       setFilters({
-        [DATEPICKER_FROM]: data.from ?? filters[DATEPICKER_FROM],
-        [DATEPICKER_TO]: data.to ?? filters[DATEPICKER_TO],
+        ...filters,
+        [key]: value,
       });
     },
     [filters]
@@ -135,16 +153,17 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         </div>
         <div className="flex items-center mt-6 gap-4">
           <div>Select Month</div>
-          <DatePicker2
+          <DatePicker
             hasFromTo={true}
             hasArrow={true}
-            handleChangeDate={handleChangeDate}
-            handleBlurDate={handleChangeDate}
+            handleChangeDate={handleChangeFilter}
+            handleBlurDate={handleChangeFilter}
             from={filters[DATEPICKER_FROM]}
             to={filters[DATEPICKER_TO]}
             customClass={"justify-start"}
             noValidateToCurrent={true}
-            arrowForDate={filters[DATEPICKER_FROM] === filters[DATEPICKER_TO]}
+            hadBothMonthAndDate={true}
+            arrowForDate={true}
           />
           <Button
             className="btn-primary font-input px-3 py-[10px] rounded-lg"
