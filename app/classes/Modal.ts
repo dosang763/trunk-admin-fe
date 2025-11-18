@@ -582,6 +582,7 @@ class Modal implements IModal {
           container,
           propsState: this._propsState as {
             contentId: number;
+            title: string;
           },
         });
       }
