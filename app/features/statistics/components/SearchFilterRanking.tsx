@@ -1,6 +1,5 @@
 import { Button } from "@/app/components/bases/Button";
 import SelectBox, { TOption } from "@/app/components/bases/SelectBox";
-import DatePicker from "@/app/components/commons/DatePicker";
 import SearchTerm from "@/app/components/commons/SearchTerm";
 import { useAppSelector } from "@/app/hooks/common";
 import { COMICS_TYPE, DAY, SEARCH_TYPE, SERIES } from "@/app/utils/enum";
@@ -12,6 +11,7 @@ import { comicsType, dayOptions, seriesOption } from "../helper";
 import statisticsAPI from "../statisticsAPI";
 import { IContentStatsRankingDataRequest } from "../types";
 import useStatistics from "../useStatistics";
+import DatePicker2 from "@/app/components/commons/DatePicker2";
 
 const SearchFilterRanking = () => {
   const {
@@ -36,10 +36,27 @@ const SearchFilterRanking = () => {
     getLanguage();
   }, [getLanguage]);
 
-  const fetchUserList = useCallback(async () => {
+  const fetchUserList = useCallback(async (searchText: string) => {
+    const keyword = searchText.trim();
+    if (!keyword) {
+      return {
+        total: 0,
+        data: [],
+      };
+    }
     try {
+      const searchParams =
+        filter.searchBy === "title"
+          ? { title: keyword }
+          : { author: keyword };
       const params = removeEmptyElementFromObj({
-        author: filter.search,
+        startDate: filter.fromDate,
+        endDate: filter.toDate,
+        type: filter.type,
+        series: filter.series,
+        genre: filter.genre.id,
+        day: filter.day,
+        ...searchParams,
       });
       const res = await statisticsAPI.fetchContentRankingStats(params);
       return {
@@ -48,6 +65,8 @@ const SearchFilterRanking = () => {
           switch (filter.searchBy) {
             case "author":
               return item.author || null;
+            case "title":
+              return item.title || null;
             default:
               return null;
           }
@@ -103,13 +122,19 @@ const SearchFilterRanking = () => {
 
   const handleSearch = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
+      const searchParam =
+        filter.search && filter.search.trim()
+          ? filter.searchBy === "title"
+            ? { title: filter.search }
+            : { author: filter.search }
+          : {};
       const searchParams = removeEmptyElementFromObj({
         startDate: filter.fromDate,
         endDate: filter.toDate,
         type: filter.type,
         series: filter.series,
-        author: filter.search,
-        genre: filter.genre.name,
+        ...searchParam,
+        genre: filter.genre.id,
         day: filter.day,
         ...params,
       });
@@ -127,11 +152,11 @@ const SearchFilterRanking = () => {
     <div className="flex flex-col items-start gap-5">
       <div className="flex items-center">
         <div>Select Month</div>
-        <DatePicker
+        <DatePicker2
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate as any}
-          handleBlurDate={handleChangeDate as any}
+          handleChangeDate={handleChangeDate}
+          handleBlurDate={handleChangeDate}
           from={filter.fromDate}
           to={filter.toDate}
           customClass={"justify-start"}

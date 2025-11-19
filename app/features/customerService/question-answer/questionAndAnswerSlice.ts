@@ -12,7 +12,6 @@ import { TErrorResponse } from "@/app/shared/types/type";
 import { AxiosError } from "axios";
 import { SettingGroup } from "@/app/utils/enum";
 import adminSettingAPI from "../../configuration/adminSettingAPI";
-import { AssignedAdmin } from "../../qaCustomerService/qaCustomerServiceAPI";
 
 export type TStatusQA =
   | "pending"
@@ -78,6 +77,11 @@ export type TDataListQuestion = {
   AdminResponseTime: string | null;
   responseTimeUserRead: string | null;
   assignedAdmin: AssignedAdmin | null;
+};
+export type AssignedAdmin = {
+  id: number;
+  username: string;
+  email: string;
 };
 
 export type TListQuestion = {
