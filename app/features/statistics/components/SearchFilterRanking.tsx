@@ -94,7 +94,11 @@ const SearchFilterRanking = () => {
       if (isArrow) {
         handleSearch({
           startDate: data.from,
-          endDate: data.to,
+          endDate: data.from,
+        });
+        updateRankingFilter({
+          fromDate: data.from,
+          toDate: data.from,
         });
       }
     },

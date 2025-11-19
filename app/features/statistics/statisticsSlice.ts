@@ -95,7 +95,7 @@ const initialState: TRankingStatsState = {
     language: "all",
   },
   rankingStatsFilter: {
-    fromDate: dayjs().startOf("month").format("YYYY-MM-DD"),
+    fromDate: dayjs().format("YYYY-MM-DD"),
     toDate: dayjs().format("YYYY-MM-DD"),
     language: -1,
     type: undefined,
