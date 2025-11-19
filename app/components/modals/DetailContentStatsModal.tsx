@@ -1,11 +1,9 @@
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
 import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
-import DatePicker2 from "../commons/DatePicker2";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import statisticsAPI from "@/app/features/statistics/statisticsAPI";
-import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "@/app/constants/constant";
-import dayjs from "dayjs";
+import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
 import DatePicker from "../commons/DatePicker";
 import moment from "moment";
 
@@ -84,9 +82,9 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
   const convertKeyToChange = useCallback((key: string) => {
     switch (key) {
       case DATEPICKER_FROM:
-        return START_DATE;
+        return DATEPICKER_FROM;
       case DATEPICKER_TO:
-        return END_DATE;
+        return DATEPICKER_TO;
       default:
         return key;
     }
@@ -94,13 +92,14 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
 
   const handleChangeFilter = useCallback(
     (value: string, keyToChange: string, isArrow?: boolean) => {
+      // Map DatePicker keys to ranking filter keys
       const key = convertKeyToChange(keyToChange);
-      setFilters({
-        ...filters,
+      setFilters((prev) => ({
+        ...prev,
         [key]: value,
-      });
+      }));
     },
-    [filters]
+    [setFilters]
   );
 
   const handleSearch = useCallback(
