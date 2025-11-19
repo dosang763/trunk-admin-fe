@@ -43,14 +43,9 @@ const useStatistics = () => {
   );
   const updateRankingFilter = useCallback(
     (fieldData: Partial<IRankingStatsFilter>) => {
-      dispatch(
-        statisticsActions.setRankingStatsFilter({
-          ...rankingStatsFilter,
-          ...fieldData,
-        })
-      );
+      dispatch(statisticsActions.setRankingStatsFilter(fieldData));
     },
-    [dispatch, rankingStatsFilter]
+    [dispatch]
   );
   const updateUserDailyFilter = useCallback(
     (fieldData: Partial<IUserStatsDailyFilter>) => {
@@ -107,11 +102,18 @@ const useStatistics = () => {
 
   const fetchContentStatRankingList = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
+      const searchParams =
+        rankingStatsFilter.search && rankingStatsFilter.search.trim()
+          ? rankingStatsFilter.searchBy === "title"
+            ? { title: rankingStatsFilter.search }
+            : { author: rankingStatsFilter.search }
+          : {};
+
       dispatch(
         statisticsAsyncActions.fetchContentRankingStats({
-          startDate: formatDate(rankingStatsFilter.fromDate, "YYYY-MM-DD"),
-          endDate: formatDate(rankingStatsFilter.toDate, "YYYY-MM-DD"),
-          author: rankingStatsFilter.search,
+          startDate: formatDate(rankingStatsFilter.startDate, "YYYY-MM-DD"),
+          endDate: formatDate(rankingStatsFilter.endDate, "YYYY-MM-DD"),
+          ...searchParams,
           ...params,
         })
       );

@@ -11,14 +11,11 @@ import { comicsType, dayOptions, seriesOption } from "../helper";
 import statisticsAPI from "../statisticsAPI";
 import { IContentStatsRankingDataRequest } from "../types";
 import useStatistics from "../useStatistics";
-import DatePicker2 from "@/app/components/commons/DatePicker2";
+import DatePicker from "@/app/components/commons/DatePicker";
+import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "@/app/constants/constant";
 
 const SearchFilterRanking = () => {
-  const {
-    rankingStatsFilter: filter,
-    updateRankingFilter,
-    fetchContentStatRankingList,
-  } = useStatistics();
+  const { rankingStatsFilter, updateRankingFilter, fetchContentStatRankingList } = useStatistics();
   const { getLanguage } = useLanguage();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
   const { genres, fetchGenreList } = useGenre();
@@ -36,27 +33,47 @@ const SearchFilterRanking = () => {
     getLanguage();
   }, [getLanguage]);
 
-  const fetchUserList = useCallback(async () => {
-    try {
-      const params = removeEmptyElementFromObj({
-        author: filter.search,
-      });
-      const res = await statisticsAPI.fetchContentRankingStats(params);
-      return {
-        total: Number(res.data.data.total),
-        data: res.data.data.data.map((item) => {
-          switch (filter.searchBy) {
-            case "author":
-              return item.author || null;
-            default:
-              return null;
-          }
-        }),
-      };
-    } catch {
-      return null;
-    }
-  }, [filter]);
+  const fetchUserList = useCallback(
+    async (searchText: string) => {
+      const keyword = searchText.trim();
+      if (!keyword) {
+        return {
+          total: 0,
+          data: [],
+        };
+      }
+      try {
+        const searchParams =
+          rankingStatsFilter.searchBy === "title" ? { title: keyword } : { author: keyword };
+        const params = removeEmptyElementFromObj({
+          startDate: rankingStatsFilter.startDate,
+          endDate: rankingStatsFilter.endDate,
+          type: rankingStatsFilter.type,
+          series: rankingStatsFilter.series,
+          genre: rankingStatsFilter.genre.id,
+          day: rankingStatsFilter.day,
+          ...searchParams,
+        });
+        const res = await statisticsAPI.fetchContentRankingStats(params);
+        return {
+          total: Number(res.data.data.total),
+          data: res.data.data.data.map((item) => {
+            switch (rankingStatsFilter.searchBy) {
+              case "author":
+                return item.author || null;
+              case "title":
+                return item.title || null;
+              default:
+                return null;
+            }
+          }),
+        };
+      } catch {
+        return null;
+      }
+    },
+    [rankingStatsFilter]
+  );
 
   // const handleBlurInput = useCallback(
   //   (value: string | number, keyToChange: keyof IRankingStatsFilter) => {
@@ -73,9 +90,9 @@ const SearchFilterRanking = () => {
   //     }
   //     if (
   //       (keyToChange === "fromDate" &&
-  //         (!filter.toDate || moment(datePicked).valueOf() > moment(filter.toDate).valueOf())) ||
+  //         (!rankingStatsFilter.toDate || moment(datePicked).valueOf() > moment(rankingStatsFilter.toDate).valueOf())) ||
   //       (keyToChange === "toDate" &&
-  //         moment(datePicked).valueOf() < moment(filter.fromDate).valueOf())
+  //         moment(datePicked).valueOf() < moment(rankingStatsFilter.fromDate).valueOf())
   //     )
   //       updateRankingFilter({
   //         fromDate: String(datePicked),
@@ -85,68 +102,82 @@ const SearchFilterRanking = () => {
   //   [filter]
   // );
 
-  const handleChangeDate = useCallback(
-    (data: { from?: string; to?: string }, isArrow?: boolean) => {
-      updateRankingFilter({
-        fromDate: data.from,
-        toDate: data.to,
-      });
-      if (isArrow) {
-        handleSearch({
-          startDate: data.from,
-          endDate: data.from,
-        });
-        updateRankingFilter({
-          fromDate: data.from,
-          toDate: data.from,
-        });
-      }
-    },
-    [updateRankingFilter]
-  );
-
   const handleSearch = useCallback(
     (params?: Partial<IContentStatsRankingDataRequest>) => {
+      const searchParam =
+        rankingStatsFilter.search && rankingStatsFilter.search.trim()
+          ? rankingStatsFilter.searchBy === "title"
+            ? { title: rankingStatsFilter.search }
+            : { author: rankingStatsFilter.search }
+          : {};
       const searchParams = removeEmptyElementFromObj({
-        startDate: filter.fromDate,
-        endDate: filter.toDate,
-        type: filter.type,
-        series: filter.series,
-        author: filter.search,
-        genre: filter.genre.name,
-        day: filter.day,
+        startDate: rankingStatsFilter.startDate,
+        endDate: rankingStatsFilter.endDate,
+        type: rankingStatsFilter.type,
+        series: rankingStatsFilter.series,
+        ...searchParam,
+        genre: rankingStatsFilter.genre.id,
+        day: rankingStatsFilter.day,
         ...params,
       });
 
       fetchContentStatRankingList(searchParams);
     },
-    [fetchContentStatRankingList, filter]
+    [fetchContentStatRankingList, rankingStatsFilter]
+  );
+
+  const convertKeyToChange = useCallback((key: string) => {
+    switch (key) {
+      case DATEPICKER_FROM:
+        return START_DATE;
+      case DATEPICKER_TO:
+        return END_DATE;
+      default:
+        return key;
+    }
+  }, []);
+
+  const handleChangeFilter = useCallback(
+    (value: string, keyToChange: string, isArrow?: boolean) => {
+      // Map DatePicker keys to ranking filter keys
+      const key = convertKeyToChange(keyToChange);
+      updateRankingFilter({
+        [key]: value,
+      });
+    },
+    [updateRankingFilter]
   );
 
   useEffect(() => {
     fetchGenreList();
   }, [fetchGenreList]);
 
+  useEffect(() => {
+    handleSearch();
+  }, [rankingStatsFilter.startDate, rankingStatsFilter.endDate]);
+
   return (
     <div className="flex flex-col items-start gap-5">
       <div className="flex items-center">
         <div>Select Month</div>
-        <DatePicker2
+
+        <DatePicker
           hasFromTo={true}
           hasArrow={true}
-          handleChangeDate={handleChangeDate}
-          handleBlurDate={handleChangeDate}
-          from={filter.fromDate}
-          to={filter.toDate}
+          handleChangeDate={handleChangeFilter as any}
+          handleBlurDate={handleChangeFilter as any}
+          from={rankingStatsFilter.startDate}
+          to={rankingStatsFilter.endDate}
           customClass={"justify-start"}
           noValidateToCurrent={true}
-          arrowForDate={filter.fromDate === filter.toDate}
+          hadBothMonthAndDate={false}
+          arrowForDate={true}
         />
       </div>
       <div className="flex flex-row flex-wrap items-center justify-between gap-5">
         <div className="flex flex-row flex-wrap items-center gap-4">
           <SelectBox
-            defaultValue={filter.language}
+            defaultValue={rankingStatsFilter.language}
             options={[
               { label: "All", value: -1 },
               ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
@@ -156,19 +187,19 @@ const SearchFilterRanking = () => {
             placeholder="Language"
           />
           <SelectBox
-            defaultValue={filter.type}
+            defaultValue={rankingStatsFilter.type}
             options={comicsType as TOption[]}
             onChange={(value) => updateRankingFilter({ type: value as COMICS_TYPE })}
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
-            defaultValue={filter.series}
+            defaultValue={rankingStatsFilter.series}
             options={seriesOption as TOption[]}
             onChange={(value) => updateRankingFilter({ series: value as SERIES })}
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
-            defaultValue={filter.genre.id}
+            defaultValue={rankingStatsFilter.genre.id}
             options={genreOptions as TOption[]}
             onChange={(value) =>
               updateRankingFilter({
@@ -181,7 +212,7 @@ const SearchFilterRanking = () => {
             customClassName="text-[14px] w-auto"
           />
           <SelectBox
-            defaultValue={filter.day}
+            defaultValue={rankingStatsFilter.day}
             options={dayOptions as TOption[]}
             onChange={(value) =>
               updateRankingFilter({
@@ -192,7 +223,7 @@ const SearchFilterRanking = () => {
             placeholder="Day"
           />
           <SelectBox
-            defaultValue={filter.searchBy}
+            defaultValue={rankingStatsFilter.searchBy}
             options={[
               { label: "Author Name", value: SEARCH_TYPE.AUTHOR },
               { label: "Title", value: SEARCH_TYPE.TITLE },
@@ -204,10 +235,10 @@ const SearchFilterRanking = () => {
         <div className="flex flex-row flex-wrap items-center gap-4">
           <SearchTerm
             handleChangeInput={(value) => updateRankingFilter({ search: value })}
-            filters={filter}
+            filters={rankingStatsFilter}
             callbackApi={fetchUserList}
-            placeHolder={filter.searchBy.toUpperCase()}
-            defaultValue={filter.search}
+            placeHolder={rankingStatsFilter.searchBy.toUpperCase()}
+            defaultValue={rankingStatsFilter.search}
           />
           <Button className="btn btn-primary btn-md" onClick={() => handleSearch()}>
             Search
