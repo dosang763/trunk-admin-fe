@@ -8,6 +8,7 @@ import { shortenString } from "@/app/utils/format";
 import { capitalizeFirstLetter } from "@/app/utils/utils";
 import Image from "next/image";
 import { TTabelName } from "./MemberDetailsComponent";
+import { formatDateByTimestamp } from "@/app/utils/formatDate";
 
 interface InquiryHistoryProps {
   handleClickView?: (key: keyof TTabelName) => void;
@@ -101,7 +102,7 @@ const InquiryHistory = ({
     },
     {
       title: "Response Date",
-      dataIndex: "responseCheckTime",
+      dataIndex: "AdminResponseTime",
       sortable: false,
       render: (text, item) => {
         return (
@@ -109,17 +110,19 @@ const InquiryHistory = ({
             className="cursor-pointer"
             onClick={() => handleClickResponseDate?.(Number(item?.id))}
           >
-            {text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}
+            {text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}
           </div>
         );
       },
     },
     {
       title: "Confirmation Date",
-      dataIndex: "closedAt",
+      dataIndex: "responseTimeUserRead",
       sortable: false,
       render: (text) => {
-        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+        return (
+          <>{text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}</>
+        );
       },
     },
   ];
