@@ -235,7 +235,7 @@ const ModalSelectImageSynthenticData: React.FC<NewCharacterModalProps> = ({
           )}
         </div>
 
-        <div className="h-[calc(100vh-300px)] overflow-auto mt-10 w-full" ref={containerRef}>
+        <div className="h-[calc(100vh-400px)] overflow-auto mt-10 w-full" ref={containerRef}>
           {loading ? (
             <div className="absolute top-0 left-0 bottom-0 right-0 flex items-center justify-center">
               <LoadingIcon className="!w-[42px] !h-[42px] fill-icon-dark animate-spin" />

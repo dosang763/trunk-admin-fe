@@ -55,7 +55,7 @@ const SelectCutModal: React.FC<ASelectCutModalProps> = ({
       onClose={handleCancel}
       className="min-w-[1100px] h-[100vh] max-h-[900px]"
     >
-      <div className="h-[calc(100vh-300px)] overflow-y-auto overflow-x-hidden">
+      <div className="h-[calc(100vh-400px)] overflow-y-auto overflow-x-hidden">
         {listGenerated.length > 0 ? (
           listGenerated
             .filter((item) => item.collectionImages && item.collectionImages.length > 0)
