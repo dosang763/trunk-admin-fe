@@ -12,6 +12,7 @@ import { TErrorResponse } from "@/app/shared/types/type";
 import { AxiosError } from "axios";
 import { SettingGroup } from "@/app/utils/enum";
 import adminSettingAPI from "../../configuration/adminSettingAPI";
+import { AssignedAdmin } from "../../qaCustomerService/qaCustomerServiceAPI";
 
 export type TStatusQA =
   | "pending"
@@ -76,6 +77,7 @@ export type TDataListQuestion = {
   isRead: string;
   AdminResponseTime: string | null;
   responseTimeUserRead: string | null;
+  assignedAdmin: AssignedAdmin | null;
 };
 
 export type TListQuestion = {
@@ -172,6 +174,7 @@ const initialState: TQuestionAndAnswerState = {
     isRead: "",
     AdminResponseTime: null,
     responseTimeUserRead: null,
+    assignedAdmin: null,
   },
   bodyDetail: [
     {
@@ -314,6 +317,7 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
     isRead: "",
     AdminResponseTime: null,
     responseTimeUserRead: null,
+    assignedAdmin: null,
   };
 };
 

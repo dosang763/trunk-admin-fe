@@ -59,7 +59,7 @@ import userMemberSanctions from "../features/memberSanctions/userMemberSanctions
 import { IPaymentData } from "../features/Transaction/types";
 import useTransaction from "../features/Transaction/useTransaction";
 import { SEARCH_BY } from "../utils/enum";
-import { formatDate } from "../utils/formatDate";
+import { formatDate, formatDateByTimestamp } from "../utils/formatDate";
 import AppTextWithTooltip from "./bases/AppTextWithTooltip";
 import { TABLENAME, TTabelName } from "./pages/user-management/MemberDetailsComponent";
 import { getNameByCodeLanguage } from "../constants/constant";
@@ -804,31 +804,21 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "Handler",
-      dataIndex: "handler",
-      sortable: false,
-      render: (text) => {
-        if (!text) return "-";
-        return <>{text}</>;
-      },
-    },
-    {
-      title: "Response Date",
-      dataIndex: "responseDate",
+      dataIndex: "assignedAdmin",
       sortable: false,
       render: (text, item) => {
-        return (
-          <div className="cursor-pointer" onClick={() => handleClickResponseDate(Number(item?.id))}>
-            {text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}
-          </div>
-        );
+        if (!text) return "-";
+        return <>{item?.assignedAdmin?.username}</>;
       },
     },
     {
       title: "Confirmation Date",
-      dataIndex: "confirmDate",
+      dataIndex: "responseTimeUserRead",
       sortable: false,
       render: (text) => {
-        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+        return (
+          <>{text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}</>
+        );
       },
     },
   ];
