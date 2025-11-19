@@ -19,7 +19,7 @@ export interface IDetailContentStatsModalProps {
 
 const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsModalProps) => {
   const [filters, setFilters] = useState({
-    [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
+    [DATEPICKER_FROM]: moment().format("YYYY-MM-DD"),
     [DATEPICKER_TO]: moment().format("YYYY-MM-DD"),
   });
 
@@ -162,7 +162,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
             to={filters[DATEPICKER_TO]}
             customClass={"justify-start"}
             noValidateToCurrent={true}
-            hadBothMonthAndDate={true}
+            hadBothMonthAndDate={false}
             arrowForDate={true}
           />
           <Button
