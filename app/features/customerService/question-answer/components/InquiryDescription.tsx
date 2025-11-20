@@ -16,14 +16,14 @@ const InquiryDescription = () => {
       // Try multiple download methods for better compatibility
       const arrSplitUrl = imageUrl.split("/");
       const fileName = arrSplitUrl[arrSplitUrl.length - 1] || "attachment";
-      
+
       // Method 1: Try fetch + saveAs first
       try {
         const response = await fetch(imageUrl, {
           mode: "cors",
-          credentials: "omit"
+          credentials: "omit",
         });
-        
+
         if (response.ok) {
           const blob = await response.blob();
           saveAs(blob, fileName);
@@ -32,23 +32,22 @@ const InquiryDescription = () => {
       } catch {
         // Fallback to direct link method
       }
-      
+
       // Method 2: Direct link download (fallback)
       const link = document.createElement("a");
       link.href = imageUrl;
       link.download = fileName;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      
+
       // Add to DOM temporarily
       document.body.appendChild(link);
       link.click();
-      
+
       // Clean up
       setTimeout(() => {
         document.body.removeChild(link);
       }, 100);
-      
     } catch {
       // Final fallback: open in new tab
       window.open(imageUrl, "_blank", "noopener,noreferrer");
@@ -57,7 +56,7 @@ const InquiryDescription = () => {
 
   const isImageFile = useCallback((url: string) => {
     const imageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".svg"];
-    return imageExtensions.some(ext => url.toLowerCase().includes(ext));
+    return imageExtensions.some((ext) => url.toLowerCase().includes(ext));
   }, []);
 
   return (
@@ -116,7 +115,7 @@ const InquiryDescription = () => {
             Title
           </div>
           <div className="px-3 py-5 border border-solid border-[#1717171a] text-center flex-1">
-            {questionAndAnswerDetail.title}
+            {questionAndAnswerDetail.subject}
           </div>
         </div>
         <div className="flex">
@@ -154,7 +153,7 @@ const InquiryDescription = () => {
                         />
                       </div>
                     ) : (
-                      <div 
+                      <div
                         className="w-[150px] h-[150px] border border-gray-200 rounded-lg flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer"
                         onClick={() => handleDownload(fileUrl)}
                         title="Click to download"
