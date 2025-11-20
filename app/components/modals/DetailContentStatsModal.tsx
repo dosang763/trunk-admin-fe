@@ -6,6 +6,8 @@ import statisticsAPI from "@/app/features/statistics/statisticsAPI";
 import { DATEPICKER_FROM, DATEPICKER_TO } from "@/app/constants/constant";
 import DatePicker from "../commons/DatePicker";
 import moment from "moment";
+import { IEpisodeDetailAnalyticRow } from "@/app/features/statistics/types";
+import { formatSmartNumber } from "@/app/utils/FormatNumber";
 
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
@@ -21,12 +23,12 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
     [DATEPICKER_TO]: moment().format("YYYY-MM-DD"),
   });
 
-  const [rows, setRows] = useState<any[]>([]);
+  const [rows, setRows] = useState<IEpisodeDetailAnalyticRow[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [contentTitle, setContentTitle] = useState<string>(propsState.title || "");
   const didInitialFetch = useRef<boolean>(false);
 
-  const STATS_COLUMNS: CustomTableColumnDef<any>[] = useMemo(
+  const STATS_COLUMNS: CustomTableColumnDef<IEpisodeDetailAnalyticRow>[] = useMemo(
     () => [
       { field: "episodeId", headerName: "Episode", bodyAlign: "right" },
       {
@@ -46,9 +48,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Free/Paid",
         bodyAlign: "right",
         classNameCell: "w-[100px]",
-        render: (rowItem) => (
-          <>{rowItem?.paymentType ? (rowItem.paymentType === "paid" ? "Paid" : "Free") : ""}</>
-        ),
+        render: (rowItem) => <div className="capitalize">{rowItem?.paymentType}</div>,
       },
       {
         field: "episodeViews",
@@ -67,13 +67,14 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Episodes Read (Free+Paid)",
         bodyAlign: "right",
         classNameCell: "w-[160px]",
+        render: (rowItem) => <>{rowItem?.episodeViews + rowItem?.uniqueViewers}</>,
       },
       {
         field: "averageReadTime",
         headerName: "Reading Rentention Rate",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
-        render: (rowItem) => <>{rowItem?.averageReadTime} %</>,
+        render: (rowItem) => <>{formatSmartNumber(rowItem?.averageReadTime)} %</>,
       },
     ],
     []
@@ -113,10 +114,21 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
           startDate: filters[DATEPICKER_FROM],
           endDate: filters[DATEPICKER_TO],
         });
-        const data = (res as any)?.data?.data;
-        setContentTitle(data?.title ?? data?.contentTitle ?? propsState.title ?? "");
-        const list = (data?.data ?? data?.episodes ?? []) as any[];
-        setRows(list);
+        const data = res?.data?.data;
+        const resolvedTitle = data?.title ?? data?.contentTitle ?? propsState.title ?? "";
+        setContentTitle(resolvedTitle);
+        const list = (data?.episodes || []) as IEpisodeDetailAnalyticRow[];
+        const computed = list.map((item, index) => {
+          const currentTotal = (item?.episodeViews || 0) + (item?.uniqueViewers || 0);
+          const prev = index > 0 ? list[index - 1] : undefined;
+          const prevTotal = (prev?.episodeViews || 0) + (prev?.uniqueViewers || 0);
+          const retention = prevTotal > 0 ? (currentTotal / prevTotal) * 100 : 0;
+          return {
+            ...item,
+            averageReadTime: retention,
+          } as IEpisodeDetailAnalyticRow;
+        });
+        setRows(computed);
       } catch (err) {
         setRows([]);
       } finally {
@@ -172,7 +184,11 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
           </Button>
         </div>
         <div className="col-span-1 mt-6 text-base w-full">
-          <CustomTable columns={STATS_COLUMNS} rows={rows} loading={loading} />
+          <CustomTable
+            columns={STATS_COLUMNS}
+            rows={rows.map((item) => ({ ...item, id: item.episodeId }))}
+            loading={loading}
+          />
         </div>
       </div>
     </Modal>

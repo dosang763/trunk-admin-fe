@@ -241,22 +241,20 @@ export type IEpisodeDetailAnalyticsRequest = {
 };
 
 export interface IEpisodeDetailAnalyticRow {
-  episodeId?: number;
-  episodeNumber?: number;
-  id?: number;
-  episodeTitle?: string;
-  title?: string;
-  author?: string;
-  paidFree?: string; // "Free" | "Paid"
-  isPaid?: boolean;
-  freeEpisodeRead?: number;
-  freeReads?: number;
-  paidEpisodeRead?: number;
-  paidReads?: number;
-  totalEpisodeRead?: number;
-  totalReads?: number;
-  readingRetentionRate?: number; // percentage
-  retentionRate?: number;
+  contentId: number;
+  contentTitle: string;
+  episodeId: number;
+  episodeTitle: string;
+  author: string;
+  paymentType: "free" | "paid" | string;
+  noneUserViewing: boolean;
+  episodeViews: number;
+  uniqueViewers: number;
+  totalReadTime: number;
+  averageReadTime: number; // percentage
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+  daysInPeriod: number;
 }
 
 export interface IEpisodeDetailAnalyticsData {
