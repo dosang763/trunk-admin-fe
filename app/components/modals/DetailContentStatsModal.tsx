@@ -55,19 +55,21 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Episodes Read (Free)",
         bodyAlign: "right",
         classNameCell: "w-[130px]",
+        render: (rowItem) => <>{rowItem?.paymentType === "free" ? rowItem?.episodeViews : "0"}</>,
       },
       {
         field: "uniqueViewers",
         headerName: "Episodes Read (Paid)",
         bodyAlign: "right",
         classNameCell: "w-[130px]",
+        render: (rowItem) => <>{rowItem?.paymentType === "paid" ? rowItem?.episodeViews : "0"}</>,
       },
       {
         field: "totalReadTime",
         headerName: "Episodes Read (Free+Paid)",
         bodyAlign: "right",
         classNameCell: "w-[160px]",
-        render: (rowItem) => <>{rowItem?.episodeViews + rowItem?.uniqueViewers}</>,
+        render: (rowItem) => <>{rowItem?.episodeViews}</>,
       },
       {
         field: "averageReadTime",
