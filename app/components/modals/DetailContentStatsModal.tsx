@@ -73,7 +73,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
       },
       {
         field: "averageReadTime",
-        headerName: "Reading Rentention Rate",
+        headerName: "Reading Retention Rate",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
         render: (rowItem) => <>{formatSmartNumber(rowItem?.averageReadTime)} %</>,
