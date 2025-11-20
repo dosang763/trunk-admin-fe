@@ -266,7 +266,7 @@ const QuestionAndAnswer = () => {
               className="btn btn-primary btn-md"
               onClick={() =>
                 router.push(
-                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`
+                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.user?.id}`
                 )
               }
             >
