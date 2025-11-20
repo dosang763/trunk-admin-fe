@@ -3,17 +3,16 @@ import { Button } from "../../bases/Button";
 import Tooltip from "../../bases/Tooltip";
 import Table, { IColumn } from "../../commons/Table";
 
-import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
-import { shortenString } from "@/app/utils/format";
-import { capitalizeFirstLetter } from "@/app/utils/utils";
-import Image from "next/image";
-import { TTabelName } from "./MemberDetailsComponent";
-import { formatDateByTimestamp } from "@/app/utils/formatDate";
-import { useCallback } from "react";
 import {
   TResQuestion,
   TStatusQA,
 } from "@/app/features/customerService/question-answer/questionAndAnswerSlice";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
+import { shortenString } from "@/app/utils/format";
+import { formatDateByTimestamp } from "@/app/utils/formatDate";
+import Image from "next/image";
+import { useCallback } from "react";
+import { TTabelName } from "./MemberDetailsComponent";
 
 interface InquiryHistoryProps {
   handleClickView?: (key: keyof TTabelName) => void;

@@ -53,6 +53,8 @@ import useContentHistory from "../features/content-history/useContentHistory";
 import {
   TDataListQuestion,
   TQuestionAndAnswerFilters,
+  TResQuestion,
+  TStatusQA,
 } from "../features/customerService/question-answer/questionAndAnswerSlice";
 import { IMemberSanctionsItem } from "../features/memberSanctions/memberSanctionsAPI";
 import userMemberSanctions from "../features/memberSanctions/userMemberSanctions";
@@ -297,6 +299,38 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     getLanguage();
   }, []);
 
+  const renderStatus = useCallback((res: TResQuestion[] | undefined): TStatusQA => {
+    if (!res || !res.length) return "unanswered";
+    // const arrStatus = res.map((item) => item.status);
+    // const status = arrStatus.sort((a, b) => priorityOrder.indexOf(a) - priorityOrder.indexOf(b))[0];
+    // return status;
+    // Use the latest response's status by createdAt
+    const latest = [...res].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    )[res.length - 1];
+    return latest.status;
+  }, []);
+
+  const renderColorStatus = useCallback((res: TResQuestion[] | undefined) => {
+    const status = renderStatus(res);
+    switch (status) {
+      case "unanswered":
+        return "#000";
+      case "pending":
+        return "#F361DC";
+      case "processing":
+        return "#FFBB00";
+      case "complete":
+        return "#FF0000";
+      case "complete_add":
+        return "#0054FF";
+      case "automatedReply":
+        return "#0054FF";
+      default:
+        break;
+    }
+  }, []);
+
   const handleClickResponseDate = useCallback(
     (qaId: number) => {
       dispatch(
@@ -321,93 +355,6 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     [dispatch]
   );
-
-  // const columnNFTHistory: IColumn<INftHistory>[] = [
-  //   {
-  //     title: "Date",
-  //     dataIndex: "latestPossessionAt",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return moment(String(text)).format("YYYY-MM-DD HH:mm:ss");
-  //     },
-  //   },
-  //   {
-  //     title: "Type of NFT",
-  //     dataIndex: "typeOfNft",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{capitalizeFirstLetter(text as string)}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Img",
-  //     dataIndex: "thumbnailUrl",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return (
-  //         <div className="!my-[-19px] flex items-center justify-center">
-  //           <Image src={String(text)} alt={String(text)} height={42} width={42} />
-  //         </div>
-  //       );
-  //     },
-  //   },
-  //   {
-  //     title: "#NFT",
-  //     dataIndex: "nftId",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Type(lv)",
-  //     dataIndex: "type",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Memory",
-  //     dataIndex: "memory",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Focus",
-  //     dataIndex: "focus",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Endurance",
-  //     dataIndex: "endurance",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Luck",
-  //     dataIndex: "luck",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  //   {
-  //     title: "Bonus",
-  //     dataIndex: "bonus",
-  //     render: (text) => {
-  //       if (!text) return "-";
-  //       return <>{text}</>;
-  //     },
-  //   },
-  // ];
 
   const columnNFTTransOrSalesHistory: IColumn<INftTransOrSalesHistory>[] = [
     {
@@ -748,12 +695,12 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "Title",
-      dataIndex: "title",
+      dataIndex: "subject",
       sortable: false,
       render: (text, item) => {
         if (!text) return "-";
         return (
-          <Tooltip message={text as string} position="left" className="min-w-[240px]">
+          <Tooltip message={text as string} position="left" className="w-[240px]">
             <div
               className="cursor-pointer"
               onClick={() => {
@@ -772,20 +719,20 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
     },
     {
       title: "File Upload",
-      dataIndex: "files",
+      dataIndex: "attachments",
       sortable: false,
       render: (_, item) => {
-        if (item?.files?.length === 0) return "-";
+        if (!item || !item?.attachments) return "-";
         return (
           <div className="!my-[-19px] flex items-center justify-start gap-[1px]">
-            {item?.files?.map((item: any, index: any) => (
+            {item.attachments.map((item: any, index: any) => (
               <Image
                 key={index}
                 src={String(item)}
                 alt={String(item)}
                 height={42}
                 width={42}
-                onClick={() => handleClickPopupPreviewImage && handleClickPopupPreviewImage(item)}
+                onClick={() => handleClickPopupPreviewImage?.(item)}
                 className="cursor-pointer mr-2"
               />
             ))}
@@ -797,9 +744,21 @@ const TableDetailsComponent = ({ tableName, id, email }: Props) => {
       title: "Status",
       dataIndex: "status",
       sortable: false,
-      render: (text) => {
-        if (!text) return "-";
-        return <>{capitalizeFirstLetter(String(text))}</>;
+      render: (_, item) => {
+        return (
+          <div
+            style={{
+              color: renderColorStatus(item?.responses),
+            }}
+            className="capitalize"
+          >
+            {renderStatus(item?.responses) === "complete_add"
+              ? "Complete (Add)"
+              : renderStatus(item?.responses) === "automatedReply"
+              ? "Automated Reply"
+              : renderStatus(item?.responses)}
+          </div>
+        );
       },
     },
     {
