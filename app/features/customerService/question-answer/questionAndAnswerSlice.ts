@@ -65,13 +65,13 @@ export type TResQuestion = {
 export type TDataListQuestion = {
   id: number;
   userId: number;
-  title: string;
+  subject: string;
   description: string;
   files: string[] | null;
   createdAt: string;
   updatedAt: string;
   user: IFromOrToUser;
-  res: TResQuestion[];
+  responses: TResQuestion[];
   responseCheckTime: string | null;
   isRead: string;
   AdminResponseTime: string | null;
@@ -162,7 +162,7 @@ const initialState: TQuestionAndAnswerState = {
   questionAndAnswerDetail: {
     id: -1,
     userId: -1,
-    title: "",
+    subject: "",
     description: "",
     files: [],
     createdAt: "",
@@ -173,7 +173,7 @@ const initialState: TQuestionAndAnswerState = {
       socialId: "",
       signUpMethod: "",
     },
-    res: [],
+    responses: [],
     responseCheckTime: null,
     isRead: "",
     AdminResponseTime: null,
@@ -305,7 +305,7 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
   state.questionAndAnswerDetail = {
     id: -1,
     userId: -1,
-    title: "",
+    subject: "",
     description: "",
     files: [],
     createdAt: "",
@@ -316,7 +316,7 @@ const _resetQuestionAnswerDetail: CaseReducer<TQuestionAndAnswerState> = (state)
       socialId: "",
       signUpMethod: "",
     },
-    res: [],
+    responses: [],
     responseCheckTime: null,
     isRead: "",
     AdminResponseTime: null,
@@ -377,12 +377,12 @@ const adminQuestionAndAnswerSlice = createSlice({
       state.loading = false;
     });
     builder.addCase(fetchQuestionAndAnswerDetail.fulfilled, (state, action) => {
-      const { res } = action.payload.data;
+      const { responses } = action.payload.data;
       const mainUpdatedAt = action.payload.data.updatedAt;
 
       state.questionAndAnswerDetail = action.payload.data;
-      if (res.length) {
-        const dataBodyDetail = res.map((item) => {
+      if (responses?.length) {
+        const dataBodyDetail = responses.map((item) => {
           return {
             id: item.id,
             status: item.status,

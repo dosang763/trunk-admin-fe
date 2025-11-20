@@ -141,15 +141,15 @@ const QuestionAndAnswer = () => {
         return (
           <div
             style={{
-              color: renderColorStatus(item?.res),
+              color: renderColorStatus(item?.responses),
             }}
             className="capitalize"
           >
-            {renderStatus(item?.res) === "complete_add"
+            {renderStatus(item?.responses) === "complete_add"
               ? "Complete (Add)"
-              : renderStatus(item?.res) === "automatedReply"
+              : renderStatus(item?.responses) === "automatedReply"
               ? "Automated Reply"
-              : renderStatus(item?.res)}
+              : renderStatus(item?.responses)}
           </div>
         );
       },
@@ -167,14 +167,14 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Title",
-      dataIndex: "title",
+      dataIndex: "subject",
       sortable: false,
       customClassTd: "text-center",
       customWrapper: "flex justify-center",
       render: (text, item) => {
         return (
-          <div className="text-sky-600">
-            <AppTextWithTooltip className="cursor-pointer" text={item?.title}>
+          <div className="text-sky-600 max-w-[300px]">
+            <AppTextWithTooltip className="cursor-pointer" text={item?.subject}>
               <span
                 onClick={() => {
                   router.push(
@@ -182,7 +182,7 @@ const QuestionAndAnswer = () => {
                   );
                 }}
               >
-                {item?.title}
+                {item?.subject}
               </span>
             </AppTextWithTooltip>
           </div>
