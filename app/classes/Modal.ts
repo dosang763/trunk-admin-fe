@@ -533,6 +533,7 @@ class Modal implements IModal {
       case "popup/automated-reply": {
         return React.createElement<IAutomatedReplyModalProps>(AutomatedReplyModal, {
           container,
+          onActionHandler: this._onActionHandler,
         });
       }
       case "popup/warning-upload-image": {

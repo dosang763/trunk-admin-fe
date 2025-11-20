@@ -63,16 +63,9 @@ const SearchFilters = () => {
     },
     [filters, updateFilter]
   );
-  const handleClickToggleAutoReply = useCallback(async () => {
-    if (!isReplyAuto) {
-      await updateAutoReply({
-        enabled: !isReplyAuto,
-      });
-      fetchAutoReply();
-    } else {
-      openModal({ type: "popup/automated-reply" });
-    }
-  }, [openModal, isReplyAuto, updateAutoReply]);
+  const handleClickToggleAutoReply = useCallback(() => {
+    openModal({ type: "popup/automated-reply", onActionHandler: fetchAutoReply });
+  }, [openModal, fetchAutoReply]);
   const handleSearch = useCallback(() => {
     fetchQuestionAndAnswer({
       page: 1,
