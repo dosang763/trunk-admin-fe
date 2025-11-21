@@ -77,7 +77,11 @@ export enum PAYMENT_STATUS {
   SUCCESS = "success",
   CANCELLED = "cancelled",
   REFUNDED = "refunded",
+  PENDING = "pending",
+  FAILED = "failed",
+  ABANDONED = "abandoned",
 }
+
 export enum SEARCH_BY {
   ID = "ID",
   REF = "REF",
