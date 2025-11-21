@@ -12,6 +12,8 @@ import {
   IUserStatsHourlyDataResponse,
   IUserStatsMonthlyDataRequest,
   IUserStatsMonthlyDataResponse,
+  IEpisodeDetailAnalyticsRequest,
+  IEpisodeDetailAnalyticsResponse,
 } from "./types";
 
 const _fetchUsageStats: TRequest<IUsageStatsDataResponse, IUsageStatsDataRequest> = requestCreator<
@@ -21,6 +23,20 @@ const _fetchUsageStats: TRequest<IUsageStatsDataResponse, IUsageStatsDataRequest
   return new Promise((resolve) => {
     resolve(
       axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/content-stats`, {
+        params,
+      })
+    );
+  });
+});
+
+// Episode detail analytics
+const _fetchEpisodeDetailAnalytics: TRequest<
+  IEpisodeDetailAnalyticsResponse,
+  IEpisodeDetailAnalyticsRequest
+> = requestCreator<IEpisodeDetailAnalyticsResponse, IEpisodeDetailAnalyticsRequest>((params) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/content-ranking/episode-detail`, {
         params,
       })
     );
@@ -93,12 +109,18 @@ const fetchUserStatsMonthly = attachAbortController<
   IUserStatsMonthlyDataRequest
 >(_fetchUserStatsMonthly);
 
+const fetchEpisodeDetailAnalytics = attachAbortController<
+  IEpisodeDetailAnalyticsResponse,
+  IEpisodeDetailAnalyticsRequest
+>(_fetchEpisodeDetailAnalytics);
+
 const statisticsAPI = {
   fetchUsageStats,
   fetchContentRankingStats,
   fetchUserStatsDaily,
   fetchUserStatsHourly,
   fetchUserStatsMonthly,
+  fetchEpisodeDetailAnalytics,
 };
 
 export default statisticsAPI;
