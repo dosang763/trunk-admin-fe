@@ -85,12 +85,16 @@ export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PA
       value: "all",
     },
     {
-      label: "Cancelled",
-      value: PAYMENT_STATUS.CANCELLED,
-    },
-    {
       label: "Success",
       value: PAYMENT_STATUS.SUCCESS,
+    },
+    {
+      label: "Payment Attempt",
+      value: PAYMENT_STATUS.PENDING,
+    },
+    {
+      label: "Cancelled",
+      value: PAYMENT_STATUS.CANCELLED,
     },
     {
       label: "Refunded",

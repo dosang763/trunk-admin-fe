@@ -120,10 +120,9 @@ const PaymentTransactionTable = ({
     },
     {
       title: "Re-Purchase Date",
-      dataIndex: "purchaseDate",
+      dataIndex: "endSubscriptionPeriod",
       render(value, item) {
         if (!value) return "-";
-        // return "-";
         return (
           <>
             {item?.paymentStatus === PAYMENT_STATUS.PENDING ||
