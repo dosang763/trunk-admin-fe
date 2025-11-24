@@ -105,9 +105,15 @@ const PaymentTransactionTable = ({
     {
       title: "Payment Attempt Date",
       dataIndex: "createdAt",
-      render(value) {
+      render(value, rowItem) {
         if (!value) return "";
-        return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+        return (
+          <>
+            {rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
+              ? "-"
+              : formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}
+          </>
+        );
       },
     },
     {
@@ -119,7 +125,7 @@ const PaymentTransactionTable = ({
       },
     },
     {
-      title: "Next Billing Date",
+      title: "Re-Purchase Date",
       dataIndex: "endSubscriptionPeriod",
       render(value, item) {
         if (!value) return "-";
