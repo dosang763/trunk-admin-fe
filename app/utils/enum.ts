@@ -148,3 +148,8 @@ export enum TAB_DISPLAY_MANAGEMENT {
   ADULT = "adult",
   NON_ADULT = "non-Adult",
 }
+export enum SearchDateType {
+  PURCHASE_DATE = "purchaseDate",
+  SIGNUP_DATE = "signupDate",
+  PAYMENT_ATTEMPT_DATE = "paymentAttemptDate",
+}

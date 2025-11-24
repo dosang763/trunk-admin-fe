@@ -5,6 +5,7 @@ import {
   PRODUCT_TYPE,
   PURCHASE_TYPE,
   SEARCH_BY,
+  SearchDateType,
 } from "@/app/utils/enum";
 import { CaseReducer, createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
@@ -27,6 +28,7 @@ export interface IPaymentHistoryFilterParams {
   search: string;
   searchBy: SEARCH_BY;
   email?: string;
+  searchDateType?: SearchDateType;
 }
 
 export type TTransactionState = {
@@ -59,6 +61,7 @@ export const initialStateTransaction: TTransactionState = {
     total: 10,
     totalPage: 0,
     email: "",
+    searchDateType: SearchDateType.PURCHASE_DATE,
   },
   loading: false,
   totalAmount: undefined,
