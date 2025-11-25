@@ -125,7 +125,7 @@ const PaymentTransactionTable = ({
       },
     },
     {
-      title: "Re-Purchase Date",
+      title: "Next Billing Date",
       dataIndex: "endSubscriptionPeriod",
       render(value, item) {
         if (!value) return "-";
