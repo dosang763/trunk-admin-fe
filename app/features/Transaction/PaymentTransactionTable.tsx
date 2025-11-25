@@ -103,11 +103,59 @@ const PaymentTransactionTable = ({
       },
     },
     {
+      title: "Payment Attempt Date",
+      dataIndex: "createdAt",
+      render(value, rowItem) {
+        if (
+          !value ||
+          rowItem?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          rowItem?.paymentStatus === PAYMENT_STATUS.REFUNDED ||
+          rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
+      },
+    },
+    {
       title: "Purchase Date",
       dataIndex: "purchaseDate",
-      render(value) {
-        if (!value) return "";
+      render(value, item) {
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          item?.paymentStatus === PAYMENT_STATUS.REFUNDED
+        )
+          return "-";
         return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
+      },
+    },
+    {
+      title: "Next Billing Date",
+      dataIndex: "endSubscriptionPeriod",
+      render(value, item) {
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.PENDING ||
+          item?.paymentStatus === PAYMENT_STATUS.ABANDONED ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          item?.paymentStatus === PAYMENT_STATUS.REFUNDED
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
+      },
+    },
+    {
+      title: "Refund Date",
+      dataIndex: "refundedAt",
+      render(value, item) {
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.PENDING ||
+          item?.paymentStatus === PAYMENT_STATUS.ABANDONED ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
       },
     },
     {
@@ -142,10 +190,15 @@ const PaymentTransactionTable = ({
     {
       title: "Transaction ID",
       dataIndex: "transactionId",
+      render(value) {
+        if (!value) return "-";
+        return <span>{value as string}</span>;
+      },
     },
     {
       title: "Payment Status",
       dataIndex: "paymentStatus",
+
       render(value) {
         if (!value) return "";
         const renderStatus = (status: string) => {
@@ -156,7 +209,9 @@ const PaymentTransactionTable = ({
                 "!text-blue-500": status === PAYMENT_STATUS.REFUNDED,
               })}
             >
-              {status}
+              {status === PAYMENT_STATUS.PENDING || status === PAYMENT_STATUS.ABANDONED
+                ? "Payment Attempt"
+                : status}
             </span>
           );
         };

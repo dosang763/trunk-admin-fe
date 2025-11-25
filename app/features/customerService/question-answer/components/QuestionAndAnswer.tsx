@@ -141,15 +141,15 @@ const QuestionAndAnswer = () => {
         return (
           <div
             style={{
-              color: renderColorStatus(item?.res),
+              color: renderColorStatus(item?.responses),
             }}
             className="capitalize"
           >
-            {renderStatus(item?.res) === "complete_add"
+            {renderStatus(item?.responses) === "complete_add"
               ? "Complete (Add)"
-              : renderStatus(item?.res) === "automatedReply"
+              : renderStatus(item?.responses) === "automatedReply"
               ? "Automated Reply"
-              : renderStatus(item?.res)}
+              : renderStatus(item?.responses)}
           </div>
         );
       },
@@ -167,14 +167,14 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Title",
-      dataIndex: "title",
+      dataIndex: "subject",
       sortable: false,
       customClassTd: "text-center",
       customWrapper: "flex justify-center",
       render: (text, item) => {
         return (
-          <div className="text-sky-600">
-            <AppTextWithTooltip className="cursor-pointer" text={item?.title}>
+          <div className="text-sky-600 max-w-[300px]">
+            <AppTextWithTooltip className="cursor-pointer" text={item?.subject}>
               <span
                 onClick={() => {
                   router.push(
@@ -182,7 +182,7 @@ const QuestionAndAnswer = () => {
                   );
                 }}
               >
-                {item?.title}
+                {item?.subject}
               </span>
             </AppTextWithTooltip>
           </div>
@@ -201,7 +201,7 @@ const QuestionAndAnswer = () => {
     },
     {
       title: "Handler",
-      dataIndex: "userId",
+      dataIndex: "assignedAdmin",
       sortable: false,
       customClassTd: "text-center",
       render: (text, item) => {
@@ -210,7 +210,7 @@ const QuestionAndAnswer = () => {
           // className="cursor-pointer"
           // onClick={() => handleClickQA(Number(item?.id), item?.userId || -1, true)}
           >
-            {(item && item.res?.length > 0 && item.res[0].admin.username) || "-"}
+            {(item && item.assignedAdmin?.username) || "-"}
           </div>
         );
       },
@@ -266,7 +266,7 @@ const QuestionAndAnswer = () => {
               className="btn btn-primary btn-md"
               onClick={() =>
                 router.push(
-                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.userId}`
+                  `/user-management/member-list/member-details?email=${item?.user.email}&id=${item?.user?.id}`
                 )
               }
             >

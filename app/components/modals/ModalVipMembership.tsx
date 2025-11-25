@@ -36,8 +36,6 @@ const ModalVipMembership = ({
   const { params } = useAppSelector((state) => state.vipMembership);
   const { memberDetail } = useAppSelector((state) => state.user);
 
-  console.log(params);
-
   const [isInvalidFromDate, setIsInvalidFromDate] = useState<boolean>(false);
   const [isInvalidToDate, setIsInvalidToDate] = useState<boolean>(false);
 

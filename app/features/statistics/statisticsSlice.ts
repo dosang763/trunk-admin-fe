@@ -39,8 +39,8 @@ export interface IUsageStatsFilter {
   language: string;
 }
 export interface IRankingStatsFilter {
-  fromDate: string;
-  toDate: string;
+  startDate: string;
+  endDate: string;
   language: number;
   type: COMICS_TYPE | undefined;
   series: SERIES | undefined;
@@ -95,8 +95,8 @@ const initialState: TRankingStatsState = {
     language: "all",
   },
   rankingStatsFilter: {
-    fromDate: dayjs().startOf("month").format("YYYY-MM-DD"),
-    toDate: dayjs().format("YYYY-MM-DD"),
+    startDate: dayjs().format("YYYY-MM-DD"),
+    endDate: dayjs().format("YYYY-MM-DD"),
     language: -1,
     type: undefined,
     series: undefined,
@@ -192,9 +192,12 @@ const _setUsageStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUsage
 };
 const _setRankingStatsFilter: CaseReducer<
   TRankingStatsState,
-  PayloadAction<IRankingStatsFilter>
+  PayloadAction<Partial<IRankingStatsFilter>>
 > = (state, action) => {
-  state.rankingStatsFilter = action.payload;
+  state.rankingStatsFilter = {
+    ...state.rankingStatsFilter,
+    ...action.payload,
+  };
 };
 const _setUserStatsFilter: CaseReducer<TRankingStatsState, PayloadAction<IUserStatsDailyFilter>> = (
   state,

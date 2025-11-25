@@ -42,7 +42,7 @@ const ModalSelectImageResult: React.FC<ModalSelectImageResultProps> = ({
   return (
     <ModalUI isOpen={isOpen} onClose={handleClose} className="w-[1000px]">
       <div className="flex flex-col justify-center items-center m-auto">
-        <div className="h-[calc(100vh-300px)] overflow-auto mt-10 w-full">
+        <div className="h-[calc(100vh-400px)] overflow-auto mt-10 w-full">
           <div className="grid grid-cols-3 gap-[20px]">
             {data.map((image, index) => {
               const isSelected = selectImageId === image.id;

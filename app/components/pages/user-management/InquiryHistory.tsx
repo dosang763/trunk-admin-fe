@@ -3,10 +3,15 @@ import { Button } from "../../bases/Button";
 import Tooltip from "../../bases/Tooltip";
 import Table, { IColumn } from "../../commons/Table";
 
+import {
+  TResQuestion,
+  TStatusQA,
+} from "@/app/features/customerService/question-answer/questionAndAnswerSlice";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { shortenString } from "@/app/utils/format";
-import { capitalizeFirstLetter } from "@/app/utils/utils";
+import { formatDateByTimestamp } from "@/app/utils/formatDate";
 import Image from "next/image";
+import { useCallback } from "react";
 import { TTabelName } from "./MemberDetailsComponent";
 
 interface InquiryHistoryProps {
@@ -23,6 +28,38 @@ const InquiryHistory = ({
 }: InquiryHistoryProps) => {
   const { memberDetail } = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();
+
+  const renderStatus = useCallback((res: TResQuestion[] | undefined): TStatusQA => {
+    if (!res || !res.length) return "unanswered";
+    // const arrStatus = res.map((item) => item.status);
+    // const status = arrStatus.sort((a, b) => priorityOrder.indexOf(a) - priorityOrder.indexOf(b))[0];
+    // return status;
+    // Use the latest response's status by createdAt
+    const latest = [...res].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    )[res.length - 1];
+    return latest.status;
+  }, []);
+
+  const renderColorStatus = useCallback((res: TResQuestion[] | undefined) => {
+    const status = renderStatus(res);
+    switch (status) {
+      case "unanswered":
+        return "#000";
+      case "pending":
+        return "#F361DC";
+      case "processing":
+        return "#FFBB00";
+      case "complete":
+        return "#FF0000";
+      case "complete_add":
+        return "#0054FF";
+      case "automatedReply":
+        return "#0054FF";
+      default:
+        break;
+    }
+  }, []);
 
   const columnInquiryHistory: IColumn<any>[] = [
     {
@@ -85,9 +122,21 @@ const InquiryHistory = ({
       title: "Status",
       dataIndex: "status",
       sortable: false,
-      render: (text) => {
-        if (!text) return "-";
-        return <>{capitalizeFirstLetter(String(text))}</>;
+      render: (_, item) => {
+        return (
+          <div
+            style={{
+              color: renderColorStatus(item?.responses),
+            }}
+            className="capitalize"
+          >
+            {renderStatus(item?.responses) === "complete_add"
+              ? "Complete (Add)"
+              : renderStatus(item?.responses) === "automatedReply"
+              ? "Automated Reply"
+              : renderStatus(item?.responses)}
+          </div>
+        );
       },
     },
     {
@@ -101,7 +150,7 @@ const InquiryHistory = ({
     },
     {
       title: "Response Date",
-      dataIndex: "responseCheckTime",
+      dataIndex: "AdminResponseTime",
       sortable: false,
       render: (text, item) => {
         return (
@@ -109,17 +158,19 @@ const InquiryHistory = ({
             className="cursor-pointer"
             onClick={() => handleClickResponseDate?.(Number(item?.id))}
           >
-            {text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}
+            {text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}
           </div>
         );
       },
     },
     {
       title: "Confirmation Date",
-      dataIndex: "closedAt",
+      dataIndex: "responseTimeUserRead",
       sortable: false,
       render: (text) => {
-        return <>{text ? moment(String(text)).format("YYYY-MM-DD HH:mm:ss") : "-"}</>;
+        return (
+          <>{text ? formatDateByTimestamp(Number(text) / 1000, "YYYY-MM-DD HH:mm:ss") : "-"}</>
+        );
       },
     },
   ];

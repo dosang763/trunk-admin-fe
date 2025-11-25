@@ -63,16 +63,9 @@ const SearchFilters = () => {
     },
     [filters, updateFilter]
   );
-  const handleClickToggleAutoReply = useCallback(async () => {
-    if (!isReplyAuto) {
-      await updateAutoReply({
-        enabled: !isReplyAuto,
-      });
-      fetchAutoReply();
-    } else {
-      openModal({ type: "popup/automated-reply" });
-    }
-  }, [openModal, isReplyAuto, updateAutoReply]);
+  const handleClickToggleAutoReply = useCallback(() => {
+    openModal({ type: "popup/automated-reply", onActionHandler: fetchAutoReply });
+  }, [openModal, fetchAutoReply]);
   const handleSearch = useCallback(() => {
     fetchQuestionAndAnswer({
       page: 1,
@@ -89,13 +82,13 @@ const SearchFilters = () => {
         data: res.data.data.data.map((item) => {
           switch (filters.searchType) {
             case "title":
-              return item.title;
+              return item.subject;
             case "description":
               return item.description;
             case "id":
               return item.user.email;
             case "handler":
-              return item.res[0].admin.username;
+              return item.responses[0].admin.username;
 
             default:
               return null;

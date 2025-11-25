@@ -167,6 +167,8 @@ export interface SupportTicket {
   deletedAt: null;
   category: Category;
   assignedAdmin: AssignedAdmin | null;
+  AdminResponseTime: string;
+  responseTimeUserRead: string;
 }
 
 export interface AssignedAdmin {

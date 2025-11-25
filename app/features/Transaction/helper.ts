@@ -6,7 +6,23 @@ import {
   PRODUCT_TYPE,
   PURCHASE_TYPE,
   SEARCH_BY,
+  SearchDateType,
 } from "@/app/utils/enum";
+
+export const datePaymentOptions: (Omit<TOption, "value"> & { value: "all" | SearchDateType })[] = [
+  {
+    label: "Purchase Date",
+    value: SearchDateType.PURCHASE_DATE,
+  },
+  {
+    label: "Sign-up Date",
+    value: SearchDateType.SIGNUP_DATE,
+  },
+  {
+    label: "Payment Attempt Date",
+    value: SearchDateType.PAYMENT_ATTEMPT_DATE,
+  },
+];
 
 export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PURCHASE_TYPE })[] = [
   {
@@ -85,12 +101,16 @@ export const paymentStatusOptions: (Omit<TOption, "value"> & { value: "all" | PA
       value: "all",
     },
     {
-      label: "Cancelled",
-      value: PAYMENT_STATUS.CANCELLED,
-    },
-    {
       label: "Success",
       value: PAYMENT_STATUS.SUCCESS,
+    },
+    {
+      label: "Payment Attempt",
+      value: PAYMENT_STATUS.PENDING,
+    },
+    {
+      label: "Cancelled",
+      value: PAYMENT_STATUS.CANCELLED,
     },
     {
       label: "Refunded",

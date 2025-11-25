@@ -77,7 +77,11 @@ export enum PAYMENT_STATUS {
   SUCCESS = "success",
   CANCELLED = "cancelled",
   REFUNDED = "refunded",
+  PENDING = "pending",
+  FAILED = "failed",
+  ABANDONED = "abandoned",
 }
+
 export enum SEARCH_BY {
   ID = "ID",
   REF = "REF",
@@ -143,4 +147,9 @@ export enum EUserLoginWithSocial {
 export enum TAB_DISPLAY_MANAGEMENT {
   ADULT = "adult",
   NON_ADULT = "non-Adult",
+}
+export enum SearchDateType {
+  PURCHASE_DATE = "purchaseDate",
+  SIGNUP_DATE = "signupDate",
+  PAYMENT_ATTEMPT_DATE = "paymentAttemptDate",
 }
