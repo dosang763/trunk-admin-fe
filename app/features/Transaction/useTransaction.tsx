@@ -18,15 +18,6 @@ const useTransaction = () => {
   const transactionState = useAppSelector((state) => state.transaction);
   const { paymentHistoryFilter } = transactionState;
 
-  useEffect(() => {
-    dispatch(
-      transactionActions.setPaymentHistoryFilter({
-        ...initialStateTransaction.paymentHistoryFilter,
-        limit: paymentHistoryFilter.limit,
-      })
-    );
-  }, []);
-
   const updateFilter = useCallback(
     (fieldData: Partial<IPaymentHistoryFilterParams>) => {
       dispatch(
@@ -94,20 +85,13 @@ const useTransaction = () => {
 
   const onHandleChangePerPage = useCallback(
     (limit: number) => {
-      localStorage.setItem("paymentHistoryPageSize", limit.toString());
       updateFilter({ limit, page: 1 });
       onHandleSearch({ ...paymentHistoryFilter, limit, page: 1 });
     },
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
 
-  useEffect(() => {
-    const savedPageSize = localStorage.getItem("paymentHistoryPageSize");
-    if (savedPageSize) {
-      updateFilter({ limit: Number(savedPageSize) });
-      onHandleSearch({ ...paymentHistoryFilter, limit: Number(savedPageSize) });
-    }
-  }, []);
+  // Không rehydrate page size từ localStorage để F5 luôn về mặc định
 
   const onRemoveEmail = useCallback(() => {
     updateFilter({ search: "" });
@@ -125,11 +109,11 @@ const useTransaction = () => {
 
   useEffect(() => {
     if (email) {
-      updateFilter({ search: email as string });
-      onHandleSearch({ ...paymentHistoryFilter, search: email as string });
+      updateFilter({ ...initialStateTransaction.paymentHistoryFilter, search: email as string });
+      onHandleSearch({ ...initialStateTransaction.paymentHistoryFilter, search: email as string });
     } else {
-      onHandleSearch({ ...paymentHistoryFilter, search: "" });
-      updateFilter({ search: "" });
+      onHandleSearch({ ...initialStateTransaction.paymentHistoryFilter, search: "" });
+      updateFilter({ ...initialStateTransaction.paymentHistoryFilter, search: "" });
     }
   }, [dispatch, email]);
 
