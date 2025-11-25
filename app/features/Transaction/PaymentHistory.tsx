@@ -7,7 +7,6 @@ const PaymentHistory = () => {
   const {
     paymentHistoryFilter,
     updateFilter,
-    onHandleSearch,
     fetchQuerySearch,
     onRemoveEmail,
     loading,
@@ -16,6 +15,7 @@ const PaymentHistory = () => {
     totalAmountKrw,
     onHandleChangePage,
     onHandleChangePerPage,
+    onHandleSearchBtn,
   } = useTransaction();
 
   return (
@@ -25,7 +25,7 @@ const PaymentHistory = () => {
         <SearchFilter
           filter={paymentHistoryFilter}
           onChangeFilters={updateFilter}
-          onSearch={onHandleSearch.bind(null, paymentHistoryFilter)}
+          onSearch={onHandleSearchBtn}
           onSearchQuery={fetchQuerySearch}
           onRemoveEmail={onRemoveEmail}
         />

@@ -38,7 +38,7 @@ const useTransaction = () => {
       });
       dispatch(transactionAsyncActions.fetchPaymentHistory(params));
     },
-    [paymentHistoryFilter, dispatch]
+    [paymentHistoryFilter, dispatch, updateFilter]
   );
 
   const fetchQuerySearch = useCallback(
@@ -91,8 +91,6 @@ const useTransaction = () => {
     [paymentHistoryFilter, updateFilter, onHandleSearch]
   );
 
-  // Không rehydrate page size từ localStorage để F5 luôn về mặc định
-
   const onRemoveEmail = useCallback(() => {
     updateFilter({ search: "" });
     if (email) {
@@ -106,6 +104,11 @@ const useTransaction = () => {
       });
     }
   }, [router, paymentHistoryFilter, updateFilter, onHandleSearch, email]);
+
+  const onHandleSearchBtn = useCallback(() => {
+    updateFilter({ ...paymentHistoryFilter, page: 1 });
+    onHandleSearch({ ...paymentHistoryFilter, page: 1 });
+  }, [paymentHistoryFilter, onHandleSearch, updateFilter]);
 
   useEffect(() => {
     if (email) {
@@ -125,6 +128,7 @@ const useTransaction = () => {
     onHandleChangePage,
     onHandleChangePerPage,
     onRemoveEmail,
+    onHandleSearchBtn,
   };
 };
 
