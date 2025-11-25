@@ -17,7 +17,6 @@ const useTransaction = () => {
   const dispatch = useAppDispatch();
   const transactionState = useAppSelector((state) => state.transaction);
   const { paymentHistoryFilter } = transactionState;
-
   const updateFilter = useCallback(
     (fieldData: Partial<IPaymentHistoryFilterParams>) => {
       dispatch(
