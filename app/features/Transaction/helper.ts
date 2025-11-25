@@ -35,7 +35,7 @@ export const datePaymentOptions: (Omit<TOption, "value"> & { value: "all" | Sear
 export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PURCHASE_TYPE })[] = [
   {
     label: "All",
-    value: "all",
+    value: PURCHASE_TYPE.ALL,
   },
   {
     label: "First Purchase",
@@ -44,6 +44,10 @@ export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PUR
   {
     label: "Re-Purchase",
     value: PURCHASE_TYPE.RE_PURCHASE,
+  },
+  {
+    label: "Payment Attempt",
+    value: PURCHASE_TYPE.PAYMENT_ATTEMPT,
   },
 ];
 export const productTypeOptions: (Omit<TOption, "value"> & { value: "all" | PRODUCT_TYPE })[] = [

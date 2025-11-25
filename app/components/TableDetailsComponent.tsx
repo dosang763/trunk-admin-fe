@@ -176,6 +176,7 @@ const PurchaseType = [
   { label: "All", value: "All" },
   { label: "First Purchase", value: "firstPurchase" },
   { label: "Re-purchase", value: "rePurchase" },
+  { label: "Payment Attempt", value: "paymentAttempt" },
 ];
 
 const ProductType = [

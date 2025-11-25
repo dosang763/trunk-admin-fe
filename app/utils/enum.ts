@@ -52,8 +52,10 @@ export enum CONTENT_STATS_TAB {
 }
 
 export enum PURCHASE_TYPE {
+  ALL = "all",
   FIRST_PURCHASE = "firstPurchase",
   RE_PURCHASE = "rePurchase",
+  PAYMENT_ATTEMPT = "paymentAttempt",
 }
 export enum PRODUCT_TYPE {
   SUBSCRIPTION = "Subscription",
