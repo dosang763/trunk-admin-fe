@@ -22,6 +22,14 @@ export const datePaymentOptions: (Omit<TOption, "value"> & { value: "all" | Sear
     label: "Payment Attempt Date",
     value: SearchDateType.PAYMENT_ATTEMPT_DATE,
   },
+  {
+    label: "Next Billing Date",
+    value: SearchDateType.NEXT_BILLING_DATE,
+  },
+  {
+    label: "Refund Date",
+    value: SearchDateType.REFUND_DATE,
+  },
 ];
 
 export const purchaseTypeOptions: (Omit<TOption, "value"> & { value: "all" | PURCHASE_TYPE })[] = [

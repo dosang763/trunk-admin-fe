@@ -152,4 +152,6 @@ export enum SearchDateType {
   PURCHASE_DATE = "purchaseDate",
   SIGNUP_DATE = "signupDate",
   PAYMENT_ATTEMPT_DATE = "paymentAttemptDate",
+  NEXT_BILLING_DATE = "nextBillingDate",
+  REFUND_DATE = "refundDate",
 }

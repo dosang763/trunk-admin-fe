@@ -109,8 +109,10 @@ const PaymentTransactionTable = ({
         if (
           !value ||
           rowItem?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
-          rowItem?.paymentStatus === PAYMENT_STATUS.REFUNDED ||
-          rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
+          (rowItem?.paymentStatus === PAYMENT_STATUS.REFUNDED &&
+            rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()) ||
+          (rowItem?.paymentStatus === PAYMENT_STATUS.SUCCESS &&
+            rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase())
         )
           return "-";
         return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
@@ -120,12 +122,7 @@ const PaymentTransactionTable = ({
       title: "Purchase Date",
       dataIndex: "purchaseDate",
       render(value, item) {
-        if (
-          !value ||
-          item?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
-          item?.paymentStatus === PAYMENT_STATUS.REFUNDED
-        )
-          return "-";
+        if (!value || item?.paymentStatus === PAYMENT_STATUS.CANCELLED) return "-";
         return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
       },
     },
