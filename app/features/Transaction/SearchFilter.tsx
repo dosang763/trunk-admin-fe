@@ -11,10 +11,12 @@ import {
   PRODUCT_TYPE,
   PURCHASE_TYPE,
   SEARCH_BY,
+  SearchDateType,
 } from "@/app/utils/enum";
 import moment from "moment";
 import { useCallback, useMemo } from "react";
 import {
+  datePaymentOptions,
   paymentStatusOptions,
   paymentTypeOptions,
   platformOptions,
@@ -89,6 +91,16 @@ const SearchFilter = ({
   return (
     <div className="flex flex-row flex-wrap items-end justify-between px-[15px] gap-5">
       <div className="flex flex-row flex-wrap items-end gap-4">
+        <div className="flex flex-col gap-1">
+          <div>Date</div>
+          <SelectBox
+            defaultValue={filter.searchDateType}
+            options={datePaymentOptions}
+            onChange={(value) => onChangeFilters?.({ searchDateType: value as SearchDateType })}
+            customClassName="text-[14px] w-auto"
+            placeholder="Search Date Type"
+          />
+        </div>
         <Input
           type="date"
           className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[190px]"
