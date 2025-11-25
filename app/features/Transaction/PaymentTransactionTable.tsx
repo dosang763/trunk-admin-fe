@@ -109,6 +109,7 @@ const PaymentTransactionTable = ({
         if (
           !value ||
           rowItem?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          rowItem?.paymentStatus === PAYMENT_STATUS.REFUNDED ||
           rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
         )
           return "-";
@@ -119,13 +120,33 @@ const PaymentTransactionTable = ({
       title: "Purchase Date",
       dataIndex: "purchaseDate",
       render(value, item) {
-        if (!value || item?.paymentStatus === PAYMENT_STATUS.CANCELLED) return "-";
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          item?.paymentStatus === PAYMENT_STATUS.REFUNDED
+        )
+          return "-";
         return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
       },
     },
     {
       title: "Next Billing Date",
       dataIndex: "endSubscriptionPeriod",
+      render(value, item) {
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.PENDING ||
+          item?.paymentStatus === PAYMENT_STATUS.ABANDONED ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          item?.paymentStatus === PAYMENT_STATUS.REFUNDED
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
+      },
+    },
+    {
+      title: "Refund Date",
+      dataIndex: "refundedAt",
       render(value, item) {
         if (
           !value ||
