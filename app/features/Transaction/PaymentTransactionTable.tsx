@@ -106,21 +106,20 @@ const PaymentTransactionTable = ({
       title: "Payment Attempt Date",
       dataIndex: "createdAt",
       render(value, rowItem) {
-        if (!value) return "";
-        return (
-          <>
-            {rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
-              ? "-"
-              : formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}
-          </>
-        );
+        if (
+          !value ||
+          rowItem?.paymentStatus === PAYMENT_STATUS.CANCELLED ||
+          rowItem?.purchaseType.toLowerCase() === "Re-Purchase".toLowerCase()
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
       },
     },
     {
       title: "Purchase Date",
       dataIndex: "purchaseDate",
-      render(value) {
-        if (!value) return "-";
+      render(value, item) {
+        if (!value || item?.paymentStatus === PAYMENT_STATUS.CANCELLED) return "-";
         return formatDate(value as string, "YYYY-MM-DD- HH:mm:ss");
       },
     },
@@ -128,15 +127,14 @@ const PaymentTransactionTable = ({
       title: "Next Billing Date",
       dataIndex: "endSubscriptionPeriod",
       render(value, item) {
-        if (!value) return "-";
-        return (
-          <>
-            {item?.paymentStatus === PAYMENT_STATUS.PENDING ||
-            item?.paymentStatus === PAYMENT_STATUS.ABANDONED
-              ? "-"
-              : formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}
-          </>
-        );
+        if (
+          !value ||
+          item?.paymentStatus === PAYMENT_STATUS.PENDING ||
+          item?.paymentStatus === PAYMENT_STATUS.ABANDONED ||
+          item?.paymentStatus === PAYMENT_STATUS.CANCELLED
+        )
+          return "-";
+        return <>{formatDate(value as string, "YYYY-MM-DD- HH:mm:ss")}</>;
       },
     },
     {
