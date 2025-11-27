@@ -1,13 +1,12 @@
+import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
+import { END_DATE, START_DATE } from "@/app/constants/constant";
+import statisticsAPI from "@/app/features/statistics/statisticsAPI";
+import dayjs from "dayjs";
+import moment from "moment";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "../bases/Button";
 import Modal from "../bases/Modal";
-import CustomTable, { CustomTableColumnDef } from "@/app/components/commons/CustomTable";
 import DatePicker2 from "../commons/DatePicker2";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import statisticsAPI from "@/app/features/statistics/statisticsAPI";
-import { DATEPICKER_FROM, DATEPICKER_TO, END_DATE, START_DATE } from "@/app/constants/constant";
-import dayjs from "dayjs";
-import DatePicker from "../commons/DatePicker";
-import moment from "moment";
 
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
@@ -19,8 +18,8 @@ export interface IDetailContentStatsModalProps {
 
 const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsModalProps) => {
   const [filters, setFilters] = useState({
-    [DATEPICKER_FROM]: dayjs().startOf("month").format("YYYY-MM-DD"),
-    [DATEPICKER_TO]: moment().format("YYYY-MM-DD"),
+    [START_DATE]: dayjs().startOf("month").format("YYYY-MM-DD"),
+    [END_DATE]: moment().format("YYYY-MM-DD"),
   });
 
   const [rows, setRows] = useState<any[]>([]);
@@ -81,26 +80,14 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
     []
   );
 
-  const convertKeyToChange = useCallback((key: string) => {
-    switch (key) {
-      case DATEPICKER_FROM:
-        return START_DATE;
-      case DATEPICKER_TO:
-        return END_DATE;
-      default:
-        return key;
-    }
-  }, []);
-
   const handleChangeFilter = useCallback(
-    (value: string, keyToChange: string, isArrow?: boolean) => {
-      const key = convertKeyToChange(keyToChange);
+    (data: { from?: string; to?: string }, isArrow?: boolean) => {
       setFilters({
-        ...filters,
-        [key]: value,
+        [START_DATE]: data.from || dayjs().startOf("month").format("YYYY-MM-DD"),
+        [END_DATE]: data.to || moment().format("YYYY-MM-DD"),
       });
     },
-    [filters]
+    []
   );
 
   const handleSearch = useCallback(
@@ -111,8 +98,8 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         }
         const res = await statisticsAPI.fetchEpisodeDetailAnalytics({
           contentId: propsState.contentId,
-          startDate: filters[DATEPICKER_FROM],
-          endDate: filters[DATEPICKER_TO],
+          startDate: filters[START_DATE],
+          endDate: filters[END_DATE],
         });
         const data = (res as any)?.data?.data;
         setContentTitle(data?.title ?? data?.contentTitle ?? propsState.title ?? "");
@@ -126,7 +113,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         }
       }
     },
-    [propsState.contentId, propsState.title, filters[DATEPICKER_FROM], filters[DATEPICKER_TO]]
+    [propsState.contentId, propsState.title, filters[START_DATE], filters[END_DATE]]
   );
 
   useEffect(() => {
@@ -153,13 +140,13 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         </div>
         <div className="flex items-center mt-6 gap-4">
           <div>Select Month</div>
-          <DatePicker
+          <DatePicker2
             hasFromTo={true}
             hasArrow={true}
             handleChangeDate={handleChangeFilter}
             handleBlurDate={handleChangeFilter}
-            from={filters[DATEPICKER_FROM]}
-            to={filters[DATEPICKER_TO]}
+            from={filters[START_DATE]}
+            to={filters[END_DATE]}
             customClass={"justify-start"}
             noValidateToCurrent={true}
             hadBothMonthAndDate={true}
