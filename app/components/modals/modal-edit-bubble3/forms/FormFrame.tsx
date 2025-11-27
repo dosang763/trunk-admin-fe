@@ -18,12 +18,12 @@ const FormFrame: React.FC<FormFrameProps> = ({ width, height, onApply, className
   const [redoStack, setRedoStack] = React.useState<number[]>([]);
   const currentHeightRef = React.useRef(height);
 
-  // Hàm thêm giá trị vào undo stack
+// Function to push value into undo stack
   const pushToUndoStack = (value: number) => {
     setUndoStack((prev) => [...prev, value]);
   };
 
-  // Hàm xử lý thay đổi height
+// Handler for changing height
   const handleHeightChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "") {
@@ -36,7 +36,7 @@ const FormFrame: React.FC<FormFrameProps> = ({ width, height, onApply, className
     setFrameHeight(value);
   };
 
-  // Hàm xử lý khi blur input height
+// Handler when height input is blurred
   const handleHeightBlur = () => {
     if (frameHeight === "") {
       setFrameHeight(currentHeightRef.current.toString());
@@ -47,17 +47,17 @@ const FormFrame: React.FC<FormFrameProps> = ({ width, height, onApply, className
     const roundedValue = roundToNearestEightAndValidate(numValue, 5000, 200); // Updated max to 5000
     const finalValue = roundedValue < 200 ? 200 : roundedValue;
 
-    // Nếu giá trị thay đổi so với giá trị hiện tại
+// If the value differs from the current value
     if (finalValue !== currentHeightRef.current) {
-      pushToUndoStack(currentHeightRef.current); // Lưu giá trị cũ vào undo stack
-      currentHeightRef.current = finalValue; // Cập nhật giá trị hiện tại
-      setRedoStack([]); // Xóa redo stack khi có thay đổi mới
+pushToUndoStack(currentHeightRef.current); // Save old value into undo stack
+currentHeightRef.current = finalValue; // Update current value
+setRedoStack([]); // Clear redo stack when new changes occur
     }
 
     setFrameHeight(finalValue.toString());
   };
 
-  // Hàm xử lý apply
+// Apply handler
   const handleApply = () => {
     if (frameHeight === "") return;
 
@@ -74,41 +74,41 @@ const FormFrame: React.FC<FormFrameProps> = ({ width, height, onApply, className
     onApply(finalValue);
   };
 
-  // Hàm undo
+// Undo function
   const undo = () => {
     if (undoStack.length === 0) return;
 
     const lastValue = undoStack[undoStack.length - 1];
     const newUndoStack = undoStack.slice(0, -1);
 
-    // Thêm giá trị hiện tại vào redo stack
+// Push current value into redo stack
     setRedoStack((prev) => [...prev, currentHeightRef.current]);
 
-    // Cập nhật giá trị hiện tại
+// Update current value
     currentHeightRef.current = lastValue;
     setFrameHeight(lastValue.toString());
     setUndoStack(newUndoStack);
 
-    // Gọi callback onApply với giá trị mới
+// Call onApply callback with the new value
     onApply(lastValue);
   };
 
-  // Hàm redo
+// Redo function
   const redo = () => {
     if (redoStack.length === 0) return;
 
     const lastValue = redoStack[redoStack.length - 1];
     const newRedoStack = redoStack.slice(0, -1);
 
-    // Thêm giá trị hiện tại vào undo stack
+// Push current value into undo stack
     pushToUndoStack(currentHeightRef.current);
 
-    // Cập nhật giá trị hiện tại
+// Update current value
     currentHeightRef.current = lastValue;
     setFrameHeight(lastValue.toString());
     setRedoStack(newRedoStack);
 
-    // Gọi callback onApply với giá trị mới
+// Call onApply callback with the new value
     onApply(lastValue);
   };
 

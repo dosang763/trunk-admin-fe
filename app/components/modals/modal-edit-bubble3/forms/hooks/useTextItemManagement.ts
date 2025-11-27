@@ -185,7 +185,7 @@ export const useTextItemManagement = (
     hiddenDiv.style.overflow = "hidden";
     hiddenDiv.style.width = "fit-content";
 
-    // Thêm style để loại bỏ khoảng trắng
+  // Add styles to remove whitespace
     hiddenDiv.style.margin = "0";
     hiddenDiv.style.padding = "0";
     hiddenDiv.style.border = "none";

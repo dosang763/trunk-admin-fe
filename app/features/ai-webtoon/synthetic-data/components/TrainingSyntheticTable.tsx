@@ -56,7 +56,7 @@ export const TrainingSyntheticTable = memo(
       handleGenerateLabel?.(id);
     }, 1000);
 
-    // Cột chung có thể tái sử dụng
+  // Common column reusable
     const commonColumns: IColumn<SyntheticDataImage>[] = useMemo(
       () => [
         {

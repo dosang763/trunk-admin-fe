@@ -230,7 +230,7 @@ export default function ToolbarPluginText({
       editor.update(() => {
         const selection = $getSelection();
         if ($isRangeSelection(selection)) {
-          // Sử dụng FORMAT_ELEMENT_COMMAND cho alignment
+    // Use FORMAT_ELEMENT_COMMAND for alignment
           switch (align) {
             case "left":
               editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left");

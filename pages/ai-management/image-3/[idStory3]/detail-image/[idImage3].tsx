@@ -342,7 +342,7 @@ const AIImagePage3 = () => {
         );
         const newCutIdDetail = response.data.cutId;
         setCutId(newCutIdDetail);
-        // Cuộn đến cut mới được thêm
+    // Scroll to the newly added cut
         // nextTick(() => {
         //   const newCutElement = document.getElementById(`cut-${newCutIdDetail}-${addCutOfScene}`);
         //   if (newCutElement) {
@@ -394,7 +394,7 @@ const AIImagePage3 = () => {
         const newCutId = response.data.cutId;
         setCutId(newCutId);
 
-        // Cuộn đến cut mới được thêm
+    // Scroll to the newly added cut
         // nextTick(() => {
         //   const newCutElement = document.getElementById(`cut-${newCutId}-${addCutOfScene}`);
         //   if (newCutElement) {

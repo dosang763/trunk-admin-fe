@@ -809,7 +809,7 @@ const TrainingTable = memo(
                       if (item && handleEditDescription && setImages) {
                         handleEditDescription(item.id, e.target.value);
 
-                        // Đánh dấu ảnh là đã chỉnh sửa nhưng chỉ enable nếu nó đã từng được generate
+// Mark image as edited but only enable if it was previously generated
                         if (item.isGenerated && setImages) {
                           setImages((images) =>
                             images.map((img) =>

@@ -137,7 +137,7 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
 
           setCanvasSize({ width: newWidth, height: newHeight });
 
-          // Điều chỉnh tỷ lệ của ảnh mà không thay đổi kích thước canvas
+    // Adjust image scale without changing canvas size
           img.set({
             scaleX: newWidth / imgWidth,
             scaleY: newHeight / imgHeight,
@@ -291,7 +291,7 @@ const InpaintNormalModal: React.FC<InpaintNormalModalProps> = ({
     const tempContext = tempCanvas.getContext("2d");
     if (!tempContext) return;
 
-    //  background thành màu đen
+    // Set background to black
     tempContext.fillStyle = "#000000";
     tempContext.fillRect(0, 0, imgWidth, imgHeight);
 

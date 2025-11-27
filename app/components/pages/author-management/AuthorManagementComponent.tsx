@@ -60,13 +60,13 @@ const AuthorManagementComponent = () => {
   }, []);
 
   useEffect(() => {
-    // Load size từ localStorage
+  // Load size from localStorage
     const savedSize = localStorage.getItem("authorListPageSize");
     const limit = savedSize ? parseInt(savedSize) : searchFilter.limit;
 
     const transformFilter = transformSearchFilter();
 
-    // Update limit từ localStorage
+  // Update limit from localStorage
     transformFilter.limit = limit;
 
     if (router.query.author) {
@@ -84,7 +84,7 @@ const AuthorManagementComponent = () => {
       transformFilter.search = router.query.author as string;
       transformFilter.isSearchAbsolute = true;
     } else {
-      // Set limit vào searchFilter ngay cả khi không có router.query.author
+  // Set limit into searchFilter even when router.query.author is missing
       dispatch(
         authorActions.setSearchFilter({
           ...searchFilter,

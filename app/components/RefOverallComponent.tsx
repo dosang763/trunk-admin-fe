@@ -97,14 +97,14 @@ const RefOverallComponent = () => {
   //     try {
   //       const params: any = {};
 
-  //       // Chỉ truyền các tham số cần thiết
+        //       // Only pass the necessary parameters
   //       if (filters.languageCode && filters.languageCode !== "") {
   //         params.languageCode = filters.languageCode;
   //       }
   //       if (text) {
   //         params.ref = text;
   //       }
-  //       // Chỉ truyền startDate và endDate khi thực sự được chọn
+        //       // Only pass startDate and endDate when actually selected
   //       if (filters.startDate && filters.startDate !== "") {
   //         params.startDate = filters.startDate;
   //       }

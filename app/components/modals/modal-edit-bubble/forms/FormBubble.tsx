@@ -119,7 +119,7 @@ const FormBubble: React.FC<FormBubbleProps> = ({
             onChange({
               content: event.target.value,
             });
-            resizeTextareaByContent(event.target); // Tối ưu hiệu năng
+    resizeTextareaByContent(event.target); // Optimize performance
           }}
           defaultValue={bubbles[indexBubble]?.content}
           disabled={isGenerating}

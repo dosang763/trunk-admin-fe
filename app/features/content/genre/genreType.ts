@@ -40,7 +40,7 @@ export type DataSactionItem = {
   id: number;
   name: string;
   adultName: string;
-  type: "display" | string; // nếu bạn chỉ có "display" thì có thể để union hẹp
+  type: "display" | string; // if you only have "display" you can narrow the union
   order: number;
   contentCount: number;
   contents: ContentSaction[];

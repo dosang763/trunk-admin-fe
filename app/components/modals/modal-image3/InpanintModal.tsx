@@ -151,7 +151,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
 
           setCanvasSize({ width: newWidth, height: newHeight });
 
-          // Điều chỉnh tỷ lệ của ảnh mà không thay đổi kích thước canvas
+    // Adjust image scale without changing canvas size
           img.set({
             scaleX: newWidth / imgWidth,
             scaleY: newHeight / imgHeight,
@@ -303,7 +303,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
     const tempContext = tempCanvas.getContext("2d");
     if (!tempContext) return;
 
-    //  background thành màu đen
+    // Set background to black
     tempContext.fillStyle = "#000000";
     tempContext.fillRect(0, 0, imgWidth, imgHeight);
 
@@ -458,11 +458,11 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
           images: cut.images.filter((_, idx) => idx !== index),
         };
 
-        // Tính toán index mới sau khi xóa
+    // Compute new index after deletion
         const nextIndex =
           index >= updatedCut.images.length ? Math.max(0, updatedCut.images.length - 1) : index;
 
-        // Cập nhật selected image nếu ảnh đang được chọn bị xóa
+    // Update selected image if the currently selected image was deleted
         if (selectedInpaintedImage === cut.images[index].image) {
           setSelectedInpaintedImage(updatedCut.images[nextIndex]?.image || null);
         }
@@ -470,7 +470,7 @@ const InpanintModal: React.FC<InpanintModalProps> = ({
         setCurrentIndex(nextIndex);
         onBgSelect(nextIndex);
 
-        // Cập nhật cut để re-render giao diện
+    // Update cut to re-render the UI
         cut.images = updatedCut.images;
       }
     } catch (error) {

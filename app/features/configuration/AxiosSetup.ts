@@ -21,7 +21,7 @@ function isUnauthorizedError(error: AxiosError<unknown>) {
 }
 const axiosInstance = axios.create({
   baseURL,
-  withCredentials: false, //chỉ set khi sử dụng cookie là nơi lưu trữ thông tin.
+  withCredentials: false, // only set when using cookies to store information.
   headers: {
     "Content-Type": "application/json",
     // "Access-Control-Allow-Origin": "*",

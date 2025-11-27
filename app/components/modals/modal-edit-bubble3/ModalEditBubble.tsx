@@ -32,13 +32,13 @@ import { AiWebtoonContentImageServerType } from "@/app/constants/enumBE";
 const PlaygroundEditorBubble = dynamic(
   () => import("./forms/components/edittorBubble/PlaygroundEditorBubble"),
   {
-    ssr: false, // Lexical không chạy tốt ở SSR
+ssr: false, // Lexical does not run well on SSR
   }
 );
 const PlaygroundEditorText = dynamic(
   () => import("./forms/components/edittorText/PlaygroundEditorText"),
   {
-    ssr: false, // Lexical không chạy tốt ở SSR
+ssr: false, // Lexical does not run well on SSR
   }
 );
 
@@ -436,13 +436,13 @@ const ModalEditBubble: React.FC<ModalEditBubbleProps> = ({
     const response = await FileService.combineImages({
       frontImage,
       backImage,
-      imageCenterPointX: Math.round(imageCenterPoint.x), // của ảnh cuối sau khi crop và resize
-      imageCenterPointY: Math.round(imageCenterPoint.y), // của ảnh cuối sau khi crop và resize
+  imageCenterPointX: Math.round(imageCenterPoint.x), // of the final image after crop and resize
+  imageCenterPointY: Math.round(imageCenterPoint.y), // of the final image after crop and resize
       rotate,
-      topLeft: topLeftScaled, // của phép cắt so với ảnh gốc
-      bottomRight: bottomRightScaled, // của phép cắt so với ảnh gốc
-      resizeWidth: Math.round(widthCuttingResize), // đúng -- của ảnh cuối sau khi crop và resize
-      resizeHeight: Math.round(heightCuttingCutting), // đúng -- của ảnh cuối sau khi crop và resize
+  topLeft: topLeftScaled, // of the cut relative to the original image
+  bottomRight: bottomRightScaled, // of the cut relative to the original image
+  resizeWidth: Math.round(widthCuttingResize), // of the final image after crop and resize
+  resizeHeight: Math.round(heightCuttingCutting), // of the final image after crop and resize
 
       borderType: editState?.borderType || "",
       borderColor: editState?.borderColor || "",

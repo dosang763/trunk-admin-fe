@@ -317,7 +317,7 @@ export const getCanvasImageConfig = async (
         return;
       }
 
-      // Vẽ ảnh cắt vào canvas
+  // Draw the cropped image onto the canvas
       ctx.drawImage(image, cropX, cropY, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
 
       resolve(tempCanvas);
@@ -428,8 +428,8 @@ export async function exportAsHighResImage(element: HTMLElement | null) {
   if (!element) return;
 
   const canvas = await html2canvas(element, {
-    scale: 1, // Tăng scale để giữ chi tiết
-    backgroundColor: null, // Để trong suốt
+    scale: 1, // Increase scale to preserve details
+    backgroundColor: null, // Keep transparent
     useCORS: true,
   });
 
@@ -444,18 +444,18 @@ export function getFabricImageCenter(fabricImage: any) {
 
   const { left, top, scaleX, scaleY, angle, width, height } = fabricImage;
 
-  // Kích thước sau khi scale
+  // Size after scaling
   const displayWidth = width * scaleX;
   const displayHeight = height * scaleY;
 
-  // Trung tâm trước khi xoay
+  // Center before rotation
   const centerX = left + displayWidth / 2;
   const centerY = top + displayHeight / 2;
 
-  // Chuyển đổi góc sang radian
+  // Convert angle to radians
   const rad = (angle * Math.PI) / 180;
 
-  // Trung tâm sau khi xoay
+  // Center after rotation
   const rotatedX = Math.cos(rad) * (centerX - left) - Math.sin(rad) * (centerY - top) + left;
   const rotatedY = Math.sin(rad) * (centerX - left) + Math.cos(rad) * (centerY - top) + top;
 
@@ -574,18 +574,18 @@ export const getFontFamilyKey = (actualFontName: string): string => {
         return key;
       }
     }
-    // Fallback: kiểm tra nếu key trùng với tên font
+  // Fallback: check if key matches the font name
     if (key === actualFontName) {
       return key;
     }
   }
-  return actualFontName; // Trả về nguyên bản nếu không tìm thấy
+  return actualFontName; // Return as-is if not found
 };
 
 export const getFontWeightKey = (weightValue: number | string): string => {
   const numericWeight = typeof weightValue === "string" ? parseInt(weightValue) : weightValue;
 
-  // Tìm key gần nhất trong fontWeightMap
+  // Find nearest key in fontWeightMap
   let closestKey = "regular";
   let smallestDiff = Infinity;
 

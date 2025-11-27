@@ -30,7 +30,7 @@ const GenresField2 = ({ control, setValue }: GenresField2Props) => {
       }));
   }, [genres, firstGenreId]);
 
-  // Tự động clear Gen 2 nếu nó trùng với Gen 1
+  // Automatically clear Gen 2 if it duplicates Gen 1
   useEffect(() => {
     if (secondGenreId && secondGenreId === firstGenreId) {
       setValue("genreIds", firstGenreId ? [firstGenreId] : []);

@@ -234,7 +234,7 @@ export const useTrainingSyntheticData = () => {
       }
     };
 
-    // mở dialog chọn file
+    // open file selection dialog
     input.click();
   }, [characterId, typeTraining, showToast, fetchDetailStory]);
 

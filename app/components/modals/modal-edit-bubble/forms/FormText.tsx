@@ -53,7 +53,7 @@ const FormText: React.FC<FormTextProps> = ({ index, text, isGenerating, onChange
                 text: event.target.value,
                 zIndex: index,
               });
-              resizeTextareaByContent(event.target); // Tối ưu hiệu năng
+    resizeTextareaByContent(event.target); // Optimize performance
             }}
             value={text?.text}
             disabled={isGenerating}

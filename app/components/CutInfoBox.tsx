@@ -14,7 +14,7 @@ export const CutInfoBox = ({ cutId, info, onClose, onSave }: CutInfoBoxProps) =>
   const cutInfoRef = useRef<HTMLTextAreaElement | null>(null);
   const [editedInfo, setEditedInfo] = useState(info);
   const [isOverflowRight, setIsOverflowRight] = useState(false);
-  const [isReady, setIsReady] = useState(false); // chờ tính toán xong mới hiển thị box
+  const [isReady, setIsReady] = useState(false); // wait for calculation to finish before showing box
 
   const setAutoResizeRef = (
     refContainer: React.MutableRefObject<

@@ -88,7 +88,7 @@ const DialogueFontModal: React.FC<DialogueFontModalProps> = ({
   const handleToggleColorPicker = () => {
     if (colorButtonRef.current) {
       const rect = colorButtonRef.current.getBoundingClientRect();
-      setPickerPosition({ top: rect.bottom + 4, left: rect.left }); // +4 để tạo khoảng cách nhỏ
+      setPickerPosition({ top: rect.bottom + 4, left: rect.left }); // +4 to add a small spacing
     }
     setColorPickerVisible((prev) => !prev);
   };

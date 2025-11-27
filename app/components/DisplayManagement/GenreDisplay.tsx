@@ -394,7 +394,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         (apiId) => !state.sections.some((section) => section.id === apiId)
       );
 
-      // Xử lý xóa sections
+    // Handle deleting sections
       for (const sectionId of sectionsToDelete) {
         await WebtoonComicsService.deleteGenreSection(sectionId);
       }
@@ -538,7 +538,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
         .filter((i) => (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? !i.isAdult : i.isAdult));
 
       updateSection(id, {
-        // Lưu lại chỉ reorder subset theo tab hiện tại, giữ nguyên phần còn lại
+    // Persist reordering subset for current tab, keep others unchanged
         displays: [...activeItems, ...otherItems],
       });
     },
@@ -629,7 +629,7 @@ export const GenreDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT 
   );
 };
 
-// BoxOrder và Grid components giữ nguyên
+  // Keep BoxOrder and Grid components unchanged
 interface BoxOrderProps {
   items: IComicsDisplay[];
   swapItem: (items: IComicsDisplay[]) => void;

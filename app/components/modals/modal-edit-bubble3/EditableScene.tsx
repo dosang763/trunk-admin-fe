@@ -159,7 +159,7 @@ const EditableScene = ({
 
 EditableScene.displayName = "EditableScene";
 
-// Memo hóa component
+// Memoize component
 const areEqual = (prevProps: SceneProps, nextProps: SceneProps) => {
   if (!isEqual(prevProps.listItem, nextProps.listItem)) return false;
   if (!isEqual(prevProps.bubbles, nextProps.bubbles)) return false;

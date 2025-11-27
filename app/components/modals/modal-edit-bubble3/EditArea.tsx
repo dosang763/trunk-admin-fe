@@ -440,7 +440,7 @@ const EditArea = ({
       if (!fabricCanvas) return;
       const canvasElement = fabricCanvas.upperCanvasEl;
 
-      // Nếu click KHÔNG nằm trong khung canvas
+    // If the click is NOT inside the canvas
       if (!canvasElement.contains(e.target as Node)) {
         fabricCanvas.discardActiveObject();
         fabricCanvas.renderAll();
