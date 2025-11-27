@@ -51,6 +51,7 @@ export interface IResponseQA {
   signUpMethod: string;
   activeVip: IActiveVip;
   loginMethods: string[] | null;
+  isWhitelistedForTestingPlans: boolean;
 }
 
 export interface IActiveVip {

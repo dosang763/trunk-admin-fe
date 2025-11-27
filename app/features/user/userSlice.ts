@@ -461,6 +461,7 @@ export const initialStateUsers: UserState = {
       endDate: "",
       reason: "",
     },
+    isWhitelistedForTestingPlans: false,
   },
   nftHistory: [],
   nftHistoryFilter: {
