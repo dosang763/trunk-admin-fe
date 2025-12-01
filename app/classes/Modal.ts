@@ -95,6 +95,7 @@ import DetailContentStatsModal, {
   IDetailContentStatsModalProps,
 } from "../components/modals/DetailContentStatsModal";
 import SafeModeModal, { ISafeModeModalProps } from "../components/modals/SafeModeModal";
+import AutoRenewalTestModal, { IAutoRenewalTestModalProps } from "../components/modals/AutoRenewalTestModal";
 import ModalVipMembership, {
   IModalVipMembershipProps,
 } from "../components/modals/ModalVipMembership";
@@ -140,6 +141,7 @@ export const MODALS = [
   "popup/search-comics",
   "popup/detail-contents-stats",
   "popup/family-safe",
+  "popup/auto-renewal-test",
   "popup/vip-membership",
 ] as const;
 
@@ -496,6 +498,17 @@ class Modal implements IModal {
           propsState: this._propsState as {
             id: number;
             safeModeAvailable: boolean;
+          },
+          onActionHandler: this._onActionHandler,
+        });
+      }
+
+      case "popup/auto-renewal-test": {
+        return React.createElement<IAutoRenewalTestModalProps>(AutoRenewalTestModal, {
+          container,
+          propsState: this._propsState as {
+            id: number;
+            isWhitelistedForTestingPlans: boolean;
           },
           onActionHandler: this._onActionHandler,
         });

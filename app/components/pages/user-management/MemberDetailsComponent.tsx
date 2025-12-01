@@ -192,6 +192,21 @@ const MemberDetails = ({ email, id }: Props) => {
     );
   }, [dispatch, id, memberDetail.safeModeAvailable]);
 
+  const handleClickPopupAutoRenewalTest = useCallback(() => {
+    dispatch(
+      modalSliceActions.addToQueue({
+        type: "popup/auto-renewal-test",
+        propsState: {
+          id: Number(id),
+          isWhitelistedForTestingPlans: !!memberDetail.isWhitelistedForTestingPlans,
+        },
+        onActionHandler: () => {
+          dispatch(getBasicInfoMemberDetail({ id: id as string }));
+        },
+      })
+    );
+  }, [dispatch, id, memberDetail.isWhitelistedForTestingPlans]);
+
   const onPaymentRefund = useCallback(
     async (idRefund: number, reason: string) => {
       setLoadingAction(true);
@@ -362,6 +377,16 @@ const MemberDetails = ({ email, id }: Props) => {
           </div>
         )}
         <div className="absolute right-1 top-1 flex flex-row gap-5">
+          <Button
+            className={classNames("p-3 btn btn-primary btn-md", {
+              "btn-primary": !memberDetail.id || !memberDetail.isWhitelistedForTestingPlans,
+              "btn-third": !!memberDetail.id && !!memberDetail.isWhitelistedForTestingPlans,
+            })}
+            onClick={handleClickPopupAutoRenewalTest}
+            disabled={memberDetail && !!memberDetail.deletedAt}
+          >
+            Auto-Renewal Test({memberDetail.isWhitelistedForTestingPlans === true ? "On" : "Off"})
+          </Button>
           <Button
             className={classNames("p-3 btn btn-primary btn-md", {
               "btn-primary": !memberDetail.activeVip?.id,

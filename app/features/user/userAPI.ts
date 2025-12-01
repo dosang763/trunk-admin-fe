@@ -226,6 +226,10 @@ export type TUpdateSafeModeOptions = {
   safeModeAvailable: boolean;
 };
 
+export type TToggleSubscriptionTestingPlanWhitelistOptions = {
+  userId: number;
+};
+
 export type TDescribeStaminaHpHistory = {
   id: number;
   readingTime: number;
@@ -551,6 +555,20 @@ const _updateSafeMode: TRequest<boolean, TUpdateSafeModeOptions> = requestCreato
   });
 });
 
+const _toggleSubscriptionTestingPlanWhitelist: TRequest<
+  boolean,
+  TToggleSubscriptionTestingPlanWhitelistOptions
+> = requestCreator<boolean, TToggleSubscriptionTestingPlanWhitelistOptions>((options) => {
+  return new Promise((resolve) => {
+    resolve(
+      axiosInstance.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/subscription-testing-plan-whitelist/toggle`,
+        options
+      )
+    );
+  });
+});
+
 const _getStaminaHpHistory: TRequest<TStaminaHpHistoryResponse, TStaminaHpHistoryParams> =
   requestCreator<TStaminaHpHistoryResponse, TStaminaHpHistoryParams>((options) => {
     return new Promise((resolve) => {
@@ -606,6 +624,10 @@ const adminChangePasswordUser = attachAbortController<boolean, TChangePasswordUs
   _adminChangePasswordUser
 );
 const updateSafeMode = attachAbortController<boolean, TUpdateSafeModeOptions>(_updateSafeMode);
+const toggleSubscriptionTestingPlanWhitelist = attachAbortController<
+  boolean,
+  TToggleSubscriptionTestingPlanWhitelistOptions
+>(_toggleSubscriptionTestingPlanWhitelist);
 const getNFTHistory = attachAbortController<TNFTHistoryReturn, TNFTHistoryRequest>(_getNFTHistory);
 
 const userAPI = {
@@ -622,6 +644,7 @@ const userAPI = {
   getStaminaHpHistory,
   getNFTHistory,
   updateSafeMode,
+  toggleSubscriptionTestingPlanWhitelist,
 };
 
 export default userAPI;
