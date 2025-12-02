@@ -9,6 +9,7 @@ import moment from "moment";
 import { IEpisodeDetailAnalyticRow } from "@/app/features/statistics/types";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
 import { EPaidFree } from "@/app/features/content-history/contentHistorySlice";
+import _ from "lodash";
 
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
@@ -131,25 +132,47 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         const data = (res as any)?.data?.data;
         setContentTitle(data?.title ?? data?.contentTitle ?? propsState.title ?? "");
         const list = (data?.data ?? data?.episodes ?? []) as any[];
-        const newRows: IEpisodeDetailAnalyticRow[] = [];
-        let prevTotal = 0;
-        list.forEach((item) => {
+
+        const sorted = _.orderBy(list, ["episodeNumber"], ["asc"]);
+
+        const aggregateByEpisode = new Map<number, { free: number; paid: number; total: number }>();
+        sorted.forEach((item) => {
+          const epNo = Number(item?.episodeNumber ?? 0);
           const views = Number(item?.episodeViews ?? 0);
-          const episodesReadFree = item?.paymentType === EPaidFree.FREE ? views : 0;
-          const episodesReadPaid = item?.paymentType === EPaidFree.PAID ? views : 0;
-          const episodesReadTotal = views;
-          const readingRetentionRate = prevTotal > 0 ? (episodesReadTotal / prevTotal) * 100 : 0;
-          newRows.push({
-            ...(item as IEpisodeDetailAnalyticRow),
-            episodesReadFree,
-            episodesReadPaid,
-            episodesReadTotal,
-            readingRetentionRate,
-          });
-          prevTotal = episodesReadTotal;
+          const agg = aggregateByEpisode.get(epNo) ?? { free: 0, paid: 0, total: 0 };
+          if (item?.paymentType === EPaidFree.FREE) {
+            agg.free += views;
+          } else if (item?.paymentType === EPaidFree.PAID) {
+            agg.paid += views;
+          }
+          agg.total = agg.free + agg.paid;
+          aggregateByEpisode.set(epNo, agg);
         });
 
-        setRows(newRows);
+        const uniqueEpisodeNumbersAsc = Array.from(aggregateByEpisode.keys()).sort((a, b) => a - b);
+        const retentionByEpisode = new Map<number, number>();
+        let prevTotal = 0;
+        uniqueEpisodeNumbersAsc.forEach((epNo) => {
+          const currTotal = aggregateByEpisode.get(epNo)?.total ?? 0;
+          const retention = prevTotal > 0 ? (currTotal / prevTotal) * 100 : 0;
+          retentionByEpisode.set(epNo, retention);
+          prevTotal = currTotal;
+        });
+
+        const newRows: IEpisodeDetailAnalyticRow[] = [];
+        sorted.forEach((item) => {
+          const epNo = Number(item?.episodeNumber ?? 0);
+          const agg = aggregateByEpisode.get(epNo) ?? { free: 0, paid: 0, total: 0 };
+          newRows.push({
+            ...(item as IEpisodeDetailAnalyticRow),
+            episodesReadFree: agg.free,
+            episodesReadPaid: agg.paid,
+            episodesReadTotal: agg.total,
+            readingRetentionRate: retentionByEpisode.get(epNo) ?? 0,
+          });
+        });
+
+        setRows(_.orderBy(newRows, ["episodeNumber"], ["desc"]));
       } catch (err) {
         setRows([]);
       } finally {
