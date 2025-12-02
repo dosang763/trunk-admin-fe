@@ -8,6 +8,7 @@ import DatePicker from "../commons/DatePicker";
 import moment from "moment";
 import { IEpisodeDetailAnalyticRow } from "@/app/features/statistics/types";
 import { formatSmartNumber } from "@/app/utils/FormatNumber";
+import { EPaidFree } from "@/app/features/content-history/contentHistorySlice";
 
 export interface IDetailContentStatsModalProps {
   container: HTMLElement;
@@ -51,32 +52,32 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         render: (rowItem) => <div className="capitalize">{rowItem?.paymentType}</div>,
       },
       {
-        field: "episodeViews",
+        field: "episodesReadFree",
         headerName: "Episodes Read (Free)",
         bodyAlign: "right",
         classNameCell: "w-[130px]",
-        render: (rowItem) => <>{rowItem?.paymentType === "free" ? rowItem?.episodeViews : "0"}</>,
+        render: (rowItem) => <>{rowItem?.episodesReadFree}</>,
       },
       {
-        field: "uniqueViewers",
+        field: "episodesReadPaid",
         headerName: "Episodes Read (Paid)",
         bodyAlign: "right",
         classNameCell: "w-[130px]",
-        render: (rowItem) => <>{rowItem?.paymentType === "paid" ? rowItem?.episodeViews : "0"}</>,
+        render: (rowItem) => <>{rowItem?.episodesReadPaid}</>,
       },
       {
         field: "totalReadTime",
         headerName: "Episodes Read (Free+Paid)",
         bodyAlign: "right",
         classNameCell: "w-[160px]",
-        render: (rowItem) => <>{rowItem?.episodeViews}</>,
+        render: (rowItem) => <>{rowItem?.episodesReadTotal}</>,
       },
       {
-        field: "averageReadTime",
+        field: "readingRetentionRate",
         headerName: "Reading Retention Rate",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
-        render: (rowItem) => <>{formatSmartNumber(rowItem?.averageReadTime)} %</>,
+        render: (rowItem) => <>{formatSmartNumber(rowItem?.readingRetentionRate ?? 0)} %</>,
       },
     ],
     []
@@ -116,21 +117,28 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
           startDate: filters[DATEPICKER_FROM],
           endDate: filters[DATEPICKER_TO],
         });
-        const data = res?.data?.data;
-        const resolvedTitle = data?.title ?? data?.contentTitle ?? propsState.title ?? "";
-        setContentTitle(resolvedTitle);
-        const list = (data?.episodes || []) as IEpisodeDetailAnalyticRow[];
-        const computed = list.map((item, index) => {
-          const currentTotal = (item?.episodeViews || 0) + (item?.uniqueViewers || 0);
-          const prev = index > 0 ? list[index - 1] : undefined;
-          const prevTotal = (prev?.episodeViews || 0) + (prev?.uniqueViewers || 0);
-          const retention = prevTotal > 0 ? (currentTotal / prevTotal) * 100 : 0;
-          return {
-            ...item,
-            averageReadTime: retention,
-          } as IEpisodeDetailAnalyticRow;
+        const data = (res as any)?.data?.data;
+        setContentTitle(data?.title ?? data?.contentTitle ?? propsState.title ?? "");
+        const list = (data?.data ?? data?.episodes ?? []) as any[];
+        const newRows: IEpisodeDetailAnalyticRow[] = [];
+        let prevTotal = 0;
+        list.forEach((item) => {
+          const views = Number(item?.episodeViews ?? 0);
+          const episodesReadFree = item?.paymentType === EPaidFree.FREE ? views : 0;
+          const episodesReadPaid = item?.paymentType === EPaidFree.PAID ? views : 0;
+          const episodesReadTotal = views;
+          const readingRetentionRate = prevTotal > 0 ? (episodesReadTotal / prevTotal) * 100 : 0;
+          newRows.push({
+            ...(item as IEpisodeDetailAnalyticRow),
+            episodesReadFree,
+            episodesReadPaid,
+            episodesReadTotal,
+            readingRetentionRate,
+          });
+          prevTotal = episodesReadTotal;
         });
-        setRows(computed);
+
+        setRows(newRows);
       } catch (err) {
         setRows([]);
       } finally {

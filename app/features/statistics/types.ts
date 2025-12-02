@@ -1,5 +1,6 @@
 import { IResponseData } from "@/app/shared/types/type";
 import { COMICS_TYPE, SERIES, STATUS } from "@/app/utils/enum";
+import { EPaidFree } from "../content-history/contentHistorySlice";
 
 export interface ISubscription {
   id: number;
@@ -241,20 +242,27 @@ export type IEpisodeDetailAnalyticsRequest = {
 };
 
 export interface IEpisodeDetailAnalyticRow {
+  id?: string | number;
   contentId: number;
   contentTitle: string;
   episodeId: number;
   episodeTitle: string;
+  episodeNumber: number;
+  episodeString: string;
   author: string;
-  paymentType: "free" | "paid" | string;
+  paymentType: EPaidFree;
   noneUserViewing: boolean;
   episodeViews: number;
   uniqueViewers: number;
   totalReadTime: number;
-  averageReadTime: number; // percentage
-  startDate: string; // YYYY-MM-DD
-  endDate: string; // YYYY-MM-DD
+  averageReadTime: number;
+  startDate: string; // ISO date
+  endDate: string; // ISO date
   daysInPeriod: number;
+  episodesReadFree?: number;
+  episodesReadPaid?: number;
+  episodesReadTotal?: number;
+  readingRetentionRate?: number;
 }
 
 export interface IEpisodeDetailAnalyticsData {
