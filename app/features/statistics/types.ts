@@ -252,6 +252,7 @@ export interface IEpisodeDetailAnalyticRow {
   author: string;
   paymentType: EPaidFree;
   noneUserViewing: boolean;
+  enableEpisodeString: boolean;
   episodeViews: number;
   uniqueViewers: number;
   totalReadTime: number;

@@ -36,7 +36,11 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Episode",
         bodyAlign: "right",
         render: (rowItem) => (
-          <>{rowItem.episodeString ? rowItem.episodeString : rowItem.episodeNumber}</>
+          <>
+            {!rowItem?.enableEpisodeString
+              ? Number(rowItem?.episodeNumber)
+              : rowItem?.episodeString}
+          </>
         ),
       },
       {
