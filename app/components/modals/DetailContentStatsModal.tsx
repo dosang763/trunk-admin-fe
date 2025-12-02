@@ -31,7 +31,7 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
 
   const STATS_COLUMNS: CustomTableColumnDef<IEpisodeDetailAnalyticRow>[] = useMemo(
     () => [
-      { field: "episodeId", headerName: "Episode", bodyAlign: "right" },
+      { field: "episodeNumber", headerName: "Episode", bodyAlign: "right" },
       {
         field: "episodeTitle",
         headerName: "Episode Title",
