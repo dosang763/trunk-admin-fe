@@ -89,7 +89,13 @@ const DetailContentStatsModal = ({ container, propsState }: IDetailContentStatsM
         headerName: "Reading Retention Rate",
         bodyAlign: "right",
         classNameCell: "w-[150px]",
-        render: (rowItem) => <>{formatSmartNumber(rowItem?.readingRetentionRate ?? 0)} %</>,
+        render: (rowItem) => (
+          <>
+            {rowItem?.readingRetentionRate
+              ? `${formatSmartNumber(rowItem?.readingRetentionRate ?? 0)} %`
+              : ""}
+          </>
+        ),
       },
     ],
     []
