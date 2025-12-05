@@ -1,28 +1,26 @@
+import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
+import { comicActions } from "@/app/features/content/comic/comicSlice";
+import { EXCLUSIVENESS } from "@/app/utils/enum";
+import moment from "moment";
 import React, { useEffect, useMemo } from "react";
-import { FormProvider, useForm, useWatch, Controller } from "react-hook-form";
+import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { authorAsyncActions } from "../../../features/content/author/authorSlice";
 import { ComicItem } from "../../../features/content/comic/comicType";
 import { getGenres } from "../../../features/content/genre/genreSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import { Button } from "../../bases/Button";
-import FormGrid from "../../commons/FormGrid";
-import LanguageField from "./field-controller/LanguageField";
-import GenresField from "./field-controller/GenresField";
+import AdultSelectField from "./field-controller/AdultSelectField";
 import AuthorsField from "./field-controller/AuthorsField";
 import ClassificationField from "./field-controller/ClassificationField";
-import DayField from "./field-controller/DayField";
-import TitleField from "./field-controller/TitleField";
 import DescriptionField from "./field-controller/DescriptionField";
-import ExpectedReleaseDateField from "./field-controller/ExpectedReleaseDateField";
-import ImageField from "./field-controller/ImageField";
-import { comicActions } from "@/app/features/content/comic/comicSlice";
-import AdultSelectField from "./field-controller/AdultSelectField";
-import { EXCLUSIVENESS } from "@/app/utils/enum";
 import ExclusivenessField from "./field-controller/ExclusivenessField";
+import ExpectedReleaseDateField from "./field-controller/ExpectedReleaseDateField";
 import FifteenField from "./field-controller/FifteenField";
+import GenresField from "./field-controller/GenresField";
 import GenresField2 from "./field-controller/GenresField2";
-import moment from "moment";
-import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
+import ImageField from "./field-controller/ImageField";
+import LanguageField from "./field-controller/LanguageField";
+import TitleField from "./field-controller/TitleField";
 
 interface Props {
   comic?: ComicItem;
@@ -43,8 +41,11 @@ export interface ComicForm {
   expectedReleaseDate: string;
   authorPaymentFormatId: number | null;
   imagePc: string;
+  imagePcNonAdult?: string;
   imageMobile: string;
+  imageMobileNonAdult?: string;
   mainBanner: string;
+  mainBannerNonAdult?: string;
   exclusiveness: EXCLUSIVENESS;
   isFifteen: boolean;
 }
@@ -61,8 +62,11 @@ const defaultValues = {
   expectedReleaseDate: "",
   authorPaymentFormatId: null,
   imagePc: "",
+  imagePcNonAdult: "",
   imageMobile: "",
+  imageMobileNonAdult: "",
   mainBanner: "",
+  mainBannerNonAdult: "",
   exclusiveness: EXCLUSIVENESS.SOLD_OUT,
 };
 
@@ -83,9 +87,12 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
     reset,
   } = methods;
 
-  const imagePC = useWatch({ control, name: "imagePc" });
+  const imagePc = useWatch({ control, name: "imagePc" });
+  const imagePcNonAdult = useWatch({ control, name: "imagePcNonAdult" });
   const imageMobile = useWatch({ control, name: "imageMobile" });
+  const imageMobileNonAdult = useWatch({ control, name: "imageMobileNonAdult" });
   const mainBanner = useWatch({ control, name: "mainBanner" });
+  const mainBannerNonAdult = useWatch({ control, name: "mainBannerNonAdult" });
   const isAdult = useWatch({ control, name: "isAdult" });
   const now = useMemo(() => moment(), []);
 
@@ -98,7 +105,6 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
     if (comic) {
       setValue("language", comic?.settingLanguage?.language || "");
       setValue("isAdult", comic?.isAdult === false ? 0 : 1);
-      setValue("isFifteen", comic.isFifteen);
       setValue("genreIds", comic?.contentGenres?.map((i) => i.genre?.id).filter(Boolean) || []);
       setValue("authorId", comic.author.id || null);
       setValue(
@@ -113,172 +119,18 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
       setValue("description", comic.description);
       setValue("expectedReleaseDate", moment(comic.expectedReleaseDate).format("YYYY-MM-DD HH:mm"));
       setValue("imagePc", comic.imagePc);
+      setValue("imagePcNonAdult", comic.imagePcNonAdult || "");
       setValue("imageMobile", comic.imageMobile);
+      setValue("imageMobileNonAdult", comic.imageMobileNonAdult || "");
       setValue("mainBanner", comic.mainBanner);
+      setValue("mainBannerNonAdult", comic.mainBannerNonAdult || "");
       setValue("exclusiveness", comic.exclusiveness);
-      setValue("mainBanner", comic.mainBanner);
       setValue("isFifteen", comic.isFifteen);
     }
     return () => {
       reset(defaultValues);
     };
   }, [comic, defaultValues, reset, setValue]);
-
-  const rows = [
-    <FormGrid.Column
-      key="Language"
-      title="Language"
-      item={<LanguageField name="language" control={control} />}
-    />,
-    <FormGrid.Column
-      key="Exclusiveness"
-      title="Exclusiveness"
-      item={<ExclusivenessField control={control} name="exclusiveness" />}
-    />,
-    <FormGrid.Column
-      key="adult-non-adult"
-      title="Adult / Non-adult"
-      item={<AdultSelectField control={control} name="isAdult" />}
-    />,
-    ...(isAdult === 0
-      ? [
-          <FormGrid.Column
-            key="fifteen"
-            title="15+"
-            item={<FifteenField control={control} name="isFifteen" />}
-          />,
-        ]
-      : []),
-    <FormGrid.Column
-      key="Genres 1"
-      title="Genres 1"
-      item={
-        <Controller
-          name="genreIds"
-          control={control}
-          rules={{
-            required: "This field is required",
-            validate: (value) => {
-              return Array.isArray(value) && value.length > 0 ? true : "This field is required";
-            },
-          }}
-          render={({ field, fieldState: { error } }) => (
-            <div>
-              <GenresField setValue={setValue} control={control} name="genreIds" field={field} />
-              {error && <p className="text-red-400 text-sm mt-1">{error.message}</p>}
-            </div>
-          )}
-        />
-      }
-    />,
-
-    <FormGrid.Column
-      key="Genres 2"
-      title="Genres 2"
-      item={<GenresField2 setValue={setValue} name="genreIds" control={control} />}
-    />,
-    <FormGrid.Column
-      key="Authors"
-      title="Authors"
-      item={<AuthorsField name="authorId" control={control} />}
-    />,
-    <FormGrid.Column
-      key="Classification"
-      title="Classification"
-      item={<ClassificationField name="classificationIds" control={control} />}
-    />,
-    <FormGrid.Column key="Day" title="Day" item={<DayField name="dateIds" control={control} />} />,
-    <FormGrid.Column
-      key="Title"
-      title="Title"
-      item={<TitleField control={control} name="title" />}
-    />,
-    <FormGrid.Column
-      key="Description"
-      title="Description"
-      item={<DescriptionField control={control} name="description" />}
-    />,
-    <FormGrid.Column
-      key="Expected Release Date"
-      title={isExpiredRelease ? "Release Date" : "Expected Release Date"}
-      item={
-        <ExpectedReleaseDateField
-          control={control}
-          name="expectedReleaseDate"
-          expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-          disableEditWhenExpired={isEdit}
-        />
-      }
-    />,
-    // <FormGrid.Column
-    //   key="Author Payment Format"
-    //   title="Author Payment Format"
-    //   item={
-    //     <PaymentFormatField control={control} name="authorPaymentFormatId" getValues={getValues} />
-    //   }
-    // />,
-    <FormGrid.Column
-      key="Image(PC)"
-      title={
-        <div className="flex flex-col">
-          <span>Cover Image</span>
-          <span>(840 x 1200)</span>
-        </div>
-      }
-      item={
-        <ImageField
-          key="Image(PC)"
-          name="imagePc"
-          control={control}
-          minWidth={840}
-          minHeight={1200}
-          initImage={imagePC}
-          onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImagePC(state))}
-        />
-      }
-    />,
-    <FormGrid.Column
-      key="Image(Mobile)"
-      title={
-        <div className="flex flex-col">
-          <span>Cover Image</span>
-          <span>(840 x 760)</span>
-        </div>
-      }
-      item={
-        <ImageField
-          key="Image(Mobile)"
-          name="imageMobile"
-          control={control}
-          minWidth={840}
-          minHeight={760}
-          initImage={imageMobile}
-          onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImageMobile(state))}
-        />
-      }
-    />,
-    <FormGrid.Column
-      key="Main Banner"
-      title={
-        <div className="flex flex-col">
-          <span>Main Banner</span>
-          <span>(800 x 400)</span>
-        </div>
-      }
-      item={
-        <ImageField
-          required={false}
-          key="Main Banner"
-          name="mainBanner"
-          control={control}
-          minWidth={800}
-          minHeight={400}
-          initImage={mainBanner}
-          onProgressUploading={(state) => dispatch(comicActions.setIsUploadingImageMobile(state))}
-        />
-      }
-    />,
-  ].filter((r) => r);
 
   useEffect(() => {
     dispatch(getGenres({ type: "content" }));
@@ -289,7 +141,272 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FormGrid rows={rows} />
+        <table className="border border-collapse border-[#171717]/30 w-full">
+          <tbody>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Language
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <LanguageField name="language" control={control} />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Exclusiveness
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ExclusivenessField control={control} name="exclusiveness" />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Adult / Non-adult
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <AdultSelectField control={control} name="isAdult" />
+              </td>
+            </tr>
+            {isAdult === 0 ? (
+              <>
+                <tr className="border border-[#171717]/30">
+                  <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                    15+
+                  </th>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <FifteenField control={control} name="isFifteen" />
+                  </td>
+                </tr>
+              </>
+            ) : null}
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Genres 1
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <Controller
+                  name="genreIds"
+                  control={control}
+                  rules={{
+                    required: "This field is required",
+                    validate: (value) => {
+                      return Array.isArray(value) && value.length > 0
+                        ? true
+                        : "This field is required";
+                    },
+                  }}
+                  render={({ field, fieldState: { error } }) => (
+                    <div>
+                      <GenresField
+                        setValue={setValue}
+                        control={control}
+                        name="genreIds"
+                        field={field}
+                      />
+                      {error && <p className="text-red-400 text-sm mt-1">{error.message}</p>}
+                    </div>
+                  )}
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Genres 2
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <GenresField2 setValue={setValue} name="genreIds" control={control} />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Authors
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <AuthorsField name="authorId" control={control} />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Classification
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ClassificationField name="classificationIds" control={control} />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Title
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <TitleField control={control} name="title" />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                {isExpiredRelease ? "Release Date" : "Expected Release Date"}
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ExpectedReleaseDateField
+                  control={control}
+                  name="expectedReleaseDate"
+                  expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
+                  disableEditWhenExpired={isEdit}
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                Description
+              </th>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <DescriptionField control={control} name="description" />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <th
+                colSpan={2}
+                rowSpan={3}
+                className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
+              >
+                <div>Non Adult</div>
+              </th>
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Cover Image</span>
+                  <span>(840 x 1200)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  key="Image(PC)"
+                  name="imagePcNonAdult"
+                  control={control}
+                  minWidth={840}
+                  minHeight={1200}
+                  initImage={imagePcNonAdult}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImagePC(state))
+                  }
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Cover Image</span>
+                  <span>(840 x 760)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  key="Image(Mobile)"
+                  name="imageMobileNonAdult"
+                  control={control}
+                  minWidth={840}
+                  minHeight={760}
+                  initImage={imageMobileNonAdult}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImageMobile(state))
+                  }
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Main Banner</span>
+                  <span>(800 x 400)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  required={false}
+                  key="Main Banner"
+                  name="mainBannerNonAdult"
+                  control={control}
+                  minWidth={800}
+                  minHeight={400}
+                  initImage={mainBannerNonAdult}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImageMobile(state))
+                  }
+                />
+              </td>
+            </tr>
+
+            <tr className="border border-[#171717]/30">
+              <th
+                colSpan={2}
+                rowSpan={3}
+                className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
+              >
+                <div>Adult</div>
+              </th>
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Cover Image</span>
+                  <span>(840 x 1200)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  key="Image(PC)"
+                  name="imagePc"
+                  control={control}
+                  minWidth={840}
+                  minHeight={1200}
+                  initImage={imagePc}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImagePC(state))
+                  }
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Cover Image</span>
+                  <span>(840 x 760)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  key="Image(Mobile)"
+                  name="imageMobile"
+                  control={control}
+                  minWidth={840}
+                  minHeight={760}
+                  initImage={imageMobile}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImageMobile(state))
+                  }
+                />
+              </td>
+            </tr>
+            <tr className="border border-[#171717]/30">
+              <td className="border border-[#171717]/30 p-4">
+                <div className="flex flex-col text-center">
+                  <span>Main Banner</span>
+                  <span>(800 x 400)</span>
+                </div>
+              </td>
+              <td className="w-[75%] border border-[#171717]/30 p-4">
+                <ImageField
+                  required={false}
+                  key="Main Banner"
+                  name="mainBanner"
+                  control={control}
+                  minWidth={800}
+                  minHeight={400}
+                  initImage={mainBanner}
+                  onProgressUploading={(state) =>
+                    dispatch(comicActions.setIsUploadingImageMobile(state))
+                  }
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
         <div className="flex justify-center gap-8 mt-10">
           <Button type="button" className="btn btn-md btn-primary w-[200px]" onClick={onCancel}>
             Cancel
