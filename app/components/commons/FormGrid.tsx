@@ -18,7 +18,9 @@ const GridColumn: React.FC<ColumnProps> = ({ title, titleLeft, item, itemClassNa
         )}
       >
         {titleLeft && (
-          <div className="border-r border-[#171717]/30 h-full p-4 pl-0 w-[100px]">{titleLeft}</div>
+          <div className="flex justify-center items-center border-r border-[#171717]/30 h-full p-4 pl-0 w-[100px]">
+            {titleLeft}
+          </div>
         )}
         <div className={cn(titleLeft ? "flex h-full p-4 w-full items-center justify-center" : "")}>
           {title}
