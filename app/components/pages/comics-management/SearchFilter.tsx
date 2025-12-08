@@ -154,7 +154,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             className="input-sm input-border cursor-pointer input-date text-[14px] min-w-[200px]"
             value={filter.toTime}
             min={toDatePicker.minDate}
-            max={toDatePicker.maxDate}
+            // max={toDatePicker.maxDate}
             onChange={(e) => onChangeFilters?.(e.target.value, "toTime")}
             // onBlur={(e) => handleBlurInput(e.target.value, "fromTime")}
           />
