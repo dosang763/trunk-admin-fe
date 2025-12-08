@@ -230,13 +230,13 @@ const ComicsManagementComponent = () => {
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
-          style={{ backgroundImage: `url(${item?.imagePc})` }}
+          style={{ backgroundImage: `url(${item?.imagePc || item?.imagePcNonAdult || ""})` }}
           onClick={() => {
-            if (item?.imagePc)
+            if (item?.imagePc || item?.imagePcNonAdult)
               dispatch(
                 modalSliceActions.addToQueue({
                   type: "popup/preview-image-modal",
-                  propsState: item.imagePc,
+                  propsState: item.imagePc || item?.imagePcNonAdult || "",
                 })
               );
           }}

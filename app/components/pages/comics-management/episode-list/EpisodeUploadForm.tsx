@@ -130,6 +130,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         noneUserViewing: episode.noneUserViewing,
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
+        thumbnailNonAdult: episode.thumbnailNonAdult,
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode && !isEdit) {
@@ -215,6 +216,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       item={
         <div className="flex flex-col justify-center">
           <ImageField
+            required={comic?.isAdult}
             key="Image(PC)"
             name="thumbnail"
             control={control}
