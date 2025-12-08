@@ -41,7 +41,7 @@ export interface IUsageStatsFilter {
 export interface IRankingStatsFilter {
   startDate: string;
   endDate: string;
-  language: number;
+  language: string;
   type: COMICS_TYPE | undefined;
   series: SERIES | undefined;
   genre: {
@@ -97,7 +97,7 @@ const initialState: TRankingStatsState = {
   rankingStatsFilter: {
     startDate: dayjs().format("YYYY-MM-DD"),
     endDate: dayjs().format("YYYY-MM-DD"),
-    language: -1,
+    language: "all",
     type: undefined,
     series: undefined,
     genre: {

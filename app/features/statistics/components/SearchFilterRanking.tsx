@@ -52,6 +52,7 @@ const SearchFilterRanking = () => {
           series: rankingStatsFilter.series,
           genre: rankingStatsFilter.genre.id,
           day: rankingStatsFilter.day,
+          language: rankingStatsFilter.language,
           ...searchParams,
         });
         const res = await statisticsAPI.fetchContentRankingStats(params);
@@ -113,6 +114,7 @@ const SearchFilterRanking = () => {
       const searchParams = removeEmptyElementFromObj({
         startDate: rankingStatsFilter.startDate,
         endDate: rankingStatsFilter.endDate,
+        language: rankingStatsFilter.language,
         type: rankingStatsFilter.type,
         series: rankingStatsFilter.series,
         ...searchParam,
@@ -154,7 +156,7 @@ const SearchFilterRanking = () => {
 
   useEffect(() => {
     handleSearch();
-  }, [rankingStatsFilter.startDate, rankingStatsFilter.endDate]);
+  }, [rankingStatsFilter.startDate, rankingStatsFilter.endDate, rankingStatsFilter.language]);
 
   return (
     <div className="flex flex-col items-start gap-5">
@@ -179,10 +181,10 @@ const SearchFilterRanking = () => {
           <SelectBox
             defaultValue={rankingStatsFilter.language}
             options={[
-              { label: "All", value: -1 },
+              { label: "All", value: "all" },
               ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
             ]}
-            onChange={(value) => updateRankingFilter?.({ language: value as number })}
+            onChange={(value) => updateRankingFilter?.({ language: value as string })}
             customClassName="text-[14px] w-[200px]"
             placeholder="Language"
           />
