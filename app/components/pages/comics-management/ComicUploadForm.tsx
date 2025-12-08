@@ -287,6 +287,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
                 <ImageField
+                  required={isAdult !== 0}
                   key="Image(PC)"
                   name="imagePcNonAdult"
                   control={control}
@@ -308,6 +309,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
                 <ImageField
+                  required={isAdult !== 0}
                   key="Image(Mobile)"
                   name="imageMobileNonAdult"
                   control={control}
