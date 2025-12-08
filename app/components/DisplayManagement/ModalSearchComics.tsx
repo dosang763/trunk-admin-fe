@@ -73,8 +73,6 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
-  console.log(maxItems);
-
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -280,9 +278,9 @@ export default function ModalSearchComics({
               defaultValue={Number(filterDefault.isAdult) || 1}
               options={adultOptions}
               onChange={(value) => setSearchFilterDraft((f) => ({ ...f, isAdult: value as any }))}
-              customClassName="text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"
+              // customClassName="text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"
               placeholder="Adult / Non-adult"
-              disabled
+              // disabled
             />
             <SelectBox
               defaultValue={searchFilterDraft.genre}
