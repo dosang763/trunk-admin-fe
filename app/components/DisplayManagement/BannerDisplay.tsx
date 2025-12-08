@@ -121,6 +121,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
+                    isBannerModal: true,
                   })
                 );
               }}
