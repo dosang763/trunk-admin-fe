@@ -26,9 +26,13 @@ const UsageStats = () => {
 
   const handleChangeDate = useCallback(
     (data: { from?: string; to?: string }) => {
-      updateFilter({ from: data.from, to: data.to });
+      updateFilter({
+        ...usageStatsFilter,
+        from: data.from ?? usageStatsFilter.from,
+        to: data.to ?? usageStatsFilter.to,
+      });
     },
-    [updateFilter]
+    [usageStatsFilter]
   );
 
   const handleSearch = () => {
