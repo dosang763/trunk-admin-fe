@@ -206,7 +206,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
           control={control}
           name="expectedReleaseDate"
           expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-          disableEditWhenExpired={isEdit}
+          disableEditWhenExpired={isEdit && isExpiredRelease}
         />
       }
     />,
