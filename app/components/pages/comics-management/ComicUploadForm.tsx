@@ -259,7 +259,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   control={control}
                   name="expectedReleaseDate"
                   expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-                  disableEditWhenExpired={isEdit}
+                  disableEditWhenExpired={isEdit && isExpiredRelease}
                 />
               </td>
             </tr>
@@ -342,80 +342,83 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                 />
               </td>
             </tr>
-
-            <tr className="border border-[#171717]/30">
-              <th
-                colSpan={2}
-                rowSpan={3}
-                className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
-              >
-                <div>Adult</div>
-              </th>
-              <td className="border border-[#171717]/30 p-4">
-                <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 1200)</span>
-                </div>
-              </td>
-              <td className="w-[75%] border border-[#171717]/30 p-4">
-                <ImageField
-                  required={isAdult !== 0}
-                  key="Image(PC)"
-                  name="imagePc"
-                  control={control}
-                  minWidth={840}
-                  minHeight={1200}
-                  initImage={imagePc}
-                  onProgressUploading={(state) =>
-                    dispatch(comicActions.setIsUploadingImagePC(state))
-                  }
-                />
-              </td>
-            </tr>
-            <tr className="border border-[#171717]/30">
-              <td className="border border-[#171717]/30 p-4">
-                <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 760)</span>
-                </div>
-              </td>
-              <td className="w-[75%] border border-[#171717]/30 p-4">
-                <ImageField
-                  required={isAdult !== 0}
-                  key="Image(Mobile)"
-                  name="imageMobile"
-                  control={control}
-                  minWidth={840}
-                  minHeight={760}
-                  initImage={imageMobile}
-                  onProgressUploading={(state) =>
-                    dispatch(comicActions.setIsUploadingImageMobile(state))
-                  }
-                />
-              </td>
-            </tr>
-            <tr className="border border-[#171717]/30">
-              <td className="border border-[#171717]/30 p-4">
-                <div className="flex flex-col text-center">
-                  <span>Main Banner</span>
-                  <span>(800 x 400)</span>
-                </div>
-              </td>
-              <td className="w-[75%] border border-[#171717]/30 p-4">
-                <ImageField
-                  required={false}
-                  key="Main Banner"
-                  name="mainBanner"
-                  control={control}
-                  minWidth={800}
-                  minHeight={400}
-                  initImage={mainBanner}
-                  onProgressUploading={(state) =>
-                    dispatch(comicActions.setIsUploadingImageMobile(state))
-                  }
-                />
-              </td>
-            </tr>
+            {isAdult === 1 && (
+              <>
+                <tr className="border border-[#171717]/30">
+                  <th
+                    colSpan={2}
+                    rowSpan={3}
+                    className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
+                  >
+                    <div>Adult</div>
+                  </th>
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Cover Image</span>
+                      <span>(840 x 1200)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={isAdult === 1}
+                      key="Image(PC)"
+                      name="imagePc"
+                      control={control}
+                      minWidth={840}
+                      minHeight={1200}
+                      initImage={imagePc}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImagePC(state))
+                      }
+                    />
+                  </td>
+                </tr>
+                <tr className="border border-[#171717]/30">
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Cover Image</span>
+                      <span>(840 x 760)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={isAdult === 1}
+                      key="Image(Mobile)"
+                      name="imageMobile"
+                      control={control}
+                      minWidth={840}
+                      minHeight={760}
+                      initImage={imageMobile}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImageMobile(state))
+                      }
+                    />
+                  </td>
+                </tr>
+                <tr className="border border-[#171717]/30">
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Main Banner</span>
+                      <span>(800 x 400)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={false}
+                      key="Main Banner"
+                      name="mainBanner"
+                      control={control}
+                      minWidth={800}
+                      minHeight={400}
+                      initImage={mainBanner}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImageMobile(state))
+                      }
+                    />
+                  </td>
+                </tr>
+              </>
+            )}
           </tbody>
         </table>
         <div className="flex justify-center gap-8 mt-10">
