@@ -39,6 +39,7 @@ const SubscriptionTable = ({
   const editBackupsRef = useRef<Record<number, Partial<ISubscriptionManagementState>>>({});
   // Determine if any row is currently in edit mode to adjust Edit column width
   const isAnyEditing = subscriptionList.some((i) => i.action === "edit");
+
   const listData = [
     ...subscriptionList.filter(
       (item) => item.action !== "delete" && item.language === languageCode
@@ -280,6 +281,36 @@ const SubscriptionTable = ({
       customClassTd: "max-w-[343px]",
     },
     {
+      title: "Is Manual",
+      dataIndex: "isManual",
+      width: "100px",
+      textAlign: "center",
+      render: (value, item) => {
+        const checked = Boolean(value);
+        return item?.action === "add" ? (
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={checked}
+              className="w-4 h-4 accent-[#171717]"
+              onChange={(e) => {
+                if (item?.id) onHandleChangeValue(item?.id, e.target.checked, "isManual");
+              }}
+            />
+          </label>
+        ) : (
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={checked}
+              readOnly
+              className="w-4 h-4 accent-[#171717]"
+            />
+          </label>
+        );
+      },
+    },
+    {
       title: "Date of Registration",
       dataIndex: "createdAt",
       width: "150px",
@@ -377,6 +408,7 @@ const SubscriptionTable = ({
                   updatedAt: item.updatedAt,
                   deletedAt: item.deletedAt,
                   action: item.action,
+                  isManual: item.isManual,
                 };
                 onHandleChangeField(item.id, { action: "edit" });
               }
@@ -523,6 +555,7 @@ const SubscriptionTable = ({
           isPopular: i.isPopular,
           originalPrice: Number(i.originalPrice),
           pricePerDuration: Number(i.pricePerDuration),
+          planId: i.isManual ? i.livePlanId || i.sanboxPlanId : undefined,
         })
       ).unwrap();
       dispatch(
@@ -585,6 +618,7 @@ const SubscriptionTable = ({
                 isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
+                planId: i.isManual ? i.livePlanId || i.sanboxPlanId : undefined,
               })
             ).unwrap()
           );
@@ -607,6 +641,7 @@ const SubscriptionTable = ({
                 isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
+                isManual: i.isManual,
               })
             ).unwrap()
           );
@@ -680,6 +715,8 @@ const SubscriptionTable = ({
       dispatch(subscriptionAsyncActions.reorderSubscriptionPlans(orderedPersistedIds));
     }
   };
+
+  console.log("listData", listData);
   return (
     <div className="border p-5 rounded-lg">
       <div className="flex flex-row items-center justify-between mb-8">

@@ -22,6 +22,8 @@ export interface ISubscription {
   language?: string;
   languageId?: number;
   order?: number;
+  sanboxPlanId?: number;
+  livePlanId?: number;
 }
 
 export type ISubscriptionManagementState = {
@@ -46,6 +48,9 @@ export type ISubscriptionManagementState = {
   originalPrice?: number | string;
   pricePerDuration?: number | string;
   order?: number;
+  isManual?: boolean;
+  livePlanId?: number;
+  sanboxPlanId?: number;
 };
 
 export interface Subscription {
@@ -80,6 +85,10 @@ export type IAddSubscriptionRequest = {
   originalPrice?: number;
   pricePerDuration?: number;
   order?: number;
+  isManual?: boolean;
+  livePlanId?: number;
+  sanboxPlanId?: number;
+  planId?: number;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
