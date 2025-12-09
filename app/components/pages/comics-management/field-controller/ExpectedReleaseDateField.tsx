@@ -25,11 +25,18 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
   const { comic } = useAppSelector((state) => state.comic);
   const [isEditExpiredRelease, setIsEditExpiredRelease] = useState<boolean>(false);
 
-  const now = useMemo(() => moment(), []);
-  const isExpiredRelease = useMemo(
-    () => Boolean(expectedReleaseDate && moment(expectedReleaseDate).diff(now) < 0),
-    [expectedReleaseDate]
-  );
+  const isExpiredRelease = useMemo(() => {
+    if (!expectedReleaseDate) return false;
+    // Support both space and 'T' separator formats from datetime-local and legacy values
+    const parsedStrict = moment(
+      expectedReleaseDate,
+      ["YYYY-MM-DDTHH:mm", "YYYY-MM-DD HH:mm"],
+      true
+    );
+    const parsed = parsedStrict.isValid() ? parsedStrict : moment(expectedReleaseDate);
+    return parsed.isValid() ? parsed.isBefore(moment()) : false;
+  }, [expectedReleaseDate]);
+
   return (
     <Controller
       name={name}
@@ -53,7 +60,8 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
                 className={classNames("input-border input-sm w-full", error && "!border-red-400")}
                 disabled={isExpiredRelease && (disableEditWhenExpired || !isEditExpiredRelease)}
                 onClick={() => {
-                  setValue(name, moment().format("YYYY-MM-DD HH:mm") as any);
+                  // Ensure value matches datetime-local expected format
+                  setValue(name, moment().format("YYYY-MM-DDTHH:mm") as any);
                 }}
               />
               {error && <p className="text-red-400">{error.message}</p>}
@@ -67,7 +75,7 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
                     if (isExpiredRelease && isEditExpiredRelease) {
                       setValue(
                         name,
-                        moment(comic?.expectedReleaseDate).format("YYYY-MM-DD HH:mm") as any
+                        moment(comic?.expectedReleaseDate).format("YYYY-MM-DDTHH:mm") as any
                       );
                     }
 
