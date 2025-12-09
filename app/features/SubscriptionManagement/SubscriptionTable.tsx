@@ -294,7 +294,10 @@ const SubscriptionTable = ({
               checked={checked}
               className="w-4 h-4 accent-[#171717]"
               onChange={(e) => {
-                if (item?.id) onHandleChangeValue(item?.id, e.target.checked, "isManual");
+                if (item?.id) {
+                  onHandleChangeValue(item?.id, e.target.checked, "isManual");
+                  if (!e.target.checked) onHandleChangeValue(item?.id, "", "planId");
+                }
               }}
             />
           </label>
@@ -312,13 +315,25 @@ const SubscriptionTable = ({
     },
     {
       title: "Plan Id",
-      dataIndex: "",
+      dataIndex: "planId",
       width: "100px",
       textAlign: "center",
       render: (_, item) => {
         if (!item) return "";
-        return item?.action === "add" ? (
-          ""
+        const defaultValue = item.livePlanId?.toString() || item.sanboxPlanId?.toString() || "";
+        const isEditing = item?.action === "add" || item?.action === "edit";
+        const value: string = isEditing ? item.planId ?? defaultValue : defaultValue;
+        return item?.action === "add" || item?.action === "edit" ? (
+          <Input
+            value={value}
+            onChange={(e) => {
+              if (item?.id) {
+                onHandleChangeValue(item?.id, e.target.value, "planId");
+              }
+            }}
+            // onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
         ) : (
           <AppTextWithTooltip
             className="flex text-center content-center justify-center"
@@ -572,7 +587,7 @@ const SubscriptionTable = ({
           isPopular: i.isPopular,
           originalPrice: Number(i.originalPrice),
           pricePerDuration: Number(i.pricePerDuration),
-          planId: i.isManual ? i.livePlanId || i.sanboxPlanId : undefined,
+          planId: i.isManual ? i.planId : undefined,
         })
       ).unwrap();
       dispatch(
@@ -635,7 +650,7 @@ const SubscriptionTable = ({
                 isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
-                planId: i.isManual ? i.livePlanId || i.sanboxPlanId : undefined,
+                planId: i.isManual ? i.planId : undefined,
               })
             ).unwrap()
           );
@@ -659,6 +674,7 @@ const SubscriptionTable = ({
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
                 isManual: i.isManual,
+                planId: i.isManual ? i.planId : undefined,
               })
             ).unwrap()
           );

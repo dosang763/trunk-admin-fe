@@ -51,6 +51,7 @@ export type ISubscriptionManagementState = {
   isManual?: boolean;
   livePlanId?: number;
   sanboxPlanId?: number;
+  planId?: string;
 };
 
 export interface Subscription {
@@ -88,7 +89,7 @@ export type IAddSubscriptionRequest = {
   isManual?: boolean;
   livePlanId?: number;
   sanboxPlanId?: number;
-  planId?: number;
+  planId?: string;
 };
 
 export type IUpdateSubscriptionRequest = Partial<IAddSubscriptionRequest> & {
