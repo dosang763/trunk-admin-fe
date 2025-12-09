@@ -716,7 +716,6 @@ const SubscriptionTable = ({
     }
   };
 
-  console.log("listData", listData);
   return (
     <div className="border p-5 rounded-lg">
       <div className="flex flex-row items-center justify-between mb-8">
