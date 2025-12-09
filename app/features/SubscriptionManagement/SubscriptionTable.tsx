@@ -311,6 +311,23 @@ const SubscriptionTable = ({
       },
     },
     {
+      title: "Plan Id",
+      dataIndex: "",
+      width: "100px",
+      textAlign: "center",
+      render: (_, item) => {
+        if (!item) return "";
+        return item?.action === "add" ? (
+          ""
+        ) : (
+          <AppTextWithTooltip
+            className="flex text-center content-center justify-center"
+            text={item.livePlanId || item.sanboxPlanId || "-"}
+          />
+        );
+      },
+    },
+    {
       title: "Date of Registration",
       dataIndex: "createdAt",
       width: "150px",
