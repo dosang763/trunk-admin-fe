@@ -93,6 +93,7 @@ export interface ComicItem {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
   expectedReleaseDate: string;
   isAdult: boolean;
@@ -105,6 +106,7 @@ export interface ComicItem {
   settingDate: Setting[];
   exclusiveness: EXCLUSIVENESS;
   mainBanner: string;
+  mainBannerNonAdult: string;
   isFifteen: boolean;
 
   author: Author;

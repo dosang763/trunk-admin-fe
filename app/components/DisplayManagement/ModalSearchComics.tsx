@@ -75,8 +75,6 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
-  console.log(isBannerModal);
-
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -171,16 +169,24 @@ export default function ModalSearchComics({
     },
     {
       title: "Image",
-      render: (_, item) => (
-        <div
-          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(${
-              searchFilterDraft.isMainBanner ? item?.mainBanner : item?.imagePc
-            })`,
-          }}
-        ></div>
-      ),
+      render: (_, item) => {
+        const isAdult = Boolean(item?.isAdult);
+        const isMainBanner = Boolean(searchFilterDraft.isMainBanner);
+        const imageSrc = isMainBanner
+          ? isAdult
+            ? item?.mainBanner
+            : item?.mainBannerNonAdult || item?.mainBanner
+          : isAdult
+          ? item?.imagePc
+          : item?.imagePcNonAdult || item?.imagePc;
+
+        return (
+          <div
+            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: imageSrc ? `url(${imageSrc})` : undefined }}
+          ></div>
+        );
+      },
     },
     {
       title: "Title",

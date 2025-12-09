@@ -12,13 +12,13 @@ import axiosInstance from "../features/configuration/AxiosSetup";
 import { DISPLAY_TYPE } from "../utils/enum";
 
 export const WebtoonComicsService = {
-  getDisplayMainBanner: (config?: AxiosRequestConfig) => {
+  getDisplayMainBanner: (config?: AxiosRequestConfig, adult?: boolean) => {
     return axiosInstance.get<IComicsDisplayResponse>(
       process.env.NEXT_PUBLIC_API_URL + "/display-management/get-display",
       {
         ...config,
         params: {
-          type: DISPLAY_TYPE.MAIN_BANNER,
+          type: adult ? DISPLAY_TYPE.MAIN_BANNER_ADULT : DISPLAY_TYPE.MAIN_BANNER_NONE_ADULT,
           ...config?.params,
         },
       }
