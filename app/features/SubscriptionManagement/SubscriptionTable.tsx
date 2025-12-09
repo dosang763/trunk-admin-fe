@@ -321,9 +321,9 @@ const SubscriptionTable = ({
       render: (_, item) => {
         if (!item) return "";
         const defaultValue = item.livePlanId?.toString() || item.sanboxPlanId?.toString() || "";
-        const isEditing = item?.action === "add" || item?.action === "edit";
+        const isEditing = item?.action === "add" || (item?.action === "edit" && item?.isManual);
         const value: string = isEditing ? item.planId ?? defaultValue : defaultValue;
-        return item?.action === "add" || item?.action === "edit" ? (
+        return item?.action === "add" || (item?.action === "edit" && item?.isManual) ? (
           <Input
             value={value}
             onChange={(e) => {
