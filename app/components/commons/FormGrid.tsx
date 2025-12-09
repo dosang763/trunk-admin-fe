@@ -44,17 +44,19 @@ const FormGrid: React.FC<FormGridProps> & { Column: typeof GridColumn } = ({
 }) => {
   return (
     <div className={cn("border border-[#171717]/30", wrapperClassName)}>
-      {rows.map((row, index) => (
-        <div
-          className={cn(
-            "flex w-full border-b border-[#171717]/30",
-            index === rows.length - 1 && "!border-b-0"
-          )}
-          key={index}
-        >
-          {row}
-        </div>
-      ))}
+      {rows.map((row, index) =>
+        row ? (
+          <div
+            className={cn(
+              "flex w-full border-b border-[#171717]/30",
+              index === rows.length - 1 && "!border-b-0"
+            )}
+            key={index}
+          >
+            {row}
+          </div>
+        ) : null
+      )}
     </div>
   );
 };

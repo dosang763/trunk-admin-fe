@@ -209,23 +209,25 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         </div>
       }
     />,
-    <FormGrid.Column
-      key="Image"
-      titleLeft={"Adult"}
-      title="Image (200 x 120)"
-      item={
-        <div className="flex flex-col justify-center">
-          <ImageField
-            required={comic?.isAdult}
-            key="Image(PC)"
-            name="thumbnail"
-            control={control}
-            initImage={convertImageUrl(episode?.thumbnail || "")}
-            onProgressUploading={(state) => setUploadingImage(state)}
-          />
-        </div>
-      }
-    />,
+    comic?.isAdult ? (
+      <FormGrid.Column
+        key="Image"
+        titleLeft={"Adult"}
+        title="Image (200 x 120)"
+        item={
+          <div className="flex flex-col justify-center">
+            <ImageField
+              required={true}
+              key="Image(PC)"
+              name="thumbnail"
+              control={control}
+              initImage={convertImageUrl(episode?.thumbnail || "")}
+              onProgressUploading={(state) => setUploadingImage(state)}
+            />
+          </div>
+        }
+      />
+    ) : null,
     <FormGrid.Column
       key="Episode Image"
       title={
