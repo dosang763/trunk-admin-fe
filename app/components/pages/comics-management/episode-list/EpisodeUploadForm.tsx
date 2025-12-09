@@ -175,7 +175,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           control={control}
           withDay
           expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-          disableEditWhenExpired={isEdit}
+          disableEditWhenExpired={isEdit && isExpiredRelease}
         />
       }
     />,
