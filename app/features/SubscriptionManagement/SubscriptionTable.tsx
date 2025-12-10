@@ -323,7 +323,8 @@ const SubscriptionTable = ({
         const defaultValue = item.livePlanId?.toString() || item.sanboxPlanId?.toString() || "";
         const isEditing = item?.action === "add" || (item?.action === "edit" && item?.isManual);
         const value: string = isEditing ? item.planId ?? defaultValue : defaultValue;
-        return item?.action === "add" || (item?.action === "edit" && item?.isManual) ? (
+        return (item?.action === "add" && item?.isManual) ||
+          (item?.action === "edit" && item?.isManual) ? (
           <Input
             value={value}
             onChange={(e) => {
@@ -337,7 +338,7 @@ const SubscriptionTable = ({
         ) : (
           <AppTextWithTooltip
             className="flex text-center content-center justify-center"
-            text={item.livePlanId || item.sanboxPlanId || "-"}
+            text={item?.isManual ? item.livePlanId || item.sanboxPlanId : "-"}
           />
         );
       },
