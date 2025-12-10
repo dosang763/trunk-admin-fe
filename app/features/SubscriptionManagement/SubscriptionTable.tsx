@@ -338,7 +338,7 @@ const SubscriptionTable = ({
         ) : (
           <AppTextWithTooltip
             className="flex text-center content-center justify-center"
-            text={item?.isManual ? item.livePlanId || item.sanboxPlanId : "-"}
+            text={item?.isManual ? item.livePlanId || item.sanboxPlanId || item.planId : "-"}
           />
         );
       },
