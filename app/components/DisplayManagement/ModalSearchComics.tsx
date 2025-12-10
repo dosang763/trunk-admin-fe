@@ -50,7 +50,6 @@ export default function ModalSearchComics({
   filterDefault,
   maxItems,
   onSave,
-  isBannerModal = false,
 }: ModalSearchComicsProps): React.ReactElement {
   const dispatch = useAppDispatch();
   const { languagesSupport } = useAppSelector((state) => state.menuManagement);
@@ -288,11 +287,9 @@ export default function ModalSearchComics({
               defaultValue={Number(filterDefault.isAdult) || 1}
               options={adultOptions}
               onChange={(value) => setSearchFilterDraft((f) => ({ ...f, isAdult: value as any }))}
-              customClassName={
-                !isBannerModal ? "text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed" : ""
-              }
+              customClassName={"text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"}
               placeholder="Adult / Non-adult"
-              disabled={!isBannerModal}
+              disabled
             />
             <SelectBox
               defaultValue={searchFilterDraft.genre}
