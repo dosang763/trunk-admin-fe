@@ -27,7 +27,7 @@ permissions: {}
 jobs:
   deploy_admin:
     name: Deploy on trunk-admin-fe2
-    runs-on: [trunk-admin-fe2]
+    runs-on: [admin-fe-main]
     timeout-minutes: 30
     env:
       BRANCH: ${{ inputs.branch || 'production' }}
