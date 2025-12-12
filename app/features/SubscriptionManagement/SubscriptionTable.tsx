@@ -415,6 +415,41 @@ const SubscriptionTable = ({
             </div>
           );
         }
+        if (item.action === "registered")
+          return (
+            <Button
+              className="btn btn-md btn-primary min-w-[60px]"
+              onClick={() => {
+                if (item?.id) {
+                  // Backup current values before switching to edit
+                  editBackupsRef.current[item.id] = {
+                    name: item.name,
+                    subheader: item.subheader,
+                    description: item.description,
+                    status: item.status,
+                    isPopular: item.isPopular,
+                    discountRate: item.discountRate,
+                    originalPrice: item.originalPrice,
+                    pricePerDuration: item.pricePerDuration,
+                    price: item.price,
+                    duration: item.duration,
+                    currency: item.currency,
+                    languageId: item.languageId,
+                    language: item.language,
+                    order: item.order,
+                    createdAt: item.createdAt,
+                    updatedAt: item.updatedAt,
+                    deletedAt: item.deletedAt,
+                    action: item.action,
+                    isManual: item.isManual,
+                  };
+                  onHandleChangeField(item.id, { action: "add" });
+                }
+              }}
+            >
+              Edit
+            </Button>
+          );
         return (
           <Button
             className="btn btn-md btn-primary min-w-[60px]"
