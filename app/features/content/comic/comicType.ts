@@ -93,7 +93,9 @@ export interface ComicItem {
   title: string;
   description: string;
   imagePc: string;
+  imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   isAdult: boolean;
   genre: GenreInfo;
@@ -105,6 +107,7 @@ export interface ComicItem {
   settingDate: Setting[];
   exclusiveness: EXCLUSIVENESS;
   mainBanner: string;
+  mainBannerNonAdult: string;
   isFifteen: boolean;
 
   author: Author;
@@ -253,6 +256,7 @@ export interface EpisodeInfo {
   title: string;
   expectedReleaseDate: Date;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean;
   bgColor: string;
   content: Content;
@@ -300,6 +304,7 @@ export interface EpisodeForm {
   expectedReleaseDate: string;
   bgColor: string;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean | null;
   images: string[];
   enableEpisodeString: boolean;

@@ -33,6 +33,9 @@ const EpisodeUploadComponent = () => {
           episodeString: data.episodeString,
           paymentAmount:
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
+
+          thumbnail: transformFilter.thumbnail || "",
+          thumbnailNonAdult: transformFilter.thumbnailNonAdult || "",
         };
         const res = await comicApi.createEpisode(params);
         if (res.status === 201) {

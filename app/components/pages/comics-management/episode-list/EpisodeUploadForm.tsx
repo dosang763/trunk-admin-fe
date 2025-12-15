@@ -8,13 +8,13 @@ import { useAppDispatch, useAppSelector } from "../../../../hooks/common";
 import { Button } from "../../../bases/Button";
 import { Input } from "../../../bases/Input";
 import FormGrid from "../../../commons/FormGrid";
-import NoneUserViewCheckbox from "../field-controller/NoneUserViewCheckbox";
 import BGColorSelectField from "../field-controller/BGColorSelectField";
-import ImageField from "../field-controller/ImageField";
-import ImageUploadMultiField from "../field-controller/ImageUploadMultiField";
-import TitleField from "../field-controller/TitleField";
 import EpisodeNumberField from "../field-controller/EpisodeNumberField";
 import ExpectedReleaseDateField from "../field-controller/ExpectedReleaseDateField";
+import ImageField from "../field-controller/ImageField";
+import ImageUploadMultiField from "../field-controller/ImageUploadMultiField";
+import NoneUserViewCheckbox from "../field-controller/NoneUserViewCheckbox";
+import TitleField from "../field-controller/TitleField";
 import UserPaymentType from "../field-controller/UserPaymentType";
 // import PaymentAmount from "../field-controller/PaymentAmount";
 import { PAYMENT_TYPE } from "@/app/utils/enum";
@@ -33,6 +33,7 @@ const defaultValues: EpisodeForm = {
   expectedReleaseDate: "",
   bgColor: "#ffffff",
   thumbnail: "",
+  thumbnailNonAdult: "",
   noneUserViewing: null,
   images: [],
   enableEpisodeString: false,
@@ -129,6 +130,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         noneUserViewing: episode.noneUserViewing,
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
+        thumbnailNonAdult: episode.thumbnailNonAdult,
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode && !isEdit) {
@@ -170,13 +172,15 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       key="Expected Release Date"
       title={isExpiredRelease && isEdit ? "Release Date" : "Expected Release Date"}
       item={
-        <ExpectedReleaseDateField
-          name="expectedReleaseDate"
-          control={control}
-          withDay
-          expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-          disableEditWhenExpired={isEdit}
-        />
+        <>
+          <ExpectedReleaseDateField
+            name="expectedReleaseDate"
+            control={control}
+            withDay
+            expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
+            disableEditWhenExpired={isEdit}
+          />
+        </>
       }
     />,
     <FormGrid.Column
@@ -191,24 +195,46 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     // />,
     <FormGrid.Column
       key="Image"
+      titleLeft="Non Adult"
       title="Image (200 x 120)"
       item={
-        <ImageField
-          key="Image(PC)"
-          name="thumbnail"
-          control={control}
-          initImage={convertImageUrl(episode?.thumbnail || "")}
-          onProgressUploading={(state) => setUploadingImage(state)}
-        />
+        <div className="flex flex-col justify-center">
+          <ImageField
+            key="Image(PC)"
+            name="thumbnailNonAdult"
+            control={control}
+            initImage={convertImageUrl(episode?.thumbnailNonAdult || "")}
+            onProgressUploading={(state) => setUploadingImage(state)}
+          />
+        </div>
       }
     />,
+    comic?.isAdult ? (
+      <FormGrid.Column
+        key="Image"
+        titleLeft={"Adult"}
+        title="Image (200 x 120)"
+        item={
+          <div className="flex flex-col justify-center">
+            <ImageField
+              required={true}
+              key="Image(PC)"
+              name="thumbnail"
+              control={control}
+              initImage={convertImageUrl(episode?.thumbnail || "")}
+              onProgressUploading={(state) => setUploadingImage(state)}
+            />
+          </div>
+        }
+      />
+    ) : null,
     <FormGrid.Column
       key="Episode Image"
       title={
         <div className="flex flex-col items-center gap-2">
           <div>Episode Image (720 x 1018)</div>
           {episodeImages.length > 0 && (
-            <div className="flex gap-2 items-center">
+            <div className="flex gap-2 items-center justify-center">
               <Input
                 id="imageAll"
                 type="checkbox"

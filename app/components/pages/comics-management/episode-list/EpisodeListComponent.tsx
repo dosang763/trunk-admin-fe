@@ -166,7 +166,11 @@ const EpisodeListComponent = () => {
       render: (_, item) => (
         <div
           className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${convertImageUrl(item?.thumbnail || "")})` }}
+          style={{
+            backgroundImage: `url(${convertImageUrl(
+              item?.content?.isAdult ? item?.thumbnail : item?.thumbnailNonAdult || ""
+            )})`,
+          }}
         ></div>
       ),
     },

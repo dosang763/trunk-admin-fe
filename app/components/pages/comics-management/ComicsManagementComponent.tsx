@@ -227,21 +227,29 @@ const ComicsManagementComponent = () => {
     {
       title: "Image",
       customHeaderTable: "!px-[10px]",
-      render: (_, item) => (
-        <div
-          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
-          style={{ backgroundImage: `url(${item?.imagePc})` }}
-          onClick={() => {
-            if (item?.imagePc)
-              dispatch(
-                modalSliceActions.addToQueue({
-                  type: "popup/preview-image-modal",
-                  propsState: item.imagePc,
-                })
-              );
-          }}
-        ></div>
-      ),
+      render: (_, item) => {
+        if (!item) return "";
+        const image = item.isAdult
+          ? item?.imagePc
+          : item?.imagePcNonAdult || item?.imagePc || item?.imagePcNonAdult || "";
+        return (
+          <div
+            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
+            style={{
+              backgroundImage: `url(${image})`,
+            }}
+            onClick={() => {
+              if (image)
+                dispatch(
+                  modalSliceActions.addToQueue({
+                    type: "popup/preview-image-modal",
+                    propsState: image,
+                  })
+                );
+            }}
+          ></div>
+        );
+      },
     },
     {
       title: "Title",
