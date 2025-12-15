@@ -172,15 +172,13 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       key="Expected Release Date"
       title={isExpiredRelease && isEdit ? "Release Date" : "Expected Release Date"}
       item={
-        <>
-          <ExpectedReleaseDateField
-            name="expectedReleaseDate"
-            control={control}
-            withDay
-            expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
-            disableEditWhenExpired={isEdit}
-          />
-        </>
+        <ExpectedReleaseDateField
+          name="expectedReleaseDate"
+          control={control}
+          withDay
+          expectedReleaseDate={useWatch({ control, name: "expectedReleaseDate" })}
+          disableEditWhenExpired={isEdit && isExpiredRelease}
+        />
       }
     />,
     <FormGrid.Column
