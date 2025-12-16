@@ -27,7 +27,7 @@ export interface ComicsItemProps extends IComicsDisplay {
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
   const {
-    content: { imageMobile, imagePc, title, description, mainBanner } = {
+    content: { isAdult, imageMobile, imagePc, title, description, mainBanner } = {
       imageMobile: "",
       imagePc: "",
       title: "",
@@ -58,12 +58,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       </div>
     );
   const urlImage = item.isAdult
-    ? mainBanner || item.imagePcNonAdult || item.imageMobileNoneAdult
+    ? mainBanner || item.imagePcNonAdult || item.imageMobileNonAdult
     : mainBanner ||
       item.imagePc ||
       item.imageMobile ||
       item.imagePcNonAdult ||
-      item.imageMobileNoneAdult ||
+      item.imageMobileNonAdult ||
       item.imageMobile;
 
   return (
