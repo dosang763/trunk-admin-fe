@@ -27,7 +27,7 @@ export interface ComicsItemProps extends IComicsDisplay {
 export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: ComicsItemProps) => {
   const { attributes, listeners } = sortable;
   const {
-    content: { imageMobile, imagePc, title, description, mainBanner } = {
+    content: { isAdult, imageMobile, imagePc, title, description, mainBanner } = {
       imageMobile: "",
       imagePc: "",
       title: "",
@@ -58,15 +58,20 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       </div>
     );
 
+  const urlImage = item.isAdult
+    ? mainBanner || item.mainBannerNonAdult || item.imagePcNonAdult || item.imageMobileNonAdult
+    : mainBanner ||
+      item.mainBannerNonAdult ||
+      item.imagePc ||
+      item.imageMobile ||
+      item.imagePcNonAdult ||
+      item.imageMobileNonAdult ||
+      item.imageMobile;
+
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
-      <img
-        src={mainBanner || imagePc || imageMobile || item.imagePc || item.imageMobile}
-        alt={title}
-        className={"w-[636px] h-[318px]"}
-        {...listeners}
-      />
+      <img src={urlImage} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
       {/* Icon close */}
       {onRemove && (
         <div
@@ -113,7 +118,8 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
     },
     genre,
   } = item;
-  const name = genre?.name ?? "";
+
+  const urlImage = item?.content?.isAdult ? mainBanner : item?.content?.mainBannerNonAdult;
 
   const size = sizesCard["l"];
   return (
@@ -122,7 +128,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       {...attributes}
     >
       {/* Cover */}
-      <img src={mainBanner} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
+      <img src={urlImage} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
       {/* Overlay */}
       {/* <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}
