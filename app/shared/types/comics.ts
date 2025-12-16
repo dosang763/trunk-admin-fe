@@ -24,6 +24,7 @@ export interface IComicsDisplay {
   likeCount?: number;
   contentGenreOrder?: number;
   mainBanner?: string;
+  mainBannerNonAdult?: string;
 }
 
 export interface Content {

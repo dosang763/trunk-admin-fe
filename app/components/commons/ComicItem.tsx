@@ -58,8 +58,9 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       </div>
     );
   const urlImage = item.isAdult
-    ? mainBanner || item.imagePcNonAdult || item.imageMobileNonAdult
+    ? mainBanner || item.mainBannerNonAdult || item.imagePcNonAdult || item.imageMobileNonAdult
     : mainBanner ||
+      item.mainBannerNonAdult ||
       item.imagePc ||
       item.imageMobile ||
       item.imagePcNonAdult ||
