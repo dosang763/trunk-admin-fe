@@ -59,13 +59,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
     );
 
   const urlImage = item.isAdult
-    ? mainBanner || item.mainBannerNonAdult || item.imagePcNonAdult || item.imageMobileNonAdult
-    : mainBanner ||
-      item.mainBannerNonAdult ||
-      item.imagePc ||
-      item.imageMobile ||
+    ? mainBanner || item.imagePc || item.imageMobile
+    : item.mainBannerNonAdult ||
       item.imagePcNonAdult ||
       item.imageMobileNonAdult ||
+      mainBanner ||
+      item.imagePc ||
       item.imageMobile;
 
   return (
