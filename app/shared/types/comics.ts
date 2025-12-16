@@ -15,7 +15,9 @@ export interface IComicsDisplay {
   title?: string;
   description?: string;
   imagePc?: string;
+  imagePcNonAdult?: string;
   imageMobile?: string;
+  imageMobileNoneAdult?: string;
   author?: string;
   isAdult?: boolean;
   viewCount?: number;
