@@ -95,6 +95,7 @@ export interface ComicItem {
   imagePc: string;
   imagePcNonAdult: string;
   imageMobile: string;
+  imageMobileNonAdult: string;
   expectedReleaseDate: string;
   isAdult: boolean;
   genre: GenreInfo;

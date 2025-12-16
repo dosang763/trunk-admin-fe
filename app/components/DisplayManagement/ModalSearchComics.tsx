@@ -100,9 +100,12 @@ export default function ModalSearchComics({
       content: {
         id: v.id,
         imagePc: v.imagePc,
+        imagePcNonAdult: v.imagePcNonAdult,
         imageMobile: v.imageMobile,
+        imageMobileNonAdult: v.imageMobileNonAdult,
         title: v.title,
         mainBanner: v.mainBanner,
+        mainBannerNonAdult: v.mainBannerNonAdult,
         isAdult: v.isAdult,
       },
       isAdult: v.isAdult,
