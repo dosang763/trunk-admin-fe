@@ -39,6 +39,7 @@ const SubscriptionTable = ({
   const editBackupsRef = useRef<Record<number, Partial<ISubscriptionManagementState>>>({});
   // Determine if any row is currently in edit mode to adjust Edit column width
   const isAnyEditing = subscriptionList.some((i) => i.action === "edit");
+
   const listData = [
     ...subscriptionList.filter(
       (item) => item.action !== "delete" && item.language === languageCode
@@ -280,6 +281,69 @@ const SubscriptionTable = ({
       customClassTd: "max-w-[343px]",
     },
     {
+      title: "Is Manual",
+      dataIndex: "isManual",
+      width: "100px",
+      textAlign: "center",
+      render: (value, item) => {
+        const checked = Boolean(value);
+        return item?.action === "add" ? (
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={checked}
+              className="w-4 h-4 accent-[#171717]"
+              onChange={(e) => {
+                if (item?.id) {
+                  onHandleChangeValue(item?.id, e.target.checked, "isManual");
+                  if (!e.target.checked) onHandleChangeValue(item?.id, "", "planId");
+                }
+              }}
+            />
+          </label>
+        ) : (
+          <label className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={checked}
+              readOnly
+              className="w-4 h-4 accent-[#171717]"
+            />
+          </label>
+        );
+      },
+    },
+    {
+      title: "Plan Id",
+      dataIndex: "planId",
+      width: "100px",
+      textAlign: "center",
+      render: (_, item) => {
+        if (!item) return "";
+        const defaultValue = item.livePlanId?.toString() || item.sanboxPlanId?.toString() || "";
+        const isEditing = item?.action === "add" || (item?.action === "edit" && item?.isManual);
+        const value: string = isEditing ? item.planId ?? defaultValue : defaultValue;
+        return (item?.action === "add" && item?.isManual) ||
+          (item?.action === "edit" && item?.isManual) ? (
+          <Input
+            value={value}
+            onChange={(e) => {
+              if (item?.id) {
+                onHandleChangeValue(item?.id, e.target.value, "planId");
+              }
+            }}
+            // onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
+            className="border-2 h-[36px] px-2 min-w-0 w-full"
+          />
+        ) : (
+          <AppTextWithTooltip
+            className="flex text-center content-center justify-center"
+            text={item?.isManual ? item.livePlanId || item.sanboxPlanId || item.planId : "-"}
+          />
+        );
+      },
+    },
+    {
       title: "Date of Registration",
       dataIndex: "createdAt",
       width: "150px",
@@ -351,6 +415,41 @@ const SubscriptionTable = ({
             </div>
           );
         }
+        if (item.action === "registered")
+          return (
+            <Button
+              className="btn btn-md btn-primary min-w-[60px]"
+              onClick={() => {
+                if (item?.id) {
+                  // Backup current values before switching to edit
+                  editBackupsRef.current[item.id] = {
+                    name: item.name,
+                    subheader: item.subheader,
+                    description: item.description,
+                    status: item.status,
+                    isPopular: item.isPopular,
+                    discountRate: item.discountRate,
+                    originalPrice: item.originalPrice,
+                    pricePerDuration: item.pricePerDuration,
+                    price: item.price,
+                    duration: item.duration,
+                    currency: item.currency,
+                    languageId: item.languageId,
+                    language: item.language,
+                    order: item.order,
+                    createdAt: item.createdAt,
+                    updatedAt: item.updatedAt,
+                    deletedAt: item.deletedAt,
+                    action: item.action,
+                    isManual: item.isManual,
+                  };
+                  onHandleChangeField(item.id, { action: "add" });
+                }
+              }}
+            >
+              Edit
+            </Button>
+          );
         return (
           <Button
             className="btn btn-md btn-primary min-w-[60px]"
@@ -377,6 +476,7 @@ const SubscriptionTable = ({
                   updatedAt: item.updatedAt,
                   deletedAt: item.deletedAt,
                   action: item.action,
+                  isManual: item.isManual,
                 };
                 onHandleChangeField(item.id, { action: "edit" });
               }
@@ -523,6 +623,7 @@ const SubscriptionTable = ({
           isPopular: i.isPopular,
           originalPrice: Number(i.originalPrice),
           pricePerDuration: Number(i.pricePerDuration),
+          planId: i.isManual ? i.planId : undefined,
         })
       ).unwrap();
       dispatch(
@@ -585,6 +686,7 @@ const SubscriptionTable = ({
                 isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
+                planId: i.isManual ? i.planId : undefined,
               })
             ).unwrap()
           );
@@ -607,6 +709,8 @@ const SubscriptionTable = ({
                 isPopular: i.isPopular,
                 originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
+                isManual: i.isManual,
+                planId: i.isManual ? i.planId : undefined,
               })
             ).unwrap()
           );
@@ -680,6 +784,7 @@ const SubscriptionTable = ({
       dispatch(subscriptionAsyncActions.reorderSubscriptionPlans(orderedPersistedIds));
     }
   };
+
   return (
     <div className="border p-5 rounded-lg">
       <div className="flex flex-row items-center justify-between mb-8">

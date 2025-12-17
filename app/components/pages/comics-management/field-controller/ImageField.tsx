@@ -142,7 +142,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
                 </Button>
               )}
             </div>
-            {error && <p className="text-red-400">{error.message}</p>}
+            {error && <p className="ml-1 flex items-center text-red-400">{error.message}</p>}
           </>
         );
       }}

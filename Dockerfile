@@ -1,15 +1,16 @@
 # Build stage
-FROM node:20-alpine AS builder
+FROM node:20-bullseye AS builder
 WORKDIR /app
 
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libcairo2-dev \
+    libpango1.0-dev \
+    libjpeg-dev \
+    libgif-dev \
+    librsvg2-dev \
     python3 \
-    make \
-    g++ \
-    cairo-dev \
-    pango-dev \
-    jpeg-dev \
-    giflib-dev
+    && rm -rf /var/lib/apt/lists/*
 
 # Add build argument for environment
 ARG BUILD_ENV=dev
@@ -18,7 +19,7 @@ ARG BUILD_ENV=dev
 COPY package.json yarn.lock ./
 # Copy local dependency before install
 COPY ckeditor5 ./ckeditor5
-RUN yarn install --frozen-lockfile
+RUN yarn install
 
 # Copy rest of the code
 COPY . .
@@ -27,8 +28,18 @@ COPY .env.${BUILD_ENV} ./.env
 RUN yarn build
 
 # Production stage
-FROM node:20-alpine
+FROM node:20-bullseye-slim
 WORKDIR /app
+
+# Install runtime dependencies for canvas
+RUN apt-get update && apt-get install -y \
+    libcairo2 \
+    libpango-1.0-0 \
+    libpangocairo-1.0-0 \
+    libjpeg62-turbo \
+    libgif7 \
+    librsvg2-2 \
+    && rm -rf /var/lib/apt/lists/*
 
 # Add runtime argument
 ARG BUILD_ENV=dev

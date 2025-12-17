@@ -37,6 +37,8 @@ const EpisodeEditComponent = () => {
           noneUserViewing: data.noneUserViewing,
           paymentAmount:
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
+          thumbnail: transformFilter.thumbnail || "",
+          thumbnailNonAdult: transformFilter.thumbnailNonAdult || "",
         },
       };
       await comicApi.updateEpisode(params);

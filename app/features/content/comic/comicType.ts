@@ -256,6 +256,7 @@ export interface EpisodeInfo {
   title: string;
   expectedReleaseDate: Date;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean;
   bgColor: string;
   content: Content;
@@ -303,6 +304,7 @@ export interface EpisodeForm {
   expectedReleaseDate: string;
   bgColor: string;
   thumbnail: string;
+  thumbnailNonAdult: string;
   noneUserViewing: boolean | null;
   images: string[];
   enableEpisodeString: boolean;
