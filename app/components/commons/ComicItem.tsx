@@ -59,13 +59,8 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
     );
 
   const urlImage = item.isAdult
-    ? mainBanner || item.imagePc || item.imageMobile
-    : item.mainBannerNonAdult ||
-      item.imagePcNonAdult ||
-      item.imageMobileNonAdult ||
-      mainBanner ||
-      item.imagePc ||
-      item.imageMobile;
+    ? mainBanner || item.imagePc || ""
+    : item.mainBannerNonAdult || item.imagePcNonAdult || "";
 
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
