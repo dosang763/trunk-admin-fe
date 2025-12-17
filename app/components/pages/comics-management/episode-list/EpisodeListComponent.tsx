@@ -163,16 +163,18 @@ const EpisodeListComponent = () => {
     {
       title: "Image",
       width: "100px",
-      render: (_, item) => (
-        <div
-          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(${convertImageUrl(
-              item?.content?.isAdult ? item?.thumbnail : item?.thumbnailNonAdult || ""
-            )})`,
-          }}
-        ></div>
-      ),
+      render: (_, item) => {
+        if (!item) return "";
+        const image = item?.content?.isAdult ? item?.thumbnail : item?.thumbnailNonAdult || "";
+        return (
+          <div
+            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url(${convertImageUrl(image)})`,
+            }}
+          ></div>
+        );
+      },
     },
     {
       title: "Episode Title",

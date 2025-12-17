@@ -177,10 +177,10 @@ export default function ModalSearchComics({
         const imageSrc = isMainBanner
           ? isAdult
             ? item?.mainBanner
-            : item?.mainBannerNonAdult || item?.mainBanner
+            : item?.mainBannerNonAdult || ""
           : isAdult
           ? item?.imagePc
-          : item?.imagePcNonAdult || item?.imagePc;
+          : item?.imagePcNonAdult || "";
 
         return (
           <div
