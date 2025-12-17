@@ -281,7 +281,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               </th>
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
+                  <span>Vertical Cover Image</span>
                   <span>(840 x 1200)</span>
                 </div>
               </td>
@@ -302,7 +302,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
             <tr className="border border-[#171717]/30">
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
+                  <span>Square Cover Image</span>
                   <span>(840 x 760)</span>
                 </div>
               </td>
@@ -354,7 +354,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </th>
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
+                      <span>Vertical Cover Image</span>
                       <span>(840 x 1200)</span>
                     </div>
                   </td>
@@ -376,7 +376,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                 <tr className="border border-[#171717]/30">
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
+                      <span>Square Cover Image</span>
                       <span>(840 x 760)</span>
                     </div>
                   </td>
