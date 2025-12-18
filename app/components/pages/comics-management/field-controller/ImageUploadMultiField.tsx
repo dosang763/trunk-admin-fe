@@ -8,7 +8,6 @@ import { convertImageUrl } from "@/app/utils/image";
 import { naturalSort } from "@/app/utils/utils";
 import { AxiosError } from "axios";
 import classNames from "classnames";
-import ImageNext from "next/image";
 import { useEffect, useState } from "react";
 import { Control, Controller, FieldValues, Path, PathValue, useFormContext } from "react-hook-form";
 

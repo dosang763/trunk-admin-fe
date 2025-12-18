@@ -142,6 +142,8 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     }
   }, [currentNextEpisode, episode, title, comic?.isAdult, isEdit, reset]);
 
+  console.log(episodeImages, deleteList);
+
   const rows = [
     <FormGrid.Column
       key="Title"
@@ -236,7 +238,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
               <Input
                 id="imageAll"
                 type="checkbox"
-                checked={deleteList.length === episodeImages.length}
+                checked={deleteList.sort().join(",") === episodeImages.sort().join(",")}
                 onChange={handleSelectAllEpisodeImage}
                 className="w-5 h-5 cursor-pointer"
               />
