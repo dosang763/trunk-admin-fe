@@ -71,27 +71,6 @@ const SubscriptionTable = ({
         );
       },
     },
-
-    {
-      title: "Product Subheader",
-      dataIndex: "subheader",
-      render: (value, item) => {
-        return item?.action === "add" || item?.action === "edit" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) {
-                onHandleChangeValue(item?.id, e.target.value, "subheader");
-              }
-            }}
-            // onKeyPress={(e) => !/[0-9]/.test(e.key) && e.preventDefault()}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
-          />
-        ) : (
-          (value as string) || "-"
-        );
-      },
-    },
     {
       title: "Discount Rate",
       dataIndex: "discountRate",
@@ -109,34 +88,6 @@ const SubscriptionTable = ({
           "-"
         ) : (
           <div className="text-center">{`${value}%`}</div>
-        );
-      },
-    },
-    {
-      title: "Pre-Discount Price",
-      dataIndex: "originalPrice",
-      render: (value, item) => {
-        return item?.action === "add" || item?.action === "edit" ? (
-          <Input
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "originalPrice");
-            }}
-            inputMode="decimal"
-            onKeyPress={(e) => {
-              const isNumber = /[0-9]/.test(e.key);
-              const isDot = e.key === ".";
-              const value = e.currentTarget.value;
-              const alreadyHasDot = value.includes(".");
-              const isDotAtStart = value === "";
-              if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
-                e.preventDefault();
-              }
-            }}
-            className="border-2 h-[36px] px-2 min-w-0 w-full"
-          />
-        ) : (
-          <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
         );
       },
     },
@@ -162,24 +113,6 @@ const SubscriptionTable = ({
             className="border-2 h-[36px] px-2 min-w-0 w-full"
           />
         ) : (
-          // <Input
-          //   value={value as string}
-          //   onChange={(e) => {
-          //     if (item?.id) onHandleChangeValue(item?.id, e.target.value, "duration");
-          //   }}
-          //   inputMode="decimal"
-          //   onKeyPress={(e) => {
-          //     const isNumber = /[0-9]/.test(e.key);
-          //     const isDot = e.key === ".";
-          //     const value = e.currentTarget.value;
-          //     const alreadyHasDot = value.includes(".");
-          //     const isDotAtStart = value === "";
-          //     if (!isNumber && (!isDot || alreadyHasDot || isDotAtStart)) {
-          //       e.preventDefault();
-          //     }
-          //   }}
-          //   className="border-2 h-[36px] px-2 min-w-0 w-full"
-          // />
           <div className="text-center">{formatSmartNumber(value as string) || "-"}</div>
         );
       },
@@ -220,15 +153,6 @@ const SubscriptionTable = ({
         );
       },
     },
-    // {
-    //   title: `Price(${currency.toUpperCase()}) / Month`,
-    //   dataIndex: "pricePerDuration",
-    //   render: (value, item) => {
-    //     // Always read-only; computed from price and duration
-    //     const display = formatSmartNumber(value as string);
-    //     return display || "-";
-    //   },
-    // },
     {
       title: `Price(${currency.toUpperCase()}) / Month`,
       dataIndex: "pricePerDuration",
@@ -257,28 +181,6 @@ const SubscriptionTable = ({
           formatSmartNumber(value as string)
         );
       },
-    },
-    {
-      title: "Info",
-      dataIndex: "description",
-      width: "300px",
-      render: (value, item) => {
-        return item?.action === "add" || item?.action === "edit" ? (
-          <textarea
-            value={value as string}
-            onChange={(e) => {
-              if (item?.id) onHandleChangeValue(item?.id, e.target.value, "description");
-            }}
-            className="border-2 h-[36px] px-2 py-1 min-w-0 w-full"
-          />
-        ) : (
-          <AppTextWithTooltip
-            className="flex text-center content-center justify-center"
-            text={value as string}
-          />
-        );
-      },
-      customClassTd: "max-w-[343px]",
     },
     {
       title: "Is Manual",
@@ -385,10 +287,8 @@ const SubscriptionTable = ({
         const canSave = validateRequiredFields({
           id: item?.id,
           name: item?.name,
-          description: item?.description,
           price: item?.price,
           duration: item?.duration,
-          originalPrice: item?.originalPrice,
           pricePerDuration: item?.pricePerDuration,
         });
         // When in edit mode, show Save + Cancel buttons
@@ -424,12 +324,9 @@ const SubscriptionTable = ({
                   // Backup current values before switching to edit
                   editBackupsRef.current[item.id] = {
                     name: item.name,
-                    subheader: item.subheader,
-                    description: item.description,
                     status: item.status,
                     isPopular: item.isPopular,
                     discountRate: item.discountRate,
-                    originalPrice: item.originalPrice,
                     pricePerDuration: item.pricePerDuration,
                     price: item.price,
                     duration: item.duration,
@@ -459,12 +356,9 @@ const SubscriptionTable = ({
                 // Backup current values before switching to edit
                 editBackupsRef.current[item.id] = {
                   name: item.name,
-                  subheader: item.subheader,
-                  description: item.description,
                   status: item.status,
                   isPopular: item.isPopular,
                   discountRate: item.discountRate,
-                  originalPrice: item.originalPrice,
                   pricePerDuration: item.pricePerDuration,
                   price: item.price,
                   duration: item.duration,
@@ -495,10 +389,8 @@ const SubscriptionTable = ({
         const checkValid = validateRequiredFields({
           id: item?.id,
           name: item?.name,
-          description: item?.description,
           price: item?.price,
           duration: item?.duration,
-          originalPrice: item?.originalPrice,
           pricePerDuration: item?.pricePerDuration,
         });
         return (
@@ -541,20 +433,17 @@ const SubscriptionTable = ({
       subscriptionActions.createNewSubscription({
         id: maxId + 1,
         name: "",
-        description: "",
         price: "",
         duration: 1,
         currency,
         status: STATUS.INACTIVE,
         isPopular: false,
-        subheader: "",
         createdAt: "",
         updatedAt: "",
         deletedAt: "",
         action: "add",
         language: languageCode,
         languageId: languageId,
-        originalPrice: "",
         pricePerDuration: "",
         order: maxOrder + 1,
       })
@@ -601,10 +490,8 @@ const SubscriptionTable = ({
       const isValid = validateRequiredFields({
         id: i?.id,
         name: i?.name,
-        description: i?.description,
         price: i?.price,
         duration: i?.duration,
-        originalPrice: i?.originalPrice,
         pricePerDuration: i?.pricePerDuration,
       });
       if (!isValid) return;
@@ -612,16 +499,13 @@ const SubscriptionTable = ({
         subscriptionAsyncActions.updateSubscription({
           id: i.id,
           name: i.name,
-          description: i.description,
           currency: i.currency.toUpperCase(),
           status: i.status,
           price: Number(i.price),
           duration: Number(i.duration),
           discountRate: i.discountRate ? Number(i.discountRate) : undefined,
-          subheader: i.subheader,
           languageId: i.languageId,
           isPopular: i.isPopular,
-          originalPrice: Number(i.originalPrice),
           pricePerDuration: Number(i.pricePerDuration),
           planId: i.isManual ? i.planId : undefined,
         })
@@ -675,16 +559,13 @@ const SubscriptionTable = ({
               subscriptionAsyncActions.updateSubscription({
                 id: i.id,
                 name: i.name,
-                description: i.description,
                 currency: i.currency.toUpperCase(),
                 status: i.status,
                 price: Number(i.price),
                 duration: Number(i.duration),
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
-                subheader: i.subheader,
                 languageId: i.languageId,
                 isPopular: i.isPopular,
-                originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
                 planId: i.isManual ? i.planId : undefined,
               })
@@ -698,16 +579,13 @@ const SubscriptionTable = ({
             dispatch(
               subscriptionAsyncActions.createSubscription({
                 name: i.name,
-                description: i.description,
                 currency: i.currency.toUpperCase(),
                 status: i.status,
                 price: Number(i.price),
                 duration: Number(i.duration) ?? undefined,
                 discountRate: i.discountRate ? Number(i.discountRate) : undefined,
-                subheader: i.subheader,
                 languageId: i.languageId,
                 isPopular: i.isPopular,
-                originalPrice: Number(i.originalPrice),
                 pricePerDuration: Number(i.pricePerDuration),
                 isManual: i.isManual,
                 planId: i.isManual ? i.planId : undefined,
