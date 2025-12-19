@@ -218,7 +218,7 @@ const SubscriptionTable = ({
     {
       title: "Plan Id",
       dataIndex: "planId",
-      width: "100px",
+      width: "200px",
       textAlign: "center",
       render: (_, item) => {
         if (!item) return "";
