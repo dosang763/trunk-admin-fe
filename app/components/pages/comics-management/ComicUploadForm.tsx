@@ -1,5 +1,6 @@
 import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
 import { comicActions } from "@/app/features/content/comic/comicSlice";
+import { ImageType } from "@/app/constants/enumBE";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
 import moment from "moment";
 import React, { useEffect, useMemo } from "react";
@@ -296,6 +297,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImagePC(state))
                   }
+                  imageType={ImageType.VERTICAL_COVER}
                 />
               </td>
             </tr>
@@ -317,6 +319,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
                   }
+                  imageType={ImageType.SQUARE_COVER}
                 />
               </td>
             </tr>
@@ -339,6 +342,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
                   }
+                  imageType={ImageType.MAIN_BANNER}
                 />
               </td>
             </tr>
@@ -370,6 +374,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImagePC(state))
                       }
+                      imageType={ImageType.VERTICAL_COVER}
                     />
                   </td>
                 </tr>
@@ -392,6 +397,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
                       }
+                      imageType={ImageType.SQUARE_COVER}
                     />
                   </td>
                 </tr>
@@ -414,6 +420,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
                       }
+                      imageType={ImageType.MAIN_BANNER}
                     />
                   </td>
                 </tr>

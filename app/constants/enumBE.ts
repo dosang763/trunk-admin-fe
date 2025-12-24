@@ -70,11 +70,11 @@ export enum SupportedLanguage {
 export enum Currency {
   EN = "USD", // English → US
   ZH_CN = "CNY", // 中文(简体) → China
-ZH_TW = "TWD", // 中文(繁體) → Taiwan (use HKD if HongKong is needed)
-ES_LA = "MXN", // Español (LA) → default Mexico Peso (can be replaced with ARS/CLP/COP depending on country)
+  ZH_TW = "TWD", // 中文(繁體) → Taiwan (use HKD if HongKong is needed)
+  ES_LA = "MXN", // Español (LA) → default Mexico Peso (can be replaced with ARS/CLP/COP depending on country)
   ES_ES = "EUR", // Español (ES) → Spain
   IT = "EUR", // Italiano → Italy
-PT = "BRL", // Português → Brazil (pt-PT uses EUR)
+  PT = "BRL", // Português → Brazil (pt-PT uses EUR)
   DE = "EUR", // Deutsch → Germany
   FR = "EUR", // Français → France
   JA = "JPY", // 日本語 → Japan
@@ -98,4 +98,10 @@ export enum EAiWebtoonPrepareCharacterGeneratedImageType {
   COLLECTION = "collection",
   CUT = "cut",
   EDIT = "edit",
+}
+
+export enum ImageType {
+  VERTICAL_COVER = "vertical_cover", // Width: 300px (portraits, book covers)
+  SQUARE_COVER = "square_cover", // Width: 375px (album covers, square posts)
+  MAIN_BANNER = "main_banner", // Width: 800px (hero images, banners)
 }

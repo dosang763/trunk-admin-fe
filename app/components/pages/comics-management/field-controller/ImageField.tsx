@@ -4,6 +4,7 @@ import { UploadInput } from "@/app/components/bases/UploadInput";
 import LoadingIcon from "@/app/components/icons/LoadingIcon";
 import OpenFolderIcon from "@/app/components/icons/OpenFolderIcon";
 import { convertImageUrl } from "@/app/utils/image";
+import { ImageType } from "@/app/constants/enumBE";
 import { AxiosError } from "axios";
 import classNames from "classnames";
 import { useCallback, useEffect, useState } from "react";
@@ -17,6 +18,7 @@ interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
   initImage?: string;
   onProgressUploading?: (isState: boolean) => void;
   required?: boolean;
+  imageType?: ImageType;
 }
 
 const ImageField = <TFieldValues extends FieldValues = FieldValues>({
@@ -27,6 +29,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   minHeight = 300,
   onProgressUploading,
   required = true,
+  imageType,
 }: ImageFieldProps<TFieldValues>) => {
   const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
@@ -61,6 +64,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       setUploadingImage(true);
       const res = await FileService.uploadContentImage({
         file,
+        imageType,
       });
       const imageData = res.data.data.publicUrl;
       setImageUrl(imageData);
