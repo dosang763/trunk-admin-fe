@@ -19,6 +19,7 @@ interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
   onProgressUploading?: (isState: boolean) => void;
   required?: boolean;
   imageType?: ImageType;
+  originalImageName?: Path<TFieldValues>;
 }
 
 const ImageField = <TFieldValues extends FieldValues = FieldValues>({
@@ -30,6 +31,7 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   onProgressUploading,
   required = true,
   imageType,
+  originalImageName,
 }: ImageFieldProps<TFieldValues>) => {
   const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
@@ -67,7 +69,11 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
         imageType,
       });
       const imageData = res.data.data.publicUrl;
+      const originalUrl = res.data.data.originalUrl;
       setImageUrl(imageData);
+      if (originalImageName && originalUrl) {
+        setValue(originalImageName, originalUrl as PathValue<TFieldValues, Path<TFieldValues>>);
+      }
       clearErrors(name);
       return imageData;
     } catch (error) {
@@ -82,6 +88,9 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   const handleDeleteImage = useCallback(() => {
     setImageUrl("");
     setValue(name, "" as PathValue<TFieldValues, Path<TFieldValues>>);
+    if (originalImageName) {
+      setValue(originalImageName, "" as PathValue<TFieldValues, Path<TFieldValues>>);
+    }
   }, []);
 
   useEffect(() => {

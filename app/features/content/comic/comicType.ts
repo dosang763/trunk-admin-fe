@@ -93,9 +93,13 @@ export interface ComicItem {
   title: string;
   description: string;
   imagePc: string;
+  imagePcOriginal?: string;
   imagePcNonAdult: string;
+  imagePcNonAdultOriginal?: string;
   imageMobile: string;
+  imageMobileOriginal?: string;
   imageMobileNonAdult: string;
+  imageMobileNonAdultOriginal?: string;
   expectedReleaseDate: string;
   isAdult: boolean;
   genre: GenreInfo;
@@ -107,7 +111,9 @@ export interface ComicItem {
   settingDate: Setting[];
   exclusiveness: EXCLUSIVENESS;
   mainBanner: string;
+  mainBannerOriginal?: string;
   mainBannerNonAdult: string;
+  mainBannerNonAdultOriginal?: string;
   isFifteen: boolean;
 
   author: Author;
@@ -222,8 +228,14 @@ export interface ComicUploadRequest {
   expectedReleaseDate: string;
   authorPaymentFormatId: number | null;
   imagePc: string;
+  imagePcOriginal?: string;
+  imagePcNonAdultOriginal?: string;
   imageMobile: string;
+  imageMobileOriginal?: string;
+  imageMobileNonAdultOriginal?: string;
   mainBanner: string;
+  mainBannerOriginal?: string;
+  mainBannerNonAdultOriginal?: string;
   isFifteen: boolean;
   exclusiveness: EXCLUSIVENESS;
   status: STATUS;
