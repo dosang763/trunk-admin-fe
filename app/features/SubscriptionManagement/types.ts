@@ -3,6 +3,7 @@ import { STATUS } from "@/app/utils/enum";
 export interface ISubscription {
   id: number;
   name: string;
+  description: string;
   price: string;
   duration: number;
   currency: string;
@@ -15,6 +16,7 @@ export interface ISubscription {
   createdAt: string;
   updatedAt: string;
   deletedAt: string;
+  subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
   language?: string;
@@ -27,6 +29,7 @@ export interface ISubscription {
 export type ISubscriptionManagementState = {
   id: number;
   name: string;
+  description: string;
   price: string;
   duration: number;
   currency: string;
@@ -37,10 +40,12 @@ export type ISubscriptionManagementState = {
   createdAt: string;
   updatedAt: string;
   deletedAt: string;
+  subheader: string;
   discountRate?: string;
   subscriptions?: Subscription[];
   language?: string;
   languageId?: number;
+  originalPrice?: number | string;
   pricePerDuration?: number | string;
   order?: number;
   isManual?: boolean;
@@ -67,6 +72,8 @@ export type ISubscriptionAddNewData = ISubscriptionManagementState;
 
 export type IAddSubscriptionRequest = {
   name: string;
+  description: string;
+  subheader?: string;
   price: number;
   duration: number;
   currency: string;
@@ -76,6 +83,7 @@ export type IAddSubscriptionRequest = {
   discountRate?: number;
   language?: string;
   languageId?: number;
+  originalPrice?: number;
   pricePerDuration?: number;
   order?: number;
   isManual?: boolean;
