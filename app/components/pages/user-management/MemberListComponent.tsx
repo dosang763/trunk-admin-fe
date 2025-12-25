@@ -341,7 +341,7 @@ const MemberList = () => {
       },
     },
     {
-      field: "signUpIp",
+      field: "verificationIp",
       headerName: "Verification IP",
       colSpan: 1,
       rowSpan: 1,
