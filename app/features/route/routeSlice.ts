@@ -38,6 +38,7 @@ export const ROUTES = [
   "/customer-service/privacy-policy/registration",
   "/customer-service/privacy-policy/details",
   "/customer-service/delete-account",
+  "/marketing/short-links",
   "/admin-management",
   "/admin-management/admin-list",
   "/admin-management/admin-list/menu-management",
