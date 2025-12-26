@@ -13,6 +13,7 @@ import { useAppDispatch } from "@/app/hooks/common";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { modalSliceActions } from "@/app/features/modal/modal";
 import useDebounce from "@/app/hooks/useDebounce";
+import DefaultHeader from "../../commons/DefaultHeader";
 
 const ShortLinksComponent = () => {
   const dispatch = useAppDispatch();
@@ -31,6 +32,12 @@ const ShortLinksComponent = () => {
   });
   const [total, setTotal] = useState<number>(0);
   const [totalPage, setTotalPage] = useState<number>(1);
+
+  useEffect(() => {
+    if (isCopied) {
+      dispatch(toastMessageActions.addToastMessage({ title: "Copied", type: "success" }));
+    }
+  }, [isCopied, dispatch]);
 
   const columns: IColumn<TShortLinkItem>[] = useMemo(
     () => [
@@ -58,7 +65,7 @@ const ShortLinksComponent = () => {
           return (
             <div className="flex gap-2">
               <Button
-                className="btn btn-secondary btn-sm w-[80px]"
+                className="btn btn-third btn-sm w-[80px]"
                 onClick={() => copy(normalizeUrl(item.shortUrl))}
               >
                 Copy
@@ -161,7 +168,12 @@ const ShortLinksComponent = () => {
       );
       fetchList();
     } catch (err) {
-      dispatch(toastMessageActions.addToastMessage({ title: "Create failed", type: "danger" }));
+      dispatch(
+        toastMessageActions.addToastMessage({
+          title: (err as any)?.response?.data?.message?.[0] || "Create failed",
+          type: "danger",
+        })
+      );
     }
   }, [destinationUrl, fetchList, dispatch, normalizeUrl]);
 
@@ -170,7 +182,7 @@ const ShortLinksComponent = () => {
       dispatch(
         modalSliceActions.addToQueue({
           type: "popup/confirm",
-          content: "Are you sure you want to delete this short URL?",
+          content: "Are you sure you want to delete this?",
           onActionHandler: async () => {
             try {
               const res = await shortLinksAPI.deleteShortLink({ id });
@@ -186,7 +198,7 @@ const ShortLinksComponent = () => {
               );
             }
           },
-          confirmText: "Delete",
+          confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "!text-[18px] text-center whitespace-pre-wrap",
         })
@@ -212,16 +224,16 @@ const ShortLinksComponent = () => {
   }, [fetchList]);
 
   return (
-    <div className="h-full pb-7">
-      <div className="flex flex-col gap-5 h-full pb-7 px-9 mt-3 overflow-auto">
-        <div className="text-[28px] leading-10 font-bold text-[#171717]/90 border-b pb-3">
-          Admin {">"} Marketing {">"} Short Links
-        </div>
-        <div className="relative pt-5 flex flex-col gap-5 border p-5">
-          <div className="font-bold text-[#171717]/90 text-[18px] mb-[20px]">Create Short Link</div>
+    <>
+      <DefaultHeader title="Admin > Marketing > Short Links" />
+      <div className="px-8 py-8 flex flex-col gap-5">
+        <div className="font-bold text-[#171717]/90 text-[18px] pt-5">Create Short Link</div>
+        <div className="relative flex flex-col gap-5 border p-7 rounded-lg">
           <div className="gap-6 flex flex-row">
             <div className="flex-1">
-              <div className="mb-3 text-[#171717]/70 text-[14px]">Destination URL</div>
+              <div className="mb-3 font-bold text-[#171717]/90 w-full text-[18px]">
+                Destination URL
+              </div>
               <Input
                 type="text"
                 className="input-md input-border w-full h-[40px]"
@@ -239,7 +251,7 @@ const ShortLinksComponent = () => {
 
           <div className="gap-6 flex flex-row">
             <div className="flex-1">
-              <div className="mb-3 text-[#171717]/70 text-[14px]">Short URL</div>
+              <div className="mb-3 font-bold text-[#171717]/90 w-full text-[18px]">Short URL</div>
               <Input
                 type="text"
                 className="input-md input-border w-full h-[40px]"
@@ -249,9 +261,10 @@ const ShortLinksComponent = () => {
             </div>
             <div className="flex items-end gap-3">
               <Button
-                className={classNames("btn btn-secondary btn-md w-[120px] h-[40px]", {
+                className={classNames("btn btn-third btn-md w-[120px] h-[40px]", {
                   disabled: !generatedShortUrl,
                 })}
+                type="button"
                 onClick={() => copy(generatedShortUrl)}
               >
                 Copy
@@ -270,7 +283,7 @@ const ShortLinksComponent = () => {
           </div>
         </div>
         <div className="col-span-1 mt-[213px]">
-          <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center justify-between">
             <div className="text-black/50">
               Total: <b className="text-[#171717]">{total}</b>
             </div>
@@ -308,7 +321,7 @@ const ShortLinksComponent = () => {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
