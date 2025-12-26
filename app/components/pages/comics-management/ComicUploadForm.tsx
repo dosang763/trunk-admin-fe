@@ -11,8 +11,8 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/common";
 import { Button } from "../../bases/Button";
 import AdultSelectField from "./field-controller/AdultSelectField";
 import AuthorsField from "./field-controller/AuthorsField";
-import ClassificationField from "./field-controller/ClassificationField";
-import DayField from "./field-controller/DayField";
+// import ClassificationField from "./field-controller/ClassificationField";
+// import DayField from "./field-controller/DayField";
 import DescriptionField from "./field-controller/DescriptionField";
 import ExclusivenessField from "./field-controller/ExclusivenessField";
 import ExpectedReleaseDateField from "./field-controller/ExpectedReleaseDateField";
@@ -226,7 +226,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                 <AuthorsField name="authorId" control={control} />
               </td>
             </tr>
-            <tr className="border border-[#171717]/30">
+            {/* <tr className="border border-[#171717]/30">
               <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
                 Classification
               </th>
@@ -241,7 +241,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               <td className="w-[75%] border border-[#171717]/30 p-4">
                 <DayField name="dateIds" control={control} />
               </td>
-            </tr>
+            </tr> */}
             <tr className="border border-[#171717]/30">
               <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
                 Title
