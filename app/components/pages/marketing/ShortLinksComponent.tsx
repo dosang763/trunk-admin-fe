@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Button } from "../../bases/Button";
-import { Input } from "../../bases/Input";
-import Table, { IColumn } from "../../commons/Table";
 import shortLinksAPI, {
   TShortLinkItem,
   TShortLinksListRequest,
 } from "@/app/features/marketing/shortLinksAPI";
-import useCopyClipboard from "@/app/hooks/useCopyToClipboard";
-import { formatDate } from "@/app/utils/formatDate";
-import classNames from "classnames";
-import { useAppDispatch } from "@/app/hooks/common";
-import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
 import { modalSliceActions } from "@/app/features/modal/modal";
+import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
+import { useAppDispatch } from "@/app/hooks/common";
+import useCopyClipboard from "@/app/hooks/useCopyToClipboard";
 import useDebounce from "@/app/hooks/useDebounce";
+import classNames from "classnames";
+import moment from "moment";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Button } from "../../bases/Button";
+import { Input } from "../../bases/Input";
 import DefaultHeader from "../../commons/DefaultHeader";
+import Table, { IColumn } from "../../commons/Table";
 
 const ShortLinksComponent = () => {
   const dispatch = useAppDispatch();
@@ -93,7 +93,7 @@ const ShortLinksComponent = () => {
         title: "Create Date",
         dataIndex: "createdAt",
         render: (val) => {
-          return <>{formatDate(String(val), "YYYY-MM-DD HH:mm:ss", true)}</>;
+          return <>{moment(String(val)).format("YYYY-MM-DD HH:mm:ss")}</>;
         },
         customClassTd: "min-w-[180px] text-center",
       },
