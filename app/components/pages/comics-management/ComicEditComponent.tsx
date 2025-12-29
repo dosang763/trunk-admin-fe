@@ -25,6 +25,8 @@ const ComicEditComponent = () => {
             isAdult: !!data.isAdult,
             isFifteen: !!data.isFifteen,
             exclusiveness: data.exclusiveness,
+            classificationIds: [17], // hotfix - when delete classification, it will be empty
+            dateIds: [21], // hotfix - when delete day, it will be empty
           } as any,
         });
         dispatch(
