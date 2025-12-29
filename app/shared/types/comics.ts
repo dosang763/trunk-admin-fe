@@ -15,13 +15,16 @@ export interface IComicsDisplay {
   title?: string;
   description?: string;
   imagePc?: string;
+  imagePcNonAdult?: string;
   imageMobile?: string;
+  imageMobileNonAdult?: string;
   author?: string;
   isAdult?: boolean;
   viewCount?: number;
   likeCount?: number;
   contentGenreOrder?: number;
   mainBanner?: string;
+  mainBannerNonAdult?: string;
 }
 
 export interface Content {
@@ -31,11 +34,14 @@ export interface Content {
   deletedAt: string | null;
   title: string;
   description: string;
-  imagePc: string;
-  imageMobile: string;
+  imagePc?: string;
+  imagePcNonAdult?: string;
+  imageMobile?: string;
+  imageMobileNonAdult?: string;
   expectedReleaseDate: string;
   status: string;
-  mainBanner: string;
+  mainBanner?: string;
+  mainBannerNonAdult?: string;
   isAdult: boolean;
 }
 

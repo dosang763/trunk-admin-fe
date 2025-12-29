@@ -1,5 +1,6 @@
 import { menuManagementAsyncActions } from "@/app/features/admin/menuManagementSlice";
 import { comicActions } from "@/app/features/content/comic/comicSlice";
+import { ImageType } from "@/app/constants/enumBE";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
 import moment from "moment";
 import React, { useEffect, useMemo } from "react";
@@ -42,11 +43,17 @@ export interface ComicForm {
   expectedReleaseDate: string;
   authorPaymentFormatId: number | null;
   imagePc: string;
+  imagePcOriginal?: string;
   imagePcNonAdult?: string;
+  imagePcNonAdultOriginal?: string;
   imageMobile: string;
+  imageMobileOriginal?: string;
   imageMobileNonAdult?: string;
+  imageMobileNonAdultOriginal?: string;
   mainBanner: string;
+  mainBannerOriginal?: string;
   mainBannerNonAdult?: string;
+  mainBannerNonAdultOriginal?: string;
   exclusiveness: EXCLUSIVENESS;
   isFifteen: boolean;
 }
@@ -63,11 +70,17 @@ const defaultValues = {
   expectedReleaseDate: "",
   authorPaymentFormatId: null,
   imagePc: "",
+  imagePcOriginal: "",
   imagePcNonAdult: "",
+  imagePcNonAdultOriginal: "",
   imageMobile: "",
+  imageMobileOriginal: "",
   imageMobileNonAdult: "",
+  imageMobileNonAdultOriginal: "",
   mainBanner: "",
+  mainBannerOriginal: "",
   mainBannerNonAdult: "",
+  mainBannerNonAdultOriginal: "",
   exclusiveness: EXCLUSIVENESS.SOLD_OUT,
 };
 
@@ -120,11 +133,17 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
       setValue("description", comic.description);
       setValue("expectedReleaseDate", moment(comic.expectedReleaseDate).format("YYYY-MM-DD HH:mm"));
       setValue("imagePc", comic.imagePc);
+      setValue("imagePcOriginal", comic.imagePcOriginal || "");
       setValue("imagePcNonAdult", comic.imagePcNonAdult || "");
+      setValue("imagePcNonAdultOriginal", comic.imagePcNonAdultOriginal || "");
       setValue("imageMobile", comic.imageMobile);
+      setValue("imageMobileOriginal", comic.imageMobileOriginal || "");
       setValue("imageMobileNonAdult", comic.imageMobileNonAdult || "");
+      setValue("imageMobileNonAdultOriginal", comic.imageMobileNonAdultOriginal || "");
       setValue("mainBanner", comic.mainBanner);
+      setValue("mainBannerOriginal", comic.mainBannerOriginal || "");
       setValue("mainBannerNonAdult", comic.mainBannerNonAdult || "");
+      setValue("mainBannerNonAdultOriginal", comic.mainBannerNonAdultOriginal || "");
       setValue("exclusiveness", comic.exclusiveness);
       setValue("isFifteen", comic.isFifteen);
     }
@@ -281,8 +300,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               </th>
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 1200)</span>
+                  <span>Vertical Cover Image</span>
+                  <span>(300 x 420)</span>
                 </div>
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -290,20 +309,22 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   key="Image(PC)"
                   name="imagePcNonAdult"
                   control={control}
-                  minWidth={840}
-                  minHeight={1200}
+                  minWidth={300}
+                  minHeight={420}
                   initImage={imagePcNonAdult}
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImagePC(state))
                   }
+                  imageType={ImageType.VERTICAL_COVER}
+                  originalImageName="imagePcNonAdultOriginal"
                 />
               </td>
             </tr>
             <tr className="border border-[#171717]/30">
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 760)</span>
+                  <span>Square Cover Image</span>
+                  <span>(375 x 300)</span>
                 </div>
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -311,12 +332,14 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   key="Image(Mobile)"
                   name="imageMobileNonAdult"
                   control={control}
-                  minWidth={840}
-                  minHeight={760}
+                  minWidth={375}
+                  minHeight={300}
                   initImage={imageMobileNonAdult}
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
                   }
+                  imageType={ImageType.SQUARE_COVER}
+                  originalImageName="imageMobileNonAdultOriginal"
                 />
               </td>
             </tr>
@@ -339,6 +362,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
                   }
+                  imageType={ImageType.MAIN_BANNER}
+                  originalImageName="mainBannerNonAdultOriginal"
                 />
               </td>
             </tr>
@@ -354,8 +379,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </th>
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
-                      <span>(840 x 1200)</span>
+                      <span>Vertical Cover Image</span>
+                      <span>(300 x 420)</span>
                     </div>
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -364,20 +389,22 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       key="Image(PC)"
                       name="imagePc"
                       control={control}
-                      minWidth={840}
-                      minHeight={1200}
+                      minWidth={300}
+                      minHeight={420}
                       initImage={imagePc}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImagePC(state))
                       }
+                      imageType={ImageType.VERTICAL_COVER}
+                      originalImageName="imagePcOriginal"
                     />
                   </td>
                 </tr>
                 <tr className="border border-[#171717]/30">
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
-                      <span>(840 x 760)</span>
+                      <span>Square Cover Image</span>
+                      <span>(375 x 300)</span>
                     </div>
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -386,12 +413,14 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       key="Image(Mobile)"
                       name="imageMobile"
                       control={control}
-                      minWidth={840}
-                      minHeight={760}
+                      minWidth={375}
+                      minHeight={300}
                       initImage={imageMobile}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
                       }
+                      imageType={ImageType.SQUARE_COVER}
+                      originalImageName="imageMobileOriginal"
                     />
                   </td>
                 </tr>
@@ -414,6 +443,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
                       }
+                      imageType={ImageType.MAIN_BANNER}
+                      originalImageName="mainBannerOriginal"
                     />
                   </td>
                 </tr>

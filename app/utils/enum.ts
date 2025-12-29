@@ -35,7 +35,8 @@ export enum STATE_ON_OFF {
 }
 
 export enum DISPLAY_TYPE {
-  MAIN_BANNER = "main_banner",
+  MAIN_BANNER_ADULT = "main_banner_adult",
+  MAIN_BANNER_NONE_ADULT = "main_banner_none_adult",
   GENRE_DISPLAY = "genre_display",
   POPULAR_DISPLAY = "popular_display",
   DISPLAY = "display",
