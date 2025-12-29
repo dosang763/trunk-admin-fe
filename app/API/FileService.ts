@@ -1,5 +1,5 @@
 import { AxiosResponse } from "axios";
-import { AiWebtoonContentImageServerType } from "../constants/enumBE";
+import { AiWebtoonContentImageServerType, ImageType } from "../constants/enumBE";
 import axiosInstance from "../features/configuration/AxiosSetup";
 import { IData } from "../shared/types/type";
 
@@ -22,6 +22,8 @@ export type TReUploadContentImage = AxiosResponse<
     thumbnailPath: string;
     publicThumbnailUrl: string;
     publicUrl: string;
+    originalUrl: string;
+    originalPath: string;
     externalUploadStatus: "processing" | "completed" | "failed";
     externalUploadJobId: string;
   }>
@@ -53,6 +55,7 @@ export type TUploadContentImage = {
   file: File;
   server?: AiWebtoonContentImageServerType;
   description?: string;
+  imageType?: ImageType;
 };
 
 export type TMultiUploadOptions = {
@@ -175,6 +178,9 @@ export const FileService = {
       formData.append("image", option.file);
       formData.append("server", option.server || AiWebtoonContentImageServerType.BACKEND);
       formData.append("description", option.description ?? "");
+      if (option.imageType) {
+        formData.append("imageType", option.imageType);
+      }
 
       axiosInstance
         .post(`${process.env.NEXT_PUBLIC_API_URL}/admin/upload/content-image`, formData)
