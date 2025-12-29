@@ -14,7 +14,6 @@ import {
   comicActions,
   comicAsyncActions,
   getComics,
-  initialStateComic,
 } from "../../../features/content/comic/comicSlice";
 import { ComicItem, ComicParams } from "../../../features/content/comic/comicType";
 import { getGenres } from "../../../features/content/genre/genreSlice";
@@ -441,14 +440,12 @@ const ComicsManagementComponent = () => {
 
   useEffect(() => {
     const savedPageSize = localStorage.getItem("comicsManagementPageSize");
-    const limit = savedPageSize
-      ? parseInt(savedPageSize, 10)
-      : initialStateComic.searchFilter.limit;
+    const limit = savedPageSize ? parseInt(savedPageSize, 10) : searchFilter.limit;
 
     dispatch(
       comicActions.setSearchFilter({
-        ...initialStateComic.searchFilter,
-        limit: limit,
+        ...searchFilter,
+        limit,
       })
     );
   }, []);

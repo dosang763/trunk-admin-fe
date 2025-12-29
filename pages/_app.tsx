@@ -9,6 +9,7 @@ import { accessibilityActions } from "../app/features/accessibility/accessibilit
 import { authActions } from "../app/features/auth/authSlice";
 import { modalSliceActions } from "../app/features/modal/modal";
 import { isRoute, routeActions } from "../app/features/route/routeSlice";
+import { comicActions } from "@/app/features/content/comic/comicSlice";
 import { useAppDispatch, useAppSelector, useModalQueue, useMouseClick } from "../app/hooks/common";
 import store, { persistor } from "../app/store";
 import { LangEN } from "../languages/LangEN";
@@ -43,10 +44,23 @@ function App({ children }: { children: React.ReactElement }) {
   });
 
   useEffect(() => {
-    router.events.on("routeChangeStart", () => {
+    const handleRouteChangeStart = (url: string) => {
       dispatch(modalSliceActions.clearAll());
-    });
-  }, [dispatch, router.events]);
+
+      if (
+        router.pathname.startsWith("/contents/comics-management") &&
+        !url.startsWith("/contents/comics-management")
+      ) {
+        dispatch(comicActions.resetState());
+      }
+    };
+
+    router.events.on("routeChangeStart", handleRouteChangeStart);
+
+    return () => {
+      router.events.off("routeChangeStart", handleRouteChangeStart);
+    };
+  }, [dispatch, router.events, router.pathname]);
 
   useEffect(() => {
     const { route } = router;
