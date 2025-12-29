@@ -46,7 +46,7 @@ const ExpectedReleaseDateField = <TFieldValues extends FieldValues = FieldValues
       }}
       render={({ field, fieldState: { error } }) => (
         <div className="flex items-center gap-10">
-          {withDay && comic?.settingDate.length && (
+          {withDay && comic?.settingDate && comic.settingDate.length > 0 && (
             <div className="capitalize">
               Every {comic?.settingDate.map((item) => item.setting.value).join(", ")}
             </div>
