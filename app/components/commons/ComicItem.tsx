@@ -57,15 +57,6 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
         </div>
       </div>
     );
-  const urlImage = item.isAdult
-    ? mainBanner || item.mainBannerNonAdult || item.imagePcNonAdult || item.imageMobileNonAdult
-    : mainBanner ||
-      item.mainBannerNonAdult ||
-      item.imagePc ||
-      item.imageMobile ||
-      item.imagePcNonAdult ||
-      item.imageMobileNonAdult ||
-      item.imageMobile;
 
   const urlImageDefault = item.isAdult ? item.imagePc || "" : item.imagePcNonAdult || "";
 
@@ -76,7 +67,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
-      <img src={urlImage} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
+      <img
+        src={!!item.content ? urlImageNew : urlImageDefault}
+        alt={title}
+        className={"w-[636px] h-[318px]"}
+        {...listeners}
+      />
       {/* Icon close */}
       {onRemove && (
         <div
