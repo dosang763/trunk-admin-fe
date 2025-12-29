@@ -67,6 +67,12 @@ export const ComicsItem = ({ onRemove, onAdd, sortable, genreId, ...item }: Comi
       item.imageMobileNonAdult ||
       item.imageMobile;
 
+  const urlImageDefault = item.isAdult ? item.imagePc || "" : item.imagePcNonAdult || "";
+
+  const urlImageNew = item?.content?.isAdult
+    ? item?.content?.imagePc || ""
+    : item?.content?.imagePcNonAdult || "";
+
   return (
     <div className="relative bg-white rounded-[10px] overflow-hidden shadow-md" {...attributes}>
       {/* Cover */}
@@ -117,7 +123,8 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
     },
     genre,
   } = item;
-  const name = genre?.name ?? "";
+
+  const urlImage = item?.content?.isAdult ? mainBanner : item?.content?.mainBannerNonAdult;
 
   const size = sizesCard["l"];
   return (
@@ -126,7 +133,7 @@ export const ComicsItemBanner = ({ onRemove, sortable, ...item }: ComicsItemProp
       {...attributes}
     >
       {/* Cover */}
-      <img src={mainBanner} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
+      <img src={urlImage} alt={title} className={"w-[636px] h-[318px]"} {...listeners} />
       {/* Overlay */}
       {/* <div
         className={`absolute w-[${size.w}] h-[${size.h}] from-[#ffffff00] to-[#000000e6]  bg-gradient-to-b`}

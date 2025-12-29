@@ -95,7 +95,9 @@ import DetailContentStatsModal, {
   IDetailContentStatsModalProps,
 } from "../components/modals/DetailContentStatsModal";
 import SafeModeModal, { ISafeModeModalProps } from "../components/modals/SafeModeModal";
-import AutoRenewalTestModal, { IAutoRenewalTestModalProps } from "../components/modals/AutoRenewalTestModal";
+import AutoRenewalTestModal, {
+  IAutoRenewalTestModalProps,
+} from "../components/modals/AutoRenewalTestModal";
 import ModalVipMembership, {
   IModalVipMembershipProps,
 } from "../components/modals/ModalVipMembership";
@@ -164,6 +166,7 @@ export type TModalData = {
   idsSelected?: number[];
   filterDefault?: Partial<ComicFilter>;
   maxItems?: number;
+  isBannerModal?: boolean;
   cssButtonConfirm?: string;
   cssButtonCancel?: string;
   disableButtonConfirm?: boolean;
@@ -199,6 +202,7 @@ class Modal implements IModal {
   protected _idsSelected?: number[];
   protected _filterDefault?: Partial<ComicFilter>;
   protected _maxItems?: number;
+  protected _isBannerModal?: boolean;
   protected _disableButtonConfirm?: boolean;
   protected _disableButtonCancel?: boolean;
 
@@ -231,6 +235,7 @@ class Modal implements IModal {
     this._idsSelected = initializeObject.idsSelected;
     this._filterDefault = initializeObject.filterDefault;
     this._maxItems = initializeObject.maxItems;
+    this._isBannerModal = initializeObject.isBannerModal;
     this._disableButtonConfirm = initializeObject.disableButtonConfirm;
     this._disableButtonCancel = initializeObject.disableButtonCancel;
   }
@@ -589,6 +594,7 @@ class Modal implements IModal {
           filterDefault: this._filterDefault ?? {},
           maxItems: this._maxItems,
           onSave: this._onActionHandler,
+          isBannerModal: this._isBannerModal,
         });
       }
       case "popup/detail-contents-stats": {

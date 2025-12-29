@@ -38,7 +38,10 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
   const getBannerDisplay = async () => {
     setLoading(true);
     try {
-      const res = await WebtoonComicsService.getDisplayMainBanner();
+      const res = await WebtoonComicsService.getDisplayMainBanner(
+        undefined,
+        activeTab === TAB_DISPLAY_MANAGEMENT.ADULT
+      );
       setComics(res.data.data.displays);
     } catch (error) {
       console.log("Error fetching main banner display:", error);
@@ -46,15 +49,19 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
       setLoading(false);
     }
   };
+
   useEffect(() => {
     getBannerDisplay();
-  }, []);
+  }, [activeTab]);
 
-  const handleUpdate = async () => {
+  const handleUpdate = useCallback(async () => {
     setUpdating(true);
     try {
       const res = await WebtoonComicsService.putDisplay({
-        type: DISPLAY_TYPE.MAIN_BANNER,
+        type:
+          activeTab === TAB_DISPLAY_MANAGEMENT.ADULT
+            ? DISPLAY_TYPE.MAIN_BANNER_ADULT
+            : DISPLAY_TYPE.MAIN_BANNER_NONE_ADULT,
         displays: comics.map((v, index) => ({ contentId: v.content.id, order: index + 1 })),
       });
 
@@ -80,21 +87,11 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
     } finally {
       setUpdating(false);
     }
-  };
+  }, [activeTab, comics, dispatch]);
 
   const handleRemove: ComicsItemProps["onRemove"] = (item) => {
     setComics((arr) => arr.filter((i) => i.id !== item.id));
   };
-
-  const dataBanner = useCallback(() => {
-    if (activeTab === TAB_DISPLAY_MANAGEMENT.NON_ADULT) {
-      return comics.filter((i) => !i.content.isAdult);
-    } else if (activeTab === TAB_DISPLAY_MANAGEMENT.ADULT) {
-      return comics.filter((i) => i.content.isAdult);
-    }
-
-    return comics;
-  }, [comics, activeTab]);
 
   return (
     <>
@@ -112,7 +109,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                 dispatch(
                   modalSliceActions.addToQueue({
                     type: "popup/search-comics",
-                    idsSelected: dataBanner().map((i) => i.content.id),
+                    idsSelected: comics?.map((i) => i.content.id) || [],
                     filterDefault: {
                       isAdult: activeTab === TAB_DISPLAY_MANAGEMENT.ADULT ? 2 : 3,
                       isMainBanner: true,
@@ -121,6 +118,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
                     onActionHandler: (data: IComicsDisplay[]) => {
                       setComics((c) => [...c, ...data]);
                     },
+                    isBannerModal: true,
                   })
                 );
               }}
@@ -133,7 +131,7 @@ export const BannerDisplay = ({ activeTab }: { activeTab: TAB_DISPLAY_MANAGEMENT
           className: "bg-[#f2f2f2]",
         }}
       >
-        <BoxOrder items={dataBanner()} swapItem={setComics} onRemove={handleRemove} />
+        <BoxOrder items={comics} swapItem={setComics} onRemove={handleRemove} />
       </ConfigurationSection>
     </>
   );

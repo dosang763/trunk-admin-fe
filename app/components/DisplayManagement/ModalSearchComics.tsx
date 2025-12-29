@@ -27,6 +27,7 @@ export interface ModalSearchComicsProps extends BaseHTMLAttributes<HTMLDivElemen
   filterDefault: Partial<ComicFilter>;
   maxItems?: number | undefined;
   onSave?: (data: IComicsDisplayWith[]) => void;
+  isBannerModal?: boolean;
 }
 
 const searchOptions = [
@@ -73,8 +74,6 @@ export default function ModalSearchComics({
     ...filterDefault,
   });
 
-  console.log(maxItems);
-
   const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
   useEffect(() => {
     dispatch(accessOnOffSettingAsyncActions.fetchAdminSettingContentDate());
@@ -101,9 +100,12 @@ export default function ModalSearchComics({
       content: {
         id: v.id,
         imagePc: v.imagePc,
+        imagePcNonAdult: v.imagePcNonAdult,
         imageMobile: v.imageMobile,
+        imageMobileNonAdult: v.imageMobileNonAdult,
         title: v.title,
         mainBanner: v.mainBanner,
+        mainBannerNonAdult: v.mainBannerNonAdult,
         isAdult: v.isAdult,
       },
       isAdult: v.isAdult,
@@ -169,16 +171,24 @@ export default function ModalSearchComics({
     },
     {
       title: "Image",
-      render: (_, item) => (
-        <div
-          className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(${
-              searchFilterDraft.isMainBanner ? item?.mainBanner : item?.imagePc
-            })`,
-          }}
-        ></div>
-      ),
+      render: (_, item) => {
+        const isAdult = Boolean(item?.isAdult);
+        const isMainBanner = Boolean(searchFilterDraft.isMainBanner);
+        const imageSrc = isMainBanner
+          ? isAdult
+            ? item?.mainBanner
+            : item?.mainBannerNonAdult || ""
+          : isAdult
+          ? item?.imagePc
+          : item?.imagePcNonAdult || "";
+
+        return (
+          <div
+            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: imageSrc ? `url(${imageSrc})` : undefined }}
+          ></div>
+        );
+      },
     },
     {
       title: "Title",
@@ -280,7 +290,7 @@ export default function ModalSearchComics({
               defaultValue={Number(filterDefault.isAdult) || 1}
               options={adultOptions}
               onChange={(value) => setSearchFilterDraft((f) => ({ ...f, isAdult: value as any }))}
-              customClassName="text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"
+              customClassName={"text-[14px] w-[200px] !bg-[#171717]/10 !cursor-not-allowed"}
               placeholder="Adult / Non-adult"
               disabled
             />

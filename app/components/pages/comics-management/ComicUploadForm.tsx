@@ -281,8 +281,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               </th>
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 1200)</span>
+                  <span>Vertical Cover Image</span>
+                  <span>(300 x 420)</span>
                 </div>
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -290,8 +290,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   key="Image(PC)"
                   name="imagePcNonAdult"
                   control={control}
-                  minWidth={840}
-                  minHeight={1200}
+                  minWidth={300}
+                  minHeight={420}
                   initImage={imagePcNonAdult}
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImagePC(state))
@@ -302,8 +302,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
             <tr className="border border-[#171717]/30">
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
-                  <span>Cover Image</span>
-                  <span>(840 x 760)</span>
+                  <span>Square Cover Image</span>
+                  <span>(375 x 300)</span>
                 </div>
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -311,8 +311,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   key="Image(Mobile)"
                   name="imageMobileNonAdult"
                   control={control}
-                  minWidth={840}
-                  minHeight={760}
+                  minWidth={375}
+                  minHeight={300}
                   initImage={imageMobileNonAdult}
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
@@ -354,8 +354,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </th>
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
-                      <span>(840 x 1200)</span>
+                      <span>Vertical Cover Image</span>
+                      <span>(300 x 420)</span>
                     </div>
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -364,8 +364,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       key="Image(PC)"
                       name="imagePc"
                       control={control}
-                      minWidth={840}
-                      minHeight={1200}
+                      minWidth={300}
+                      minHeight={420}
                       initImage={imagePc}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImagePC(state))
@@ -376,8 +376,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                 <tr className="border border-[#171717]/30">
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
-                      <span>Cover Image</span>
-                      <span>(840 x 760)</span>
+                      <span>Square Cover Image</span>
+                      <span>(375 x 300)</span>
                     </div>
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -386,8 +386,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       key="Image(Mobile)"
                       name="imageMobile"
                       control={control}
-                      minWidth={840}
-                      minHeight={760}
+                      minWidth={375}
+                      minHeight={300}
                       initImage={imageMobile}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
