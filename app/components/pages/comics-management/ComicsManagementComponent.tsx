@@ -25,6 +25,7 @@ import { removeEmptyElementFromObj } from "../../../utils/utils";
 import { Button } from "../../bases/Button";
 import Table, { IColumn } from "../../commons/Table";
 import SearchFilter from "./SearchFilter";
+import { convertImageUrl } from "@/app/utils/image";
 
 export const paymentFormatOptions = [
   { label: "Author Payment Format", value: EWebtoonComicsPaymentFormatFilter.ALL },
@@ -234,7 +235,7 @@ const ComicsManagementComponent = () => {
           <div
             className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
             style={{
-              backgroundImage: `url(${image})`,
+              backgroundImage: `url(${convertImageUrl(image)})`,
             }}
             onClick={() => {
               if (image)
