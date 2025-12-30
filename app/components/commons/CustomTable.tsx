@@ -202,7 +202,7 @@ const CustomTable = <TData,>({
         </table>
       </div>
       <div className="mt-5">
-        {rows.length > 0 && showPagination && (
+        {showPagination && (
           <Pagination
             currentPage={filter?.page || 1}
             totalItems={filter?.total || 0}

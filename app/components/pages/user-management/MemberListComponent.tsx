@@ -44,8 +44,9 @@ const MemberList = () => {
 
   const handleChangeItemPerPage = useCallback(
     (size: number, page: number) => {
-      localStorage.setItem("memberListPageSize", size.toString());
-      dispatch(userActions.setMemberListFilter({ ...memberListFilter, size, page }));
+      const parsedSize = Number(size);
+      localStorage.setItem("memberListPageSize", parsedSize.toString());
+      dispatch(userActions.setMemberListFilter({ ...memberListFilter, size: parsedSize, page }));
     },
     [dispatch, memberListFilter]
   );
@@ -86,7 +87,7 @@ const MemberList = () => {
         userActions.setMemberListFilter({
           ...memberListFilter,
           page: 1,
-          size: limit,
+          size: Number(limit) || memberListFilter.size,
           total,
           totalPage: totalPages,
           deletedCount,
@@ -150,8 +151,8 @@ const MemberList = () => {
         dispatch(
           userActions.setMemberListFilter({
             ...resetFilter,
-            page: currentPage,
-            size: limit,
+            page: Math.max(1, Number(currentPage) || 1),
+            size: Number(limit) || resetFilter.size,
             total,
             totalPage: totalPages,
             deletedCount,
@@ -207,8 +208,8 @@ const MemberList = () => {
         dispatch(
           userActions.setMemberListFilter({
             ...memberListFilter,
-            page: currentPage,
-            size: limit,
+            page: Math.max(1, Number(currentPage) || Number(memberListFilter.page) || 1),
+            size: Number(limit) || Number(memberListFilter.size),
             total,
             totalPage: totalPages,
             deletedCount,
@@ -222,7 +223,7 @@ const MemberList = () => {
         setLoading(false);
       }
     })();
-  }, [memberListFilter.size, memberListFilter.page, isFirstMount, dispatch]);
+  }, [memberListFilter.size, memberListFilter.page, dispatch]);
 
   const TOTAL_TRANSACTION_COLUMNS: CustomTableColumnDef<TUserManagement>[] = [
     {
