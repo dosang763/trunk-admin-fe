@@ -445,8 +445,8 @@ const ComicsManagementComponent = () => {
 
     dispatch(
       comicActions.setSearchFilter({
-        ...initialStateComic.searchFilter,
-        limit: limit,
+        ...searchFilter,
+        limit,
       })
     );
   }, []);
