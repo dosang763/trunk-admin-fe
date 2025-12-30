@@ -305,25 +305,27 @@ const ComicsManagementComponent = () => {
 
       render: (_, item) => <>{item?.contentGenres?.map((v) => v.genre?.name).join(", ") || "-"}</>,
     },
-    // {
-    //   title: "Classification",
-    //   dataIndex: "settingClassification.setting.value",
-    //   width: "150px",
-    //   customHeaderTable: "!px-[10px]",
-    //   customClassTd: "!px-[10px]",
-    //   render: (_, item) => (
-    //     <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
-    //   ),
-    // },
-    // {
-    //   title: "Day",
-    //   dataIndex: "settingDate.setting.value",
-    //   width: "100px",
-    //   customHeaderTable: "!px-[10px]",
-    //   customClassTd: "!px-[10px]",
+    {
+      title: "Classification",
+      dataIndex: "settingClassification.setting.value",
+      width: "150px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
+      render: (_, item) => (
+        <></>
+        // <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
+      ),
+    },
+    {
+      title: "Day",
+      dataIndex: "settingDate.setting.value",
+      width: "100px",
+      customHeaderTable: "!px-[10px]",
+      customClassTd: "!px-[10px]",
 
-    //   render: (_, item) => <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>,
-    // },
+      render: (_, item) => <></>,
+      // <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>
+    },
     {
       title: "Episode",
       customHeaderTable: "!px-[10px]",
