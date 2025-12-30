@@ -312,7 +312,8 @@ const ComicsManagementComponent = () => {
       customHeaderTable: "!px-[10px]",
       customClassTd: "!px-[10px]",
       render: (_, item) => (
-        <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
+        <></>
+        // <>{item?.settingClassification.map((v) => v.setting.value).join(", ")}</>
       ),
     },
     {
@@ -321,7 +322,9 @@ const ComicsManagementComponent = () => {
       width: "100px",
       customHeaderTable: "!px-[10px]",
       customClassTd: "!px-[10px]",
-      render: (_, item) => <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>,
+
+      render: (_, item) => <></>,
+      // <>{item?.settingDate.map((v) => v.setting.value).join(", ")}</>
     },
     {
       title: "Episode",
