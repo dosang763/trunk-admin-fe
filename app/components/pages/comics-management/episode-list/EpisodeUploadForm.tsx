@@ -142,8 +142,6 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
     }
   }, [currentNextEpisode, episode, title, comic?.isAdult, isEdit, reset]);
 
-  console.log(episodeImages, deleteList);
-
   const rows = [
     <FormGrid.Column
       key="Title"

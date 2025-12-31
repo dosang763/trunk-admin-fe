@@ -330,19 +330,19 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "createdAt",
+      field: "verifiedAt",
       headerName: "Verification Date",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        if (!rowItem.createdAt) return "";
-        return formatDate(rowItem.createdAt);
+        if (!rowItem.verifiedAt) return "";
+        return formatDate(rowItem.verifiedAt);
       },
     },
     {
-      field: "signUpIp",
+      field: "verificationIp",
       headerName: "Verification IP",
       colSpan: 1,
       rowSpan: 1,
