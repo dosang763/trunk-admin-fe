@@ -32,24 +32,43 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const rScroll = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const prevScrollHeightRef = useRef<number>(0);
+  const episodeImagesKeyRef = useRef<string>("");
+  const isLoadingMoreRef = useRef<boolean>(false);
+  const scrollPositionRef = useRef<number>(0);
 
   const data = useMemo(() => episodeImages || [], [episodeImages]);
 
   useEffect(() => {
-    setVisibleCount(BATCH_SIZE);
-  }, [data.length]);
+    const currentKey = JSON.stringify(episodeImages);
+    if (episodeImagesKeyRef.current !== currentKey) {
+      episodeImagesKeyRef.current = currentKey;
+      isLoadingMoreRef.current = false;
+      scrollPositionRef.current = 0;
+      setVisibleCount(BATCH_SIZE);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const el = rScroll.current;
+          if (el) {
+            el.scrollTop = 0;
+          }
+        });
+      });
+    }
+  }, [episodeImages]);
 
   const loadMore = useCallback(() => {
-    const el = rScroll.current;
-    if (!el) return;
+    if (isLoadingMoreRef.current) return;
+    isLoadingMoreRef.current = true;
     setVisibleCount((prev) => {
       const next = Math.min(prev + BATCH_SIZE, data.length);
-      if (next !== prev) {
-        prevScrollHeightRef.current = el.scrollHeight;
+      if (next === prev) {
+        isLoadingMoreRef.current = false;
       }
       return next;
     });
+    setTimeout(() => {
+      isLoadingMoreRef.current = false;
+    }, 100);
   }, [data.length]);
 
   useEffect(() => {
@@ -62,6 +81,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
       window.requestAnimationFrame(() => {
         ticking = false;
         const { scrollTop, scrollHeight, clientHeight } = el;
+        scrollPositionRef.current = scrollTop;
         if (scrollTop + clientHeight >= scrollHeight - 200) {
           loadMore();
         }
@@ -90,21 +110,6 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
       io.disconnect();
     };
   }, [visibleCount, loadMore]);
-
-  useEffect(() => {
-    const el = rScroll.current;
-    if (!el) return;
-    if (prevScrollHeightRef.current) {
-      const diff = el.scrollHeight - prevScrollHeightRef.current;
-      if (diff > 0) {
-        const nearBottom = el.scrollTop + el.clientHeight >= prevScrollHeightRef.current - 220;
-        if (nearBottom) {
-          el.scrollTop += diff;
-        }
-      }
-      prevScrollHeightRef.current = 0;
-    }
-  }, [visibleCount]);
 
   const LazyImage: React.FC<{ src: string; index: number }> = ({ src }) => {
     const [inView, setInView] = useState(false);
@@ -151,7 +156,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
         className="absolute left-1/2 -translate-x-1/2 block-size-fit-content text-center overflow-y-scroll scrollbar-none h-full mt-[64px]"
       >
         {data.slice(0, visibleCount).map((image, index) => (
-          <div key={index}>
+          <div key={`img-${index}-${image}`}>
             <LazyImage src={image} index={index} />
           </div>
         ))}
