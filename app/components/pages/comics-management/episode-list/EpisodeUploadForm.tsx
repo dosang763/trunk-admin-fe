@@ -201,7 +201,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
             key="Image(PC)"
             name="thumbnailNonAdult"
             control={control}
-            initImage={convertImageUrl(episode?.thumbnailNonAdult || "")}
+            initImage={convertImageUrl(episode?.thumbnailNonAdult || episode?.thumbnail || "")}
             onProgressUploading={(state) => setUploadingImage(state)}
           />
         </div>
