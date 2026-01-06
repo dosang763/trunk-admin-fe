@@ -62,7 +62,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
     dispatch(modalSliceActions.shiftFromQueue());
   }, [dispatch]);
 
-  const BATCH_SIZE = 20;
+  const BATCH_SIZE = 10;
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const rScroll = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -145,7 +145,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
     };
   }, [visibleCount, loadMore]);
 
-
+  console.log(data);
 
   return ReactDOM.createPortal(
     <div className="fixed top-0 left-0 bottom-0 right-0 z-50 h-full">
