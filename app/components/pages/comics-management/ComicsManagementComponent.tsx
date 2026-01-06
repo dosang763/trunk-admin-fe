@@ -230,7 +230,9 @@ const ComicsManagementComponent = () => {
       customHeaderTable: "!px-[10px]",
       render: (_, item) => {
         if (!item) return "";
-        const image = item.isAdult ? item?.imagePc : item?.imagePcNonAdult || "";
+        const image = item.isAdult
+          ? item?.imagePc
+          : item?.imagePcNonAdult || item?.imagePc || item?.imagePcNonAdult || "";
         return (
           <div
             className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
