@@ -165,7 +165,9 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => {
         if (!item) return "";
-        const image = item?.content?.isAdult ? item?.thumbnail : item?.thumbnailNonAdult || "";
+        const image = item?.content?.isAdult
+          ? item?.thumbnail
+          : item?.thumbnailNonAdult || item?.thumbnail || item?.thumbnailNonAdult || "";
         return (
           <div
             className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
