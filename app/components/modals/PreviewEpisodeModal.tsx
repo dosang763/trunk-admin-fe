@@ -21,6 +21,40 @@ export interface IPreviewEpisodeProps extends BaseHTMLAttributes<HTMLDivElement>
   propsState: PreviewEpisode;
 }
 
+const LazyImage: React.FC<{ src: string; scrollContainerRef: React.RefObject<HTMLDivElement> }> = ({
+  src,
+  scrollContainerRef,
+}) => {
+  const [inView, setInView] = useState(false);
+  const rItem = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rItem.current;
+    const root = scrollContainerRef.current || undefined;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) setInView(true);
+      },
+      { root, threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+    };
+  }, [scrollContainerRef]);
+
+  return (
+    <div ref={rItem} className="w-full">
+      {!inView ? (
+        <div className="w-full h-[300px] bg-[#f2f2f2]" />
+      ) : (
+        <img src={src} alt="" className="z-[10000] w-full" loading="lazy" />
+      )}
+    </div>
+  );
+};
+
 const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) => {
   const { episodeTitle, episodeNumber, episodeImages } = propsState;
   const dispatch = useAppDispatch();
@@ -111,36 +145,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
     };
   }, [visibleCount, loadMore]);
 
-  const LazyImage: React.FC<{ src: string; index: number }> = ({ src }) => {
-    const [inView, setInView] = useState(false);
-    const rItem = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-      const el = rItem.current;
-      const root = rScroll.current || undefined;
-      if (!el) return;
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) setInView(true);
-        },
-        { root, threshold: 0.1 }
-      );
-      io.observe(el);
-      return () => {
-        io.disconnect();
-      };
-    }, []);
-
-    return (
-      <div ref={rItem} className="w-full">
-        {!inView ? (
-          <div className="w-full h-[300px] bg-[#f2f2f2]" />
-        ) : (
-          <img src={src} alt="" className="z-[10000] w-full" loading="lazy" />
-        )}
-      </div>
-    );
-  };
 
   return ReactDOM.createPortal(
     <div className="fixed top-0 left-0 bottom-0 right-0 z-50 h-full">
@@ -157,7 +162,7 @@ const PreviewEpisodeModal = ({ container, propsState }: IPreviewEpisodeProps) =>
       >
         {data.slice(0, visibleCount).map((image, index) => (
           <div key={`img-${index}-${image}`}>
-            <LazyImage src={image} index={index} />
+            <LazyImage src={image} scrollContainerRef={rScroll} />
           </div>
         ))}
         <div ref={sentinelRef} className="w-full h-[1px]" />
