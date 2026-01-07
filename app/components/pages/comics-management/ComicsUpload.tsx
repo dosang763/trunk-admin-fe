@@ -21,8 +21,8 @@ const ComicsCreateComponent = () => {
         title: data.title.trim(),
         description: data.description.trim(),
         expectedReleaseDate: moment(data.expectedReleaseDate).utc().format(),
-        classificationIds: [0], // hotfix - when delete classification, it will be empty
-        dateIds: [0], // hotfix - when delete day, it will be empty
+        classificationIds: [5], // hotfix - when delete classification, it will be empty
+        dateIds: [9], // hotfix - when delete day, it will be empty
       });
       const res = await comicApi.createComic({
         ...params,
