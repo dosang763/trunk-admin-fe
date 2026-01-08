@@ -324,7 +324,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
               <td className="border border-[#171717]/30 p-4">
                 <div className="flex flex-col text-center">
                   <span>Square Cover Image</span>
-                  <span>(375 x 300)</span>
+                  <span>(440 x 352)</span>
                 </div>
               </td>
               <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -332,8 +332,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   key="Image(Mobile)"
                   name="imageMobileNonAdult"
                   control={control}
-                  minWidth={375}
-                  minHeight={300}
+                  minWidth={440}
+                  minHeight={352}
                   initImage={imageMobileNonAdult}
                   onProgressUploading={(state) =>
                     dispatch(comicActions.setIsUploadingImageMobile(state))
@@ -404,7 +404,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
                       <span>Square Cover Image</span>
-                      <span>(375 x 300)</span>
+                      <span>(440 x 352)</span>
                     </div>
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
@@ -413,8 +413,8 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       key="Image(Mobile)"
                       name="imageMobile"
                       control={control}
-                      minWidth={375}
-                      minHeight={300}
+                      minWidth={440}
+                      minHeight={352}
                       initImage={imageMobile}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImageMobile(state))
