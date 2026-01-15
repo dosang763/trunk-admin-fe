@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import { AxiosError } from "axios";
 import { ComicManagementTypeError } from "@/app/constants/constant";
 import { toastMessageActions } from "@/app/features/toastMessage/toastMessageSlice";
-import { useAppDispatch } from "@/app/hooks/common";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/common";
 import { removeEmptyElementFromObj } from "@/app/utils/utils";
 import comicApi from "@/app/features/content/comic/comicApi";
 import moment from "moment";
@@ -14,6 +14,9 @@ const ComicsCreateComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
+  const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
+  const { classifications } = useAppSelector((state) => state.comic);
+
   const onSubmit = useCallback(async (data: ComicForm) => {
     try {
       const params: ComicUploadRequest = removeEmptyElementFromObj({
@@ -21,8 +24,8 @@ const ComicsCreateComponent = () => {
         title: data.title.trim(),
         description: data.description.trim(),
         expectedReleaseDate: moment(data.expectedReleaseDate).utc().format(),
-        classificationIds: [5], // hotfix - when delete classification, it will be empty
-        dateIds: [9], // hotfix - when delete day, it will be empty
+        classificationIds: classifications.map((item) => item.id), // hotfix - when delete classification, it will be empty
+        dateIds: settingContentDate?.map((item) => item.id), // hotfix - when delete day, it will be empty
       });
       const res = await comicApi.createComic({
         ...params,

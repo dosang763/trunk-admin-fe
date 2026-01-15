@@ -13,6 +13,8 @@ const ComicEditComponent = () => {
   const { comicId } = router.query;
   const dispatch = useAppDispatch();
   const { comic } = useAppSelector((state) => state.comic);
+  const { settingContentDate } = useAppSelector((state) => state.accessOnOffSetting);
+  const { classifications } = useAppSelector((state) => state.comic);
 
   const handleUpdateComic = useCallback(
     async (data: ComicForm) => {
@@ -25,8 +27,8 @@ const ComicEditComponent = () => {
             isAdult: !!data.isAdult,
             isFifteen: !!data.isFifteen,
             exclusiveness: data.exclusiveness,
-            classificationIds: [5], // hotfix - when delete classification, it will be empty
-            dateIds: [9], // hotfix - when delete day, it will be empty
+            classificationIds: classifications.map((item) => item.id), // hotfix - when delete classification, it will be empty
+            dateIds: settingContentDate?.map((item) => item.id), // hotfix - when delete day, it will be empty
           } as any,
         });
         dispatch(
