@@ -165,16 +165,31 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => {
         if (!item) return "";
-        const image = item?.content?.isAdult
-          ? item?.thumbnail
-          : item?.thumbnailNonAdult || item?.thumbnail || item?.thumbnailNonAdult || "";
+        const images = item?.content?.isAdult
+          ? [item?.thumbnail, item?.thumbnailNonAdult]
+          : [item?.thumbnailNonAdult || item?.thumbnail || ""];
+
         return (
-          <div
-            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url(${convertImageUrl(image)})`,
-            }}
-          ></div>
+          <div className="flex gap-2 justify-start">
+            {images.filter(Boolean).map((img, idx) => (
+              <div
+                key={idx}
+                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer border border-gray-200"
+                style={{
+                  backgroundImage: `url(${convertImageUrl(img)})`,
+                }}
+                onClick={() => {
+                  if (img)
+                    dispatch(
+                      modalSliceActions.addToQueue({
+                        type: "popup/preview-image-modal",
+                        propsState: img,
+                      })
+                    );
+                }}
+              ></div>
+            ))}
+          </div>
         );
       },
     },

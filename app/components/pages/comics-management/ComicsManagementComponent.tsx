@@ -230,25 +230,31 @@ const ComicsManagementComponent = () => {
       customHeaderTable: "!px-[10px]",
       render: (_, item) => {
         if (!item) return "";
-        const image = item.isAdult
-          ? item?.imagePc
-          : item?.imagePcNonAdult || item?.imagePc || item?.imagePcNonAdult || "";
+        const images = item.isAdult
+          ? [item?.imagePc, item?.imagePcNonAdult]
+          : [item?.imagePcNonAdult || item?.imagePc || ""];
+
         return (
-          <div
-            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
-            style={{
-              backgroundImage: `url(${convertImageUrl(image)})`,
-            }}
-            onClick={() => {
-              if (image)
-                dispatch(
-                  modalSliceActions.addToQueue({
-                    type: "popup/preview-image-modal",
-                    propsState: image,
-                  })
-                );
-            }}
-          ></div>
+          <div className="flex gap-2">
+            {images.filter(Boolean).map((img, idx) => (
+              <div
+                key={idx}
+                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer border border-gray-200"
+                style={{
+                  backgroundImage: `url(${convertImageUrl(img)})`,
+                }}
+                onClick={() => {
+                  if (img)
+                    dispatch(
+                      modalSliceActions.addToQueue({
+                        type: "popup/preview-image-modal",
+                        propsState: img,
+                      })
+                    );
+                }}
+              ></div>
+            ))}
+          </div>
         );
       },
     },
