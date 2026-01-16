@@ -178,15 +178,6 @@ const EpisodeListComponent = () => {
                 style={{
                   backgroundImage: `url(${convertImageUrl(img)})`,
                 }}
-                onClick={() => {
-                  if (img)
-                    dispatch(
-                      modalSliceActions.addToQueue({
-                        type: "popup/preview-image-modal",
-                        propsState: img,
-                      })
-                    );
-                }}
               ></div>
             ))}
           </div>
