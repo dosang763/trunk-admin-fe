@@ -239,7 +239,7 @@ const ComicsManagementComponent = () => {
             {images.filter(Boolean).map((img, idx) => (
               <div
                 key={idx}
-                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer border border-gray-200"
+                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
                 style={{
                   backgroundImage: `url(${convertImageUrl(img)})`,
                 }}
