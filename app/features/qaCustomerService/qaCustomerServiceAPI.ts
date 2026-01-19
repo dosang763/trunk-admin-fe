@@ -1,4 +1,4 @@
-import { PaymentMethod, PayMethod, STATUS } from "@/app/utils/enum";
+import { CardType, PaymentMethod, PayMethod, STATUS } from "@/app/utils/enum";
 import { attachAbortController } from "../../classes/AbortSignal";
 import { requestCreator, TRequest } from "../../classes/API";
 import axiosInstance from "../configuration/AxiosSetup";
@@ -7,6 +7,7 @@ import { IActiveSanction } from "../user/userAPI";
 export interface IRecentPayment {
   method: PaymentMethod;
   payMethod: PayMethod;
+  subscription?: ISubscription;
 }
 export interface IResponseQA {
   id: number;
@@ -78,6 +79,7 @@ export interface ISubscription {
   // Extended fields for admin actions and reasons
   cancellationAdmin?: { username: string } | null;
   cancellationReason?: string | null;
+  cardType?: CardType | null;
 }
 
 export interface Payment {

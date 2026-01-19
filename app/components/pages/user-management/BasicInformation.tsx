@@ -2,7 +2,13 @@ import { getNameByCodeLanguage } from "@/app/constants/constant";
 import { listLoginSNS } from "@/app/constants/social";
 import { IResponseQA } from "@/app/features/qaCustomerService/qaCustomerServiceAPI";
 import { useAppSelector } from "@/app/hooks/common";
-import { PaymentMethodDisplayName, PayPalPayMethodDisplayName } from "@/app/utils/enum";
+import {
+  CardType,
+  CardTypeDisplayName,
+  PaymentMethod,
+  PaymentMethodDisplayName,
+  PayPalPayMethodDisplayName,
+} from "@/app/utils/enum";
 import moment from "moment";
 import AppTextWithTooltip from "../../bases/AppTextWithTooltip";
 
@@ -102,8 +108,15 @@ const BasicInformation = ({
             {memberDetail?.recentPayment?.payMethod
               ? PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]
               : "-"}{" "}
-            {memberDetail?.recentPayment?.method &&
-              `(${PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})`}
+            {memberDetail?.recentPayment?.method === PaymentMethod.PAYPAL
+              ? `(${PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})`
+              : memberDetail?.recentPayment?.method === PaymentMethod.PAYVERSE
+              ? `(${
+                  CardTypeDisplayName[
+                    memberDetail?.recentPayment?.subscription?.cardType || CardType.VISA
+                  ]
+                })`
+              : ""}
           </div>
         </div>
         <div className="grid grid-cols-8 border-t">
