@@ -231,7 +231,7 @@ const ComicsManagementComponent = () => {
       render: (_, item) => {
         if (!item) return "";
         const images = item.isAdult
-          ? [item?.imageMobile, item?.imageMobileNonAdult]
+          ? [item?.imageMobileNonAdult, item?.imageMobile]
           : [item?.imageMobileNonAdult || item?.imageMobile || ""];
 
         return (
