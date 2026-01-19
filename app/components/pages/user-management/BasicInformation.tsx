@@ -100,10 +100,9 @@ const BasicInformation = ({
             {memberDetail?.recentPayment?.payMethod
               ? PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]
               : "-"}
-            (
+
             {memberDetail?.recentPayment?.method &&
-              PaymentMethodDisplayName[memberDetail?.recentPayment?.method]}
-            )
+              `(${PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})`}
           </div>
         </div>
         <div className="grid grid-cols-8 border-t">
