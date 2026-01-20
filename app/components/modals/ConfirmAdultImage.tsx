@@ -72,7 +72,7 @@ const ConfirmAdultImage = ({ container, propsState }: IConfirmAdultImageProps) =
           onClick={handleConfirmActions}
           disabled={isLoading}
         >
-          {isLoading ? <LoadingIcon className="animate-spin" /> : "Confirm"}
+          Confirm
         </Button>
       </div>
     </Modal>
