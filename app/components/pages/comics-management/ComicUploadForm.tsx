@@ -431,7 +431,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       control={control}
                       minWidth={300}
                       minHeight={420}
-                      initImage={imagePc}
+                      initImage={imagePcSeventeen}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImagePC(state))
                       }
