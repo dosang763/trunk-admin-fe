@@ -132,6 +132,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
         thumbnailNonAdult: episode.thumbnailNonAdult,
+        thumbnailSeventeen: episode.thumbnailSeventeen,
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode && !isEdit) {
@@ -217,12 +218,13 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           item={
             <div className="flex flex-col justify-center">
               <ImageField
-                required={true}
+                required={false}
                 key="Image(PC)"
                 name="thumbnailSeventeen"
                 control={control}
                 initImage={convertImageUrl(episode?.thumbnailSeventeen || "")}
                 onProgressUploading={(state) => setUploadingImage(state)}
+                validateWith="thumbnail"
               />
             </div>
           }
@@ -238,12 +240,13 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
           item={
             <div className="flex flex-col justify-center">
               <ImageField
-                required={true}
+                required={false}
                 key="Image(PC)"
                 name="thumbnail"
                 control={control}
                 initImage={convertImageUrl(episode?.thumbnail || "")}
                 onProgressUploading={(state) => setUploadingImage(state)}
+                validateWith="thumbnailSeventeen"
               />
             </div>
           }

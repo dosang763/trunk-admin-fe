@@ -39,6 +39,7 @@ const EpisodeEditComponent = () => {
             transformFilter.paymentType === PAYMENT_TYPE.FREE ? null : Number(data.paymentAmount),
           thumbnail: transformFilter.thumbnail || "",
           thumbnailNonAdult: transformFilter.thumbnailNonAdult || "",
+          thumbnailSeventeen: transformFilter.thumbnailSeventeen || "",
         },
       };
       await comicApi.updateEpisode(params);
@@ -46,7 +47,7 @@ const EpisodeEditComponent = () => {
         toastMessageActions.addToastMessage({
           title: "Edit Episode Successfully!",
           type: "success",
-        })
+        }),
       );
       router.back();
     } catch (err: any) {
@@ -54,7 +55,7 @@ const EpisodeEditComponent = () => {
         toastMessageActions.addToastMessage({
           title: err?.response?.data?.message || "Edit Episode Failed",
           type: "danger",
-        })
+        }),
       );
     }
   };

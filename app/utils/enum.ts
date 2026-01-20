@@ -68,11 +68,13 @@ export enum PLATFORM {
 }
 export enum PaymentMethod {
   PAYPAL = "paypal",
-  STRIPE = "stripe",
+  STRIPE = "stripe", // Credit Card processing
+  PAYVERSE = "payverse", // Payverse PG for recurring payments
 }
 export const PaymentMethodDisplayName = {
   [PaymentMethod.PAYPAL]: "PayPal",
   [PaymentMethod.STRIPE]: "Stripe",
+  [PaymentMethod.PAYVERSE]: "Payverse",
 } as const;
 
 export enum PAYMENT_STATUS {

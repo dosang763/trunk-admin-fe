@@ -20,6 +20,7 @@ interface ImageFieldProps<TFieldValues extends FieldValues = FieldValues> {
   required?: boolean;
   imageType?: ImageType;
   originalImageName?: Path<TFieldValues>;
+  validateWith?: Path<TFieldValues>; // Field name to validate with (at least one must have value)
 }
 
 const ImageField = <TFieldValues extends FieldValues = FieldValues>({
@@ -32,8 +33,9 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
   required = true,
   imageType,
   originalImageName,
+  validateWith,
 }: ImageFieldProps<TFieldValues>) => {
-  const { setError, clearErrors, setValue } = useFormContext<TFieldValues>();
+  const { setError, clearErrors, setValue, getValues } = useFormContext<TFieldValues>();
   const [isUploadingImage, setUploadingImage] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>("");
 
@@ -102,7 +104,18 @@ const ImageField = <TFieldValues extends FieldValues = FieldValues>({
       key={name}
       name={name}
       control={control}
-      rules={{ required: required ? "The field is required" : false }}
+      rules={{
+        required: validateWith ? false : required ? "The field is required" : false,
+        validate: validateWith
+          ? (value) => {
+              const otherValue = getValues(validateWith);
+              if (!value && !otherValue) {
+                return "This field is required";
+              }
+              return true;
+            }
+          : undefined,
+      }}
       render={({ field: { onChange, value: _, ...rest }, fieldState: { error } }) => {
         return (
           <>

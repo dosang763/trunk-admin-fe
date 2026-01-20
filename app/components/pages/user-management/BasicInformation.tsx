@@ -34,6 +34,8 @@ const BasicInformation = ({
     );
   });
 
+  console.log(memberDetail);
+
   return (
     <div className="flex flex-col w-full">
       <p className="font-bold text-[#171717]/90 w-full text-[17px]">Basic Information</p>
@@ -99,8 +101,7 @@ const BasicInformation = ({
           >
             {memberDetail?.recentPayment?.payMethod
               ? PayPalPayMethodDisplayName[memberDetail?.recentPayment?.payMethod]
-              : "-"}
-
+              : "-"}{" "}
             {memberDetail?.recentPayment?.method &&
               `(${PaymentMethodDisplayName[memberDetail?.recentPayment?.method]})`}
           </div>
