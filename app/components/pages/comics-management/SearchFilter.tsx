@@ -7,7 +7,13 @@ import { ComicFilter } from "../../../features/content/comic/comicSlice";
 import { Button } from "../../bases/Button";
 import { Input } from "../../bases/Input";
 import SelectBox from "../../bases/SelectBox";
-import { adultOptions, dateOptions, searchOptions, statusOptions } from "./helper";
+import {
+  adultImageTypeOptions,
+  adultOptions,
+  dateOptions,
+  searchOptions,
+  statusOptions,
+} from "./helper";
 import { TDatePicker } from "./type";
 
 interface ISearchFilter {
@@ -89,6 +95,13 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             onChange={(value) => onChangeFilters?.(value, "isAdult")}
             customClassName="text-[14px] w-[200px]"
             placeholder="Adult / Non-adult"
+          />
+          <SelectBox
+            defaultValue={filter.adultImageType || ""}
+            options={adultImageTypeOptions}
+            onChange={(value) => onChangeFilters?.(value, "adultImageType")}
+            customClassName="text-[14px] w-[200px]"
+            placeholder="Adult Type"
           />
           <SelectBox
             defaultValue={filter.status}

@@ -25,7 +25,7 @@ const _getComics: TRequest<TComicResponse, ComicParams> = requestCreator<
     resolve(
       axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/contents`, {
         params,
-      })
+      }),
     );
   });
 });
@@ -36,7 +36,7 @@ const _getComicDetail: TRequest<ComicDetailResponse, number> = requestCreator<
 >((comicId) => {
   return new Promise<ComicDetailResponse>((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/content/${comicId}`)
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/content/${comicId}`),
     );
   });
 });
@@ -49,7 +49,7 @@ const _createComic: TRequest<ComicUploadResponse, ComicUploadRequest> = requestC
     resolve(
       axiosInstance.post(`${process.env.NEXT_PUBLIC_API_URL}/content-management/create-content`, {
         ...params,
-      })
+      }),
     );
   });
 });
@@ -63,8 +63,8 @@ const _updateComic: TRequest<ComicUploadResponse, ComicEditRequest> = requestCre
     resolve(
       axiosInstance.put(
         `${process.env.NEXT_PUBLIC_API_URL}/content-management/update-content/${id}`,
-        body
-      )
+        body,
+      ),
     );
   });
 });
@@ -76,8 +76,8 @@ const _changeStatusComic: TRequest<ComicUploadResponse, number> = requestCreator
   return new Promise((resolve) => {
     resolve(
       axiosInstance.put(
-        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/change-status/${comicId}`
-      )
+        `${process.env.NEXT_PUBLIC_API_URL}/webtoon-comics/change-status/${comicId}`,
+      ),
     );
   });
 });
@@ -97,8 +97,8 @@ const _getEpisodes: TRequest<TEpisodeResponse, EpisodeParams> = requestCreator<
             page,
             limit,
           },
-        }
-      )
+        },
+      ),
     );
   });
 });
@@ -109,7 +109,7 @@ const _getEpisodeDetail: TRequest<EpisodeDetailResponse, number> = requestCreato
 >((id) => {
   return new Promise<EpisodeDetailResponse>((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/episode/${id}`)
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/content-management/episode/${id}`),
     );
   });
 });
@@ -122,8 +122,8 @@ const _createEpisode: TRequest<ComicUploadResponse, EpisodeRequest> = requestCre
     resolve(
       axiosInstance.post(
         `${process.env.NEXT_PUBLIC_API_URL}/content-management/create-episode`,
-        params
-      )
+        params,
+      ),
     );
   });
 });
@@ -137,8 +137,8 @@ const _updateEpisode: TRequest<ComicUploadResponse, TEpisodeEditRequest> = reque
     resolve(
       axiosInstance.put(
         `${process.env.NEXT_PUBLIC_API_URL}/content-management/update-episode/${id}`,
-        body
-      )
+        body,
+      ),
     );
   });
 });
@@ -153,11 +153,11 @@ const _getNextEpisode: TRequest<TNextEpisode, number> = requestCreator<TNextEpis
             params: {
               contentId: comicId,
             },
-          }
-        )
+          },
+        ),
       );
     });
-  }
+  },
 );
 
 const _getClassificationList: TRequest<TClassificationResponse, unknown> = requestCreator<
@@ -166,26 +166,42 @@ const _getClassificationList: TRequest<TClassificationResponse, unknown> = reque
 >(() => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-classification`)
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/admin/setting/content-classification`),
     );
   });
 });
+
+const _bulkUpdateAdultImageType: TRequest<ComicUploadResponse, { adultImageType: string }> =
+  requestCreator<ComicUploadResponse, { adultImageType: string }>((params) => {
+    return new Promise((resolve) => {
+      resolve(
+        axiosInstance.put(
+          `${process.env.NEXT_PUBLIC_API_URL}/content-management/bulk-update-adult-image-type`,
+          params,
+        ),
+      );
+    });
+  });
 
 const getComics = attachAbortController<TComicResponse, ComicParams>(_getComics);
 const getComicDetail = attachAbortController<ComicDetailResponse, number>(_getComicDetail);
 const createComic = attachAbortController<ComicUploadResponse, ComicUploadRequest>(_createComic);
 const updateComic = attachAbortController<ComicUploadResponse, ComicEditRequest>(_updateComic);
 const changeStatusComic = attachAbortController<ComicUploadResponse, number>(_changeStatusComic);
+const bulkUpdateAdultImageType = attachAbortController<
+  ComicUploadResponse,
+  { adultImageType: string }
+>(_bulkUpdateAdultImageType);
 const getEpisodes = attachAbortController<TEpisodeResponse, EpisodeParams>(_getEpisodes);
 const getEpisodeDetail = attachAbortController<EpisodeDetailResponse, number>(_getEpisodeDetail);
 const createEpisode = attachAbortController<ComicUploadResponse, EpisodeRequest>(_createEpisode);
 const updateEpisode = attachAbortController<ComicUploadResponse, TEpisodeEditRequest>(
-  _updateEpisode
+  _updateEpisode,
 );
 
 const getNextEpisode = attachAbortController<TNextEpisode, number>(_getNextEpisode);
 const getClassificationList = attachAbortController<TClassificationResponse, unknown>(
-  _getClassificationList
+  _getClassificationList,
 );
 
 const comicApi = {
@@ -194,6 +210,7 @@ const comicApi = {
   createComic,
   updateComic,
   changeStatusComic,
+  bulkUpdateAdultImageType,
   getEpisodes,
   getEpisodeDetail,
   createEpisode,

@@ -101,6 +101,10 @@ import AutoRenewalTestModal, {
 import ModalVipMembership, {
   IModalVipMembershipProps,
 } from "../components/modals/ModalVipMembership";
+import BulkEditAdultModal, {
+  IBulkEditAdultModalProps,
+} from "../components/modals/BulkEditAdultModal";
+import ConfirmAdultImage, { IConfirmAdultImageProps } from "../components/modals/ConfirmAdultImage";
 
 export const MODALS = [
   "popup/announcement",
@@ -145,6 +149,8 @@ export const MODALS = [
   "popup/family-safe",
   "popup/auto-renewal-test",
   "popup/vip-membership",
+  "popup/bulk-edit-adult-images",
+  "popup/confirm-adult-image",
 ] as const;
 
 export type TModal = (typeof MODALS)[number];
@@ -208,7 +214,7 @@ class Modal implements IModal {
 
   static *generateFromQueue(
     queue: Array<TModalData>,
-    container: HTMLElement
+    container: HTMLElement,
   ): Generator<JSX.Element | null> {
     while (queue.length > 0) {
       const modal = new Modal({ ...queue[0] });
@@ -363,7 +369,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          }
+          },
         );
       }
 
@@ -373,7 +379,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          }
+          },
         );
       }
 
@@ -383,7 +389,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          }
+          },
         );
       }
 
@@ -393,7 +399,7 @@ class Modal implements IModal {
           {
             container,
             propsState: this._propsState as TClaimRequestData,
-          }
+          },
         );
       }
 
@@ -529,7 +535,7 @@ class Modal implements IModal {
               email: string;
               password: string;
             },
-          }
+          },
         );
       }
 
@@ -572,7 +578,7 @@ class Modal implements IModal {
               notificationId: number;
               listUserIdData?: TUserIndividual[];
             },
-          }
+          },
         );
       }
       case "popup/stamina-hp-history": {
@@ -603,6 +609,26 @@ class Modal implements IModal {
           propsState: this._propsState as {
             contentId: number;
             title: string;
+          },
+        });
+      }
+
+      case "popup/bulk-edit-adult-images": {
+        return React.createElement<IBulkEditAdultModalProps>(BulkEditAdultModal, {
+          container,
+          onActionHandler: this._onActionHandler,
+          propsState: this._propsState as IBulkEditAdultModalProps["propsState"],
+        });
+      }
+
+      case "popup/confirm-adult-image": {
+        return React.createElement<IConfirmAdultImageProps>(ConfirmAdultImage, {
+          container,
+          propsState: this._propsState as {
+            id?: number;
+            typeConfirm: "updateAdult";
+            adultType?: string;
+            totalAdultComics?: number;
           },
         });
       }
