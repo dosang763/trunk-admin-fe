@@ -22,21 +22,19 @@ const OverallStatisticsMonthly = () => {
     (params?: Partial<IUserStatsMonthlyDataRequest>) => {
       fetchUserStatsMonthly(params);
     },
-    [fetchUserStatsMonthly]
+    [fetchUserStatsMonthly],
   );
 
   const handleChangeDate = useCallback(
     (date: { from?: string; to?: string }, isArrow?: boolean) => {
-      if (date.from && date.to) {
-        const from = formatDate(date.from, "YYYY/MM");
-        const to = formatDate(date.to, "YYYY/MM");
-        updateUserMonthlyFilter({ startMonth: from, endMonth: to });
-        if (isArrow) {
-          handleSearch({ startMonth: from, endMonth: to });
-        }
+      const from = formatDate(date.from || userStatsMonthlyFilter.startMonth, "YYYY/MM");
+      const to = formatDate(date.to || userStatsMonthlyFilter.endMonth, "YYYY/MM");
+      updateUserMonthlyFilter({ startMonth: from, endMonth: to });
+      if (isArrow) {
+        handleSearch({ startMonth: from, endMonth: to });
       }
     },
-    [updateUserMonthlyFilter]
+    [updateUserMonthlyFilter, userStatsMonthlyFilter, handleSearch],
   );
 
   const STATS_COLUMNS: CustomTableColumnDef<IUserStatsMonthly>[] = [
