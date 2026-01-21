@@ -28,10 +28,10 @@ const EpisodeListComponent = () => {
         comicActions.setEpisodeFilter({
           ...episodeFilter,
           page,
-        })
+        }),
       );
     },
-    [dispatch, episodeFilter]
+    [dispatch, episodeFilter],
   );
   const handleChangeSize = useCallback(
     (size: number) => {
@@ -39,10 +39,10 @@ const EpisodeListComponent = () => {
         comicActions.setEpisodeFilter({
           ...episodeFilter,
           limit: size,
-        })
+        }),
       );
     },
-    [dispatch, episodeFilter]
+    [dispatch, episodeFilter],
   );
   // const renderUserPaymentType = (item?: EpisodeInfo) => {
   //   if (!item) return "";
@@ -63,13 +63,13 @@ const EpisodeListComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Change Status Episode Successfully!",
               type: "success",
-            })
+            }),
           );
           dispatch(
             comicAsyncActions.getEpisodes({
               id: Number(comicId),
               ...episodeFilter,
-            })
+            }),
           );
         }
       } catch {
@@ -77,11 +77,11 @@ const EpisodeListComponent = () => {
           toastMessageActions.addToastMessage({
             title: "Change Status Episode Failed",
             type: "danger",
-          })
+          }),
         );
       }
     },
-    [comicId, dispatch, episodeFilter]
+    [comicId, dispatch, episodeFilter],
   );
   const handleOpenConfirmChangeStatusEpisodeModal = useCallback(
     (id: number, status: STATUS) => {
@@ -93,10 +93,10 @@ const EpisodeListComponent = () => {
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
-        })
+        }),
       );
     },
-    [dispatch, handleChangeEpisodeStatus]
+    [dispatch, handleChangeEpisodeStatus],
   );
   const handleOpenPreviewEpisodeModal = useCallback(
     (preview: PreviewEpisode) => {
@@ -104,10 +104,10 @@ const EpisodeListComponent = () => {
         modalSliceActions.addToQueue({
           type: "popup/preview-episode",
           propsState: preview,
-        })
+        }),
       );
     },
-    [dispatch]
+    [dispatch],
   );
 
   const handleNavigateToUploadEpisode = useCallback(
@@ -115,17 +115,17 @@ const EpisodeListComponent = () => {
       router.push(
         `/contents/comics-management/${comicId}/episode-list/upload${
           title ? `?title=${title}` : ""
-        }`
+        }`,
       );
     },
-    [comicId, router]
+    [comicId, router],
   );
 
   const handleNavigateToEditEpisode = useCallback(
     (episodeId: number) => {
       router.push(`/contents/comics-management/${comicId}/episode-list/${episodeId}`);
     },
-    [comicId, router]
+    [comicId, router],
   );
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
@@ -135,7 +135,7 @@ const EpisodeListComponent = () => {
         comicAsyncActions.getEpisodes({
           id: Number(comicId),
           ...episodeFilter,
-        })
+        }),
       )
         .unwrap()
         .finally(() => {
@@ -165,16 +165,22 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => {
         if (!item) return "";
-        const image = item?.content?.isAdult
-          ? item?.thumbnail
-          : item?.thumbnailNonAdult || item?.thumbnail || item?.thumbnailNonAdult || "";
+        const images = item?.content?.isAdult
+          ? [item?.thumbnailNonAdult, item?.thumbnail]
+          : [item?.thumbnailNonAdult || item?.thumbnail || ""];
+
         return (
-          <div
-            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url(${convertImageUrl(image)})`,
-            }}
-          ></div>
+          <div className="flex gap-2 justify-start">
+            {images.filter(Boolean).map((img, idx) => (
+              <div
+                key={idx}
+                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(${convertImageUrl(img)})`,
+                }}
+              ></div>
+            ))}
+          </div>
         );
       },
     },
@@ -244,7 +250,7 @@ const EpisodeListComponent = () => {
                 ? String(Number(item.episodeNumber))
                 : (item?.episodeString as string),
               episodeImages: naturalSort(
-                [...(item?.images || [])]?.map((image) => image.path) as string[]
+                [...(item?.images || [])]?.map((image) => image.path) as string[],
               ),
             })
           }
@@ -260,12 +266,12 @@ const EpisodeListComponent = () => {
         <Button
           className={cn(
             "btn btn-md w-full",
-            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary"
+            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary",
           )}
           onClick={() =>
             handleOpenConfirmChangeStatusEpisodeModal(
               item?.id as number,
-              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE
+              item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
             )
           }
         >

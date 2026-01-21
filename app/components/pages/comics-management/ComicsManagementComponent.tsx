@@ -40,7 +40,7 @@ const ComicsManagementComponent = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { searchFilter, comics, comicTotal, classifications } = useAppSelector(
-    (state) => state.comic
+    (state) => state.comic,
   );
   const [isLoading, setIsLoading] = useState(false);
 
@@ -56,10 +56,10 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           [key]: value,
-        })
+        }),
       );
     },
-    [dispatch, searchFilter]
+    [dispatch, searchFilter],
   );
   const transformSearchFilter = useCallback(() => {
     const transformFilter: ComicParams = {
@@ -84,8 +84,8 @@ const ComicsManagementComponent = () => {
         searchFilter.isAdult === ADULT_STATUS.TRUE
           ? true
           : searchFilter.isAdult === ADULT_STATUS.FALSE
-          ? false
-          : undefined,
+            ? false
+            : undefined,
     };
   }, [searchFilter]);
 
@@ -101,17 +101,17 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           page,
-        })
+        }),
       );
       const transformFilter = transformSearchFilter();
       dispatch(
         getComics({
           ...transformFilter,
           page,
-        })
+        }),
       );
     },
-    [dispatch, searchFilter, transformSearchFilter]
+    [dispatch, searchFilter, transformSearchFilter],
   );
 
   const handleChangeSize = useCallback(
@@ -122,12 +122,12 @@ const ComicsManagementComponent = () => {
           ...searchFilter,
           isSearchAbsolute: false,
           limit: size,
-        })
+        }),
       );
       const transformFilter = transformSearchFilter();
       dispatch(getComics({ ...transformFilter, limit: size }));
     },
-    [dispatch, searchFilter, transformSearchFilter]
+    [dispatch, searchFilter, transformSearchFilter],
   );
 
   const fetchList = useCallback(() => {
@@ -141,7 +141,7 @@ const ComicsManagementComponent = () => {
           searchBy: "author",
           search: router.query.author as string,
           isSearchAbsolute: true,
-        })
+        }),
       );
 
       transformFilter.searchBy = "author";
@@ -169,7 +169,7 @@ const ComicsManagementComponent = () => {
             toastMessageActions.addToastMessage({
               title: "Change Status Comic Successfully!",
               type: "success",
-            })
+            }),
           );
           fetchList();
         }
@@ -178,11 +178,11 @@ const ComicsManagementComponent = () => {
           toastMessageActions.addToastMessage({
             title: "Change Status Comic Failed",
             type: "danger",
-          })
+          }),
         );
       }
     },
-    [dispatch, fetchList]
+    [dispatch, fetchList],
   );
   const handleOpenConfirmChangeStatusComicModal = useCallback(
     (id: number, status: STATUS, item: ComicItem) => {
@@ -194,10 +194,10 @@ const ComicsManagementComponent = () => {
           confirmText: "Confirm",
           cancelText: "Cancel",
           customClassnameContent: "font-bold text-[#171717]",
-        })
+        }),
       );
     },
-    [dispatch, handleChangeComicStatus]
+    [dispatch, handleChangeComicStatus],
   );
   const columns: Array<IColumn<ComicItem>> = [
     {
@@ -230,25 +230,31 @@ const ComicsManagementComponent = () => {
       customHeaderTable: "!px-[10px]",
       render: (_, item) => {
         if (!item) return "";
-        const image = item.isAdult
-          ? item?.imagePc
-          : item?.imagePcNonAdult || item?.imagePc || item?.imagePcNonAdult || "";
+        const images = item.isAdult
+          ? [item?.imageMobileNonAdult, item?.imageMobile]
+          : [item?.imageMobileNonAdult || item?.imageMobile || ""];
+
         return (
-          <div
-            className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
-            style={{
-              backgroundImage: `url(${convertImageUrl(image)})`,
-            }}
-            onClick={() => {
-              if (image)
-                dispatch(
-                  modalSliceActions.addToQueue({
-                    type: "popup/preview-image-modal",
-                    propsState: image,
-                  })
-                );
-            }}
-          ></div>
+          <div className="flex gap-2">
+            {images.filter(Boolean).map((img, idx) => (
+              <div
+                key={idx}
+                className="w-[48px] h-[48px] bg-cover bg-center bg-no-repeat cursor-pointer"
+                style={{
+                  backgroundImage: `url(${convertImageUrl(img)})`,
+                }}
+                onClick={() => {
+                  if (img)
+                    dispatch(
+                      modalSliceActions.addToQueue({
+                        type: "popup/preview-image-modal",
+                        propsState: img,
+                      }),
+                    );
+                }}
+              ></div>
+            ))}
+          </div>
         );
       },
     },
@@ -389,13 +395,13 @@ const ComicsManagementComponent = () => {
         <Button
           className={cn(
             "btn btn-md w-full",
-            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary"
+            item?.status === STATUS.ACTIVE ? "btn-green-primary" : "btn-primary",
           )}
           onClick={() =>
             handleOpenConfirmChangeStatusComicModal(
               item?.id as number,
               item?.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
-              item as any
+              item as any,
             )
           }
         >
@@ -425,14 +431,14 @@ const ComicsManagementComponent = () => {
     (id: number) => {
       router.push(`/contents/comics-management/${id}`);
     },
-    [router]
+    [router],
   );
 
   const handleNavigateToEpisodeList = useCallback(
     (id: number) => {
       router.push(`/contents/comics-management/${id}/episode-list`);
     },
-    [router]
+    [router],
   );
 
   const fetchClassification = useCallback(() => {
@@ -453,7 +459,7 @@ const ComicsManagementComponent = () => {
       comicActions.setSearchFilter({
         ...searchFilter,
         limit,
-      })
+      }),
     );
   }, []);
 
