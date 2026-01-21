@@ -101,6 +101,7 @@ export type TUserManagement = {
   isMatureContent: boolean;
   isAdultVerified: boolean;
   isAdultVerifiedAt: number;
+  isAdultVerifiedIp: string | null;
   language: string;
   loginWithSocial: null | string;
   isNotEmailWhenRegisterSocial: boolean;
