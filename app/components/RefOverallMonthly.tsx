@@ -64,20 +64,22 @@ const RefOverallMonthly = () => {
       dispatch(
         refOverallActions.handleChangeFilterMonthly({
           [key]: value,
-        }) as any
+        }) as any,
       );
     },
-    [dispatch, handleSearch]
+    [dispatch, handleSearch],
   );
 
   const handleGetData = useCallback(async () => {
-    const params = {
+    const params: any = {
       startDate: filtersMonthly.from || "",
       endDate: filtersMonthly.to || "",
-      languageCode: filtersMonthly.languageCode || "",
-      search: currentRef || "",
+      absoluteSearch: currentRef || "",
       type: MONTHLY as "Monthly",
     };
+    if (filtersMonthly.languageCode) {
+      params.languageCode = filtersMonthly.languageCode;
+    }
     await dispatch(refOverallAsyncActions.fetchRefOverallDetail(params));
   }, [dispatch, filtersMonthly, currentRef]);
 
@@ -367,7 +369,7 @@ const RefOverallMonthly = () => {
         return `${shortenString(
           ((Number(totalRegistrations) / (Number(totalViews) || 1)) * 100).toFixed(2).toString(),
           10,
-          true
+          true,
         )}%`;
       }, //Sign-up Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.deletedAccounts))),
@@ -378,7 +380,7 @@ const RefOverallMonthly = () => {
         return `${shortenString(
           ((Number(totalVerified) / (Number(totalRegister) || 1)) * 100).toFixed(2).toString(),
           10,
-          true
+          true,
         )}%`;
       }, //Verification Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.firstPurchaseAttemptCount))),
@@ -393,7 +395,7 @@ const RefOverallMonthly = () => {
             .toFixed(2)
             .toString(),
           10,
-          true
+          true,
         )}%`;
       }, //First Purchase Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.rePurchaseCount))),
@@ -407,7 +409,7 @@ const RefOverallMonthly = () => {
             .toFixed(2)
             .toString(),
           10,
-          true
+          true,
         )}%`;
       }, //Re-Purchase Rate
       (data: TDataRefOverallReturn[]) => sum(data.map((i) => Number(i.totalPurchase))),
@@ -415,13 +417,13 @@ const RefOverallMonthly = () => {
         formatIntBalance(sum(data.map((i) => Number(i.totalPurchaseAmount))), 0),
       (data: TDataRefOverallReturn[]) => {
         const totalPurchase = sum(
-          data.map((i) => Number(i.firstPurchaseCount) + Number(i.rePurchaseCount))
+          data.map((i) => Number(i.firstPurchaseCount) + Number(i.rePurchaseCount)),
         );
         const totalRegistrations = sum(data.map((i) => Number(i.newRegistrations)));
         return `${shortenString(
           ((Number(totalPurchase) / (Number(totalRegistrations) || 1)) * 100).toFixed(2).toString(),
           10,
-          true
+          true,
         )}%`;
       }, //Total Purchase Rate
     ];
@@ -436,8 +438,9 @@ const RefOverallMonthly = () => {
       dispatch(refOverallActions.setRef(""));
       setSearchInput(value);
     },
-    [dispatch]
+    [dispatch],
   );
+  console.log("filtersMonthly", filtersMonthly);
 
   return (
     <>
@@ -449,7 +452,7 @@ const RefOverallMonthly = () => {
             ...languagesSupport.map((item) => ({ label: item.name, value: item.code })),
           ]}
           onChange={(value) => {
-            handleChangeDate(value.toString(), "languageCode");
+            handleChangeDate(value === "all" ? "" : value.toString(), "languageCode");
           }}
           customClassName="text-[14px] w-[200px] "
           placeholder="Language"
