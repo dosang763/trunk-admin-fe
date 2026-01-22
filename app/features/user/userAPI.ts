@@ -100,6 +100,8 @@ export type TUserManagement = {
   agreeUseInfomationAt: null;
   isMatureContent: boolean;
   isAdultVerified: boolean;
+  isAdultVerifiedAt: number;
+  isAdultVerifiedIp: string | null;
   language: string;
   loginWithSocial: null | string;
   isNotEmailWhenRegisterSocial: boolean;
@@ -422,10 +424,10 @@ const _getTopPlayers: TRequest<TPlayerResponse, TParams> = requestCreator<TPlaye
             page,
             size,
           },
-        })
+        }),
       );
     });
-  }
+  },
 );
 
 const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
@@ -440,7 +442,7 @@ const _getStatistic: TRequest<TStatisticResponse, TParams> = requestCreator<
           from,
           to,
         },
-      })
+      }),
     );
   });
 });
@@ -453,7 +455,7 @@ const _getUserList: TRequest<TPlayerResponse, Partial<TUserListOption>> = reques
     resolve(
       axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management`, {
         params,
-      })
+      }),
     );
   });
 });
@@ -468,10 +470,10 @@ const _getUserPermission: TRequest<AxiosResponse, TPathID> = requestCreator<Axio
   (options) => {
     return new Promise((resolve) => {
       resolve(
-        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`)
+        axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`),
       );
     });
-  }
+  },
 );
 
 const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCreator<
@@ -482,7 +484,7 @@ const _setUserPermission: TRequest<AxiosResponse, TParamsPermission> = requestCr
     resolve(
       axiosInstance.put(`${process.env.NEXT_PUBLIC_API_URL}/user/permission/${options.id}`, {
         ...options.params,
-      })
+      }),
     );
   });
 });
@@ -493,7 +495,7 @@ const _getBasicInfoMemberDetail: TRequest<TBasicInfoMemberDetailResponse, TPathI
 >(({ id }) => {
   return new Promise((resolve) => {
     resolve(
-      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${id}`)
+      axiosInstance.get(`${process.env.NEXT_PUBLIC_API_URL}/user-management/user-by-id/${id}`),
     );
   });
 });
@@ -508,8 +510,8 @@ const _getNFTTransactionHistory: TRequest<
         `${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-completed-by-user`,
         {
           params: { ...options },
-        }
-      )
+        },
+      ),
     );
   });
 });
@@ -522,8 +524,8 @@ const _getSaleInformation: TRequest<TNftOrSaleTransHistoryResponse, TParamsNftOr
           `${process.env.NEXT_PUBLIC_API_URL}/trading-history/event-pending-by-user`,
           {
             params: { ...options },
-          }
-        )
+          },
+        ),
       );
     });
   });
@@ -536,8 +538,8 @@ const _adminChangePasswordUser: TRequest<boolean, TChangePasswordUserOptions> = 
     resolve(
       axiosInstance.post(
         `${process.env.NEXT_PUBLIC_API_URL}/user-management/change-password-by-admin`,
-        options
-      )
+        options,
+      ),
     );
   });
 });
@@ -550,8 +552,8 @@ const _updateSafeMode: TRequest<boolean, TUpdateSafeModeOptions> = requestCreato
     resolve(
       axiosInstance.post(
         `${process.env.NEXT_PUBLIC_API_URL}/user-management/update-safe-mode`,
-        options
-      )
+        options,
+      ),
     );
   });
 });
@@ -564,8 +566,8 @@ const _toggleSubscriptionTestingPlanWhitelist: TRequest<
     resolve(
       axiosInstance.post(
         `${process.env.NEXT_PUBLIC_API_URL}/admin/subscription-testing-plan-whitelist/toggle`,
-        options
-      )
+        options,
+      ),
     );
   });
 });
@@ -578,8 +580,8 @@ const _getStaminaHpHistory: TRequest<TStaminaHpHistoryResponse, TStaminaHpHistor
           `${process.env.NEXT_PUBLIC_API_URL}/activities/stamina-or-hp-history-by-user`,
           {
             params: { ...options },
-          }
-        )
+          },
+        ),
       );
     });
   });
@@ -593,7 +595,7 @@ const _getNFTHistory: TRequest<TNFTHistoryReturn, TNFTHistoryRequest> = requestC
         params: {
           ...options,
         },
-      })
+      }),
     );
   });
 });
@@ -604,10 +606,10 @@ const getUserList = attachAbortController<TPlayerResponse, Partial<TUserListOpti
 const deleteUser = attachAbortController<unknown, TPathID>(_deleteUser);
 const getUserPermission = attachAbortController<AxiosResponse, TPathID>(_getUserPermission);
 const setUserPermission = attachAbortController<AxiosResponse, TParamsPermission>(
-  _setUserPermission
+  _setUserPermission,
 );
 const getBasicInfoMemberDetail = attachAbortController<TBasicInfoMemberDetailResponse, TPathID>(
-  _getBasicInfoMemberDetail
+  _getBasicInfoMemberDetail,
 );
 const getNFTTransactionHistory = attachAbortController<
   TNftOrSaleTransHistoryResponse,
@@ -622,7 +624,7 @@ const getSaleInformation = attachAbortController<
   TParamsNftOrSaleTransHistory
 >(_getSaleInformation);
 const adminChangePasswordUser = attachAbortController<boolean, TChangePasswordUserOptions>(
-  _adminChangePasswordUser
+  _adminChangePasswordUser,
 );
 const updateSafeMode = attachAbortController<boolean, TUpdateSafeModeOptions>(_updateSafeMode);
 const toggleSubscriptionTestingPlanWhitelist = attachAbortController<

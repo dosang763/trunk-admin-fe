@@ -39,7 +39,7 @@ const MemberList = () => {
     (page: number) => {
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, page }));
     },
-    [dispatch, memberListFilter]
+    [dispatch, memberListFilter],
   );
 
   const handleChangeItemPerPage = useCallback(
@@ -48,14 +48,14 @@ const MemberList = () => {
       localStorage.setItem("memberListPageSize", parsedSize.toString());
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, size: parsedSize, page }));
     },
-    [dispatch, memberListFilter]
+    [dispatch, memberListFilter],
   );
 
   const handleChangeFilters = useCallback(
     (value: string | number, keyToChange: keyof IMemberListFilterParams) => {
       dispatch(userActions.setMemberListFilter({ ...memberListFilter, [keyToChange]: value }));
     },
-    [memberListFilter, dispatch]
+    [memberListFilter, dispatch],
   );
 
   const handleClickSearch = useCallback(async () => {
@@ -93,7 +93,7 @@ const MemberList = () => {
           deletedCount,
           restrictedCount,
           generalCount,
-        })
+        }),
       );
     } finally {
       setLoading(false);
@@ -103,8 +103,8 @@ const MemberList = () => {
   const navigateToUserDetail = (item: IPlayer) => {
     router.push(
       `/user-management/member-list/member-details?email=${encodeURIComponent(
-        String(item?.email)
-      )}&id=${item?.id}`
+        String(item?.email),
+      )}&id=${item?.id}`,
     );
   };
 
@@ -158,7 +158,7 @@ const MemberList = () => {
             deletedCount,
             restrictedCount,
             generalCount,
-          })
+          }),
         );
       } catch (error) {
         console.log(error);
@@ -215,7 +215,7 @@ const MemberList = () => {
             deletedCount,
             restrictedCount,
             generalCount,
-          })
+          }),
         );
       } catch (error) {
         console.log(error);
@@ -245,8 +245,8 @@ const MemberList = () => {
         return rowItem.userType === "general"
           ? "General"
           : rowItem.userType === "deleted"
-          ? "Deleted"
-          : "Restricted";
+            ? "Deleted"
+            : "Restricted";
       },
     },
     {
@@ -330,19 +330,22 @@ const MemberList = () => {
       bodyAlign: "right",
     },
     {
-      field: "verifiedAt",
+      field: "isAdultVerifiedAt",
       headerName: "Verification Date",
       colSpan: 1,
       rowSpan: 1,
       lineRow: 2,
       bodyAlign: "right",
       render(rowItem) {
-        if (!rowItem.verifiedAt) return "";
-        return formatDate(rowItem.verifiedAt);
+        if (!rowItem.isAdultVerifiedAt) return "";
+        return formatDateByTimestamp(
+          Number(rowItem.isAdultVerifiedAt) / 1000,
+          "YYYY/MM/DD hh:mm A",
+        );
       },
     },
     {
-      field: "verificationIp",
+      field: "isAdultVerifiedIp",
       headerName: "Verification IP",
       colSpan: 1,
       rowSpan: 1,
