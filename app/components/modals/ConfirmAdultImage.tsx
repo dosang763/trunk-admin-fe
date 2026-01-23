@@ -53,7 +53,7 @@ const ConfirmAdultImage = ({ container, propsState, onActionHandler }: IConfirmA
   }, [dispatch, typeConfirm, adultType, onActionHandler]);
 
   const handleCancel = () => {
-    dispatch(modalSliceActions.shiftFromQueue());
+    dispatch(modalSliceActions.clearAll());
   };
 
   return (

@@ -89,6 +89,7 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             customClassName="text-[14px] min-w-[190px] w-auto"
             placeholder="Language"
           />
+
           <SelectBox
             defaultValue={Number(filter.isAdult) || ""}
             options={adultOptions}
@@ -96,13 +97,16 @@ const SearchFilter = ({ filter, classifications, onChangeFilters, onSearch }: IS
             customClassName="text-[14px] w-[200px]"
             placeholder="Adult / Non-adult"
           />
-          <SelectBox
-            defaultValue={filter.adultImageType || ""}
-            options={adultImageTypeOptions}
-            onChange={(value) => onChangeFilters?.(value, "adultImageType")}
-            customClassName="text-[14px] w-[200px]"
-            placeholder="Adult Type"
-          />
+          {filter.isAdult !== 3 && (
+            <SelectBox
+              defaultValue={filter.adultImageType || ""}
+              options={adultImageTypeOptions}
+              onChange={(value) => onChangeFilters?.(value, "adultImageType")}
+              customClassName="text-[14px] w-[200px]"
+              placeholder="Adult Type"
+            />
+          )}
+
           <SelectBox
             defaultValue={filter.status}
             options={statusOptions}
