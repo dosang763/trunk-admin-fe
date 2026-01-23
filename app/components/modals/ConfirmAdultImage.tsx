@@ -61,7 +61,7 @@ const ConfirmAdultImage = ({ container, propsState, onActionHandler }: IConfirmA
       <div className="w-full text-center text-[20px]  mb-3 whitespace-pre-line mt-9">
         {typeConfirm === "updateAdult" &&
           `Selected Adult${adultType} banner will be\n applied to “${
-            (adultType === "19+" ? totalAdultComics19 : totalAdultComics17) || 0
+            (adultType === "19+" ? totalAdultComics17 : totalAdultComics19) || 0
           }” titles. Proceed?`}
       </div>
       <div className="flex flex-row items-center justify-center gap-3 mt-8">
