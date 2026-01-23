@@ -154,6 +154,14 @@ const EpisodeListComponent = () => {
     }
   }, [comicId, dispatch]);
 
+  const getAdultImage = (item: EpisodeInfo) => {
+    if (comic?.adultImageType === "17.5+") {
+      return item.thumbnailSeventeen || item.thumbnail;
+    }
+
+    return item.thumbnail || item.thumbnailSeventeen;
+  };
+
   const columns: Array<IColumn<EpisodeInfo>> = [
     {
       title: "Episode",
@@ -167,11 +175,10 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => {
         if (!item) return "";
-        const adultThumbnail =
-          comic?.adultImageType === "17.5+" ? item?.thumbnailSeventeen : item?.thumbnail;
+        const adultThumbnail = getAdultImage(item);
         const images = item?.content?.isAdult
           ? [item?.thumbnailNonAdult, adultThumbnail]
-          : [item?.thumbnailNonAdult || item?.thumbnail || ""];
+          : [item?.thumbnailNonAdult || adultThumbnail || ""];
 
         return (
           <div className="flex gap-2 justify-start">
