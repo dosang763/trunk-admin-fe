@@ -207,7 +207,6 @@ const ComicsManagementComponent = () => {
       return item.imageMobileSeventeen || item.imageMobile;
     }
 
-    // mặc định coi là 19+
     return item.imageMobile || item.imageMobileSeventeen;
   };
   const columns: Array<IColumn<ComicItem>> = [
