@@ -3,7 +3,7 @@ import { comicActions } from "@/app/features/content/comic/comicSlice";
 import { ImageType } from "@/app/constants/enumBE";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
 import moment from "moment";
-import React, { useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { authorAsyncActions } from "../../../features/content/author/authorSlice";
 import { ComicItem } from "../../../features/content/comic/comicType";
@@ -105,7 +105,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
 
   const methods = useForm<ComicForm>({
     defaultValues,
-    mode: "onChange",
+    mode: "onSubmit",
   });
 
   const {
@@ -114,6 +114,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
     formState: { isSubmitting },
     setValue,
     reset,
+    trigger,
   } = methods;
 
   const imagePc = useWatch({ control, name: "imagePc" });
@@ -129,6 +130,16 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
   const mainBannerSeventeen = useWatch({ control, name: "mainBannerSeventeen" });
   const mainBannerSeventeenOriginal = useWatch({ control, name: "mainBannerSeventeenOriginal" });
   const isAdult = useWatch({ control, name: "isAdult" });
+
+  const validateAdultImages = useCallback((value: any, values: ComicForm) => {
+    if (value) return true;
+    const s17 = !!values.imagePcSeventeen && !!values.imageMobileSeventeen;
+    const s19 = !!values.imagePc && !!values.imageMobile;
+
+    if (s17 || s19) return true;
+    return "This field is required";
+  }, []);
+
   const now = useMemo(() => moment(), []);
 
   const isExpiredRelease = useMemo(
@@ -438,7 +449,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.VERTICAL_COVER}
                       originalImageName="imagePcSeventeenOriginal"
-                      validateWith="imagePc"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>
@@ -463,7 +474,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.SQUARE_COVER}
                       originalImageName="imageMobileSeventeenOriginal"
-                      validateWith="imageMobile"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>
@@ -520,7 +531,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.VERTICAL_COVER}
                       originalImageName="imagePcOriginal"
-                      validateWith="imagePcSeventeen"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>
@@ -545,7 +556,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.SQUARE_COVER}
                       originalImageName="imageMobileOriginal"
-                      validateWith="imageMobileSeventeen"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>
