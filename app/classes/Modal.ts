@@ -624,11 +624,13 @@ class Modal implements IModal {
       case "popup/confirm-adult-image": {
         return React.createElement<IConfirmAdultImageProps>(ConfirmAdultImage, {
           container,
+          onActionHandler: this._onActionHandler,
           propsState: this._propsState as {
             id?: number;
             typeConfirm: "updateAdult";
             adultType?: string;
-            totalAdultComics?: number;
+            totalAdultComics19?: number;
+            totalAdultComics17?: number;
           },
         });
       }

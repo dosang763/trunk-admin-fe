@@ -9,16 +9,18 @@ import LoadingIcon from "../icons/LoadingIcon";
 
 export interface IConfirmAdultImageProps {
   container: HTMLElement;
+  onActionHandler?: (data?: any) => void;
   propsState: {
     id?: number;
     typeConfirm: "updateAdult";
     adultType?: string;
-    totalAdultComics?: number;
+    totalAdultComics19?: number;
+    totalAdultComics17?: number;
   };
 }
 
-const ConfirmAdultImage = ({ container, propsState }: IConfirmAdultImageProps) => {
-  const { typeConfirm, adultType, totalAdultComics } = propsState;
+const ConfirmAdultImage = ({ container, propsState, onActionHandler }: IConfirmAdultImageProps) => {
+  const { typeConfirm, adultType, totalAdultComics19, totalAdultComics17 } = propsState;
   const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,17 +33,16 @@ const ConfirmAdultImage = ({ container, propsState }: IConfirmAdultImageProps) =
         ).unwrap();
         dispatch(
           toastMessageActions.addToastMessage({
-            title: "Update Adult Image Type",
-            description: "Update successfully",
+            title: "Update successfully",
             type: "success",
           }),
         );
+        onActionHandler?.();
         dispatch(modalSliceActions.clearAll());
       } catch (error) {
         dispatch(
           toastMessageActions.addToastMessage({
-            title: "Update Adult Image Type",
-            description: "Update failed",
+            title: "Update failed",
             type: "danger",
           }),
         );
@@ -49,7 +50,7 @@ const ConfirmAdultImage = ({ container, propsState }: IConfirmAdultImageProps) =
         setIsLoading(false);
       }
     }
-  }, [dispatch, typeConfirm, adultType]);
+  }, [dispatch, typeConfirm, adultType, onActionHandler]);
 
   const handleCancel = () => {
     dispatch(modalSliceActions.shiftFromQueue());
@@ -60,7 +61,7 @@ const ConfirmAdultImage = ({ container, propsState }: IConfirmAdultImageProps) =
       <div className="w-full text-center text-[20px]  mb-3 whitespace-pre-line mt-9">
         {typeConfirm === "updateAdult" &&
           `Selected Adult${adultType} banner will be\n applied to “${
-            totalAdultComics || 0
+            (adultType === "19+" ? totalAdultComics19 : totalAdultComics17) || 0
           }” titles. Proceed?`}
       </div>
       <div className="flex flex-row items-center justify-center gap-3 mt-8">

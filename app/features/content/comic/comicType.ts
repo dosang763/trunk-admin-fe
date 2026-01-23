@@ -205,6 +205,8 @@ export interface ComicResponse<T> {
 export type TComicResponse = IResponseData<
   IResponsePage & {
     contents: ComicItem[];
+    adultCountSeventeen: number;
+    adultCountNineteen: number;
   }
 >;
 

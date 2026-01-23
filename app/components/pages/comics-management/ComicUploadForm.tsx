@@ -171,6 +171,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
       setValue("mainBannerNonAdultOriginal", comic.mainBannerNonAdultOriginal || "");
       setValue("mainBannerSeventeen", comic.mainBannerSeventeen || "");
       setValue("mainBannerSeventeenOriginal", comic.mainBannerSeventeenOriginal || "");
+      setValue("adultImageType", comic.adultImageType || "");
 
       setValue("exclusiveness", comic.exclusiveness);
       setValue("isFifteen", comic.isFifteen);
@@ -425,7 +426,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
                       key="Image(PC)"
                       name="imagePcSeventeen"
                       control={control}
@@ -437,6 +438,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.VERTICAL_COVER}
                       originalImageName="imagePcSeventeenOriginal"
+                      validateWith="imagePc"
                     />
                   </td>
                 </tr>
@@ -449,7 +451,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
                       key="Image(Mobile)"
                       name="imageMobileSeventeen"
                       control={control}
@@ -461,6 +463,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.SQUARE_COVER}
                       originalImageName="imageMobileSeventeenOriginal"
+                      validateWith="imageMobile"
                     />
                   </td>
                 </tr>
@@ -505,7 +508,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
                       key="Image(PC)"
                       name="imagePc"
                       control={control}
@@ -517,6 +520,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.VERTICAL_COVER}
                       originalImageName="imagePcOriginal"
+                      validateWith="imagePcSeventeen"
                     />
                   </td>
                 </tr>
@@ -529,7 +533,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
                       key="Image(Mobile)"
                       name="imageMobile"
                       control={control}
@@ -541,6 +545,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.SQUARE_COVER}
                       originalImageName="imageMobileOriginal"
+                      validateWith="imageMobileSeventeen"
                     />
                   </td>
                 </tr>
