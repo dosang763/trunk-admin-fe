@@ -51,13 +51,17 @@ const ComicsManagementComponent = () => {
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
-      dispatch(
-        comicActions.setSearchFilter({
-          ...searchFilter,
-          isSearchAbsolute: false,
-          [key]: value,
-        }),
-      );
+      const updatedFilter = {
+        ...searchFilter,
+        isSearchAbsolute: false,
+        [key]: value,
+      };
+
+      if (key === "isAdult" && value === ADULT_STATUS.FALSE) {
+        updatedFilter.adultImageType = "";
+      }
+
+      dispatch(comicActions.setSearchFilter(updatedFilter));
     },
     [dispatch, searchFilter],
   );
@@ -76,6 +80,7 @@ const ComicsManagementComponent = () => {
       language: searchFilter.language,
       authorPaymentFormat: searchFilter.authorPaymentFormat,
       dateId: searchFilter.dateId,
+      adultImageType: searchFilter.adultImageType,
     };
     const removeEmtptyObject = removeEmptyElementFromObj(transformFilter);
     return {
@@ -155,6 +160,7 @@ const ComicsManagementComponent = () => {
         setIsLoading(false);
       });
   }, [transformSearchFilter, router.query.author]);
+
   const handleChangeComicStatus = useCallback(
     async (id: number, status: STATUS, item: ComicItem) => {
       try {
@@ -199,6 +205,14 @@ const ComicsManagementComponent = () => {
     },
     [dispatch, handleChangeComicStatus],
   );
+
+  const getAdultImage = (item: ComicItem) => {
+    if (item.adultImageType === "17.5+") {
+      return item.imageMobileSeventeen || item.imageMobile;
+    }
+
+    return item.imageMobile || item.imageMobileSeventeen;
+  };
   const columns: Array<IColumn<ComicItem>> = [
     {
       title: "Language",
@@ -226,13 +240,30 @@ const ComicsManagementComponent = () => {
       },
     },
     {
+      title: "Adult Type",
+      dataIndex: "adultImageType",
+      width: "130px",
+      customHeaderTable: "!px-[10px]",
+      render(_, item) {
+        if (!item) return "-";
+        return (
+          <span className="capitalize">
+            {item.isAdult === false && "-"}
+            {item.isAdult && (item.adultImageType === "19+" ? "Adult(19+)" : "Adult(17.5)")}
+          </span>
+        );
+      },
+    },
+    {
       title: "Image",
       customHeaderTable: "!px-[10px]",
       render: (_, item) => {
         if (!item) return "";
+        const adultImage = getAdultImage(item);
+
         const images = item.isAdult
-          ? [item?.imageMobileNonAdult, item?.imageMobile]
-          : [item?.imageMobileNonAdult || item?.imageMobile || ""];
+          ? [item.imageMobileNonAdult, adultImage]
+          : [item.imageMobileNonAdult || adultImage];
 
         return (
           <div className="flex gap-2">
@@ -441,6 +472,25 @@ const ComicsManagementComponent = () => {
     [router],
   );
 
+  const handleOpenBulkEditAdultImagesModal = useCallback(async () => {
+    try {
+      const res = await comicApi.getComics({ isAdult: true, limit: 1, page: 1 });
+      console.log(res.data.data);
+      dispatch(
+        modalSliceActions.addToQueue({
+          type: "popup/bulk-edit-adult-images",
+          onActionHandler: () => fetchList(),
+          propsState: {
+            totalAdult19: res.data.data.adultCountNineteen,
+            totalAdult17: res.data.data.adultCountSeventeen,
+          },
+        }),
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  }, [dispatch, fetchList]);
+
   const fetchClassification = useCallback(() => {
     dispatch(comicAsyncActions.getClassificationList());
   }, [dispatch]);
@@ -482,6 +532,12 @@ const ComicsManagementComponent = () => {
             classifications={classifications}
           />
           <div className="flex gap-4 self-end">
+            <Button
+              className="btn btn-green-primary btn-md"
+              onClick={handleOpenBulkEditAdultImagesModal}
+            >
+              Bulk Edit Adult Images
+            </Button>
             <Button
               className="btn btn-green-primary btn-md"
               onClick={handleNavigateToAuthorRegistration}

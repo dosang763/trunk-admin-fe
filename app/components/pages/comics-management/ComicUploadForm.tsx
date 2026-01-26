@@ -3,7 +3,7 @@ import { comicActions } from "@/app/features/content/comic/comicSlice";
 import { ImageType } from "@/app/constants/enumBE";
 import { EXCLUSIVENESS } from "@/app/utils/enum";
 import moment from "moment";
-import React, { useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { authorAsyncActions } from "../../../features/content/author/authorSlice";
 import { ComicItem } from "../../../features/content/comic/comicType";
@@ -23,6 +23,7 @@ import GenresField2 from "./field-controller/GenresField2";
 import ImageField from "./field-controller/ImageField";
 import LanguageField from "./field-controller/LanguageField";
 import TitleField from "./field-controller/TitleField";
+import AdultTypeSelectField from "./field-controller/AdultTypeSelectField";
 
 interface Props {
   comic?: ComicItem;
@@ -50,12 +51,19 @@ export interface ComicForm {
   imageMobileOriginal?: string;
   imageMobileNonAdult?: string;
   imageMobileNonAdultOriginal?: string;
+  imagePcSeventeen?: string;
+  imagePcSeventeenOriginal?: string;
+  imageMobileSeventeen?: string;
+  imageMobileSeventeenOriginal?: string;
   mainBanner: string;
   mainBannerOriginal?: string;
   mainBannerNonAdult?: string;
   mainBannerNonAdultOriginal?: string;
+  mainBannerSeventeen?: string;
+  mainBannerSeventeenOriginal?: string;
   exclusiveness: EXCLUSIVENESS;
   isFifteen: boolean;
+  adultImageType: string;
 }
 
 const defaultValues = {
@@ -77,11 +85,18 @@ const defaultValues = {
   imageMobileOriginal: "",
   imageMobileNonAdult: "",
   imageMobileNonAdultOriginal: "",
+  imagePcSeventeen: "",
+  imagePcSeventeenOriginal: "",
+  imageMobileSeventeen: "",
+  imageMobileSeventeenOriginal: "",
   mainBanner: "",
   mainBannerOriginal: "",
   mainBannerNonAdult: "",
   mainBannerNonAdultOriginal: "",
+  mainBannerSeventeen: "",
+  mainBannerSeventeenOriginal: "",
   exclusiveness: EXCLUSIVENESS.SOLD_OUT,
+  adultImageType: "19+",
 };
 
 const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit }) => {
@@ -90,7 +105,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
 
   const methods = useForm<ComicForm>({
     defaultValues,
-    mode: "onChange",
+    mode: "onSubmit",
   });
 
   const {
@@ -99,20 +114,37 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
     formState: { isSubmitting },
     setValue,
     reset,
+    trigger,
   } = methods;
 
   const imagePc = useWatch({ control, name: "imagePc" });
   const imagePcNonAdult = useWatch({ control, name: "imagePcNonAdult" });
   const imageMobile = useWatch({ control, name: "imageMobile" });
   const imageMobileNonAdult = useWatch({ control, name: "imageMobileNonAdult" });
+  const imagePcSeventeen = useWatch({ control, name: "imagePcSeventeen" });
+  const imagePcSeventeenOriginal = useWatch({ control, name: "imagePcSeventeenOriginal" });
+  const imageMobileSeventeen = useWatch({ control, name: "imageMobileSeventeen" });
+  const imageMobileSeventeenOriginal = useWatch({ control, name: "imageMobileSeventeenOriginal" });
   const mainBanner = useWatch({ control, name: "mainBanner" });
   const mainBannerNonAdult = useWatch({ control, name: "mainBannerNonAdult" });
+  const mainBannerSeventeen = useWatch({ control, name: "mainBannerSeventeen" });
+  const mainBannerSeventeenOriginal = useWatch({ control, name: "mainBannerSeventeenOriginal" });
   const isAdult = useWatch({ control, name: "isAdult" });
+
+  const validateAdultImages = useCallback((value: any, values: ComicForm) => {
+    if (value) return true;
+    const s17 = !!values.imagePcSeventeen && !!values.imageMobileSeventeen;
+    const s19 = !!values.imagePc && !!values.imageMobile;
+
+    if (s17 || s19) return true;
+    return "This field is required";
+  }, []);
+
   const now = useMemo(() => moment(), []);
 
   const isExpiredRelease = useMemo(
     () => Boolean(comic && moment(comic.expectedReleaseDate).diff(now) < 0),
-    [comic, now]
+    [comic, now],
   );
 
   useEffect(() => {
@@ -123,11 +155,11 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
       setValue("authorId", comic.author.id || null);
       setValue(
         "classificationIds",
-        comic.settingClassification.map((i) => i.setting.id)
+        comic.settingClassification.map((i) => i.setting.id),
       );
       setValue(
         "dateIds",
-        comic.settingDate.map((i) => i.setting.id)
+        comic.settingDate.map((i) => i.setting.id),
       );
       setValue("title", comic.title);
       setValue("description", comic.description);
@@ -140,10 +172,18 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
       setValue("imageMobileOriginal", comic.imageMobileOriginal || "");
       setValue("imageMobileNonAdult", comic.imageMobileNonAdult || "");
       setValue("imageMobileNonAdultOriginal", comic.imageMobileNonAdultOriginal || "");
+      setValue("imagePcSeventeen", comic.imagePcSeventeen || "");
+      setValue("imagePcSeventeenOriginal", comic.imagePcSeventeenOriginal || "");
+      setValue("imageMobileSeventeen", comic.imageMobileSeventeen || "");
+      setValue("imageMobileSeventeenOriginal", comic.imageMobileSeventeenOriginal || "");
       setValue("mainBanner", comic.mainBanner);
       setValue("mainBannerOriginal", comic.mainBannerOriginal || "");
       setValue("mainBannerNonAdult", comic.mainBannerNonAdult || "");
       setValue("mainBannerNonAdultOriginal", comic.mainBannerNonAdultOriginal || "");
+      setValue("mainBannerSeventeen", comic.mainBannerSeventeen || "");
+      setValue("mainBannerSeventeenOriginal", comic.mainBannerSeventeenOriginal || "");
+      setValue("adultImageType", comic.adultImageType || "");
+
       setValue("exclusiveness", comic.exclusiveness);
       setValue("isFifteen", comic.isFifteen);
     }
@@ -290,6 +330,17 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                 <DescriptionField control={control} name="description" />
               </td>
             </tr>
+            {/* // show adult type*/}
+            {isAdult === 1 && (
+              <tr className="border border-[#171717]/30">
+                <th colSpan={3} className="border border-[#171717]/30 p-4 font-normal">
+                  Adult Banner Image Type
+                </th>
+                <td className="w-[75%] border border-[#171717]/30 p-4">
+                  <AdultTypeSelectField control={control} name="adultImageType" />
+                </td>
+              </tr>
+            )}
             <tr className="border border-[#171717]/30">
               <th
                 colSpan={2}
@@ -369,13 +420,14 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
             </tr>
             {isAdult === 1 && (
               <>
+                {/* // Adult 17.5*/}
                 <tr className="border border-[#171717]/30">
                   <th
                     colSpan={2}
                     rowSpan={3}
                     className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
                   >
-                    <div>Adult</div>
+                    <div>Adult(17.5)</div>
                   </th>
                   <td className="border border-[#171717]/30 p-4">
                     <div className="flex flex-col text-center">
@@ -385,18 +437,19 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
                       key="Image(PC)"
-                      name="imagePc"
+                      name="imagePcSeventeen"
                       control={control}
                       minWidth={300}
                       minHeight={420}
-                      initImage={imagePc}
+                      initImage={imagePcSeventeen}
                       onProgressUploading={(state) =>
                         dispatch(comicActions.setIsUploadingImagePC(state))
                       }
                       imageType={ImageType.VERTICAL_COVER}
-                      originalImageName="imagePcOriginal"
+                      originalImageName="imagePcSeventeenOriginal"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>
@@ -409,7 +462,89 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                   </td>
                   <td className="w-[75%] border border-[#171717]/30 p-4">
                     <ImageField
-                      required={isAdult === 1}
+                      required={false}
+                      key="Image(Mobile)"
+                      name="imageMobileSeventeen"
+                      control={control}
+                      minWidth={440}
+                      minHeight={352}
+                      initImage={imageMobileSeventeen}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImageMobile(state))
+                      }
+                      imageType={ImageType.SQUARE_COVER}
+                      originalImageName="imageMobileSeventeenOriginal"
+                      customValidate={validateAdultImages}
+                    />
+                  </td>
+                </tr>
+                <tr className="border border-[#171717]/30">
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Main Banner</span>
+                      <span>(800 x 400)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={false}
+                      key="Main Banner"
+                      name="mainBannerSeventeen"
+                      control={control}
+                      minWidth={800}
+                      minHeight={400}
+                      initImage={mainBannerSeventeen}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImageMobile(state))
+                      }
+                      imageType={ImageType.MAIN_BANNER}
+                      originalImageName="mainBannerSeventeenOriginal"
+                    />
+                  </td>
+                </tr>
+                {/* // Adult 19+*/}
+                <tr className="border border-[#171717]/30">
+                  <th
+                    colSpan={2}
+                    rowSpan={3}
+                    className="w-[50px] items-center border border-[#171717]/30 text-center justify-center p-4 font-normal"
+                  >
+                    <div>Adult(19+)</div>
+                  </th>
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Vertical Cover Image</span>
+                      <span>(300 x 420)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={false}
+                      key="Image(PC)"
+                      name="imagePc"
+                      control={control}
+                      minWidth={300}
+                      minHeight={420}
+                      initImage={imagePc}
+                      onProgressUploading={(state) =>
+                        dispatch(comicActions.setIsUploadingImagePC(state))
+                      }
+                      imageType={ImageType.VERTICAL_COVER}
+                      originalImageName="imagePcOriginal"
+                      customValidate={validateAdultImages}
+                    />
+                  </td>
+                </tr>
+                <tr className="border border-[#171717]/30">
+                  <td className="border border-[#171717]/30 p-4">
+                    <div className="flex flex-col text-center">
+                      <span>Square Cover Image</span>
+                      <span>(440 x 352)</span>
+                    </div>
+                  </td>
+                  <td className="w-[75%] border border-[#171717]/30 p-4">
+                    <ImageField
+                      required={false}
                       key="Image(Mobile)"
                       name="imageMobile"
                       control={control}
@@ -421,6 +556,7 @@ const ComicUploadForm: React.FC<Props> = ({ comic, onSubmit, onCancel, isEdit })
                       }
                       imageType={ImageType.SQUARE_COVER}
                       originalImageName="imageMobileOriginal"
+                      customValidate={validateAdultImages}
                     />
                   </td>
                 </tr>

@@ -100,6 +100,10 @@ export interface ComicItem {
   imageMobileOriginal?: string;
   imageMobileNonAdult: string;
   imageMobileNonAdultOriginal?: string;
+  imagePcSeventeen: string;
+  imagePcSeventeenOriginal?: string;
+  imageMobileSeventeen: string;
+  imageMobileSeventeenOriginal?: string;
   expectedReleaseDate: string;
   isAdult: boolean;
   genre: GenreInfo;
@@ -114,6 +118,8 @@ export interface ComicItem {
   mainBannerOriginal?: string;
   mainBannerNonAdult: string;
   mainBannerNonAdultOriginal?: string;
+  mainBannerSeventeen: string;
+  mainBannerSeventeenOriginal?: string;
   isFifteen: boolean;
 
   author: Author;
@@ -123,6 +129,7 @@ export interface ComicItem {
   totalViewEpisode: number;
   episodeCount: number;
   firstEpisode?: EpisodeInfo;
+  adultImageType: string;
 }
 
 export interface Author {
@@ -198,6 +205,8 @@ export interface ComicResponse<T> {
 export type TComicResponse = IResponseData<
   IResponsePage & {
     contents: ComicItem[];
+    adultCountSeventeen: number;
+    adultCountNineteen: number;
   }
 >;
 
@@ -214,6 +223,7 @@ export interface ComicParams extends TRequestPage {
   title?: string;
   dateId?: number;
   isAdult?: boolean;
+  adultImageType?: string;
 }
 
 export interface ComicUploadRequest {
@@ -233,12 +243,22 @@ export interface ComicUploadRequest {
   imageMobile: string;
   imageMobileOriginal?: string;
   imageMobileNonAdultOriginal?: string;
+  //Adult 17.5
+  imagePcSeventeen: string;
+  imagePcSeventeenOriginal: string;
+  //Adult 19+
+  imageMobileSeventeen: string;
+  imageMobileSeventeenOriginal: string;
+
   mainBanner: string;
   mainBannerOriginal?: string;
   mainBannerNonAdultOriginal?: string;
+  mainBannerSeventeen: string;
+  mainBannerSeventeenOriginal: string;
   isFifteen: boolean;
   exclusiveness: EXCLUSIVENESS;
   status: STATUS;
+  adultImageType: string;
 }
 
 export interface ComicUploadStatusRequest {
@@ -269,6 +289,7 @@ export interface EpisodeInfo {
   expectedReleaseDate: Date;
   thumbnail: string;
   thumbnailNonAdult: string;
+  thumbnailSeventeen: string;
   noneUserViewing: boolean;
   bgColor: string;
   content: Content;
@@ -317,6 +338,7 @@ export interface EpisodeForm {
   bgColor: string;
   thumbnail: string;
   thumbnailNonAdult: string;
+  thumbnailSeventeen: string;
   noneUserViewing: boolean | null;
   images: string[];
   enableEpisodeString: boolean;

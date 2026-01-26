@@ -34,6 +34,7 @@ const defaultValues: EpisodeForm = {
   bgColor: "#ffffff",
   thumbnail: "",
   thumbnailNonAdult: "",
+  thumbnailSeventeen: "",
   noneUserViewing: null,
   images: [],
   enableEpisodeString: false,
@@ -85,14 +86,14 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
 
   const isExpiredRelease = useMemo(
     () => Boolean(episode && moment(episode.expectedReleaseDate).diff(now) < 0),
-    [episode, now]
+    [episode, now],
   );
 
   const handleSelectAllEpisodeImage = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       setDeleteList(e.target.checked ? episodeImages : []);
     },
-    [episodeImages]
+    [episodeImages],
   );
 
   useEffect(() => {
@@ -102,7 +103,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         comicAsyncActions.getEpisodes({
           id: Number(comicId),
           ...episodeFilter,
-        })
+        }),
       )
         .unwrap()
         .finally(() => {});
@@ -131,6 +132,7 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
         images: episode.images.map((image) => image.path),
         thumbnail: episode.thumbnail,
         thumbnailNonAdult: episode.thumbnailNonAdult,
+        thumbnailSeventeen: episode.thumbnailSeventeen,
         enableEpisodeString: false,
       });
     } else if (currentNextEpisode && !isEdit) {
@@ -208,23 +210,48 @@ const EpisodeUploadForm: React.FC<Props> = ({ isEdit, episode, onSubmit }) => {
       }
     />,
     comic?.isAdult ? (
-      <FormGrid.Column
-        key="Image"
-        titleLeft={"Adult"}
-        title="Image (200 x 120)"
-        item={
-          <div className="flex flex-col justify-center">
-            <ImageField
-              required={true}
-              key="Image(PC)"
-              name="thumbnail"
-              control={control}
-              initImage={convertImageUrl(episode?.thumbnail || "")}
-              onProgressUploading={(state) => setUploadingImage(state)}
-            />
-          </div>
-        }
-      />
+      <>
+        <FormGrid.Column
+          key="Image"
+          titleLeft={"Adult (17.5)"}
+          title="Image (200 x 120)"
+          item={
+            <div className="flex flex-col justify-center">
+              <ImageField
+                required={false}
+                key="Image(PC)"
+                name="thumbnailSeventeen"
+                control={control}
+                initImage={convertImageUrl(episode?.thumbnailSeventeen || "")}
+                onProgressUploading={(state) => setUploadingImage(state)}
+                validateWith="thumbnail"
+              />
+            </div>
+          }
+        />
+      </>
+    ) : null,
+    comic?.isAdult ? (
+      <>
+        <FormGrid.Column
+          key="Image"
+          titleLeft={"Adult (19+)"}
+          title="Image (200 x 120)"
+          item={
+            <div className="flex flex-col justify-center">
+              <ImageField
+                required={false}
+                key="Image(PC)"
+                name="thumbnail"
+                control={control}
+                initImage={convertImageUrl(episode?.thumbnail || "")}
+                onProgressUploading={(state) => setUploadingImage(state)}
+                validateWith="thumbnailSeventeen"
+              />
+            </div>
+          }
+        />
+      </>
     ) : null,
     <FormGrid.Column
       key="Episode Image"

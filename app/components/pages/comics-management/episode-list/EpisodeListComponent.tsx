@@ -147,11 +147,21 @@ const EpisodeListComponent = () => {
       dispatch(comicActions.clearEpisodes());
     };
   }, [comicId, dispatch, episodeFilter]);
+
   useEffect(() => {
     if (comicId) {
       dispatch(comicAsyncActions.getComicDetail(Number(comicId)));
     }
   }, [comicId, dispatch]);
+
+  const getAdultImage = (item: EpisodeInfo) => {
+    if (comic?.adultImageType === "17.5+") {
+      return item.thumbnailSeventeen || item.thumbnail;
+    }
+
+    return item.thumbnail || item.thumbnailSeventeen;
+  };
+
   const columns: Array<IColumn<EpisodeInfo>> = [
     {
       title: "Episode",
@@ -165,9 +175,10 @@ const EpisodeListComponent = () => {
       width: "100px",
       render: (_, item) => {
         if (!item) return "";
+        const adultThumbnail = getAdultImage(item);
         const images = item?.content?.isAdult
-          ? [item?.thumbnailNonAdult, item?.thumbnail]
-          : [item?.thumbnailNonAdult || item?.thumbnail || ""];
+          ? [item?.thumbnailNonAdult, adultThumbnail]
+          : [item?.thumbnailNonAdult || adultThumbnail || ""];
 
         return (
           <div className="flex gap-2 justify-start">

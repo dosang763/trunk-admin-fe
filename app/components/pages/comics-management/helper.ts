@@ -27,6 +27,11 @@ export const adultOptions = [
   { label: "Non-adult", value: ADULT_STATUS.FALSE },
 ];
 
+export const adultImageTypeOptions = [
+  { label: "Adult (19+)", value: "19+" },
+  { label: "Adult (17.5)", value: "17.5+" },
+];
+
 export const classificationOptions = [
   { label: "Classification", value: EWebtoonComicsClassificationFilter.ALL },
   {

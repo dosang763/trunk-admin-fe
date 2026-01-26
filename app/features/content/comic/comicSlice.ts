@@ -76,6 +76,7 @@ export type ComicFilter = {
   isAdult?: number | undefined | boolean;
   isMainBanner?: boolean;
   maxItem?: number | undefined;
+  adultImageType?: string;
 };
 
 export type EpisodeFilter = {
@@ -116,6 +117,7 @@ export const initialStateComic: ComicState = {
     searchBy: "title",
     search: "",
     isSearchAbsolute: false,
+    adultImageType: "",
   },
   comics: [],
   comic: undefined,
@@ -156,14 +158,14 @@ const _setIsUploadingImagePC: CaseReducer<ComicState, PayloadAction<boolean>> = 
 };
 const _setIsUploadingImageMobile: CaseReducer<ComicState, PayloadAction<boolean>> = (
   state,
-  action
+  action,
 ) => {
   state.isUploadingImageMobile = action.payload;
 };
 
 const _setEpisodeFilter: CaseReducer<ComicState, PayloadAction<EpisodeFilter>> = (
   state,
-  action
+  action,
 ) => {
   state.episodeFilter = action.payload;
 };
@@ -200,7 +202,7 @@ export const getComics = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
 );
 
 export const getComicDetail = createAsyncThunk(
@@ -218,7 +220,7 @@ export const getComicDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
 );
 
 export const getEpisodes = createAsyncThunk(
@@ -236,7 +238,7 @@ export const getEpisodes = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
 );
 
 export const getEpisodeDetail = createAsyncThunk(
@@ -254,7 +256,7 @@ export const getEpisodeDetail = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
 );
 
 export const getNextEpisode = createAsyncThunk(
@@ -272,7 +274,7 @@ export const getNextEpisode = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
 );
 
 export const getClassificationList = createAsyncThunk(
@@ -290,7 +292,25 @@ export const getClassificationList = createAsyncThunk(
         return rejectWithValue({ error });
       });
     return res;
-  }
+  },
+);
+
+export const bulkUpdateAdultImageType = createAsyncThunk(
+  "content/bulkUpdateAdultImageType",
+  (params: { adultImageType: string }, { rejectWithValue }) => {
+    const res = comicApi
+      .bulkUpdateAdultImageType(params)
+      .then((response) => {
+        return response.data;
+      })
+      .catch((err) => {
+        const error: TError = {
+          status: err.response?.status,
+        };
+        return rejectWithValue({ error });
+      });
+    return res;
+  },
 );
 
 const comicSlice = createSlice({
@@ -322,10 +342,10 @@ const comicSlice = createSlice({
         state.comic = action.payload.data;
         state.comic.settingLanguage = settingLanguage;
         state.comic.settingClassification = contentSettings.filter(
-          (item) => item.type === ContentSettingType.CLASSIFICATION
+          (item) => item.type === ContentSettingType.CLASSIFICATION,
         );
         state.comic.settingDate = contentSettings.filter(
-          (item) => item.type === ContentSettingType.DATE
+          (item) => item.type === ContentSettingType.DATE,
         );
       })
       .addCase(getComicDetail.rejected, (state) => {
@@ -370,6 +390,7 @@ export const comicAsyncActions = {
   getEpisodeDetail,
   getNextEpisode,
   getClassificationList,
+  bulkUpdateAdultImageType,
 };
 
 export default comicSlice.reducer;
