@@ -87,6 +87,24 @@ export enum PAYMENT_STATUS {
   ABANDONED = "abandoned",
 }
 
+export enum CardType {
+  VISA = "visa",
+  MASTERCARD = "mastercard",
+  AMERICAN_EXPRESS = "american_express",
+  DISCOVER = "discover",
+  JCB = "jcb",
+  UNIONPAY = "unionpay",
+}
+
+export const CardTypeDisplayName = {
+  [CardType.VISA]: "Visa",
+  [CardType.MASTERCARD]: "Mastercard",
+  [CardType.AMERICAN_EXPRESS]: "American Express",
+  [CardType.DISCOVER]: "Discover",
+  [CardType.JCB]: "JCB",
+  [CardType.UNIONPAY]: "UnionPay",
+} as const;
+
 export enum SEARCH_BY {
   ID = "ID",
   REF = "REF",
