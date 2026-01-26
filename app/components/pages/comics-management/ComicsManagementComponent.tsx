@@ -51,13 +51,17 @@ const ComicsManagementComponent = () => {
 
   const handleChangeFilters = useCallback(
     (value: string | number, key: keyof ComicFilter) => {
-      dispatch(
-        comicActions.setSearchFilter({
-          ...searchFilter,
-          isSearchAbsolute: false,
-          [key]: value,
-        }),
-      );
+      const updatedFilter = {
+        ...searchFilter,
+        isSearchAbsolute: false,
+        [key]: value,
+      };
+
+      if (key === "isAdult" && value === ADULT_STATUS.FALSE) {
+        updatedFilter.adultImageType = "";
+      }
+
+      dispatch(comicActions.setSearchFilter(updatedFilter));
     },
     [dispatch, searchFilter],
   );
