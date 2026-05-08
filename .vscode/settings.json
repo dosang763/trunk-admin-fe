@@ -16,5 +16,5 @@
   "editor.formatOnSave": true,
   "prettier.tabWidth": 2,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "workbench.preferredDarkColorTheme": "Default Light+"
+  "workbench.preferredDarkColorTheme": "Light+"
 }
